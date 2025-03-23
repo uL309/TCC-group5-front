@@ -1,15 +1,19 @@
-<main>
-  <section class="bg-red-500">
-    <img src="" alt="" />
-    <h2></h2>
-    <button></button>
-    <div>
-      <span>or</span>
+<main class="flex flex-row justify-center items-center h-screen">
+  <section class="form-section">
+    <img class="h-30" src="/assets/img/logo-small.jpg" alt="" />
+    <h2 class="mt-6 mb-5">{{ title }}</h2>
+    <div class="btn-wrapper">
+      <button mat-flat-button>{{ primaryBtnText }}</button>
+      <div class="divider">
+        <div></div>
+        <span>or</span>
+        <div></div>
+      </div>
+      <button mat-stroked-button>{{ secondaryBtnText }}</button>
     </div>
-    <button></button>
   </section>
-  <section>
-    <h1>You should MoveIt</h1>
-    <img src="" alt="" />
+  <section class="main-section">
+    <img class="img-airplane" src="/assets/img/airplane-track.png" alt="" />
+    <img class="img-detail" src="/assets/svg/blue-effect.svg" alt="" />
   </section>
 </main>
