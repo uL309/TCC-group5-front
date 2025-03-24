@@ -2,5 +2,11 @@
   "login": {
     "title": "Login into your account",
     "button": "Login Now"
+  },
+  "language": {
+    "menu": "Open language menu"
+  },
+  "theme": {
+    "toggle": "Toggle light/dark mode"
   }
 }

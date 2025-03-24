@@ -4,6 +4,7 @@
 @import "tailwindcss";
 
 $neutral: theme-colors.$neutral-palette;
+$primary: theme-colors.$primary-palette;
 $light-bg: map.get($neutral, 100); // #ffffff
 $dark-bg: map.get($neutral, 6); // #10131c
 $dark-text: map.get($neutral, 87); // #d8d9e6

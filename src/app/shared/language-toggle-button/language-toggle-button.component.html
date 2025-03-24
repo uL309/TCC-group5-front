@@ -1,22 +1,37 @@
-<div class="lang-toggle">
-  <button
-    mat-mini-fab
-    color="accent"
-    [matMenuTriggerFor]="langMenu"
-    aria-label="Abrir menu de idiomas"
-  >
-    <img [src]="'/assets/svg/flags/' + currentLang() + '.svg'" width="24" />
-  </button>
+  <div class="lang-toggle">
+    <button
+      mat-mini-fab
+      color="accent"
+      [matMenuTriggerFor]="langMenu"
+      [attr.aria-label]="'language.menu' | translate"
+      aria-haspopup="true"
+    >
+      <img
+        [src]="'/assets/svg/flags/' + currentLang() + '.svg'"
+        width="24"
+        [alt]="'language.menu' | translate"
+      />
+    </button>
 
-  <mat-menu #langMenu="matMenu">
-    @for (lang of languages; track lang.code) {
-      <button mat-menu-item (click)="changeLanguage(lang.code)">
+    <mat-menu #langMenu="matMenu" role="menu">
+      @for (lang of languages; track lang.code) {
+      <button
+        mat-menu-item
+        (click)="changeLanguage(lang.code)"
+        role="menuitemradio"
+        [attr.aria-checked]="lang.code === currentLang()"
+        [class.active]="lang.code === currentLang()"
+      >
         <span class="lang-item">
-          <img [src]="'/assets/svg/flags/' + lang.icon" width="20" height="14" />
+          <img
+            [src]="'/assets/svg/flags/' + lang.icon"
+            width="20"
+            height="14"
+            [alt]="lang.label"
+          />
           <span>{{ lang.label }}</span>
         </span>
       </button>
-    }
-  </mat-menu>
-
-</div>
+      }
+    </mat-menu>
+  </div>
