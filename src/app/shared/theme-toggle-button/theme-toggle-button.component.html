@@ -1,0 +1,9 @@
+<button
+  class="theme-toggle-btn"
+  mat-mini-fab
+  color="primary"
+  (click)="toggle()"
+  aria-label="Toggle dark mode"
+>
+  <mat-icon>{{ isDarkMode() ? "light_mode" : "dark_mode" }}</mat-icon>
+</button>
