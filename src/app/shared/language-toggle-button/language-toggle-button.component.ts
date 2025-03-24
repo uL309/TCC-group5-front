@@ -1,0 +1,29 @@
+import { Component, inject } from '@angular/core';
+import { LanguageService } from '../../core/services/language.service';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { MatMenuModule } from '@angular/material/menu';
+
+@Component({
+  selector: 'app-language-toggle-button',
+  templateUrl: './language-toggle-button.component.html',
+  styleUrl: './language-toggle-button.component.scss',
+  imports: [MatIconModule, MatButtonModule, MatMenuModule],
+  standalone: true,
+})
+export class LanguageToggleButtonComponent {
+  langService = inject(LanguageService);
+  currentLang = this.langService.currentLang;
+  showMenu = false;
+
+  languages = [
+    { code: 'pt', label: 'Português', icon: 'pt.svg' },
+    { code: 'en', label: 'English', icon: 'en.svg' },
+    { code: 'es', label: 'Español', icon: 'es.svg' },
+  ];
+
+  changeLanguage(lang: string) {
+    this.langService.switchLang(lang);
+    this.showMenu = false;
+  }
+}

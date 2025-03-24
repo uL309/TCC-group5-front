@@ -1,0 +1,22 @@
+<div class="lang-toggle">
+  <button
+    mat-mini-fab
+    color="accent"
+    [matMenuTriggerFor]="langMenu"
+    aria-label="Abrir menu de idiomas"
+  >
+    <img [src]="'/assets/svg/flags/' + currentLang() + '.svg'" width="24" />
+  </button>
+
+  <mat-menu #langMenu="matMenu">
+    @for (lang of languages; track lang.code) {
+      <button mat-menu-item (click)="changeLanguage(lang.code)">
+        <span class="lang-item">
+          <img [src]="'/assets/svg/flags/' + lang.icon" width="20" height="14" />
+          <span>{{ lang.label }}</span>
+        </span>
+      </button>
+    }
+  </mat-menu>
+
+</div>
