@@ -1,6 +1,12 @@
 @use "@angular/material" as mat;
 @use "./styles/_theme-colors.scss" as theme-colors;
+@use "sass:map";
 @import "tailwindcss";
+
+$neutral: theme-colors.$neutral-palette;
+$light-bg: map.get($neutral, 100); // #ffffff
+$dark-bg: map.get($neutral, 6); // #10131c
+$dark-text: map.get($neutral, 87); // #d8d9e6
 
 html {
   @include mat.theme(
@@ -18,8 +24,27 @@ html {
 html,
 body {
   height: 100%;
+
 }
 body {
   margin: 0;
+  background-color: $light-bg;
   font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+.dark {
+  @include mat.theme(
+    (
+      color: (
+        theme-type: dark,
+        primary: theme-colors.$primary-palette,
+        tertiary: theme-colors.$tertiary-palette,
+      ),
+    )
+  );
+}
+
+body.dark {
+  color: $dark-text;
+  background-color: $dark-bg;
 }

@@ -1,13 +1,29 @@
+<button
+  class="theme-toggle-btn"
+  mat-mini-fab
+  color="primary"
+  (click)="toggleDarkMode()"
+  aria-label="Toggle dark mode"
+>
+  <mat-icon>{{ isDarkMode() ? "light_mode" : "dark_mode" }}</mat-icon>
+</button>
+
 <main class="flex flex-row justify-center items-center h-screen">
   <section class="form-section">
-    <img class="h-30" src="/assets/img/logo-small.jpg" alt="" />
+    <div class="bg-white p-4 w-80 rounded-lg flex justify-center items-center">
+      <img class="h-30" src="/assets/img/logo-small.jpg" alt="" />
+    </div>
     <h2 class="mt-6 mb-5">{{ title }}</h2>
     <div class="btn-wrapper">
       <button mat-flat-button>{{ primaryBtnText }}</button>
     </div>
   </section>
   <section class="main-section">
-    <img class="img-airplane" src="/assets/img/airplane-track.png" alt="airplane" />
+    <img
+      class="img-airplane"
+      src="/assets/img/airplane-track.png"
+      alt="airplane"
+    />
     <img class="img-detail" src="/assets/svg/blue-effect.svg" alt="details" />
   </section>
 </main>
