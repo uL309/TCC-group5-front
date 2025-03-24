@@ -2,5 +2,11 @@
   "login": {
     "title": "Acesse sua conta",
     "button": "Entrar agora"
+  },
+  "language": {
+    "menu": "Abrir menu de idiomas"
+  },
+  "theme": {
+    "toggle": "Alternar entre modo claro/escuro"
   }
 }

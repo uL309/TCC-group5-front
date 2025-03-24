@@ -21,3 +21,8 @@
     line-height: 1;
   }
 }
+
+button.active {
+  font-weight: bold;
+  color: var(--mat-sys-primary);
+}

@@ -2,5 +2,11 @@
   "login": {
     "title": "Inicia sesión en tu cuenta",
     "button": "Inicia sesión ahora"
+  },
+  "language": {
+    "menu": "Abrir menú de idiomas"
+  },
+  "theme": {
+    "toggle": "Alternar entre modo claro/oscuro"
   }
 }

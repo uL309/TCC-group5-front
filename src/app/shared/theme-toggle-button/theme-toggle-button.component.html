@@ -3,7 +3,7 @@
   mat-mini-fab
   color="primary"
   (click)="toggle()"
-  aria-label="Toggle dark mode"
+  [attr.aria-label]="'theme.toggle' | translate"
 >
   <mat-icon>{{ isDarkMode() ? "light_mode" : "dark_mode" }}</mat-icon>
 </button>
