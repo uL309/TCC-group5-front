@@ -54,24 +54,6 @@ main {
       justify-content: center;
       width: 100%;
       gap: 30px;
-
-      .divider {
-        align-items: center;
-        justify-content: center;
-        display: flex;
-        width: 100%;
-        font-size: 0.875rem;
-        font-weight: 400;
-        color: $gray-bg;
-        gap: 20px;
-        text-transform: uppercase;
-
-        div {
-          flex-grow: 1;
-          height: 2px;
-          background-color: $gray-bg;
-        }
-      }
     }
   }
 
