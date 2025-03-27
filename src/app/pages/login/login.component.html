@@ -2,4 +2,22 @@
   title="{{ 'login.title' | translate }}"
   primaryBtnText="{{ 'login.button' | translate }}"
 >
+  <form [formGroup]="loginForm" class="w-full">
+    <mat-form-field class="w-full">
+      <mat-label>Email</mat-label>
+      <input
+        type="email"
+        matInput
+        formControlName="email"
+        [errorStateMatcher]="matcher"
+        placeholder="Ex. pat@example.com"
+      />
+      @if (loginForm.get('email')?.hasError('email') &&
+      !loginForm.get('email')?.hasError('required')) {
+      <mat-error>Please enter a valid email address</mat-error>
+      } @if (loginForm.get('email')?.hasError('required')) {
+      <mat-error>Email is <strong>required</strong></mat-error>
+      }
+    </mat-form-field>
+  </form>
 </app-default-login-layout>
