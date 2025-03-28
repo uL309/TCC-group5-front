@@ -18,6 +18,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
+import { trigger, transition, style, animate, query, stagger } from '@angular/animations';
 
 interface LoginForm {
   email: FormControl;
@@ -53,6 +54,26 @@ export class MyErrorStateMatcher implements ErrorStateMatcher {
   styleUrl: './login.component.scss',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  animations: [
+    trigger('staggerInputs', [
+      transition(':enter', [
+        query(
+          '.stagger-input',
+          [
+            style({ opacity: 0, transform: 'translateY(12px)' }),
+            stagger(
+              150,
+              animate(
+                '400ms ease-out',
+                style({ opacity: 1, transform: 'none' })
+              )
+            ),
+          ],
+          { optional: true }
+        ),
+      ]),
+    ]),
+  ],
 })
 export class LoginComponent {
   loginForm!: FormGroup<LoginForm>;
