@@ -6,7 +6,7 @@
     <h2 class="mt-6 mb-5">{{ title }}</h2>
     <ng-content></ng-content>
     <div class="btn-wrapper">
-      <button mat-flat-button>{{ primaryBtnText }}</button>
+      <button mat-flat-button (click)="submit()">{{ primaryBtnText }}</button>
     </div>
   </section>
   <section class="main-section">

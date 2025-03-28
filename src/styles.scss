@@ -1,9 +1,8 @@
 @use "@angular/material" as mat;
 @use "./styles/_theme-colors.scss" as theme-colors;
 @use "sass:map";
-@use 'ngx-toastr/toastr';
+@use "ngx-toastr/toastr";
 @import "tailwindcss";
-
 
 $neutral: theme-colors.$neutral-palette;
 $primary: theme-colors.$primary-palette;
@@ -27,7 +26,6 @@ html {
 html,
 body {
   height: 100%;
-
 }
 body {
   margin: 0;
@@ -50,4 +48,8 @@ body {
 body.dark {
   color: $dark-text;
   background-color: $dark-bg;
+}
+
+.mdc-notched-outline__notch {
+  border-right: none;
 }
