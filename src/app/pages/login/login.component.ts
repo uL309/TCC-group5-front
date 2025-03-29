@@ -1,6 +1,11 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  signal,
+} from '@angular/core';
 import { DefaultLoginLayoutComponent } from '../../components/default-login-layout/default-login-layout.component';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import {
   FormControl,
   FormGroup,
@@ -13,29 +18,22 @@ import {
 import { Router } from '@angular/router';
 import { LoginService } from '../../core/services/login.service';
 import { ToastrService } from 'ngx-toastr';
-import { ErrorStateMatcher } from '@angular/material/core';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
-import { trigger, transition, style, animate, query, stagger } from '@angular/animations';
+import {
+  trigger,
+  transition,
+  style,
+  animate,
+  query,
+  stagger,
+} from '@angular/animations';
 
 interface LoginForm {
   email: FormControl;
   password: FormControl;
-}
-export class MyErrorStateMatcher implements ErrorStateMatcher {
-  isErrorState(
-    control: FormControl | null,
-    form: FormGroupDirective | NgForm | null
-  ): boolean {
-    const isSubmitted = form && form.submitted;
-    return !!(
-      control &&
-      control.invalid &&
-      (control.dirty || control.touched || isSubmitted)
-    );
-  }
 }
 
 @Component({
@@ -76,10 +74,9 @@ export class MyErrorStateMatcher implements ErrorStateMatcher {
   ],
 })
 export class LoginComponent {
+  translate = inject(TranslateService);
   loginForm!: FormGroup<LoginForm>;
-
   hide = signal(true);
-  matcher = new MyErrorStateMatcher();
 
   constructor(
     private router: Router,
@@ -88,10 +85,7 @@ export class LoginComponent {
   ) {
     this.loginForm = new FormGroup({
       email: new FormControl('', [Validators.required, Validators.email]),
-      password: new FormControl('', [
-        Validators.required,
-        Validators.minLength(6),
-      ]),
+      password: new FormControl('', [Validators.required]),
     });
   }
 
@@ -104,11 +98,10 @@ export class LoginComponent {
     this.loginService
       .login(this.loginForm.value.email, this.loginForm.value.password)
       .subscribe({
-        next: () => this.toastService.success('Login feito com sucesso!'),
+        next: () =>
+          this.toastService.success(this.translate.instant('login.success')),
         error: () =>
-          this.toastService.error(
-            'Erro inesperado! Tente novamente mais tarde'
-          ),
+          this.toastService.error(this.translate.instant('error.unexpected')),
       });
   }
 

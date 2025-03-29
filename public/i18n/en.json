@@ -13,12 +13,16 @@
       "placeholder": "Enter your password",
       "required": "Password is required",
       "toggle": "Toggle password visibility"
-    }
+    },
+    "success": "Login successful!"
   },
   "language": {
     "menu": "Open language menu"
   },
   "theme": {
     "toggle": "Toggle light/dark mode"
+  },
+  "error": {
+    "unexpected": "Unexpected error! Please try again later"
   }
 }

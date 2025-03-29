@@ -13,12 +13,16 @@
       "placeholder": "Digite sua senha",
       "required": "A senha é obrigatória",
       "toggle": "Mostrar/ocultar senha"
-    }
+    },
+    "success": "Login feito com sucesso!"
   },
   "language": {
     "menu": "Abrir menu de idiomas"
   },
   "theme": {
     "toggle": "Alternar entre modo claro/escuro"
+  },
+  "error": {
+    "unexpected": "Erro inesperado! Tente novamente mais tarde"
   }
 }
