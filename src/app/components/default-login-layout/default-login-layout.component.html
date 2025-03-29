@@ -1,31 +1,39 @@
 <main class="flex flex-row justify-center items-center h-screen">
-  <section class="form-section">
-    <div class="p-4 w-65 flex justify-center items-center">
+  <section
+    class="w-full flex flex-col items-center justify-center px-[max(16px,calc(50%-568px))] py-8 min-[640px]:px-[min(7.77778%,112px)]"
+  >
+    <div class="p-4 w-[260px] flex justify-center items-center">
       <img
-        class="h-30 w-auto"
+        class="h-[120px] w-auto transition-opacity duration-300"
         [src]="
           themeService.isDarkMode()
             ? '/assets/img/logo_dark.webp'
             : '/assets/img/logo_light.webp'
         "
-        alt="Logo
-      AirTrack"
+        alt="Logo AirTrack"
       />
     </div>
-    <h2 class="mt-6 mb-5">{{ title }}</h2>
+    <h2 class="mt-6 mb-5 text-xl font-bold">{{ title }}</h2>
     <ng-content></ng-content>
-    <div class="btn-wrapper">
-      <button class="stagger-input" mat-flat-button (click)="submit()">
+    <div class="flex flex-col items-center justify-center w-full gap-8">
+      <button class="stagger-input w-full" mat-flat-button (click)="submit()">
         {{ primaryBtnText }}
       </button>
     </div>
   </section>
-  <section class="main-section">
+
+  <section
+    class="w-full relative flex flex-col items-center justify-center gap-2 px-5"
+  >
     <img
-      class="img-airplane"
+      class="w-full max-w-[600px] h-[400px] object-cover object-center rounded-[20px] z-[1] relative transition-opacity duration-300"
       src="/assets/img/airplane-track.png"
       alt="airplane"
     />
-    <img class="img-detail" src="/assets/svg/blue-effect.svg" alt="details" />
+    <img
+      class="absolute h-full w-full max-w-[460px] right-0 top-0 bg-[var(--bg-detail)]"
+      src="/assets/svg/blue-effect.svg"
+      alt="details"
+    />
   </section>
 </main>
