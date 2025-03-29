@@ -1,7 +1,16 @@
 <main class="flex flex-row justify-center items-center h-screen">
   <section class="form-section">
-    <div class="bg-white p-4 w-65 rounded-lg flex justify-center items-center">
-      <img class="h-30 w-auto" src="/assets/img/logo-small.jpg" alt="" />
+    <div class="p-4 w-65 flex justify-center items-center">
+      <img
+        class="h-30 w-auto"
+        [src]="
+          themeService.isDarkMode()
+            ? '/assets/img/logo_dark.webp'
+            : '/assets/img/logo_light.webp'
+        "
+        alt="Logo
+      AirTrack"
+      />
     </div>
     <h2 class="mt-6 mb-5">{{ title }}</h2>
     <ng-content></ng-content>

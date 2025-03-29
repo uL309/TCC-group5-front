@@ -29,4 +29,5 @@ export class ThemeService {
     if (stored === 'light') return false;
     return window.matchMedia('(prefers-color-scheme: dark)').matches;
   }
+
 }

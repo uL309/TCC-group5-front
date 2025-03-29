@@ -1,7 +1,19 @@
 {
   "login": {
     "title": "Acesse sua conta",
-    "button": "Entrar agora"
+    "button": "Entrar agora",
+    "email": {
+      "label": "E-mail",
+      "placeholder": "Digite seu e-mail",
+      "invalid": "Por favor, insira um e-mail válido",
+      "required": "O e-mail é obrigatório"
+    },
+    "password": {
+      "label": "Senha",
+      "placeholder": "Digite sua senha",
+      "required": "A senha é obrigatória",
+      "toggle": "Mostrar/ocultar senha"
+    }
   },
   "language": {
     "menu": "Abrir menu de idiomas"

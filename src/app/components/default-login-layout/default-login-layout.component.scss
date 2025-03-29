@@ -1,6 +1,10 @@
 @use "../../../styles/variables.scss" as *;
 
 main {
+  img {
+    transition: opacity 0.3s ease-in-out;
+  }
+
   section {
     height: 100%;
     display: flex;
@@ -34,7 +38,7 @@ main {
       margin: 0;
       right: 0;
       top: 0;
-      background-color: #0069ff;
+      background-color: var(--bg-detail);
       border-radius: 0px;
     }
   }

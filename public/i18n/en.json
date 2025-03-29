@@ -1,7 +1,19 @@
 {
   "login": {
     "title": "Login into your account",
-    "button": "Login Now"
+    "button": "Login Now",
+    "email": {
+      "label": "Email",
+      "placeholder": "Enter your email",
+      "invalid": "Please enter a valid email address",
+      "required": "Email address is required"
+    },
+    "password": {
+      "label": "Password",
+      "placeholder": "Enter your password",
+      "required": "Password is required",
+      "toggle": "Toggle password visibility"
+    }
   },
   "language": {
     "menu": "Open language menu"
