@@ -1,37 +1,38 @@
-  <div class="lang-toggle">
-    <button
-      mat-mini-fab
-      color="accent"
-      [matMenuTriggerFor]="langMenu"
-      [attr.aria-label]="'language.menu' | translate"
-      aria-haspopup="true"
-    >
-      <img
-        [src]="'/assets/svg/flags/' + currentLang() + '.svg'"
-        width="24"
-        [alt]="'language.menu' | translate"
-      />
-    </button>
+<div class="relative">
+  <button
+    mat-mini-fab
+    color="accent"
+    [matMenuTriggerFor]="langMenu"
+    [attr.aria-label]="'language.menu' | translate"
+    aria-haspopup="true"
+  >
+    <img
+      [src]="'/assets/svg/flags/' + currentLang() + '.svg'"
+      width="24"
+      [alt]="'language.menu' | translate"
+    />
+  </button>
 
-    <mat-menu #langMenu="matMenu" role="menu">
-      @for (lang of languages; track lang.code) {
-      <button
-        mat-menu-item
-        (click)="changeLanguage(lang.code)"
-        role="menuitemradio"
-        [attr.aria-checked]="lang.code === currentLang()"
-        [class.active]="lang.code === currentLang()"
-      >
-        <span class="lang-item">
-          <img
-            [src]="'/assets/svg/flags/' + lang.icon"
-            width="20"
-            height="14"
-            [alt]="lang.label"
-          />
-          <span>{{ lang.label }}</span>
+  <mat-menu #langMenu="matMenu" role="menu">
+    @for (lang of languages; track lang.code) {
+    <button
+      mat-menu-item
+      (click)="changeLanguage(lang.code)"
+      role="menuitemradio"
+      [attr.aria-checked]="lang.code === currentLang()"
+      [class.active]="lang.code === currentLang()"
+    >
+      <div class="flex items-center gap-2">
+        <img
+          [src]="'/assets/svg/flags/' + lang.icon"
+          alt="{{ lang.label }}"
+          class="w-[20px] h-[14px] object-contain"
+        />
+        <span class="text-sm leading-none whitespace-nowrap">
+          {{ lang.label }}
         </span>
-      </button>
-      }
-    </mat-menu>
-  </div>
+      </div>
+    </button>
+    }
+  </mat-menu>
+</div>
