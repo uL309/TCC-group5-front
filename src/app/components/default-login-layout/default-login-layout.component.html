@@ -1,19 +1,41 @@
-<main class="flex flex-row justify-center items-center h-screen">
-  <section class="form-section">
-    <div class="bg-white p-4 w-65 rounded-lg flex justify-center items-center">
-      <img class="h-30 w-auto" src="/assets/img/logo-small.jpg" alt="" />
+<main class="flex flex-col md:flex-row justify-center items-center h-screen">
+  <section
+    class="w-full flex flex-col items-center justify-center px-4 sm:px-[min(7.77778%,112px)] py-8"
+  >
+    <div
+      class="p-4 w-full max-w-[260px] flex justify-center items-center mx-auto"
+    >
+      <img
+        class="h-[120px] w-auto transition-opacity duration-300 ease-in-out"
+        [src]="
+          themeService.isDarkMode()
+            ? '/assets/img/logo_dark.webp'
+            : '/assets/img/logo_light.webp'
+        "
+        alt="Logo AirTrack"
+      />
     </div>
-    <h2 class="mt-6 mb-5">{{ title }}</h2>
-    <div class="btn-wrapper">
-      <button mat-flat-button>{{ primaryBtnText }}</button>
+    <h2 class="mt-6 mb-5 text-xl font-bold text-center">{{ title }}</h2>
+    <ng-content></ng-content>
+    <div class="flex flex-col items-center justify-center w-full gap-6">
+      <button class="stagger-input w-full" mat-flat-button (click)="submit()">
+        {{ primaryBtnText }}
+      </button>
     </div>
   </section>
-  <section class="main-section">
+
+  <section
+    class="w-full md:h-full sm:h-[400px] relative md:flex hidden items-center justify-center gap-2 px-4"
+  >
     <img
-      class="img-airplane"
+      class="w-full max-w-[600px] h-[400px] rounded-[20px] object-cover object-center relative z-[1] transition-opacity duration-300 ease-in-out"
       src="/assets/img/airplane-track.png"
       alt="airplane"
     />
-    <img class="img-detail" src="/assets/svg/blue-effect.svg" alt="details" />
+    <img
+      class="absolute top-1/2 -translate-y-1/2 right-0 w-full max-w-[460px] h-full max-h-[1080px] bg-[var(--bg-detail)]"
+      src="/assets/svg/blue-effect.svg"
+      alt="details"
+    />
   </section>
 </main>

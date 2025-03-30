@@ -1,15 +1,16 @@
-import { Component, inject, ViewEncapsulation } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { LanguageService } from '../../core/services/language.service';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
 import { TranslateModule } from '@ngx-translate/core';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-language-toggle-button',
   templateUrl: './language-toggle-button.component.html',
   styleUrl: './language-toggle-button.component.scss',
-  imports: [MatIconModule, MatButtonModule, MatMenuModule, TranslateModule],
+  imports: [CommonModule, MatIconModule, MatButtonModule, MatMenuModule, TranslateModule],
   standalone: true,
 })
 export class LanguageToggleButtonComponent {
