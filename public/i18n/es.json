@@ -1,6 +1,28 @@
 {
   "login": {
     "title": "Inicia sesión en tu cuenta",
-    "button": "Inicia sesión ahora"
+    "button": "Inicia sesión ahora",
+    "email": {
+      "label": "Correo electrónico",
+      "placeholder": "Ingresa tu correo electrónico",
+      "invalid": "Por favor, introduce un correo electrónico válido",
+      "required": "El correo electrónico es obligatorio"
+    },
+    "password": {
+      "label": "Contraseña",
+      "placeholder": "Ingresa tu contraseña",
+      "required": "La contraseña es obligatoria",
+      "toggle": "Mostrar/ocultar contraseña"
+    },
+    "success": "¡Inicio de sesión exitoso!"
+  },
+  "language": {
+    "menu": "Abrir menú de idiomas"
+  },
+  "theme": {
+    "toggle": "Alternar entre modo claro/oscuro"
+  },
+  "error": {
+    "unexpected": "¡Error inesperado! Inténtalo de nuevo más tarde"
   }
 }

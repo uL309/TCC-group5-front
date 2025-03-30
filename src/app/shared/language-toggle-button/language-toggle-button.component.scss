@@ -1,23 +1,4 @@
-.lang-toggle {
-  position: fixed;
-  top: 20px;
-  right: 70px;
-  z-index: 1000;
-}
-
-.lang-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-
-  img {
-    width: 20px;
-    height: 14px;
-    object-fit: contain;
-  }
-
-  span {
-    font-size: 0.875rem;
-    line-height: 1;
-  }
+button.active {
+  font-weight: bold;
+  color: var(--mat-sys-primary);
 }

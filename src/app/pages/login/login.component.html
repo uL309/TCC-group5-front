@@ -1,5 +1,52 @@
 <app-default-login-layout
   title="{{ 'login.title' | translate }}"
   primaryBtnText="{{ 'login.button' | translate }}"
+  (submit)="submit()"
+  @staggerInputs
 >
+  <form [formGroup]="loginForm" class="w-full flex flex-col items-center gap-2">
+    <mat-form-field class="w-full stagger-input" appearance="outline">
+      <mat-label>{{ "login.email.label" | translate }}</mat-label>
+      <input
+        type="email"
+        matInput
+        formControlName="email"
+        [placeholder]="'login.email.placeholder' | translate"
+      />
+      @if (loginForm.get('email')?.hasError('email') &&
+      !loginForm.get('email')?.hasError('required')) {
+      <mat-error>{{ "login.email.invalid" | translate }}</mat-error>
+      } @if (loginForm.get('email')?.hasError('required')) {
+      <mat-error
+        ><mat-icon>error</mat-icon>
+        {{ "login.email.required" | translate }}</mat-error
+      >
+      }
+    </mat-form-field>
+
+    <mat-form-field class="w-full stagger-input mb-2" appearance="outline">
+      <mat-label>{{ "login.password.label" | translate }}</mat-label>
+      <input
+        matInput
+        formControlName="password"
+        [type]="hide() ? 'password' : 'text'"
+        [placeholder]="'login.password.placeholder' | translate"
+      />
+      <button
+        mat-icon-button
+        matSuffix
+        (click)="clickEvent($event)"
+        [attr.aria-label]="'login.password.toggle' | translate"
+        [attr.aria-pressed]="hide()"
+      >
+        <mat-icon>{{ hide() ? "visibility_off" : "visibility" }}</mat-icon>
+      </button>
+      @if (loginForm.get('password')?.hasError('required')) {
+      <mat-error
+        ><mat-icon>error</mat-icon>
+        {{ "login.password.required" | translate }}</mat-error
+      >
+      }
+    </mat-form-field>
+  </form>
 </app-default-login-layout>

@@ -19,8 +19,8 @@ export class AppComponent {
   title = 'air-track';
 
   constructor(private translate: TranslateService) {
-    this.translate.addLangs(['pt-BR', 'en-US', 'es']);
-    this.translate.setDefaultLang('pt-BR');
-    this.translate.use('pt-BR');
+    this.translate.addLangs(['pt', 'en', 'es']);
+    this.translate.setDefaultLang('pt');
+    this.translate.use('pt');
   }
 }
