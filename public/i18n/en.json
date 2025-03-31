@@ -2,11 +2,10 @@
   "login": {
     "title": "Login into your account",
     "button": "Login Now",
-    "email": {
-      "label": "Email",
-      "placeholder": "Enter your email",
-      "invalid": "Please enter a valid email address",
-      "required": "Email address is required"
+    "user": {
+      "label": "Username",
+      "placeholder": "Enter your username",
+      "required": "Username is required"
     },
     "password": {
       "label": "Password",

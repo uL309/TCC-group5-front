@@ -30,7 +30,7 @@ import {
 } from '@angular/animations';
 
 interface LoginForm {
-  email: FormControl;
+  user: FormControl;
   password: FormControl;
 }
 
@@ -82,7 +82,7 @@ export class LoginComponent {
     private toastService: ToastrService
   ) {
     this.loginForm = new FormGroup({
-      email: new FormControl('', [Validators.required, Validators.email]),
+      user: new FormControl('', [Validators.required]),
       password: new FormControl('', [Validators.required]),
     });
   }
@@ -94,7 +94,7 @@ export class LoginComponent {
     }
 
     this.loginService
-      .login(this.loginForm.value.email, this.loginForm.value.password)
+      .login(this.loginForm.value.user, this.loginForm.value.password)
       .subscribe({
         next: () =>
           this.toastService.success(this.translate.instant('login.success')),

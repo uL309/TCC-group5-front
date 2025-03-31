@@ -2,11 +2,10 @@
   "login": {
     "title": "Inicia sesión en tu cuenta",
     "button": "Inicia sesión ahora",
-    "email": {
-      "label": "Correo electrónico",
-      "placeholder": "Ingresa tu correo electrónico",
-      "invalid": "Por favor, introduce un correo electrónico válido",
-      "required": "El correo electrónico es obligatorio"
+    "user": {
+      "label": "Usuario",
+      "placeholder": "Ingresa tu nombre de usuario",
+      "required": "El nombre de usuario es obligatorio"
     },
     "password": {
       "label": "Contraseña",

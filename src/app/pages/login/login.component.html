@@ -6,20 +6,17 @@
 >
   <form [formGroup]="loginForm" class="w-full flex flex-col items-center gap-2">
     <mat-form-field class="w-full stagger-input" appearance="outline">
-      <mat-label>{{ "login.email.label" | translate }}</mat-label>
+      <mat-label>{{ "login.user.label" | translate }}</mat-label>
       <input
-        type="email"
+        type="text"
         matInput
-        formControlName="email"
-        [placeholder]="'login.email.placeholder' | translate"
+        formControlName="user"
+        [placeholder]="'login.user.placeholder' | translate"
       />
-      @if (loginForm.get('email')?.hasError('email') &&
-      !loginForm.get('email')?.hasError('required')) {
-      <mat-error>{{ "login.email.invalid" | translate }}</mat-error>
-      } @if (loginForm.get('email')?.hasError('required')) {
+      @if (loginForm.get('user')?.hasError('required')) {
       <mat-error
         ><mat-icon>error</mat-icon>
-        {{ "login.email.required" | translate }}</mat-error
+        {{ "login.user.required" | translate }}</mat-error
       >
       }
     </mat-form-field>
