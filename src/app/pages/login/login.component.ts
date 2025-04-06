@@ -83,47 +83,62 @@ export class LoginComponent {
   private toast = inject(ToastrService);
   private router = inject(Router);
 
+  readonly loading = signal(false);
   readonly hide = signal(true);
   readonly user = signal('');
-  readonly submitted = signal(false);
 
   readonly loginForm = new FormGroup<LoginForm>({
-    user: new FormControl('', [Validators.required, Validators.minLength(5)]),
-    password: new FormControl('', [
-      Validators.required,
-      Validators.minLength(6),
-    ]),
+    user: new FormControl('', [Validators.required]),
+    password: new FormControl('', [Validators.required]),
   });
-  readonly userControl = this.loginForm.get('user')!;
-  readonly passwordControl = this.loginForm.get('password')!;
 
-  formSubmitted = computed(() => this.submitted());
+  get userControl() {
+    return this.loginForm.get('user')!;
+  }
 
-  showInvalidCredentialsError = computed(() => {
-    const userMin = this.userControl.hasError('minlength');
-    const passMin = this.passwordControl.hasError('minlength');
-    const userRequired = this.userControl.hasError('required');
-    const passRequired = this.passwordControl.hasError('required');
+  get passwordControl() {
+    return this.loginForm.get('password')!;
+  }
+
+  private hasMinLength(): boolean {
     return (
-      this.submitted() &&
-      (userMin || passMin) &&
-      !(userRequired || passRequired)
+      this.userControl.value.trim().length >= 6 &&
+      this.passwordControl.value.trim().length >= 6
     );
-  });
+  }
+
+  private markInvalid(): void {
+    this.userControl.setErrors({ invalidCredentials: true });
+    this.passwordControl.setErrors({ invalidCredentials: true });
+
+    this.userControl.markAsTouched();
+    this.passwordControl.markAsTouched();
+  }
 
   submit() {
-    this.submitted.set(true);
-    if (this.loginForm.invalid) {
-      this.loginForm.markAllAsTouched();
+    this.loginForm.markAllAsTouched();
+
+    if (this.loginForm.invalid || !this.hasMinLength()) {
+      this.markInvalid();
       return;
     }
 
+    this.attemptLogin();
+  }
+
+  private attemptLogin() {
     const { user, password } = this.loginForm.value;
 
+    this.loading.set(true);
     this.loginService.login(user!, password!).subscribe({
-      next: () => this.toast.success(this.translate.instant('login.success')),
-      error: () =>
-        this.toast.error(this.translate.instant('login.invalid.credentials')),
+      next: () => {
+        this.toast.success(this.translate.instant('login.success'));
+        this.loading.set(false);
+      },
+      error: () => {
+        this.markInvalid();
+        this.loading.set(false);
+      },
     });
   }
 

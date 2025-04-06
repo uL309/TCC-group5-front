@@ -46,6 +46,14 @@
         <mat-icon>error</mat-icon>
         {{ "login.password.required" | translate }}
       </mat-error>
+      } @if ( userControl.hasError('invalidCredentials') &&
+      passwordControl.hasError('invalidCredentials') &&
+      !userControl.hasError('required') && !passwordControl.hasError('required')
+      ) {
+      <mat-error>
+        <mat-icon>error</mat-icon>
+        {{ "login.invalid.credentials" | translate }}
+      </mat-error>
       }
     </mat-form-field>
 
@@ -57,12 +65,5 @@
         {{ "forgotPassword.title" | translate }}
       </a>
     </div>
-
-    @if (showInvalidCredentialsError()) {
-    <div class="w-full text-left text-sm text-red-600 flex items-center gap-2">
-      <mat-icon color="warn">error</mat-icon>
-      {{ "login.invalid.credentials" | translate }}
-    </div>
-    }
   </form>
 </app-default-login-layout>
