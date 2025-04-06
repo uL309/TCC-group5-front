@@ -118,7 +118,11 @@ export class LoginComponent {
   submit() {
     this.loginForm.markAllAsTouched();
 
-    if (this.loginForm.invalid || !this.hasMinLength()) {
+    if (this.loginForm.invalid) {
+      return;
+    }
+
+    if (!this.hasMinLength()) {
       this.markInvalid();
       return;
     }
