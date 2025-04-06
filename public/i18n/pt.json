@@ -13,6 +13,9 @@
       "required": "A senha é obrigatória",
       "toggle": "Mostrar/ocultar senha"
     },
+    "invalid": {
+      "credentials": "Usuário ou senha incorretos"
+    },
     "success": "Login feito com sucesso!"
   },
   "language": {
@@ -23,5 +26,12 @@
   },
   "error": {
     "unexpected": "Erro inesperado! Tente novamente mais tarde"
+  },
+  "forgotPassword": {
+    "title": "Esqueceu sua senha?",
+    "subtitle": "Não se preocupe, nós vamos te mandar as instruções.",
+    "label": "Insira seu usuário",
+    "back": "Voltar para login",
+    "send": "Enviar"
   }
 }

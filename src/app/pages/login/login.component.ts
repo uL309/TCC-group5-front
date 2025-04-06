@@ -1,7 +1,9 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   inject,
+  model,
   signal,
 } from '@angular/core';
 import { DefaultLoginLayoutComponent } from '../../components/default-login-layout/default-login-layout.component';
@@ -28,6 +30,9 @@ import {
   query,
   stagger,
 } from '@angular/animations';
+
+import { MatDialog } from '@angular/material/dialog';
+import { ForgotPasswordDialogComponent } from './forgot-password-dialog/forgot-password-dialog.component';
 
 interface LoginForm {
   user: FormControl;
@@ -72,38 +77,72 @@ interface LoginForm {
   ],
 })
 export class LoginComponent {
-  translate = inject(TranslateService);
-  loginForm!: FormGroup<LoginForm>;
-  hide = signal(true);
+  private dialog = inject(MatDialog);
+  private loginService = inject(LoginService);
+  private translate = inject(TranslateService);
+  private toast = inject(ToastrService);
+  private router = inject(Router);
 
-  constructor(
-    private router: Router,
-    private loginService: LoginService,
-    private toastService: ToastrService
-  ) {
-    this.loginForm = new FormGroup({
-      user: new FormControl('', [Validators.required]),
-      password: new FormControl('', [Validators.required]),
-    });
-  }
+  readonly hide = signal(true);
+  readonly user = signal('');
+  readonly submitted = signal(false);
+
+  readonly loginForm = new FormGroup<LoginForm>({
+    user: new FormControl('', [Validators.required, Validators.minLength(5)]),
+    password: new FormControl('', [
+      Validators.required,
+      Validators.minLength(6),
+    ]),
+  });
+  readonly userControl = this.loginForm.get('user')!;
+  readonly passwordControl = this.loginForm.get('password')!;
+
+  formSubmitted = computed(() => this.submitted());
+
+  showInvalidCredentialsError = computed(() => {
+    const userMin = this.userControl.hasError('minlength');
+    const passMin = this.passwordControl.hasError('minlength');
+    const userRequired = this.userControl.hasError('required');
+    const passRequired = this.passwordControl.hasError('required');
+    return (
+      this.submitted() &&
+      (userMin || passMin) &&
+      !(userRequired || passRequired)
+    );
+  });
 
   submit() {
+    this.submitted.set(true);
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
       return;
     }
 
-    this.loginService
-      .login(this.loginForm.value.user, this.loginForm.value.password)
-      .subscribe({
-        next: () =>
-          this.toastService.success(this.translate.instant('login.success')),
-        error: () =>
-          this.toastService.error(this.translate.instant('error.unexpected')),
-      });
+    const { user, password } = this.loginForm.value;
+
+    this.loginService.login(user!, password!).subscribe({
+      next: () => this.toast.success(this.translate.instant('login.success')),
+      error: () =>
+        this.toast.error(this.translate.instant('login.invalid.credentials')),
+    });
   }
 
-  clickEvent(event: MouseEvent) {
+  openDialog(): void {
+    const dialogRef = this.dialog.open(ForgotPasswordDialogComponent, {
+      width: '100%',
+      maxWidth: '470px',
+      autoFocus: false,
+      data: { user: this.user() },
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result !== undefined) {
+        this.user.set(result);
+      }
+    });
+  }
+
+  togglePasswordVisibility(event: MouseEvent) {
     this.hide.set(!this.hide());
     event.stopPropagation();
   }

@@ -13,6 +13,9 @@
       "required": "La contraseña es obligatoria",
       "toggle": "Mostrar/ocultar contraseña"
     },
+    "invalid": {
+      "credentials": "Usuario o contraseña incorrectos"
+    },
     "success": "¡Inicio de sesión exitoso!"
   },
   "language": {
@@ -23,5 +26,12 @@
   },
   "error": {
     "unexpected": "¡Error inesperado! Inténtalo de nuevo más tarde"
+  },
+  "forgotPassword": {
+    "title": "¿Olvidaste tu contraseña?",
+    "subtitle": "No te preocupes, te enviaremos las instrucciones.",
+    "label": "Ingresa tu usuario",
+    "back": "Volver al inicio de sesión",
+    "send": "Enviar"
   }
 }

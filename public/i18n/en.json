@@ -13,6 +13,9 @@
       "required": "Password is required",
       "toggle": "Toggle password visibility"
     },
+    "invalid": {
+      "credentials": "Invalid username or password"
+    },
     "success": "Login successful!"
   },
   "language": {
@@ -23,5 +26,12 @@
   },
   "error": {
     "unexpected": "Unexpected error! Please try again later"
+  },
+  "forgotPassword": {
+    "title": "Forgot your password?",
+    "subtitle": "Enter your email so that we can send you password reset instructions.",
+    "label": "Enter your username",
+    "back": "Back to Login",
+    "send": "Send Email"
   }
 }
