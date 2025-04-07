@@ -40,9 +40,13 @@
         <span>Trocar Senha</span>
       </button>
       <button mat-menu-item (click)="atualizarStatus(element)">
-        <span>Colocar como Inativo</span>
+        @if (element.Status_Engenheiro == 'Ativo') {
+          <span>Colocar como Inativo</span>
+        } @else {
+          <span>Colocar como Ativo</span>
+        }
       </button>
- 
+
     </mat-menu>
   </td>
 </ng-container>
