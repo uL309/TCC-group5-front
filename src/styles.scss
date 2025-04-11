@@ -13,6 +13,7 @@ $dark-text: map.get($neutral, 87); // #d8d9e6
 :root {
   --bg-detail: #0069ff;
   --alert: #ff3b3b;
+  --dark-text-typography-02: #{map.get($primary, 20)};
 }
 
 body.dark {
@@ -69,4 +70,11 @@ mat-error mat-icon {
 
 .text-primary {
   color: var(--mat-sys-primary);
+}
+
+mat-sidenav[style] {
+  visibility: visible !important;
+}
+.mat-drawer {
+  transform: none !important;
 }
