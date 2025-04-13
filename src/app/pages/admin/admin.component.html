@@ -56,16 +56,9 @@
         </span>
       </button>
       <button mat-menu-item (click)="atualizarStatus(element)">
-        @if (element.Status_Engenheiro == true) {
-          <span>
-            {{ "admin.status.buttonInactive" | translate}}
-          </span>
-        } @else {
-          <span>
-            {{ "admin.status.buttonActive" | translate}}
-          </span>
-        }
+        <span>Colocar como Inativo</span>
       </button>
+ 
     </mat-menu>
   </td>
 </ng-container>
