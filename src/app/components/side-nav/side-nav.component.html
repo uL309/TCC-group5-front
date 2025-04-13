@@ -9,24 +9,37 @@
     (click)="toggle()"
     [matTooltip]="isExpanded ? 'Recolher' : 'Expandir'"
   >
-    <mat-icon>{{ isExpanded ? 'chevron_left' : 'menu' }}</mat-icon>
+    <mat-icon>{{ isExpanded ? "chevron_left" : "menu" }}</mat-icon>
   </button>
 
   <nav class="flex flex-col gap-4 w-full px-2">
-    @for (item of menuItems; track item.link) {
-      <a
-        class="flex items-center gap-3 px-3 py-2 rounded-4xl text-[var(--mat-sys-primary)] hover:text-[var(--mat-sys-inverse-primary)] hover:bg-[var(--mat-sys-on-primary-container)] transition"
-        [class.justify-center]="!isExpanded"
-        [routerLink]="item.link"
-        routerLinkActive="bg-[var(--mat-sys-on-primary-container)] text-[var(--mat-sys-inverse-primary)]!"
-        [matTooltip]="!isExpanded ? item.label : null"
-        matTooltipPosition="right"
-      >
-        <mat-icon>{{ item.icon }}</mat-icon>
-        @if (isExpanded) {
-          <span class="text-sm font-medium">{{ item.label }}</span>
-        }
-      </a>
-    }
+    @for (item of menuItems; track item.label) { @if (item.link) {
+    <a
+      class="flex items-center gap-3 px-3 py-2 rounded-4xl text-[var(--mat-sys-primary)] hover:text-[var(--mat-sys-inverse-primary)] hover:bg-[var(--mat-sys-on-primary-container)] transition"
+      [class.justify-center]="!isExpanded"
+      [routerLink]="item.link"
+      routerLinkActive="bg-[var(--mat-sys-on-primary-container)] text-[var(--mat-sys-inverse-primary)]!"
+      [matTooltip]="!isExpanded ? item.label : null"
+      matTooltipPosition="right"
+    >
+      <mat-icon>{{ item.icon }}</mat-icon>
+      @if (isExpanded) {
+      <span class="text-sm font-medium">{{ item.label }}</span>
+      }
+    </a>
+    } @if (item.action === 'logout') {
+    <a
+      class="cursor-pointer flex items-center gap-3 px-3 py-2 rounded-4xl text-[var(--mat-sys-primary)] hover:text-[var(--mat-sys-inverse-primary)] hover:bg-[var(--mat-sys-on-primary-container)] transition"
+      (click)="logout()"
+      [class.justify-center]="!isExpanded"
+      [matTooltip]="!isExpanded ? item.label : null"
+      matTooltipPosition="right"
+    >
+      <mat-icon>{{ item.icon }}</mat-icon>
+      @if (isExpanded) {
+      <span class="text-sm font-medium">{{ item.label }}</span>
+      }
+    </a>
+    } }
   </nav>
 </aside>

@@ -7,8 +7,8 @@ import { MatInputModule } from '@angular/material/input';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { Router } from '@angular/router';
-import { UserService } from '../../core/services/user.service';
-import { Usuario } from '../../interfaces/usuario';
+import { UserService } from '../../../core/services/user.service';
+import { Usuario } from '../../../interfaces/usuario';
 
 let Lista_Usuarios: Usuario[] = [
   {Nome_Engenheiro: "João", ID_Engenheiro: "1", Email_Engenheiro: "Joao@gmail.com", Senha_Engenheiro: "Senha123",Role_Engenheiro: "1", Status_Engenheiro: "Ativo"},

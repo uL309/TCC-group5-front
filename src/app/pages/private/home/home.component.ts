@@ -9,7 +9,12 @@ import { CommonModule } from '@angular/common';
   styleUrl: './home.component.scss',
 })
 export class HomeComponent {
+  username: string = '';
   public isExpanded = false;
+
+  ngOnInit() {
+    this.username = sessionStorage.getItem('username') || 'Usuário';
+  }
 
   public toggleMenu() {
     this.isExpanded = !this.isExpanded;

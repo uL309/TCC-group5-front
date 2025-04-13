@@ -1,8 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatListModule } from '@angular/material/list';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-side-nav',
@@ -12,6 +12,8 @@ import { RouterModule } from '@angular/router';
   styleUrl: './side-nav.component.scss',
 })
 export class SideNavComponent {
+  private router = inject(Router);
+
   isExpanded = false;
 
   menuItems = [
@@ -19,9 +21,15 @@ export class SideNavComponent {
     { label: 'Get Started', icon: 'apps', link: '/start' },
     { label: 'Develop', icon: 'code', link: '/develop' },
     { label: 'Components', icon: 'add_circle', link: '/components' },
+    { action: 'logout', label: 'Sair', icon: 'logout' },
   ];
 
   toggle() {
     this.isExpanded = !this.isExpanded;
   }
+  logout() {
+    sessionStorage.clear();
+    this.router.navigate(['/login']);
+  }
+
 }

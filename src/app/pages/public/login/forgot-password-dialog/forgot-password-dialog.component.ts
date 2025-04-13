@@ -12,7 +12,7 @@ import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { TranslateModule } from '@ngx-translate/core';
 import { MatIconModule } from '@angular/material/icon';
-import { ThemeService } from '../../../core/services/theme.service';
+import { ThemeService } from '../../../../core/services/theme.service';
 
 export interface DialogData {
   user: string;
