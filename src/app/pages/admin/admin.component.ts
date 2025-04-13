@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -7,25 +7,25 @@ import { MatInputModule } from '@angular/material/input';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { Router } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 import { UserService } from '../../core/services/user.service';
 import { Usuario } from '../../interfaces/usuario';
 
 let Lista_Usuarios: Usuario[] = [
-  {Nome_Engenheiro: "João", ID_Engenheiro: "1", Email_Engenheiro: "Joao@gmail.com", Senha_Engenheiro: "Senha123",Role_Engenheiro: "1", Status_Engenheiro: "Ativo"},
-  {Nome_Engenheiro: "Maria", ID_Engenheiro: "2", Email_Engenheiro: "Maria@gmail.com", Senha_Engenheiro: "Senha123",Role_Engenheiro: "2", Status_Engenheiro: "Inativo"}
 ];
 
 @Component({
   selector: 'app-admin',
-  imports: [MatFormFieldModule, MatInputModule, MatTableModule, MatButtonModule, MatMenuModule, MatIconModule],
+  imports: [MatFormFieldModule, MatInputModule, MatTableModule, MatButtonModule, MatMenuModule, MatIconModule, TranslateModule],
   templateUrl: './admin.component.html',
   standalone: true,
   styleUrl: './admin.component.scss'
 })
-export class AdminComponent {
+export class AdminComponent implements OnInit{
   displayedColumns: string[] = ['Nome_Engenheiro', 'Email_Engenheiro', 'Senha_Engenheiro', 'Role_Engenheiro', 'Status_Engenheiro', 'Acoes'];
   dataSource = new MatTableDataSource(Lista_Usuarios);
   formulario !: FormGroup
+  @Input() primaryBtnText: string = '';
   constructor(private UserService: UserService, private formbuild : FormBuilder, private router : Router) {}
 
   ngOnInit(): void {
@@ -49,14 +49,14 @@ export class AdminComponent {
   }
 
   atualizarStatus(usuario: Usuario){
-    if(usuario.Status_Engenheiro == "Ativo"){
+    if(usuario.Status_Engenheiro == true){
       this.formulario = this.formbuild.group({
         Nome_Engenheiro: usuario.Nome_Engenheiro,
         ID_Engenheiro: usuario.ID_Engenheiro,
         Email_Engenheiro: usuario.Email_Engenheiro,
         Senha_Engenheiro: usuario.Senha_Engenheiro,
         Role_Engenheiro: usuario.Role_Engenheiro,
-        Status_Engenheiro: "Inativo"
+        Status_Engenheiro: false
       })
       this.UserService.atualizar(this.formulario.value).subscribe(() => {
         console.log("Atualizado com sucesso!")
@@ -70,15 +70,18 @@ export class AdminComponent {
         Email_Engenheiro: usuario.Email_Engenheiro,
         Senha_Engenheiro: usuario.Senha_Engenheiro,
         Role_Engenheiro: usuario.Role_Engenheiro,
-        Status_Engenheiro: "Ativo"
+        Status_Engenheiro: true
       })
       this.UserService.atualizar(this.formulario.value).subscribe(() => {
         console.log("Atualizado com sucesso!")
         console.log(usuario.Status_Engenheiro)
       })
-    }
-    
-
-    
+    } 
+  }
+  MudarTela(email : String): void{
+    this.router.navigate([`/update/${email}`])
+  }
+  cadastrar(): void{
+    this.router.navigate(['cadastro'])
   }
 }

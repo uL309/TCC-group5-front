@@ -5,28 +5,42 @@
 
 <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
 <ng-container matColumnDef="Nome_Engenheiro">
-  <th mat-header-cell *matHeaderCellDef> Nome </th>
+  <th mat-header-cell *matHeaderCellDef> {{"admin.name" | translate }} </th>
   <td mat-cell *matCellDef="let element">{{element.Nome_Engenheiro}}</td>
 </ng-container>
 
 <ng-container matColumnDef="Email_Engenheiro">
-  <th mat-header-cell *matHeaderCellDef> Email </th>
+  <th mat-header-cell *matHeaderCellDef> {{"admin.email" | translate }} </th>
   <td mat-cell *matCellDef="let element">{{element.Email_Engenheiro}}</td>
 </ng-container>
 
 <ng-container matColumnDef="Senha_Engenheiro">
-  <th mat-header-cell *matHeaderCellDef> Senha </th>
+  <th mat-header-cell *matHeaderCellDef> {{"admin.password" | translate }} </th>
   <td mat-cell *matCellDef="let element">{{element.Senha_Engenheiro}}</td>
 </ng-container>
 
 <ng-container matColumnDef="Role_Engenheiro">
-  <th mat-header-cell *matHeaderCellDef> Role </th>
-  <td mat-cell *matCellDef="let element">{{element.Role_Engenheiro}}</td>
+  <th mat-header-cell *matHeaderCellDef> {{"admin.roles.title" | translate }} </th>
+  <td mat-cell *matCellDef="let element">
+    @if (element.Role_Engenheiro == 1){
+      {{ "admin.roles.engineer" | translate}}
+    }@else if (element.Role_Engenheiro == 2) {
+      {{ "admin.roles.auditor" | translate}}
+    }@else if (element.Role_Engenheiro == 3) {
+      {{ "admin.roles.supervisor" | translate}}
+    }
+  </td>
 </ng-container>
 
 <ng-container matColumnDef="Status_Engenheiro">
-  <th mat-header-cell *matHeaderCellDef> Status </th>
-  <td mat-cell *matCellDef="let element">{{element.Status_Engenheiro}}</td>
+  <th mat-header-cell *matHeaderCellDef> {{ "admin.status.title" | translate }} </th>
+  <td mat-cell *matCellDef="let element">
+    @if(element.Status_Engenheiro == true){
+      {{ "admin.status.active" | translate}}
+    }@else {
+      {{ "admin.status.inactive" | translate}}
+    }
+    </td>
 </ng-container>
 
 <ng-container matColumnDef="Acoes">
@@ -36,13 +50,22 @@
       <mat-icon>more_vert</mat-icon>
     </button>
     <mat-menu #menu="matMenu">
-      <button mat-menu-item>
-        <span>Trocar Senha</span>
+      <button mat-menu-item (click)="MudarTela(element.Email_Engenheiro)">
+        <span>
+          {{ "admin.buttonpassword" | translate}}
+        </span>
       </button>
       <button mat-menu-item (click)="atualizarStatus(element)">
-        <span>Colocar como Inativo</span>
+        @if (element.Status_Engenheiro == true) {
+          <span>
+            {{ "admin.status.buttonInactive" | translate}}
+          </span>
+        } @else {
+          <span>
+            {{ "admin.status.buttonActive" | translate}}
+          </span>
+        }
       </button>
- 
     </mat-menu>
   </td>
 </ng-container>
@@ -53,3 +76,8 @@
   <td class="mat-cell" colspan="4">Nenhum funcionário com o nome {{input.value}}"</td>
 </tr>
 </table>
+<div>
+  <button  mat-flat-button (click)="cadastrar()">
+    {{ "admin.buttonregistry" | translate }}
+  </button>
+</div>

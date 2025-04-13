@@ -15,6 +15,65 @@
     },
     "success": "Login feito com sucesso!"
   },
+  "registry": {
+      "title": "Cadastro do usuário",
+      "button": "Cadastrar",
+      "name": {
+        "label": "Nome",
+        "placeholder": "Digite o nome",
+        "required": "O nome é obrigatório"
+      },
+      "email": {
+        "label": "Email",
+        "placeholder": "Digite o Email",
+        "required": "O email é obrigatório"
+        
+      },
+      "password": {
+        "label": "Senha",
+        "placeholder": "Digite sua senha",
+        "required":"A senha é obrigatória",
+        "toggle": "Mostrar/ocultar senha"
+      },
+      "role": {
+        "label": "Papel",
+        "placeholder": "Selecione o papel",
+        "required": "O papel é obrigatório",
+        "names": {
+          "engineer": "Engenheiro",
+          "auditor": "Auditor",
+          "supervisor": "Supervisor"
+        }
+        
+      }
+      
+      
+   },
+   "admin": {
+    "buttonregistry": "Novo Cadastro",
+    "buttonpassword": "Mudar Senha",
+    "name": "Nome",
+    "email": "Email",
+    "password": "Senha",
+    "action": "Ações",
+    "roles": {
+      "title": "Papel",
+      "engineer": "Engenheiro",
+      "auditor": "Auditor",
+      "supervisor": "Supervisor"
+    },
+    "status": {
+      "title": "Status",
+      "active": "Ativo",
+      "inactive": "Inativo",
+      "buttonActive": "Mudar para Ativo",
+      "buttonInactive": "Mudar para Inativo"
+    }
+   },
+   "ChangePassword": {
+    "title": "Mudar Senha",
+    "button": "Mudar"
+   },
   "language": {
     "menu": "Abrir menu de idiomas"
   },
@@ -24,4 +83,5 @@
   "error": {
     "unexpected": "Erro inesperado! Tente novamente mais tarde"
   }
+  
 }
