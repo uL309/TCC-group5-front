@@ -6,7 +6,7 @@ import {
   model,
   signal,
 } from '@angular/core';
-import { DefaultLoginLayoutComponent } from '../../components/default-login-layout/default-login-layout.component';
+import { DefaultLoginLayoutComponent } from '../../../components/default-login-layout/default-login-layout.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import {
   FormControl,
@@ -16,7 +16,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { Router } from '@angular/router';
-import { LoginService } from '../../core/services/login.service';
+import { LoginService } from '../../../core/services/login.service';
 import { ToastrService } from 'ngx-toastr';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -138,6 +138,7 @@ export class LoginComponent {
       next: () => {
         this.toast.success(this.translate.instant('login.success'));
         this.loading.set(false);
+        this.router.navigate(["private/home"]);
       },
       error: () => {
         this.markInvalid();

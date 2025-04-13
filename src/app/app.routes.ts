@@ -1,11 +1,43 @@
 import { Routes } from '@angular/router';
-import { AdminComponent } from './pages/admin/admin.component';
-import { LoginComponent } from './pages/login/login.component';
-import { HomeComponent } from './pages/private/home/home.component';
-
+import { AuthGuard } from './core/services/auth-guard.service';
 export const routes: Routes = [
+  // Redirect root to login
   { path: '', redirectTo: 'login', pathMatch: 'full' },
-  { path: 'login', component: LoginComponent },
-  { path: 'admin', component: AdminComponent },
-  { path: 'private/home', component: HomeComponent },
+
+  // Public route
+  {
+    path: 'login',
+    loadComponent: () =>
+      import('./pages/public/login/login.component').then(
+        (m) => m.LoginComponent
+      ),
+  },
+
+  // Protected/private area
+  {
+    path: 'private',
+    canActivate: [AuthGuard],
+    children: [
+      {
+        path: 'home',
+        loadComponent: () =>
+          import('./pages/private/home/home.component').then(
+            (m) => m.HomeComponent
+          ),
+      },
+      {
+        path: 'admin',
+        loadComponent: () =>
+          import('./pages/private/admin/admin.component').then(
+            (m) => m.AdminComponent
+          ),
+      },
+    ],
+  },
+
+  // 404 fallback
+  {
+    path: '**',
+    redirectTo: 'login',
+  },
 ];
