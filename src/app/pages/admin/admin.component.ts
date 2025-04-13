@@ -25,11 +25,24 @@ let Lista_Usuarios: Usuario[] = [
 export class AdminComponent {
   displayedColumns: string[] = ['Nome_Engenheiro', 'Email_Engenheiro', 'Senha_Engenheiro', 'Role_Engenheiro', 'Status_Engenheiro', 'Acoes'];
   dataSource = new MatTableDataSource(Lista_Usuarios);
+
   formulario !: FormGroup
   constructor(private UserService: UserService, private formbuild : FormBuilder, private router : Router) {}
 
   ngOnInit(): void {
     this.listar();
+
+    this.dataSource.filterPredicate = (data: any, filter: string) => {
+      const lowerFilter = filter.toLowerCase();
+      if (data.Status_Engenheiro?.toLowerCase() === lowerFilter) {
+        return true;
+      }
+
+      return Object.keys(data).some((key) => {
+        if (key === 'Status_Engenheiro') return false;
+        return data[key]?.toString().toLowerCase().includes(lowerFilter);
+      });
+    };
   }
 
   listar() {
@@ -77,8 +90,8 @@ export class AdminComponent {
         console.log(usuario.Status_Engenheiro)
       })
     }
-    
 
-    
+
+
   }
 }
