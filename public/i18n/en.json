@@ -18,6 +18,61 @@
     },
     "success": "Login successful!"
   },
+ "registry": {
+      "title": "User registry",
+      "button": "Registry",
+      "name": {
+        "label": "Name",
+        "placeholder": "Enter the name",
+        "required": "Name is required"
+      },
+      "email": {
+        "label": "Email",
+        "placeholder": "Enter the Email",
+        "required": "Email is required"
+      },
+      "password": {
+        "label": "Password",
+        "placeholder": "Enter your password",
+        "required": "Password is required",
+        "toggle": "Toggle password visibility"
+      },
+      "role": {
+        "label": "Role",
+        "placeholder": "Select the role",
+        "required": "Role is required",
+        "names": {
+          "engineer": "Engineer",
+          "auditor": "Auditor",
+          "supervisor": "Supervisor"
+        }
+      }
+  },
+  "admin": {
+    "buttonregistry": "New Registry",
+    "buttonpassword": "Change Password",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "action": "Actions",
+    "roles": {
+      "title": "Role",
+      "engineer": "Engineer",
+      "auditor": "Auditor",
+      "supervisor": "Supervisor"
+    },
+    "status": {
+      "title": "Status",
+      "active": "Active",
+      "inactive": "Inactive",
+      "buttonActive": "Change to Active",
+      "buttonInactive": "Change to Inactive"
+    }
+   },
+   "ChangePassword": {
+    "title": "Change Password",
+    "button": "Change"
+   },
   "language": {
     "menu": "Open language menu"
   },

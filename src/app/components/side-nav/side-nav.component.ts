@@ -18,9 +18,7 @@ export class SideNavComponent {
 
   menuItems = [
     { label: 'Home', icon: 'home', link: '/private/home' },
-    { label: 'Get Started', icon: 'apps', link: '/start' },
-    { label: 'Develop', icon: 'code', link: '/develop' },
-    { label: 'Components', icon: 'add_circle', link: '/components' },
+    { label: 'Engenheiros', icon: 'apps', link: '/private/engenheiros' },
     { action: 'logout', label: 'Sair', icon: 'logout' },
   ];
 

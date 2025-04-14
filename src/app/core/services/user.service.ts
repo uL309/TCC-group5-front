@@ -7,16 +7,28 @@ import { Usuario } from '../../interfaces/usuario';
   providedIn: 'root'
 })
 export class UserService {
-  private readonly API = "http://localhost:8080/usuario"
+  private API = "http://localhost:8080"
   constructor(private httpClient: HttpClient) { }
+  cadastrar(usuario: Usuario): Observable<Usuario> {
+    const url = `http://localhost:8080/cre`;
+    console.log("Enviando para:", url, "Payload:", usuario);
+    return this.httpClient.post<Usuario>(url, usuario);
+}
 
   listar() : Observable<Usuario[]>{
+    const url = `${this.API}/gel`
     return this.httpClient.
-    get<Usuario[]>(this.API);
+    get<Usuario[]>(url);
   }
 
   atualizar(usuario: Usuario) : Observable<Usuario>{
-    const url = `${this.API}/${usuario.ID_Engenheiro}`
-    return this.httpClient.put<Usuario>(url, usuario)
+    const url = `${this.API}/upe/${usuario.ID_Engenheiro}`
+    return this.httpClient.post<Usuario>(url, usuario)
+  }
+
+  
+  buscarPorEmail(email: string | null) : Observable<Usuario>{
+    const url = `${this.API}/ge/${email}`
+    return this.httpClient.get<Usuario>(url)
   }
 }

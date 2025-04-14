@@ -18,6 +18,66 @@
     },
     "success": "¡Inicio de sesión exitoso!"
   },
+  
+  "registry": {
+    "title": "Registro de usuario",
+    "button": "Registro",
+    "name": {
+      "label": "Nombre",
+      "placeholder": "Ingresa el nombre",
+      "required": "El nombre es obligatorio"
+    },
+    "email": {
+      "label": "Email",
+      "placeholder": "Ingresa el Email",
+      "required": "El Email es obligatorio"
+      
+    },
+    "password": {
+      "label": "Contraseña",
+      "placeholder": "Ingresa tu contraseña",
+      "required": "La contraseña es obligatoria",
+      "toggle": "Mostrar/ocultar contraseña"
+    },
+    "role": {
+      "label": "Papel",
+      "placeholder": "seleccione el papel",
+      "required": "El papel es obligatorio",
+      "names": {
+        "engineer": "Ingeniero",
+        "auditor": "Auditor",
+        "supervisor": "Supervisor"
+      }
+      
+    }
+    
+    
+ },
+"admin": {
+    "buttonregistry": "Nuevo Registro",
+    "buttonpassword": "Cambiar Contraseña",
+    "name": "Nombre",
+    "email": "Email",
+    "password": "Contraseña",
+    "action": "Acciones",
+    "roles": {
+      "title": "Role",
+      "engineer": "Ingeniero",
+      "auditor": "Auditor",
+      "supervisor": "Supervisor"
+    },
+    "status": {
+      "title": "Estado",
+      "active": "Activo",
+      "inactive": "Inactivo",
+      "buttonActive": "Cambiar a Activo",
+      "buttonInactive": "Cambiar a Inactivo"
+    }
+},
+"ChangePassword": {
+    "title": "Cambiar Contraseña",
+    "button": "Cambiar"
+   },
   "language": {
     "menu": "Abrir menú de idiomas"
   },
