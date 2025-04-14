@@ -92,9 +92,9 @@ export class AdminComponent implements OnInit{
     }
   }
   MudarTela(email : String): void{
-    this.router.navigate([`/update/${email}`])
+    this.router.navigate([`/private/update/${email}`])
   }
   cadastrar(): void{
-    this.router.navigate(['cadastro'])
+    this.router.navigate(['/private/cadastro'])
   }
 }

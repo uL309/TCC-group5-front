@@ -36,14 +36,14 @@ export const routes: Routes = [
       {
         path: 'cadastro',
         loadComponent: () =>
-          import('./pages/private/registry-user.component').then(
+          import('./pages/private/registry-user/registry-user.component').then(
             (m) => m.RegistryUserComponent
           ),
       },
       {
         path: 'update/:email',
         loadComponent: () =>
-          import('./pages/private/change-password.component').then(
+          import('./pages/private/change-password/change-password.component').then(
             (m) => m.ChangePasswordComponent
           ),
       },
