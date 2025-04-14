@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { AuthGuard } from './core/services/auth-guard.service';
+
 export const routes: Routes = [
   // Redirect root to login
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -30,6 +31,20 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/private/admin/admin.component').then(
             (m) => m.AdminComponent
+          ),
+      },
+      {
+        path: 'cadastro',
+        loadComponent: () =>
+          import('./pages/private/registry-user.component').then(
+            (m) => m.RegistryUserComponent
+          ),
+      },
+      {
+        path: 'update/:email',
+        loadComponent: () =>
+          import('./pages/private/change-password.component').then(
+            (m) => m.ChangePasswordComponent
           ),
       },
     ],
