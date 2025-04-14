@@ -95,6 +95,6 @@ export class AdminComponent implements OnInit{
     this.router.navigate([`/private/update/${email}`])
   }
   cadastrar(): void{
-    this.router.navigate(['/private/cadastro'])
+    this.router.navigate(['/private/engenheiros/cadastro'])
   }
 }

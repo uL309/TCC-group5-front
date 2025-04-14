@@ -1,6 +1,25 @@
-import { animate, query, stagger, style, transition, trigger } from '@angular/animations';
-import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
-import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  animate,
+  query,
+  stagger,
+  style,
+  transition,
+  trigger,
+} from '@angular/animations';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  OnInit,
+  signal,
+} from '@angular/core';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -9,13 +28,14 @@ import { MatSelectModule } from '@angular/material/select';
 import { Router } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
-import { DefaultLoginLayoutComponent } from '../../../components/default-login-layout/default-login-layout.component';
 import { UserService } from '../../../core/services/user.service';
 import { Roles } from '../../../interfaces/role';
+import { DefaultManagerLayoutComponent } from '../../../components/default-manager-layout/default-manager-layout.component';
 
 @Component({
   selector: 'app-registry-user',
-  imports: [    DefaultLoginLayoutComponent,
+  imports: [
+    DefaultManagerLayoutComponent,
     TranslateModule,
     FormsModule,
     MatFormFieldModule,
@@ -23,7 +43,8 @@ import { Roles } from '../../../interfaces/role';
     ReactiveFormsModule,
     MatIconModule,
     MatButtonModule,
-    MatSelectModule,],
+    MatSelectModule,
+  ],
   templateUrl: './registry-user.component.html',
   styleUrl: './registry-user.component.scss',
   standalone: true,
@@ -49,18 +70,18 @@ import { Roles } from '../../../interfaces/role';
     ]),
   ],
 })
-export class RegistryUserComponent implements OnInit{
+export class RegistryUserComponent implements OnInit {
   translate = inject(TranslateService);
   registryForm!: FormGroup;
   hide = signal(true);
 
   constructor(
     private router: Router,
-    private userService : UserService,
+    private userService: UserService,
     private toastService: ToastrService
   ) {}
 
-  ngOnInit() : void{
+  ngOnInit(): void {
     this.registryForm = new FormGroup({
       Nome_Engenheiro: new FormControl('', [Validators.required]),
       Email_Engenheiro: new FormControl('', [Validators.required]),
@@ -71,16 +92,18 @@ export class RegistryUserComponent implements OnInit{
   }
 
   roles: Roles[] = [
-    {Role_ID: 1, Role_Name: 'Engenheiro'},
-    {Role_ID: 2, Role_Name: 'Auditor'},
-    {Role_ID: 3, Role_Name: 'Supervisor'}
+    { Role_ID: 1, Role_Name: 'Engenheiro' },
+    { Role_ID: 2, Role_Name: 'Auditor' },
+    { Role_ID: 3, Role_Name: 'Supervisor' },
   ];
   submit() {
     if (this.registryForm.invalid) {
       this.registryForm.markAllAsTouched();
       return;
     }
-    this.userService.cadastrar(this.registryForm.value).subscribe(() => this.router.navigate(["/admin"]))
+    this.userService
+      .cadastrar(this.registryForm.value)
+      .subscribe(() => this.router.navigate(['/private/engenheiros']));
   }
 
   clickEvent(event: MouseEvent) {

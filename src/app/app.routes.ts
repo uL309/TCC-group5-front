@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { AuthGuard } from './core/services/auth-guard.service';
+import { DefaultPrivateLayoutComponent } from './components/default-private-layout/default-private-layout.component';
 
 export const routes: Routes = [
   // Redirect root to login
@@ -17,24 +18,25 @@ export const routes: Routes = [
   // Protected/private area
   {
     path: 'private',
+    component: DefaultPrivateLayoutComponent,
     canActivate: [AuthGuard],
     children: [
       {
         path: 'home',
         loadComponent: () =>
-          import('./pages/private/home/home.component').then(
-            (m) => m.HomeComponent
+          import('./pages/private/home-welcome/home-welcome.component').then(
+            (m) => m.HomeWelcomeComponent
           ),
       },
       {
-        path: 'admin',
+        path: 'engenheiros',
         loadComponent: () =>
           import('./pages/private/admin/admin.component').then(
             (m) => m.AdminComponent
           ),
       },
       {
-        path: 'cadastro',
+        path: 'engenheiros/cadastro',
         loadComponent: () =>
           import('./pages/private/registry-user/registry-user.component').then(
             (m) => m.RegistryUserComponent
