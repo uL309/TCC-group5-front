@@ -83,6 +83,7 @@ export class RegistryUserComponent implements OnInit {
 
   ngOnInit(): void {
     this.registryForm = new FormGroup({
+      ID_Engenheiro: new FormControl(null),
       Nome_Engenheiro: new FormControl('', [Validators.required]),
       Email_Engenheiro: new FormControl('', [Validators.required]),
       Senha_Engenheiro: new FormControl('', [Validators.required]),
