@@ -7,17 +7,18 @@ import { LoginResponse } from '../../types/login-response.type';
   providedIn: 'root',
 })
 export class LoginService {
-  apiUrl: string = "http://localhost:8080/auth";
+  apiUrl: string = "http://localhost:8080";
 
   constructor(private httpClient: HttpClient) {}
 
-  login(email: string, password: string) {
+  login(username: string, password: string) {
     return this.httpClient
-      .post<LoginResponse>(`${this.apiUrl}/login`, { email, password })
+      .post<LoginResponse>(`${this.apiUrl}/login`, { username, password })
       .pipe(
         tap((value) => {
-          sessionStorage.setItem('auth-token', value.token);
           sessionStorage.setItem('username', value.name);
+          sessionStorage.setItem('auth-token', value.token);
+          
         })
       );
   }
