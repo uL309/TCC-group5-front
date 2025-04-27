@@ -3,7 +3,10 @@
   <app-side-nav />
 
   <!-- Content -->
-  <div class="flex-1 p-6 overflow-auto w-full h-full">
-    <router-outlet />
+  <div class="flex-1 p-6 pt-4 overflow-auto w-full h-full">
+    <app-header />
+    <div class="mt-4 h-[calc(100%-82px)]">
+      <router-outlet />
+    </div>
   </div>
 </div>
