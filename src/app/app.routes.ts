@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { DefaultPrivateLayoutComponent } from './components/default-private-layout/default-private-layout.component';
-import { AuthGuard } from './core/services/auth-guard.service';
+import { AuthGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
   // Redirect root to login

@@ -3,20 +3,21 @@ import { Injectable } from '@angular/core';
 import { tap } from 'rxjs';
 import { LoginResponse } from '../../types/login-response.type';
 import { environment } from '../../../environments/environment';
+import { AuthService } from './auth.service';
 
 @Injectable({ providedIn: 'root' })
 export class LoginService {
   private readonly API = environment.apiUrl;
 
-  constructor(private httpClient: HttpClient) {}
+  constructor(private httpClient: HttpClient, private auth: AuthService) {}
 
   login(username: string, password: string) {
     return this.httpClient
       .post<LoginResponse>(`${this.API}/login`, { username, password })
       .pipe(
-        tap((response) => {
-          sessionStorage.setItem('username', response.name);
-          sessionStorage.setItem('auth-token', response.token);
+        tap((res) => {
+          sessionStorage.setItem('username', res.name);
+          this.auth.setToken(res.token);
         })
       );
   }

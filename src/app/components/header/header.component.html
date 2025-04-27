@@ -1,0 +1,19 @@
+<header class="h-[50px] flex align-middle items-center justify-between">
+  <div>
+    <img
+        class="h-[32px] w-auto transition-opacity duration-300 ease-in-out"
+        [src]="
+          themeService.isDarkMode()
+            ? '/assets/img/logo_dark_horizontal.webp'
+            : '/assets/img/logo_light_horizontal.webp'
+        "
+        alt="Logo AirTrack"
+      />
+  </div>
+  <div class="mr-[100px] text-right">
+    <h4 class="text-lg font-bold mb-0 text-[var(--mat-sys-primary)]">Olá, {{ username }}</h4>
+    <p class="text-sm text-gray-500">
+      {{ `roles.${role()}` | translate }}
+    </p>
+  </div>
+</header>
