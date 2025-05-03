@@ -25,17 +25,16 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
-import { UserService } from '../../../core/services/user.service';
-import { Roles } from '../../../interfaces/role';
-import { DefaultManagerLayoutComponent } from '../../../components/default-manager-layout/default-manager-layout.component';
+import { DefaultLoginLayoutComponent } from '../../../../components/default-login-layout/default-login-layout.component';
+import { UserService } from '../../../../core/services/user.service';
 
 @Component({
-  selector: 'app-registry-user',
+  selector: 'app-change-password',
   imports: [
-    DefaultManagerLayoutComponent,
+    DefaultLoginLayoutComponent,
     TranslateModule,
     FormsModule,
     MatFormFieldModule,
@@ -45,9 +44,8 @@ import { DefaultManagerLayoutComponent } from '../../../components/default-manag
     MatButtonModule,
     MatSelectModule,
   ],
-  templateUrl: './registry-user.component.html',
-  styleUrl: './registry-user.component.scss',
-  standalone: true,
+  templateUrl: './change-password.component.html',
+  styleUrl: './change-password.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   animations: [
     trigger('staggerInputs', [
@@ -70,41 +68,43 @@ import { DefaultManagerLayoutComponent } from '../../../components/default-manag
     ]),
   ],
 })
-export class RegistryUserComponent implements OnInit {
+export class ChangePasswordComponent implements OnInit {
   translate = inject(TranslateService);
   registryForm!: FormGroup;
   hide = signal(true);
 
   constructor(
+    private route: ActivatedRoute,
     private router: Router,
     private userService: UserService,
     private toastService: ToastrService
   ) {}
-
   ngOnInit(): void {
+    const email = this.route.snapshot.paramMap.get('email');
+    /*
+    this.userService.buscarPorEmail(email).subscribe((usuario) => {
+      this.registryForm = new FormGroup({
+        Nome_Engenheiro: new FormControl(usuario.Nome_Engenheiro),
+        Email_Engenheiro: new FormControl(usuario.Email_Engenheiro),
+      Senha_Engenheiro: new FormControl(usuario.Senha_Engenheiro, [Validators.required]),
+      Role_Engenheiro: new FormControl(usuario.Role_Engenheiro),
+      Status_Engenheiro: new FormControl(usuario.Status_Engenheiro),
+      })
+      })*/
     this.registryForm = new FormGroup({
-      ID_Engenheiro: new FormControl(null),
-      Nome_Engenheiro: new FormControl('', [Validators.required]),
-      Email_Engenheiro: new FormControl('', [Validators.required]),
+      Nome_Engenheiro: new FormControl(''),
+      Email_Engenheiro: new FormControl(''),
       Senha_Engenheiro: new FormControl('', [Validators.required]),
-      Role_Engenheiro: new FormControl(0, [Validators.required]),
-      Status_Engenheiro: new FormControl(true),
+      Role_Engenheiro: new FormControl(''),
+      Status_Engenheiro: new FormControl(''),
     });
   }
 
-  roles: Roles[] = [
-    { Role_ID: 1, Role_Name: 'Engenheiro' },
-    { Role_ID: 2, Role_Name: 'Auditor' },
-    { Role_ID: 3, Role_Name: 'Supervisor' },
-  ];
   submit() {
     if (this.registryForm.invalid) {
       this.registryForm.markAllAsTouched();
       return;
     }
-    this.userService
-      .cadastrar(this.registryForm.value)
-      .subscribe(() => this.router.navigate(['/private/engenheiros']));
   }
 
   clickEvent(event: MouseEvent) {

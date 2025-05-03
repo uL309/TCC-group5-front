@@ -32,7 +32,7 @@ export class SideNavComponent {
     {
       label: 'Engenheiros',
       icon:  'apps',
-      link:  '/private/engenheiros',
+      link:  '/private/engineer',
       allowedRoles: [ UserRole.ADMIN ]
     },
     { action: 'logout',    label: 'Sair',  icon: 'logout' }
