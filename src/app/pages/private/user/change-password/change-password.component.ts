@@ -82,7 +82,6 @@ export class ChangePasswordComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-<<<<<<< HEAD:src/app/pages/private/change-password/change-password.component.ts
     private userService : UserService,
     private toastService: ToastrService,
     private formbuilder : FormBuilder
@@ -108,48 +107,23 @@ export class ChangePasswordComponent implements OnInit {
         Status_Engenheiro: usuario.Status_Engenheiro,
       });
     });
-
-    
-=======
-    private userService: UserService,
-    private toastService: ToastrService
-  ) {}
-  ngOnInit(): void {
-    const email = this.route.snapshot.paramMap.get('email');
-    /*
-    this.userService.buscarPorEmail(email).subscribe((usuario) => {
-      this.registryForm = new FormGroup({
-        Nome_Engenheiro: new FormControl(usuario.Nome_Engenheiro),
-        Email_Engenheiro: new FormControl(usuario.Email_Engenheiro),
-      Senha_Engenheiro: new FormControl(usuario.Senha_Engenheiro, [Validators.required]),
-      Role_Engenheiro: new FormControl(usuario.Role_Engenheiro),
-      Status_Engenheiro: new FormControl(usuario.Status_Engenheiro),
-      })
-      })*/
-    this.registryForm = new FormGroup({
-      Nome_Engenheiro: new FormControl(''),
-      Email_Engenheiro: new FormControl(''),
-      Senha_Engenheiro: new FormControl('', [Validators.required]),
-      Role_Engenheiro: new FormControl(''),
-      Status_Engenheiro: new FormControl(''),
-    });
->>>>>>> d2277193c25f51b46258976e92c5bc5ae68b924b:src/app/pages/private/user/change-password/change-password.component.ts
   }
+    
+
 
   submit() {
     if (this.registryForm.invalid) {
       this.registryForm.markAllAsTouched();
       return;
     }
-<<<<<<< HEAD:src/app/pages/private/change-password/change-password.component.ts
+
     this.userService.atualizar(this.registryForm.value).subscribe({
       next: () => {
         this.toastService.success(this.translate.instant('ENGENHEIRO.ATUALIZADO'));
         this.router.navigate(['/private/engenheiros']);
       }
   })
-=======
->>>>>>> d2277193c25f51b46258976e92c5bc5ae68b924b:src/app/pages/private/user/change-password/change-password.component.ts
+
   }
 
   clickEvent(event: MouseEvent) {
