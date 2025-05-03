@@ -5,18 +5,27 @@ import { MatListModule } from '@angular/material/list';
 import { Router, RouterModule } from '@angular/router';
 import { UserRole } from '../../core/models/user-role.enum';
 import { AuthService } from '../../core/services/auth.service';
+import { RoleConfigs } from '../../core/models/user-role.config';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 interface NavItem {
   label: string;
-  icon:  string;
+  icon?: string;
   link?: string;
   action?: 'logout';
   allowedRoles?: UserRole[];
+  isConfig?: boolean;
 }
 
 @Component({
   selector: 'app-side-nav',
-  imports: [MatIconModule, MatTooltipModule, MatListModule, RouterModule],
+  imports: [
+    MatIconModule,
+    MatTooltipModule,
+    MatListModule,
+    RouterModule,
+    TranslateModule,
+  ],
   standalone: true,
   templateUrl: './side-nav.component.html',
   styleUrl: './side-nav.component.scss',
@@ -24,23 +33,33 @@ interface NavItem {
 export class SideNavComponent {
   private auth = inject(AuthService);
   private router = inject(Router);
+  translate = inject(TranslateService);
 
   isExpanded = false;
 
   menuItems: NavItem[] = [
-    { label: 'Home',       icon: 'home',  link: '/private/home' },
-    {
-      label: 'Engenheiros',
-      icon:  'apps',
-      link:  '/private/engineer',
-      allowedRoles: [ UserRole.ADMIN ]
-    },
-    { action: 'logout',    label: 'Sair',  icon: 'logout' }
+    { label: 'Home', icon: 'home', link: '/private/home', isConfig: false },
+    ...Object.values(RoleConfigs)
+      .filter(
+        (config) =>
+          config.role === UserRole.ENGENHEIRO ||
+          config.role === UserRole.SUPERVISOR ||
+          config.role === UserRole.AUDITOR
+      )
+      .map((config) => ({
+        label: config.role,
+        icon: config.icon,
+        link: '/private' + config.path,
+        allowedRoles: [UserRole.ADMIN],
+        isConfig: true,
+      })),
+    { action: 'logout', label: 'Sair', icon: 'logout', isConfig: false },
   ];
 
   get visibleMenu() {
-    return this.menuItems.filter(item =>
-      !item.allowedRoles || item.allowedRoles.includes(this.auth.role())
+    return this.menuItems.filter(
+      (item) =>
+        !item.allowedRoles || item.allowedRoles.includes(this.auth.role())
     );
   }
 
@@ -51,5 +70,4 @@ export class SideNavComponent {
     this.auth.clear();
     this.router.navigate(['/login']);
   }
-
 }
