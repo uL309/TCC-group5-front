@@ -4,6 +4,7 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatButtonModule } from '@angular/material/button';
 import { ThemeService } from '../../core/services/theme.service';
 import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
+import { Location } from '@angular/common';
 
 @Component({
   selector: 'app-default-manager-layout',
@@ -13,6 +14,7 @@ import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 })
 export class DefaultManagerLayoutComponent {
   themeService = inject(ThemeService);
+  private location = inject(Location);
 
   @Input() title: string = '';
   @Input() primaryBtnText: string = '';
@@ -22,5 +24,9 @@ export class DefaultManagerLayoutComponent {
 
   submit() {
     this.onSubmit.emit();
+  }
+
+  goBack() {
+    this.location.back();
   }
 }

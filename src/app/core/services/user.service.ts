@@ -10,8 +10,10 @@ export class UserService {
 
   constructor(private httpClient: HttpClient) {}
 
-  cadastrar(usuario: Usuario): Observable<Usuario> {
-    return this.httpClient.post<Usuario>(`${this.API}/cre`, usuario);
+  cadastrar(usuario: Usuario): Observable<string> {
+    return this.httpClient.post(`${this.API}/cre`, usuario, {
+      responseType: 'text',
+    });
   }
 
   listar(): Observable<Usuario[]> {

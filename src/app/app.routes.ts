@@ -1,12 +1,38 @@
 import { Routes } from '@angular/router';
 import { DefaultPrivateLayoutComponent } from './components/default-private-layout/default-private-layout.component';
 import { AuthGuard } from './core/guards/auth.guard';
+import { RoleConfigs } from './core/models/user-role.config';
+
+const dynamicRoleRoutes = Object.values(RoleConfigs).map((config) => ({
+  path: config.path.replace('/', ''),
+  data: { roleType: config.role },
+  children: [
+    {
+      path: '',
+      loadComponent: () =>
+        import('./pages/private/user/user.component').then(
+          (m) => m.UserComponent
+        ),
+    },
+    {
+      path: 'create',
+      loadComponent: () =>
+        import(
+          './pages/private/user/registry-user/registry-user.component'
+        ).then((m) => m.RegistryUserComponent),
+    },
+    {
+      path: 'update/:email',
+      loadComponent: () =>
+        import(
+          './pages/private/user/change-password/change-password.component'
+        ).then((m) => m.ChangePasswordComponent),
+    },
+  ],
+}));
 
 export const routes: Routes = [
-  // Redirect root to login
   { path: '', redirectTo: 'login', pathMatch: 'full' },
-
-  // Public route
   {
     path: 'login',
     loadComponent: () =>
@@ -14,7 +40,6 @@ export const routes: Routes = [
         (m) => m.LoginComponent
       ),
   },
-  // Protected/private area
   {
     path: 'private',
     component: DefaultPrivateLayoutComponent,
@@ -27,33 +52,8 @@ export const routes: Routes = [
             (m) => m.HomeWelcomeComponent
           ),
       },
-      {
-        path: 'engenheiros',
-        loadComponent: () =>
-          import('./pages/private/admin/admin.component').then(
-            (m) => m.AdminComponent
-          ),
-      },
-      {
-        path: 'engenheiros/cadastro',
-        loadComponent: () =>
-          import('./pages/private/registry-user/registry-user.component').then(
-            (m) => m.RegistryUserComponent
-          ),
-      },
-      {
-        path: 'update/:email',
-        loadComponent: () =>
-          import('./pages/private/change-password/change-password.component').then(
-            (m) => m.ChangePasswordComponent
-          ),
-      },
+      ...dynamicRoleRoutes,
     ],
   },
-
-  // 404 fallback
-  {
-    path: '**',
-    redirectTo: 'login',
-  },
+  { path: '**', redirectTo: 'login' },
 ];
