@@ -2,7 +2,6 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Usuario } from '../../interfaces/usuario';
-
 @Injectable({
   providedIn: 'root'
 })
@@ -22,13 +21,14 @@ export class UserService {
   }
 
   atualizar(usuario: Usuario) : Observable<Usuario>{
-    const url = `${this.API}/upe/${usuario.ID_Engenheiro}`
-    return this.httpClient.post<Usuario>(url, usuario)
+    const url = `${this.API}/upe`
+    console.log("Enviando para:", url, "Payload:", usuario);
+    return this.httpClient.put<Usuario>(url, usuario)
   }
 
   
   buscarPorEmail(email: string | null) : Observable<Usuario>{
-    const url = `${this.API}/ge/${email}`
+    const url = `${this.API}/ge?param=${email}`
     return this.httpClient.get<Usuario>(url)
   }
 }

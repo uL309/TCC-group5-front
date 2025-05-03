@@ -1,6 +1,6 @@
 import { animate, query, stagger, style, transition, trigger } from '@angular/animations';
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
-import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -57,27 +57,32 @@ export class ChangePasswordComponent  implements OnInit{
     private route: ActivatedRoute,
     private router: Router,
     private userService : UserService,
-    private toastService: ToastrService
+    private toastService: ToastrService,
+    private formbuilder : FormBuilder
   ){}
   ngOnInit(): void {
-    const email = this.route.snapshot.paramMap.get('email')
-    /*
-    this.userService.buscarPorEmail(email).subscribe((usuario) => {
-      this.registryForm = new FormGroup({
-        Nome_Engenheiro: new FormControl(usuario.Nome_Engenheiro),
-        Email_Engenheiro: new FormControl(usuario.Email_Engenheiro),
-      Senha_Engenheiro: new FormControl(usuario.Senha_Engenheiro, [Validators.required]),
-      Role_Engenheiro: new FormControl(usuario.Role_Engenheiro),
-      Status_Engenheiro: new FormControl(usuario.Status_Engenheiro),
-      })
-      })*/
-      this.registryForm = new FormGroup({
-        Nome_Engenheiro: new FormControl(''),
-        Email_Engenheiro: new FormControl(''),
+    this.registryForm = this.formbuilder.group({
+      ID_Engenheiro: [''],
+      Nome_Engenheiro: [''],
+      Email_Engenheiro: [''],
       Senha_Engenheiro: new FormControl('', [Validators.required]),
-      Role_Engenheiro: new FormControl(''),
-      Status_Engenheiro: new FormControl(''),
-    })
+      Role_Engenheiro: [''],
+      Status_Engenheiro: [''],
+    });
+    const email = this.route.snapshot.paramMap.get('email')
+    
+    this.userService.buscarPorEmail(email).subscribe((usuario) => {
+      this.registryForm.patchValue({
+        ID_Engenheiro: usuario.ID_Engenheiro,
+        Nome_Engenheiro: usuario.Nome_Engenheiro,
+        Email_Engenheiro: usuario.Email_Engenheiro,
+        Senha_Engenheiro: usuario.Senha_Engenheiro,
+        Role_Engenheiro: usuario.Role_Engenheiro,
+        Status_Engenheiro: usuario.Status_Engenheiro,
+      });
+    });
+
+    
   }
 
 
@@ -88,7 +93,12 @@ export class ChangePasswordComponent  implements OnInit{
       this.registryForm.markAllAsTouched();
       return;
     }
-
+    this.userService.atualizar(this.registryForm.value).subscribe({
+      next: () => {
+        this.toastService.success(this.translate.instant('ENGENHEIRO.ATUALIZADO'));
+        this.router.navigate(['/private/engenheiros']);
+      }
+  })
   }
 
   clickEvent(event: MouseEvent) {

@@ -10,7 +10,6 @@ import { Router } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { UserService } from '../../../core/services/user.service';
 import { Usuario } from '../../../interfaces/usuario';
-
 let Lista_Usuarios: Usuario[] = [
 ];
 
@@ -19,7 +18,9 @@ let Lista_Usuarios: Usuario[] = [
   imports: [MatFormFieldModule, MatInputModule, MatTableModule, MatButtonModule, MatMenuModule, MatIconModule, TranslateModule],
   templateUrl: './admin.component.html',
   standalone: true,
-  styleUrl: './admin.component.scss'
+  styleUrl: './admin.component.scss',
+  providers: [
+  ],
 })
 export class AdminComponent implements OnInit{
   displayedColumns: string[] = ['Nome_Engenheiro', 'Email_Engenheiro', 'Senha_Engenheiro', 'Role_Engenheiro', 'Status_Engenheiro', 'Acoes'];
@@ -32,7 +33,7 @@ export class AdminComponent implements OnInit{
   ngOnInit(): void {
     this.listar();
 
-    this.dataSource.filterPredicate = (data: any, filter: string) => {
+    /*this.dataSource.filterPredicate = (data: any, filter: string) => {
       const lowerFilter = filter.toLowerCase();
       if (data.Status_Engenheiro?.toLowerCase() === lowerFilter) {
         return true;
@@ -42,7 +43,7 @@ export class AdminComponent implements OnInit{
         if (key === 'Status_Engenheiro') return false;
         return data[key]?.toString().toLowerCase().includes(lowerFilter);
       });
-    };
+    };*/
   }
 
   listar() {
@@ -91,8 +92,8 @@ export class AdminComponent implements OnInit{
       })
     }
   }
-  MudarTela(email : String): void{
-    this.router.navigate([`/private/update/${email}`])
+  MudarTela(id : string): void{
+    this.router.navigate([`/private/update/${id}`])
   }
   cadastrar(): void{
     this.router.navigate(['/private/engenheiros/cadastro'])
