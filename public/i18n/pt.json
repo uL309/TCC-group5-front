@@ -19,7 +19,7 @@
     "success": "Login feito com sucesso!"
   },
   "registry": {
-    "title": "Cadastro do usuário",
+    "title": "Cadastro do {{type}}",
     "button": "Cadastrar",
     "name": {
       "label": "Nome",
@@ -48,7 +48,7 @@
       }
     }
   },
-  "admin": {
+  "user": {
     "buttonregistry": "Novo Cadastro",
     "buttonpassword": "Mudar Senha",
     "name": "Nome",
@@ -67,7 +67,13 @@
       "inactive": "Inativo",
       "buttonActive": "Mudar para Ativo",
       "buttonInactive": "Mudar para Inativo"
-    }
+    },
+    "search": {
+      "label": "Pesquisar",
+      "placeholder": "Digite o nome",
+      "button": "Buscar"
+    },
+    "changeTo": "Alterar para {{status}}"
   },
   "ChangePassword": {
     "title": "Mudar Senha",
@@ -100,5 +106,6 @@
       "title": "✨ Algo incrível está chegando!",
       "subtitle": "Estamos desenvolvendo esta parte do site."
     }
-  }
+  },
+  "noEmployeeFound": "Nenhum funcionário encontrado"
 }

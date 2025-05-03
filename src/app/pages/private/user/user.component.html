@@ -1,0 +1,111 @@
+<h2
+  class="mt-6 mb-5 text-xl font-bold text-center animate-fade-in delay-[300ms]"
+>
+  {{ `roles.${roleType}` | translate }}
+</h2>
+<div class="flex flex-col md:flex-row md:items-center gap-4 mb-6">
+  <div class="flex-1 flex items-center align-center">
+    <mat-form-field
+      appearance="outline"
+      class="w-full max-w-[300px] mb-[-20px]"
+    >
+      <mat-label>{{ "user.search.label" | translate }}</mat-label>
+      <input
+        matInput
+        [(ngModel)]="searchValue"
+        [placeholder]="'user.search.placeholder' | translate"
+        (keyup.enter)="applyFilter()"
+      />
+    </mat-form-field>
+
+    <button
+      mat-icon-button
+      color="primary"
+      class="ml-2"
+      (click)="applyFilter()"
+      [attr.aria-label]="'user.search.button' | translate"
+    >
+      <mat-icon>search</mat-icon>
+    </button>
+  </div>
+
+  <button mat-flat-button color="primary" (click)="cadastrar()" class="h-10">
+    <mat-icon>person_add</mat-icon>
+    {{ "user.buttonregistry" | translate }}
+  </button>
+</div>
+
+<table
+  mat-table
+  [dataSource]="dataSource"
+  class="mat-elevation-z8 bg-transparent w-full"
+>
+  <ng-container matColumnDef="Nome_Engenheiro">
+    <th mat-header-cell *matHeaderCellDef>{{ "user.name" | translate }}</th>
+    <td mat-cell *matCellDef="let element">{{ element.Nome_Engenheiro }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="Email_Engenheiro">
+    <th mat-header-cell *matHeaderCellDef>{{ "user.email" | translate }}</th>
+    <td mat-cell *matCellDef="let element">{{ element.Email_Engenheiro }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="Role_Engenheiro">
+    <th mat-header-cell *matHeaderCellDef>
+      {{ "user.roles.title" | translate }}
+    </th>
+    <td mat-cell *matCellDef="let element">
+      {{ `roles.${element.Role_Engenheiro}` | translate }}
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="Status_Engenheiro">
+    <th mat-header-cell *matHeaderCellDef>
+      {{ "user.status.title" | translate }}
+    </th>
+    <td mat-cell *matCellDef="let element">
+      @if(element.Status_Engenheiro == true){
+      {{ "user.status.active" | translate }}
+      }@else {
+      {{ "user.status.inactive" | translate }}
+      }
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="Acoes">
+    <th mat-header-cell *matHeaderCellDef>Ações</th>
+    <td mat-cell *matCellDef="let element">
+      <button mat-icon-button [matMenuTriggerFor]="menu">
+        <mat-icon>more_vert</mat-icon>
+      </button>
+      <mat-menu #menu="matMenu">
+        <button mat-menu-item (click)="MudarTela(element.Email_Engenheiro)">
+          <span>
+            {{ "user.buttonpassword" | translate }}
+          </span>
+        </button>
+        <button mat-menu-item (click)="atualizarStatus(element)">
+          <span>{{
+            "user.changeTo"
+              | translate
+                : {
+                    status:
+                      ((element.Status_Engenheiro == true
+                        ? "user.status.inactive"
+                        : "user.status.active"
+                      ) | translate)
+                  }
+          }}</span>
+        </button>
+      </mat-menu>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+  <tr class="mat-row" *matNoDataRow>
+    <td class="mat-cell" colspan="4">
+      {{ "noEmployeeFound" | translate }}
+    </td>
+  </tr>
+</table>

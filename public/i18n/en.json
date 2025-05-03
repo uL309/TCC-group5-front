@@ -19,7 +19,7 @@
     "success": "Login successful!"
   },
   "registry": {
-    "title": "User registry",
+    "title": "{{type}} registry",
     "button": "Registry",
     "name": {
       "label": "Name",
@@ -48,7 +48,7 @@
       }
     }
   },
-  "admin": {
+  "user": {
     "buttonregistry": "New Registry",
     "buttonpassword": "Change Password",
     "name": "Name",
@@ -67,7 +67,13 @@
       "inactive": "Inactive",
       "buttonActive": "Change to Active",
       "buttonInactive": "Change to Inactive"
-    }
+    },
+    "search": {
+      "label": "Search",
+      "placeholder": "Type a name",
+      "button": "Search"
+    },
+    "changeTo": "Change to {{status}}"
   },
   "ChangePassword": {
     "title": "Change Password",
@@ -100,5 +106,6 @@
       "title": "✨ Something amazing is coming!",
       "subtitle": "We are developing this part of the site."
     }
-  }
+  },
+  "noEmployeeFound": "No employee found"
 }
