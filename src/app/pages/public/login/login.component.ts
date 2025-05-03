@@ -166,4 +166,12 @@ export class LoginComponent {
     this.hide.set(!this.hide());
     event.stopPropagation();
   }
+
+  resetErrors() {
+    this.loginForm.markAsUntouched();
+    this.userControl.markAsTouched();
+    this.passwordControl.markAsTouched();
+    this.userControl.setErrors(null);
+    this.passwordControl.setErrors(null);
+  }
 }

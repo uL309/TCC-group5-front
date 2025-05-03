@@ -15,6 +15,8 @@
         matInput
         formControlName="user"
         [placeholder]="'login.user.placeholder' | translate"
+        autocomplete="on"
+        (keyup.enter)="submit()"
       />
       @if (userControl.hasError('required')) {
       <mat-error>
@@ -31,10 +33,14 @@
         formControlName="password"
         [type]="hide() ? 'password' : 'text'"
         [placeholder]="'login.password.placeholder' | translate"
+        (input)="resetErrors()"
+        autocomplete="on"
+        (keyup.enter)="submit()"
       />
       <button
         mat-icon-button
         matSuffix
+        type="button"
         (click)="togglePasswordVisibility($event)"
         [attr.aria-label]="'login.password.toggle' | translate"
         [attr.aria-pressed]="hide()"

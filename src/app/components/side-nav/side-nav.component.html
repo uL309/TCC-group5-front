@@ -13,7 +13,7 @@
   </button>
 
   <nav class="flex flex-col gap-4 w-full px-2">
-    @for (item of menuItems; track item.label) { @if (item.link) {
+    @for (item of visibleMenu; track item.label) { @if (item.link) {
     <a
       class="flex items-center gap-3 px-3 py-2 rounded-4xl text-[var(--mat-sys-primary)] hover:text-[var(--mat-sys-inverse-primary)] hover:bg-[var(--mat-sys-on-primary-container)] transition"
       [class.justify-center]="!isExpanded"

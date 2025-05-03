@@ -1,6 +1,15 @@
-<!-- home-welcome.component.html -->
-<div class="bg-blue-200 p-14 rounded-lg mb-6">
-  <h1 class="text-4xl text-[var(--dark-text-typography-02)] font-bold mb-4">
-    Seja Bem-Vindo {{ username }}
-  </h1>
+<div class="h-full flex flex-col items-center justify-center text-center mt-8 space-y-4">
+  <img
+    src="/assets/img/coming-soon.png"
+    alt="Coming Soon"
+    class="w-full max-w-md h-auto mb-0"
+  />
+
+  <h2 class="text-2xl font-bold text-[var(--mat-sys-primary)]">
+    {{ 'home.soon.title' | translate }}
+  </h2>
+
+  <p class="text-sm ml-3 text-gray-500 mb-4">
+    {{ 'home.soon.subtitle' | translate }}
+  </p>
 </div>

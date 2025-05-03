@@ -18,7 +18,6 @@
     },
     "success": "¡Inicio de sesión exitoso!"
   },
-  
   "registry": {
     "title": "Registro de usuario",
     "button": "Registro",
@@ -31,7 +30,6 @@
       "label": "Email",
       "placeholder": "Ingresa el Email",
       "required": "El Email es obligatorio"
-      
     },
     "password": {
       "label": "Contraseña",
@@ -48,12 +46,9 @@
         "auditor": "Auditor",
         "supervisor": "Supervisor"
       }
-      
     }
-    
-    
- },
-"admin": {
+  },
+  "admin": {
     "buttonregistry": "Nuevo Registro",
     "buttonpassword": "Cambiar Contraseña",
     "name": "Nombre",
@@ -73,11 +68,11 @@
       "buttonActive": "Cambiar a Activo",
       "buttonInactive": "Cambiar a Inactivo"
     }
-},
-"ChangePassword": {
+  },
+  "ChangePassword": {
     "title": "Cambiar Contraseña",
     "button": "Cambiar"
-   },
+  },
   "language": {
     "menu": "Abrir menú de idiomas"
   },
@@ -93,5 +88,17 @@
     "label": "Ingresa tu usuario",
     "back": "Volver al inicio de sesión",
     "send": "Enviar"
+  },
+  "roles": {
+    "ROLE_ENGENHEIRO": "Ingeniero",
+    "ROLE_AUDITOR": "Auditor",
+    "ROLE_SUPERVISOR": "Supervisor",
+    "ROLE_ADMIN": "Administrador"
+  },
+  "home": {
+    "soon": {
+      "title": "✨ ¡Algo increíble está por venir!",
+      "subtitle": "Estamos desarrollando esta parte del sitio."
+    }
   }
 }

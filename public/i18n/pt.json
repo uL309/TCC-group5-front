@@ -19,40 +19,36 @@
     "success": "Login feito com sucesso!"
   },
   "registry": {
-      "title": "Cadastro do usuário",
-      "button": "Cadastrar",
-      "name": {
-        "label": "Nome",
-        "placeholder": "Digite o nome",
-        "required": "O nome é obrigatório"
-      },
-      "email": {
-        "label": "Email",
-        "placeholder": "Digite o Email",
-        "required": "O email é obrigatório"
-        
-      },
-      "password": {
-        "label": "Senha",
-        "placeholder": "Digite sua senha",
-        "required":"A senha é obrigatória",
-        "toggle": "Mostrar/ocultar senha"
-      },
-      "role": {
-        "label": "Papel",
-        "placeholder": "Selecione o papel",
-        "required": "O papel é obrigatório",
-        "names": {
-          "engineer": "Engenheiro",
-          "auditor": "Auditor",
-          "supervisor": "Supervisor"
-        }
-        
+    "title": "Cadastro do usuário",
+    "button": "Cadastrar",
+    "name": {
+      "label": "Nome",
+      "placeholder": "Digite o nome",
+      "required": "O nome é obrigatório"
+    },
+    "email": {
+      "label": "Email",
+      "placeholder": "Digite o Email",
+      "required": "O email é obrigatório"
+    },
+    "password": {
+      "label": "Senha",
+      "placeholder": "Digite sua senha",
+      "required": "A senha é obrigatória",
+      "toggle": "Mostrar/ocultar senha"
+    },
+    "role": {
+      "label": "Papel",
+      "placeholder": "Selecione o papel",
+      "required": "O papel é obrigatório",
+      "names": {
+        "engineer": "Engenheiro",
+        "auditor": "Auditor",
+        "supervisor": "Supervisor"
       }
-      
-      
-   },
-   "admin": {
+    }
+  },
+  "admin": {
     "buttonregistry": "Novo Cadastro",
     "buttonpassword": "Mudar Senha",
     "name": "Nome",
@@ -72,11 +68,11 @@
       "buttonActive": "Mudar para Ativo",
       "buttonInactive": "Mudar para Inativo"
     }
-   },
-   "ChangePassword": {
+  },
+  "ChangePassword": {
     "title": "Mudar Senha",
     "button": "Mudar"
-   },
+  },
   "language": {
     "menu": "Abrir menu de idiomas"
   },
@@ -92,6 +88,17 @@
     "label": "Insira seu usuário",
     "back": "Voltar para login",
     "send": "Enviar"
+  },
+  "roles": {
+    "ROLE_ENGENHEIRO": "Engenheiro",
+    "ROLE_AUDITOR": "Auditor",
+    "ROLE_SUPERVISOR": "Supervisor",
+    "ROLE_ADMIN": "Administrador"
+  },
+  "home": {
+    "soon": {
+      "title": "✨ Algo incrível está chegando!",
+      "subtitle": "Estamos desenvolvendo esta parte do site."
+    }
   }
-  
 }
