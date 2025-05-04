@@ -10,9 +10,11 @@ import { MatInputModule } from '@angular/material/input';
 import { Component, inject, model } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MatIconModule } from '@angular/material/icon';
 import { ThemeService } from '../../../../core/services/theme.service';
+import { LoginService } from '../../../../core/services/login.service';
+import { ToastrService } from 'ngx-toastr';
 
 export interface DialogData {
   user: string;
@@ -36,11 +38,21 @@ export interface DialogData {
 })
 export class ForgotPasswordDialogComponent {
   themeService = inject(ThemeService);
+  private loginService = inject(LoginService);
+  private toast = inject(ToastrService);
+  private translate = inject(TranslateService);
   readonly dialogRef = inject(MatDialogRef<ForgotPasswordDialogComponent>);
   readonly data = inject<DialogData>(MAT_DIALOG_DATA);
   readonly user = model(this.data.user);
 
   onNoClick(): void {
     this.dialogRef.close();
+  }
+
+  submit(): void {
+    this.loginService.forgotPassword(this.user()).subscribe({
+      next: () =>
+        this.toast.success(this.translate.instant('success.generic')),
+    });
   }
 }

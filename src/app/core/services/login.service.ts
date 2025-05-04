@@ -21,4 +21,11 @@ export class LoginService {
         })
       );
   }
+
+  forgotPassword(email: string) {
+    return this.httpClient.post(
+      `${this.API}/reset-password?email=${email}`,
+      null
+    );
+  }
 }

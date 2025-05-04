@@ -36,6 +36,7 @@ import {
   RoleConfig,
   RoleConfigs,
 } from '../../../../core/models/user-role.config';
+import { EmailValidator } from '../../../../validators/email.validator';
 
 @Component({
   selector: 'app-registry-user',
@@ -101,8 +102,8 @@ export class RegistryUserComponent implements OnInit {
     this.registryForm = new FormGroup({
       ID_Engenheiro: new FormControl(null),
       Nome_Engenheiro: new FormControl('', [Validators.required]),
-      Email_Engenheiro: new FormControl('', [Validators.required]),
-      Senha_Engenheiro: new FormControl('', [Validators.required]),
+      Email_Engenheiro: new FormControl('', [Validators.required, EmailValidator, Validators.minLength(6)]),
+      Senha_Engenheiro: new FormControl('', [Validators.required, Validators.minLength(6)]),
       Role_Engenheiro: new FormControl(this.config?.id ?? 0, [
         Validators.required,
       ]),
