@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Usuario } from '../../interfaces/usuario';
+import { UserRole } from '../models/user-role.enum';
 
 @Injectable({
   providedIn: 'root'
@@ -18,20 +19,20 @@ export class UserService {
     });
   }
 
-  listar(): Observable<Usuario[]> {
-    return this.httpClient.get<Usuario[]>(`${this.API}/gel`);
+  listar(role: UserRole): Observable<Usuario[]> {
+    return this.httpClient.get<Usuario[]>(`${this.API}/gel?param=${role}`);
   }
 
- 
-  atualizar(usuario: Usuario) : Observable<Usuario>{
-    const url = `${this.API}/upe`
-    console.log("Enviando para:", url, "Payload:", usuario);
-    return this.httpClient.put<Usuario>(url, usuario)
+
+  atualizar(usuario: Usuario) : Observable<string>{
+    return this.httpClient.put(`${this.API}/upe`, usuario, {
+      responseType: 'text',
+    });
   }
 
-  
-  buscarPorEmail(email: string | null) : Observable<Usuario>{
-    const url = `${this.API}/ge?param=${email}`
+
+  buscarPorId(id: string | null, role: UserRole) : Observable<Usuario>{
+    const url = `${this.API}/ge?param=${id}&role=${role}`
     return this.httpClient.get<Usuario>(url)
   }
 }

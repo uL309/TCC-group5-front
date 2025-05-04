@@ -49,7 +49,7 @@ export class SideNavComponent {
       .map((config) => ({
         label: config.role,
         icon: config.icon,
-        link: '/private' + config.path,
+        link: '/private/' + config.path,
         allowedRoles: [UserRole.ADMIN],
         isConfig: true,
       })),
