@@ -5,7 +5,7 @@ import { RoleConfigs } from './core/models/user-role.config';
 import { roleGuard } from './core/guards/role.guard';
 
 const dynamicRoleRoutes = Object.values(RoleConfigs).map((config) => ({
-  path: config.path.replace('/', ''),
+  path: config.path,
   data: { roleType: config.role },
   canActivate: [roleGuard(['ROLE_ADMIN'])],
   children: [
@@ -24,7 +24,7 @@ const dynamicRoleRoutes = Object.values(RoleConfigs).map((config) => ({
         ).then((m) => m.RegistryUserComponent),
     },
     {
-      path: 'update/:email',
+      path: 'update/:id',
       loadComponent: () =>
         import(
           './pages/private/user/change-password/change-password.component'

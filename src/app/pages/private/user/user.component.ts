@@ -15,6 +15,8 @@ import { MatTableModule, MatTableDataSource } from '@angular/material/table';
 import { Usuario } from '../../../interfaces/usuario';
 import { UserService } from '../../../core/services/user.service';
 import { UserRole } from '../../../core/models/user-role.enum';
+import { ToastrService } from 'ngx-toastr';
+import { RoleConfig, RoleConfigs } from '../../../core/models/user-role.config';
 
 @Component({
   selector: 'app-user',
@@ -37,9 +39,11 @@ export class UserComponent implements OnInit {
   private userService = inject(UserService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
-  roleType!: string;
+  private toast = inject(ToastrService);
+  roleType!: UserRole;
+  config!: RoleConfig | undefined;
+  routePath!: string;
 
-  // Colunas exibidas na tabela
   displayedColumns = [
     'Nome_Engenheiro',
     'Email_Engenheiro',
@@ -53,6 +57,8 @@ export class UserComponent implements OnInit {
 
   ngOnInit(): void {
     this.roleType = this.route.snapshot.data['roleType'];
+    this.config = RoleConfigs[this.roleType as UserRole];
+    this.routePath = this.config?.path;
     this.listar();
 
     this.dataSource.filterPredicate = (data: Usuario, filter: string) => {
@@ -77,7 +83,7 @@ export class UserComponent implements OnInit {
   }
 
   listar() {
-    this.userService.listar().subscribe({
+    this.userService.listar(this.roleType).subscribe({
       next: (users) => (this.dataSource.data = users),
       error: (err) => console.error(err),
     });
@@ -88,11 +94,11 @@ export class UserComponent implements OnInit {
   }
 
   cadastrar() {
-    this.router.navigate(['/private/engineer/create']);
+    this.router.navigate([`/private/${this.routePath}/create`]);
   }
 
-  MudarTela(email: string) {
-    this.router.navigate([`/private/engineer/update/${email}`]);
+  MudarTela(id: string) {
+    this.router.navigate([`/private/${this.routePath}/update/${id}`]);
   }
 
   atualizarStatus(usuario: Usuario) {
@@ -102,9 +108,11 @@ export class UserComponent implements OnInit {
     };
 
     this.userService.atualizar(updatedUser).subscribe({
-      next: () => this.listar(),
+      next: () => {
+        usuario.Status_Engenheiro = updatedUser.Status_Engenheiro;
+        this.toast.success('Status atualizado com sucesso!');
+      },
       error: (err) => console.error('Erro ao atualizar status', err),
     });
   }
-
 }

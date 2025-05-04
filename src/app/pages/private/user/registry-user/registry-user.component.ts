@@ -93,7 +93,6 @@ export class RegistryUserComponent implements OnInit {
 
   ngOnInit(): void {
     this.roleType = this.route.snapshot.data['roleType'];
-
     this.config = RoleConfigs[this.roleType as UserRole];
     if (this.config) {
       this.roles = [{ Role_ID: this.config.id, Role_Name: this.config.role }];

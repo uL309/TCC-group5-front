@@ -1,8 +1,3 @@
-<<<<<<< HEAD:src/app/pages/private/change-password/change-password.component.ts
-import { animate, query, stagger, style, transition, trigger } from '@angular/animations';
-import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-=======
 import {
   animate,
   query,
@@ -19,13 +14,13 @@ import {
   signal,
 } from '@angular/core';
 import {
+  FormBuilder,
   FormControl,
   FormGroup,
   FormsModule,
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
->>>>>>> d2277193c25f51b46258976e92c5bc5ae68b924b:src/app/pages/private/user/change-password/change-password.component.ts
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -36,11 +31,14 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { DefaultLoginLayoutComponent } from '../../../../components/default-login-layout/default-login-layout.component';
 import { UserService } from '../../../../core/services/user.service';
+import { DefaultManagerLayoutComponent } from '../../../../components/default-manager-layout/default-manager-layout.component';
+import { UserRole } from '../../../../core/models/user-role.enum';
+import { RoleConfig, RoleConfigs } from '../../../../core/models/user-role.config';
 
 @Component({
   selector: 'app-change-password',
   imports: [
-    DefaultLoginLayoutComponent,
+    DefaultManagerLayoutComponent,
     TranslateModule,
     FormsModule,
     MatFormFieldModule,
@@ -75,6 +73,9 @@ import { UserService } from '../../../../core/services/user.service';
   ],
 })
 export class ChangePasswordComponent implements OnInit {
+  roleType!: UserRole;
+  config!: RoleConfig | undefined;
+  routePath!: string;
   translate = inject(TranslateService);
   registryForm!: FormGroup;
   hide = signal(true);
@@ -82,34 +83,28 @@ export class ChangePasswordComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private userService : UserService,
+    private userService: UserService,
     private toastService: ToastrService,
-    private formbuilder : FormBuilder
-  ){}
+    private formbuilder: FormBuilder
+  ) {}
   ngOnInit(): void {
+    this.roleType = this.route.snapshot.data['roleType'];
+    this.config = RoleConfigs[this.roleType as UserRole];
+    this.routePath = this.config?.path;
     this.registryForm = this.formbuilder.group({
-      ID_Engenheiro: [''],
-      Nome_Engenheiro: [''],
-      Email_Engenheiro: [''],
+      ID_Engenheiro: [],
+      Email_Engenheiro: [{ value: '', disabled: true }],
       Senha_Engenheiro: new FormControl('', [Validators.required]),
-      Role_Engenheiro: [''],
-      Status_Engenheiro: [''],
     });
-    const email = this.route.snapshot.paramMap.get('email')
-    
-    this.userService.buscarPorEmail(email).subscribe((usuario) => {
+    const id = this.route.snapshot.paramMap.get('id');
+
+    this.userService.buscarPorId(id, this.roleType).subscribe((usuario) => {
       this.registryForm.patchValue({
         ID_Engenheiro: usuario.ID_Engenheiro,
-        Nome_Engenheiro: usuario.Nome_Engenheiro,
         Email_Engenheiro: usuario.Email_Engenheiro,
-        Senha_Engenheiro: usuario.Senha_Engenheiro,
-        Role_Engenheiro: usuario.Role_Engenheiro,
-        Status_Engenheiro: usuario.Status_Engenheiro,
       });
     });
   }
-    
-
 
   submit() {
     if (this.registryForm.invalid) {
@@ -119,11 +114,12 @@ export class ChangePasswordComponent implements OnInit {
 
     this.userService.atualizar(this.registryForm.value).subscribe({
       next: () => {
-        this.toastService.success(this.translate.instant('ENGENHEIRO.ATUALIZADO'));
-        this.router.navigate(['/private/engenheiros']);
-      }
-  })
-
+        this.toastService.success(
+          this.translate.instant('ENGENHEIRO.ATUALIZADO')
+        );
+        this.router.navigate([`/private/${this.routePath}`]);
+      },
+    });
   }
 
   clickEvent(event: MouseEvent) {
