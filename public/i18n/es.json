@@ -73,7 +73,8 @@
       "placeholder": "Escribe un nombre",
       "button": "Buscar"
     },
-    "changeTo": "Cambiar a {{status}}"
+    "changeTo": "Cambiar a {{status}}",
+    "statusUpdated": "¡Estado actualizado con éxito!"
   },
   "ChangePassword": {
     "title": "Cambiar Contraseña",
@@ -107,5 +108,8 @@
       "subtitle": "Estamos desarrollando esta parte del sitio."
     }
   },
-  "noEmployeeFound": "No se encontró ningún empleado"
+  "noEmployeeFound": "No se encontró ningún empleado",
+  "success": {
+    "generic": "Todo salió bien!"
+  }
 }

@@ -110,7 +110,7 @@ export class UserComponent implements OnInit {
     this.userService.atualizar(updatedUser).subscribe({
       next: () => {
         usuario.Status_Engenheiro = updatedUser.Status_Engenheiro;
-        this.toast.success('Status atualizado com sucesso!');
+        this.toast.success(this.translate.instant('user.statusUpdated'));
       },
       error: (err) => console.error('Erro ao atualizar status', err),
     });

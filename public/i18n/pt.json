@@ -73,7 +73,8 @@
       "placeholder": "Digite o nome",
       "button": "Buscar"
     },
-    "changeTo": "Alterar para {{status}}"
+    "changeTo": "Alterar para {{status}}",
+    "statusUpdated": "Status atualizado com sucesso!"
   },
   "ChangePassword": {
     "title": "Mudar Senha",
@@ -107,5 +108,8 @@
       "subtitle": "Estamos desenvolvendo esta parte do site."
     }
   },
-  "noEmployeeFound": "Nenhum funcionário encontrado"
+  "noEmployeeFound": "Nenhum funcionário encontrado",
+  "success": {
+    "generic": "Operação feita com sucesso!"
+  }
 }
