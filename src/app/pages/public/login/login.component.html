@@ -15,6 +15,7 @@
         matInput
         formControlName="user"
         [placeholder]="'login.user.placeholder' | translate"
+        (input)="resetErrors()"
         autocomplete="on"
         (keyup.enter)="submit()"
       />
