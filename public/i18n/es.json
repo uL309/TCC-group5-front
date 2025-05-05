@@ -111,5 +111,6 @@
   "noEmployeeFound": "No se encontró ningún empleado",
   "success": {
     "generic": "Todo salió bien!"
-  }
+  },
+  "hello": "Hola, {{name}}"
 }

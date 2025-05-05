@@ -11,7 +11,7 @@
       />
   </div>
   <div class="mr-[100px] text-right">
-    <h4 class="text-lg font-bold mb-0 text-[var(--mat-sys-primary)]">Olá, {{ username }}</h4>
+    <h4 class="text-lg font-bold mb-0 text-[var(--mat-sys-primary)]">{{ 'hello' | translate:{ name: username } }}</h4>
     <p class="text-sm text-gray-500">
       {{ `roles.${role()}` | translate }}
     </p>
