@@ -37,6 +37,7 @@ import {
   RoleConfigs,
 } from '../../../../core/models/user-role.config';
 import { EmailValidator } from '../../../../validators/email.validator';
+import { NgxMaskDirective } from 'ngx-mask';
 
 @Component({
   selector: 'app-registry-user',
@@ -50,6 +51,7 @@ import { EmailValidator } from '../../../../validators/email.validator';
     MatIconModule,
     MatButtonModule,
     MatSelectModule,
+    NgxMaskDirective
   ],
   templateUrl: './registry-user.component.html',
   styleUrl: './registry-user.component.scss',
@@ -108,6 +110,7 @@ export class RegistryUserComponent implements OnInit {
         Validators.required,
       ]),
       Status_Engenheiro: new FormControl(true),
+      Salario_Engenheiro: new FormControl('', [Validators.required]),
     });
   }
 

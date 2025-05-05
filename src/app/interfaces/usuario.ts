@@ -5,4 +5,5 @@ export interface Usuario {
   Senha_Engenheiro: string;
   Role_Engenheiro: number;
   Status_Engenheiro: boolean;
+  Salario_Engenheiro: number;
 }

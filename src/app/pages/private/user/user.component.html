@@ -59,6 +59,11 @@
     </td>
   </ng-container>
 
+  <ng-container matColumnDef="Salario_Engenheiro">
+    <th mat-header-cell *matHeaderCellDef>Salário</th>
+    <td mat-cell *matCellDef="let element">R$ {{ element.Salario_Engenheiro | number:'1.2-2' }}</td>
+  </ng-container>
+
   <ng-container matColumnDef="Status_Engenheiro">
     <th mat-header-cell *matHeaderCellDef>
       {{ "user.status.title" | translate }}

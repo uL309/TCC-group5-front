@@ -65,6 +65,22 @@
       >
       }
     </mat-form-field>
+    <mat-form-field class="w-full stagger-input" appearance="outline">
+      <mat-label>Salário</mat-label>
+      <input
+        mask="separator.2"
+        thousandSeparator="."
+        decimalMarker=","
+        matInput
+        formControlName="Salario_Engenheiro"
+        placeholder="Digite o salário"
+      />
+      @if (registryForm.get('Salario_Engenheiro')?.hasError('required')) {
+      <mat-error
+        ><mat-icon>error</mat-icon> Campo salário é obrigatório</mat-error
+      >
+      }
+    </mat-form-field>
     <!-- <mat-form-field class="w-full stagger-input mb-2" appearance="outline">
       <mat-label>{{ "registry.role.label" | translate }}</mat-label>
       <mat-select formControlName="Role_Engenheiro" [disabled]="true" required>

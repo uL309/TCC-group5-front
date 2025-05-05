@@ -17,6 +17,7 @@ import { UserService } from '../../../core/services/user.service';
 import { UserRole } from '../../../core/models/user-role.enum';
 import { ToastrService } from 'ngx-toastr';
 import { RoleConfig, RoleConfigs } from '../../../core/models/user-role.config';
+import { CommonModule, DecimalPipe } from '@angular/common';
 
 @Component({
   selector: 'app-user',
@@ -30,9 +31,11 @@ import { RoleConfig, RoleConfigs } from '../../../core/models/user-role.config';
     MatMenuModule,
     MatTableModule,
     TranslateModule,
+    CommonModule
   ],
   templateUrl: './user.component.html',
   styleUrls: ['./user.component.scss'],
+  providers: [DecimalPipe],
 })
 export class UserComponent implements OnInit {
   private translate = inject(TranslateService);
@@ -48,6 +51,7 @@ export class UserComponent implements OnInit {
     'Nome_Engenheiro',
     'Email_Engenheiro',
     'Role_Engenheiro',
+    'Salario_Engenheiro',
     'Status_Engenheiro',
     'Acoes',
   ];
