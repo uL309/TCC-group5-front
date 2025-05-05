@@ -134,7 +134,7 @@ export class LoginComponent {
     const { user, password } = this.loginForm.value;
 
     this.loading.set(true);
-    this.loginService.login(user!, password!).subscribe({
+    this.loginService.login(user!?.trim(), password!.trim()).subscribe({
       next: () => {
         this.toast.success(this.translate.instant('login.success'));
         this.loading.set(false);
