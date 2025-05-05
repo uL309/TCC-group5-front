@@ -119,8 +119,8 @@ export class RegistryUserComponent implements OnInit {
 
     this.userService.cadastrar(this.registryForm.value).subscribe({
       next: (res) => {
-        this.toast.success(this.translate.instant('login.success'));
-        this.router.navigate(['/private' + this.config?.path]);
+        this.toast.success(this.translate.instant('success.generic'));
+        this.router.navigate(['/private/' + this.config?.path]);
       },
       error: (err) => {
         const message = err?.error || this.translate.instant('login.error');
