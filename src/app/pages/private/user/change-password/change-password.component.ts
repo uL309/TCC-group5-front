@@ -115,7 +115,7 @@ export class ChangePasswordComponent implements OnInit {
     this.userService.atualizar(this.registryForm.value).subscribe({
       next: () => {
         this.toastService.success(
-          this.translate.instant('ENGENHEIRO.ATUALIZADO')
+          this.translate.instant('success.generic')
         );
         this.router.navigate([`/private/${this.routePath}`]);
       },
