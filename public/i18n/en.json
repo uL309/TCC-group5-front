@@ -46,7 +46,8 @@
         "auditor": "Auditor",
         "supervisor": "Supervisor"
       }
-    }
+    },
+    "success": "Registry successful!"
   },
   "user": {
     "buttonregistry": "New Registry",

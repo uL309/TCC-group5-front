@@ -46,7 +46,8 @@
         "auditor": "Auditor",
         "supervisor": "Supervisor"
       }
-    }
+    },
+    "success": "Cadastro feito com sucesso!"
   },
   "user": {
     "buttonregistry": "Novo Cadastro",
