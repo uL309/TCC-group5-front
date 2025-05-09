@@ -31,6 +31,12 @@ stages:
               ng build --configuration production
             displayName: 'Build Angular app'
 
+          - task: PublishBuildArtifacts@1
+            inputs:
+              PathtoPublish: 'dist'
+              ArtifactName: 'angular-app'
+            displayName: 'Publish build artifacts'
+
   - stage: Test
     dependsOn: Build
     jobs:
@@ -53,3 +59,21 @@ stages:
           - script: |
               ng test --watch=false --browsers=ChromeHeadless
             displayName: 'Run Angular tests'
+
+  - stage: Deploy
+    dependsOn: Test
+    condition: succeeded()
+    jobs:
+      - job: DeployJob
+        displayName: 'Deploy Angular App'
+        steps:
+          - download: current
+            artifact: angular-app
+            displayName: 'Download build artifact'
+
+          - script: |
+              echo "Simulando deploy..."
+              ls $(Pipeline.Workspace)/angular-app
+              # Aqui você colocaria o comando real de deploy (ex: copiar via FTP, Azure CLI, etc)
+            displayName: 'Deploy to environment'
+
