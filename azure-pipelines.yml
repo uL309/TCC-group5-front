@@ -4,20 +4,28 @@
 # https://docs.microsoft.com/azure/devops/pipelines/languages/javascript
 
 trigger:
-- main
+  - main
 
 pool:
-  vmImage: ubuntu-latest
+  vmImage: 'ubuntu-latest'
 
 jobs:
   - job: Build
+    displayName: 'Build Angular Project'
     steps:
-    - task: NodeTool@0
-      inputs:
-        versionSpec: '20.x'
-      displayName: 'Install Node.js'
-    - script: |
-        npm install -g @angular/cli
-        npm install
-        ng build
-      displayName: 'npm install and build'
+      - task: NodeTool@0
+        inputs:
+          versionSpec: '20.x'
+        displayName: 'Install Node.js'
+
+      - script: |
+          npm install -g @angular/cli
+        displayName: 'Install Angular CLI'
+
+      - script: |
+          npm ci
+        displayName: 'Install dependencies (clean install)'
+
+      - script: |
+          ng build --configuration production
+        displayName: 'Build Angular app'
