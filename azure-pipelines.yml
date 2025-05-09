@@ -2,30 +2,54 @@
 # Build a Node.js project that uses Angular.
 # Add steps that analyze code, save build artifacts, deploy, and more:
 # https://docs.microsoft.com/azure/devops/pipelines/languages/javascript
-
 trigger:
   - main
 
 pool:
   vmImage: 'ubuntu-latest'
 
-jobs:
-  - job: Build
-    displayName: 'Build Angular Project'
-    steps:
-      - task: NodeTool@0
-        inputs:
-          versionSpec: '20.x'
-        displayName: 'Install Node.js'
+stages:
+  - stage: Build
+    jobs:
+      - job: Build
+        displayName: 'Build Angular Project'
+        steps:
+          - task: NodeTool@0
+            inputs:
+              versionSpec: '20.x'
+            displayName: 'Install Node.js'
 
-      - script: |
-          npm install -g @angular/cli
-        displayName: 'Install Angular CLI'
+          - script: |
+              npm install -g @angular/cli
+            displayName: 'Install Angular CLI'
 
-      - script: |
-          npm ci
-        displayName: 'Install dependencies (clean install)'
+          - script: |
+              npm ci
+            displayName: 'Install dependencies (clean install)'
 
-      - script: |
-          ng build --configuration production
-        displayName: 'Build Angular app'
+          - script: |
+              ng build --configuration production
+            displayName: 'Build Angular app'
+
+  - stage: Test
+    dependsOn: Build
+    jobs:
+      - job: UnitTests
+        displayName: 'Run Unit Tests'
+        steps:
+          - task: NodeTool@0
+            inputs:
+              versionSpec: '20.x'
+            displayName: 'Install Node.js'
+
+          - script: |
+              npm install -g @angular/cli
+            displayName: 'Install Angular CLI'
+
+          - script: |
+              npm ci
+            displayName: 'Install dependencies (clean install)'
+
+          - script: |
+              ng test --watch=false --browsers=ChromeHeadless
+            displayName: 'Run Angular tests'
