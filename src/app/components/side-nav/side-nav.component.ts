@@ -39,6 +39,8 @@ export class SideNavComponent {
 
   menuItems: NavItem[] = [
     { label: 'Home', icon: 'home', link: '/private/home', isConfig: false },
+    { label: 'Peça', icon: 'settings', link: '/private/peca', isConfig: false,
+      allowedRoles: [UserRole.ADMIN, UserRole.ENGENHEIRO] },
     ...Object.values(RoleConfigs)
       .filter(
         (config) =>
