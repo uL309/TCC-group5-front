@@ -3,11 +3,12 @@ import { DefaultPrivateLayoutComponent } from './components/default-private-layo
 import { AuthGuard } from './core/guards/auth.guard';
 import { RoleConfigs } from './core/models/user-role.config';
 import { roleGuard } from './core/guards/role.guard';
+import { UserRole } from './core/models/user-role.enum';
 
 const dynamicRoleRoutes = Object.values(RoleConfigs).map((config) => ({
   path: config.path,
   data: { roleType: config.role },
-  canActivate: [roleGuard(['ROLE_ADMIN'])],
+  canActivate: [roleGuard([UserRole.ADMIN])],
   children: [
     {
       path: '',
@@ -52,6 +53,17 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/private/home-welcome/home-welcome.component').then(
             (m) => m.HomeWelcomeComponent
+          ),
+      },
+      {
+        path: 'peca',
+        canActivate: [roleGuard([
+          UserRole.ADMIN,
+          UserRole.ENGENHEIRO
+        ])],
+        loadComponent: () =>
+          import('./pages/private/user/user.component').then(
+            (m) => m.UserComponent
           ),
       },
       ...dynamicRoleRoutes,
