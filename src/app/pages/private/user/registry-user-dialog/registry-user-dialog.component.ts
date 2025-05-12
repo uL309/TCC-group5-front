@@ -10,6 +10,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   inject,
+  model,
   OnInit,
   signal,
 } from '@angular/core';
@@ -37,9 +38,20 @@ import {
   RoleConfigs,
 } from '../../../../core/models/user-role.config';
 import { EmailValidator } from '../../../../validators/email.validator';
+import {
+  MAT_DIALOG_DATA,
+  MatDialogContent,
+  MatDialogRef,
+} from '@angular/material/dialog';
+import { Usuario } from '../../../../interfaces/usuario';
+
+export interface DialogData {
+  user: Usuario;
+  roletype: UserRole;
+}
 
 @Component({
-  selector: 'app-registry-user',
+  selector: 'app-registry-user-dialog',
   imports: [
     DefaultManagerLayoutComponent,
     TranslateModule,
@@ -50,9 +62,10 @@ import { EmailValidator } from '../../../../validators/email.validator';
     MatIconModule,
     MatButtonModule,
     MatSelectModule,
+    MatDialogContent,
   ],
-  templateUrl: './registry-user.component.html',
-  styleUrl: './registry-user.component.scss',
+  templateUrl: './registry-user-dialog.component.html',
+  styleUrl: './registry-user-dialog.component.scss',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   animations: [
@@ -76,15 +89,21 @@ import { EmailValidator } from '../../../../validators/email.validator';
     ]),
   ],
 })
-export class RegistryUserComponent implements OnInit {
+export class RegistryUserDialogComponent implements OnInit {
+  readonly data = inject<DialogData>(MAT_DIALOG_DATA);
+
   private route = inject(ActivatedRoute);
   translate = inject(TranslateService);
   private toast = inject(ToastrService);
   registryForm!: FormGroup;
   hide = signal(true);
-  roleType!: string;
+  readonly dialogRef = inject(MatDialogRef<RegistryUserDialogComponent>);
+
   roles: Roles[] = [];
   config!: RoleConfig | undefined;
+  user: Usuario = this.data.user;
+  isEditMode = !!this.user;
+  roleType: UserRole = this.data.roletype;
 
   constructor(
     private router: Router,
@@ -93,7 +112,6 @@ export class RegistryUserComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.roleType = this.route.snapshot.data['roleType'];
     this.config = RoleConfigs[this.roleType as UserRole];
     if (this.config) {
       this.roles = [{ Role_ID: this.config.id, Role_Name: this.config.role }];
@@ -102,13 +120,27 @@ export class RegistryUserComponent implements OnInit {
     this.registryForm = new FormGroup({
       ID_Engenheiro: new FormControl(null),
       Nome_Engenheiro: new FormControl('', [Validators.required]),
-      Email_Engenheiro: new FormControl('', [Validators.required, EmailValidator, Validators.minLength(6)]),
-      Senha_Engenheiro: new FormControl('', [Validators.required, Validators.minLength(6)]),
+      Email_Engenheiro: new FormControl('', [
+        Validators.required,
+        EmailValidator,
+        Validators.minLength(6),
+      ]),
+      Senha_Engenheiro: new FormControl(''),
       Role_Engenheiro: new FormControl(this.config?.id ?? 0, [
         Validators.required,
       ]),
       Status_Engenheiro: new FormControl(true),
     });
+    this.registryForm
+      .get('Senha_Engenheiro')
+      ?.addValidators(Validators.minLength(6));
+    if (this.isEditMode) {
+      this.registryForm.patchValue(this.user);
+    } else {
+      this.registryForm
+        .get('Senha_Engenheiro')
+        ?.addValidators(Validators.required);
+    }
   }
 
   submit() {
@@ -117,10 +149,14 @@ export class RegistryUserComponent implements OnInit {
       return;
     }
 
-    this.userService.cadastrar(this.registryForm.value).subscribe({
+    const serviceMethod = this.isEditMode
+      ? this.userService.atualizar
+      : this.userService.cadastrar;
+
+    serviceMethod.call(this.userService, this.registryForm.value).subscribe({
       next: (res) => {
         this.toast.success(this.translate.instant('success.generic'));
-        this.router.navigate(['/private/' + this.config?.path]);
+        this.dialogRef.close();
       },
       error: (err) => {
         const message = err?.error || this.translate.instant('login.error');

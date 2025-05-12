@@ -17,6 +17,8 @@ import { UserService } from '../../../core/services/user.service';
 import { UserRole } from '../../../core/models/user-role.enum';
 import { ToastrService } from 'ngx-toastr';
 import { RoleConfig, RoleConfigs } from '../../../core/models/user-role.config';
+import { MatDialog } from '@angular/material/dialog';
+import { RegistryUserDialogComponent } from './registry-user-dialog/registry-user-dialog.component';
 
 @Component({
   selector: 'app-user',
@@ -35,6 +37,7 @@ import { RoleConfig, RoleConfigs } from '../../../core/models/user-role.config';
   styleUrls: ['./user.component.scss'],
 })
 export class UserComponent implements OnInit {
+  private dialog = inject(MatDialog);
   private translate = inject(TranslateService);
   private userService = inject(UserService);
   private router = inject(Router);
@@ -115,4 +118,19 @@ export class UserComponent implements OnInit {
       error: (err) => console.error('Erro ao atualizar status', err),
     });
   }
+
+  openEditUserDialog(user?: Usuario): void {
+      const dialogRef = this.dialog.open(RegistryUserDialogComponent, {
+        width: '100%',
+        maxWidth: '600px',
+        autoFocus: false,
+        data: { user, roletype: this.roleType },
+      });
+
+      dialogRef.afterClosed().subscribe((result) => {
+        if (result !== undefined) {
+          // this.user.set(result);
+        }
+      });
+    }
 }

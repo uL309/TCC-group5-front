@@ -20,6 +20,7 @@ export class DefaultManagerLayoutComponent {
   @Input() primaryBtnText: string = '';
   @Input() secondaryBtnText: string = '';
   @Input() readonly loading = signal(false);
+  @Input() showBackButton = true;
   @Output('submit') onSubmit = new EventEmitter();
 
   submit() {
