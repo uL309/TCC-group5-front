@@ -113,5 +113,7 @@
   "success": {
     "generic": "Operação feita com sucesso!"
   },
-  "hello": "Olá, {{name}}"
+  "hello": "Olá, {{name}}",
+  "register": "Cadastrar",
+  "update": "Atualizar"
 }

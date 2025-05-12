@@ -20,8 +20,8 @@ const dynamicRoleRoutes = Object.values(RoleConfigs).map((config) => ({
       path: 'create',
       loadComponent: () =>
         import(
-          './pages/private/user/registry-user/registry-user.component'
-        ).then((m) => m.RegistryUserComponent),
+          './pages/private/user/registry-user-dialog/registry-user-dialog.component'
+        ).then((m) => m.RegistryUserDialogComponent),
     },
     {
       path: 'update/:id',

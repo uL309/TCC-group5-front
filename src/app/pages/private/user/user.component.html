@@ -29,7 +29,7 @@
     </button>
   </div>
 
-  <button mat-flat-button color="primary" (click)="cadastrar()" class="h-10">
+  <button mat-flat-button color="primary" (click)="openEditUserDialog()" class="h-10">
     <mat-icon>person_add</mat-icon>
     {{ "user.buttonregistry" | translate }}
   </button>
@@ -79,7 +79,7 @@
         <mat-icon>more_vert</mat-icon>
       </button>
       <mat-menu #menu="matMenu">
-        <button mat-menu-item (click)="MudarTela(element.ID_Engenheiro)">
+        <button mat-menu-item (click)="openEditUserDialog(element)">
           <span>
             {{ "user.buttonpassword" | translate }}
           </span>

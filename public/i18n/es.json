@@ -113,5 +113,7 @@
   "success": {
     "generic": "Todo salió bien!"
   },
-  "hello": "Hola, {{name}}"
+  "hello": "Hola, {{name}}",
+  "register": "Registrar",
+  "update": "Actualizar"
 }
