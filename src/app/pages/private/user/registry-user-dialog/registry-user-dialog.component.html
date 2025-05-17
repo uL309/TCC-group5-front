@@ -43,7 +43,34 @@
             {{ "registry.email.required" | translate }}</mat-error
           >
           }
+
         </mat-form-field>
+
+        <mat-form-field class="w-full stagger-input" appearance="outline">
+  <mat-label>CPF</mat-label>
+  <input
+    type="text"
+    matInput
+    formControlName="Cpf_Engenheiro"
+    placeholder="Digite o CPF"
+  />
+  @if (registryForm.get('Cpf_Engenheiro')?.hasError('required')) {
+    <mat-error>
+      <mat-icon>error</mat-icon>
+      CPF é obrigatório
+    </mat-error>
+  }
+</mat-form-field>
+
+<div class="w-full stagger-input mb-2">
+  <mat-form-field class="w-full" appearance="outline">
+    <mat-label>Primeiro acesso</mat-label>
+    <mat-select formControlName="Primeiro_Acesso">
+      <mat-option [value]="true">Sim</mat-option>
+      <mat-option [value]="false">Não</mat-option>
+    </mat-select>
+  </mat-form-field>
+</div>
         <mat-form-field class="w-full stagger-input mb-2" appearance="outline">
           <mat-label>{{ "registry.password.label" | translate }}</mat-label>
           <input
