@@ -5,4 +5,6 @@ export interface Usuario {
   Senha_Engenheiro: string;
   Role_Engenheiro: number;
   Status_Engenheiro: boolean;
+  Cpf_Engenheiro: string;
+  Primeiro_Acesso: boolean;
 }
