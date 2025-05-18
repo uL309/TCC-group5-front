@@ -52,6 +52,8 @@ export class UserComponent implements OnInit {
     'Email_Engenheiro',
     'Role_Engenheiro',
     'Status_Engenheiro',
+    'Cpf_Engenheiro',
+    'Primeiro_Acesso',
     'Acoes',
   ];
 

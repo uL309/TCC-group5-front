@@ -128,6 +128,8 @@ export class RegistryUserDialogComponent implements OnInit {
         Validators.required,
       ]),
       Status_Engenheiro: new FormControl(true),
+      Cpf_Engenheiro: new FormControl('', [Validators.required]), // <-- Adicionado CPF
+      Primeiro_Acesso: new FormControl(null, [Validators.required]), // <-- Adicionado Primeiro Acesso
     });
     this.registryForm
       .get('Senha_Engenheiro')
