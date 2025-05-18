@@ -10,9 +10,8 @@ import {
   ChangeDetectionStrategy,
   Component,
   inject,
-  model,
   OnInit,
-  signal,
+  signal
 } from '@angular/core';
 import {
   FormControl,
@@ -22,6 +21,11 @@ import {
   Validators,
 } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
+import {
+  MAT_DIALOG_DATA,
+  MatDialogContent,
+  MatDialogRef,
+} from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
@@ -29,21 +33,16 @@ import { MatSelectModule } from '@angular/material/select';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
-import { UserService } from '../../../../core/services/user.service';
-import { Roles } from '../../../../interfaces/role';
 import { DefaultManagerLayoutComponent } from '../../../../components/default-manager-layout/default-manager-layout.component';
-import { UserRole } from '../../../../core/models/user-role.enum';
 import {
   RoleConfig,
   RoleConfigs,
 } from '../../../../core/models/user-role.config';
-import { EmailValidator } from '../../../../validators/email.validator';
-import {
-  MAT_DIALOG_DATA,
-  MatDialogContent,
-  MatDialogRef,
-} from '@angular/material/dialog';
+import { UserRole } from '../../../../core/models/user-role.enum';
+import { UserService } from '../../../../core/services/user.service';
+import { Roles } from '../../../../interfaces/role';
 import { Usuario } from '../../../../interfaces/usuario';
+import { EmailValidator } from '../../../../validators/email.validator';
 
 export interface DialogData {
   user: Usuario;
@@ -118,7 +117,6 @@ export class RegistryUserDialogComponent implements OnInit {
     }
 
     this.registryForm = new FormGroup({
-      ID_Engenheiro: new FormControl(null),
       Nome_Engenheiro: new FormControl('', [Validators.required]),
       Email_Engenheiro: new FormControl('', [
         Validators.required,

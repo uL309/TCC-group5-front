@@ -1,8 +1,8 @@
 import { Routes } from '@angular/router';
 import { DefaultPrivateLayoutComponent } from './components/default-private-layout/default-private-layout.component';
 import { AuthGuard } from './core/guards/auth.guard';
-import { RoleConfigs } from './core/models/user-role.config';
 import { roleGuard } from './core/guards/role.guard';
+import { RoleConfigs } from './core/models/user-role.config';
 import { UserRole } from './core/models/user-role.enum';
 
 const dynamicRoleRoutes = Object.values(RoleConfigs).map((config) => ({
@@ -65,6 +65,23 @@ export const routes: Routes = [
           import('./pages/private/user/user.component').then(
             (m) => m.UserComponent
           ),
+      },
+      {
+        path: 'fornecedor',
+        canActivate: [roleGuard([
+          UserRole.ADMIN,
+          UserRole.SUPERVISOR
+        ])],
+        loadComponent: () =>
+          import('./pages/private/fornecedor/fornecedor.component').then(
+            (m) => m.FornecedorComponent
+          ),
+          children: [
+            { path: 'create', 
+              loadComponent: () => import('./pages/private/fornecedor/registry-fornecedor-dialog/registry-fornecedor-dialog.component')
+              .then(m => m.RegistryFornecedorDialogComponent) },
+            ]
+
       },
       ...dynamicRoleRoutes,
     ],

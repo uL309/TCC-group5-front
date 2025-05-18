@@ -51,7 +51,7 @@
   },
   "user": {
     "buttonregistry": "New Registry",
-    "buttonpassword": "Change Password",
+    "buttonpassword": "Change information",
     "name": "Name",
     "email": "Email",
     "password": "Password",
@@ -77,8 +77,40 @@
     "changeTo": "Change to {{status}}",
     "statusUpdated": "Status updated successfully!"
   },
+  "supplier": {
+    "title": "Supplier",
+    "buttonupdate": "Change information",
+    "buttonregistry": "New Supplier",
+    "name": {
+      "label": "Name",
+      "placeholder": "Enter the name",
+      "required": "Name is required"
+    },
+    "email": {
+      "label": "Email",
+      "placeholder": "Enter the Email",
+      "required": "Email is required"
+    },
+    "contact": {
+      "label": "Contact",
+      "placeholder": "Enter the phone number",
+      "required": "Phone number is required"
+    },
+    "CNPJ": {
+      "label": "CNPJ",
+      "placeholder": "Enter the CNPJ",
+      "required": "CNPJ is required",
+      "minimun": "CNPJ must be 14 digits"
+    },
+    "category": {
+      "label": "Category",
+      "placeholder": "Select the category",
+      "required": "The Category is required"
+    },
+    "success": " Supplier created successfully!"
+  },
   "ChangePassword": {
-    "title": "Change Password",
+    "title": "Change information",
     "button": "Change"
   },
   "language": {

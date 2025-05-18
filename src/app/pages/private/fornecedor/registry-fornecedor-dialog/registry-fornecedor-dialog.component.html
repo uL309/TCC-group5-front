@@ -1,0 +1,101 @@
+<div class="w-full flex items-center text-center p-4 pb-10">
+  <mat-dialog-content>
+    <app-default-manager-layout
+      title=" {{
+        (isEditMode ? 'update' : 'register')
+          | translate : { type: ('supplier.title'| translate) }
+      }}"
+      [showBackButton]="false"
+      primaryBtnText="{{ 'supplier.button' | translate }}"
+      (submit)="submit()"
+      @staggerInputs
+    >
+      <form
+        [formGroup]="registryForm"
+        class="w-full flex flex-col items-center gap-2"
+      >
+        <mat-form-field class="w-full stagger-input" appearance="outline">
+          <mat-label>{{ "supplier.name.label" | translate }}</mat-label>
+          <input
+            type="text"
+            matInput
+            formControlName="name"
+            [placeholder]="'supplier.name.placeholder' | translate"
+          />
+          @if (registryForm.get('name')?.hasError('required')) {
+          <mat-error
+            ><mat-icon>error</mat-icon>
+            {{ "supplier.name.required" | translate }}</mat-error
+          >
+          }
+        </mat-form-field>
+        <mat-form-field class="w-full stagger-input" appearance="outline">
+          <mat-label>{{ "supplier.email.label" | translate }}</mat-label>
+          <input
+            type="text"
+            matInput
+            formControlName="email"
+            [placeholder]="'supplier.email.placeholder' | translate"
+          />
+          @if (registryForm.get('email')?.hasError('required')) {
+          <mat-error
+            ><mat-icon>error</mat-icon>
+            {{ "supplier.email.required" | translate }}</mat-error
+          >
+          }
+        </mat-form-field>
+        <mat-form-field class="w-full stagger-input" appearance="outline">
+          <mat-label>{{ "supplier.CNPJ.label" | translate }}</mat-label>
+          <input
+            type="text"
+            matInput
+            formControlName="CNPJ"
+            mask="00.000.000/0000-00"
+            [placeholder]="'supplier.CNPJ.placeholder' | translate"
+          />
+          @if (registryForm.get('CNPJ')?.hasError('required')) {
+          <mat-error
+            ><mat-icon>error</mat-icon>
+            {{ "supplier.CNPJ.required" | translate }}</mat-error
+          >
+          }
+          @if (registryForm.get('CNPJ')?.hasError('minlength')) {
+          <mat-error
+            ><mat-icon>error</mat-icon>
+            {{ "supplier.CNPJ.minimun" | translate }}</mat-error
+          >
+          }
+        </mat-form-field>
+        <mat-form-field class="w-full stagger-input mb-2" appearance="outline">
+          <mat-label>{{ "supplier.contact.label" | translate }}</mat-label>
+          <input
+            matInput
+            formControlName="contato"
+            mask="(00) 00000-0000"
+            [placeholder]="'supplier.contact.placeholder' | translate"
+          />
+          @if (registryForm.get('contato')?.hasError('required')) {
+          <mat-error
+            ><mat-icon>error</mat-icon>
+            {{ "supplier.contact.required" | translate }}</mat-error
+          >
+          }
+        </mat-form-field>
+        <mat-form-field class="w-full stagger-input mb-2" appearance="outline">
+            <mat-label>{{ "supplier.category.label" | translate}}</mat-label>
+            <mat-select formControlName="category">
+            <mat-option value="Mangueiras">Mangueiras</mat-option>
+            <mat-option value="Partes de turbina">Partes de turbina</mat-option>
+            <mat-option value="Periódicos">Periódicos</mat-option>
+            </mat-select>
+            @if (registryForm.get('category')?.hasError('required')) {
+          <mat-error
+            ><mat-icon>error</mat-icon>
+            {{ "supplier.category.required" | translate }}</mat-error
+          >
+          }
+        </mat-form-field>
+      </form>
+    </app-default-manager-layout>
+  </mat-dialog-content>
+</div>

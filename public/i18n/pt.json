@@ -51,7 +51,7 @@
   },
   "user": {
     "buttonregistry": "Novo Cadastro",
-    "buttonpassword": "Mudar Senha",
+    "buttonpassword": "Mudar informações",
     "name": "Nome",
     "email": "Email",
     "password": "Senha",
@@ -77,8 +77,42 @@
     "changeTo": "Alterar para {{status}}",
     "statusUpdated": "Status atualizado com sucesso!"
   },
+  "supplier": {
+    "title": "Fornecedor",
+    "buttonupdate": "Mudar informações",
+    "buttonregistry": "Novo Fornecedor",
+    "button": "Cadastrar",
+    "name": {
+      "label": "Nome",
+      "placeholder": "Digite o nome",
+      "required": "O nome é obrigatório"
+    },
+    "email": {
+      "label": "Email",
+      "placeholder": "Digite o Email",
+      "required": "O email é obrigatório"
+    },
+    "contact": {
+      "label": "Contato",
+      "placeholder": "Digite o telefone de contato",
+      "required": "O telefone é obrigatório"
+    },
+    "CNPJ": {
+      "label": "CNPJ",
+      "placeholder": "Digite o CNPJ",
+      "required": "O CNPJ é obrigatório",
+      "minimun": "O CNPJ deve ter 14 dígitos"
+    },
+      "category": {
+      "label": "Categoria",
+      "placeholder": "Selecione a categoria",
+      "required": "A categoria é obrigatória"
+    },
+    "success": "Fornecedor cadastrado com sucesso!",
+    "noEmployeeFound": "Nenhum fornecedor encontrado"
+  },
   "ChangePassword": {
-    "title": "Mudar Senha",
+    "title": "Alterar informações",
     "button": "Mudar"
   },
   "language": {

@@ -51,7 +51,7 @@
   },
   "user": {
     "buttonregistry": "Nuevo Registro",
-    "buttonpassword": "Cambiar Contraseña",
+    "buttonpassword": "Cambiar información",
     "name": "Nombre",
     "email": "Email",
     "password": "Contraseña",
@@ -77,8 +77,41 @@
     "changeTo": "Cambiar a {{status}}",
     "statusUpdated": "¡Estado actualizado con éxito!"
   },
+  "supplier": {
+    "title": "Proveedores",
+    "buttonupdate": "Cambiar información",
+    "buttonregistry": "Nuevo Proveedor",
+    "name": {
+      "label": "Nombre",
+      "placeholder": "Ingresa el nombre",
+      "required": "El nombre es obligatorio"
+    },
+    "email": {
+      "label": "Email",
+      "placeholder": "Ingresa el Email",
+      "required": "El Email es obligatorio"
+    },
+    "contact": {
+      "label": "Contacto",
+      "placeholder": "Ingresa el teléfono",
+      "required": "El teléfono es obligatorio"
+    },
+    "CNPJ": {
+      "label": "CNPJ",
+      "placeholder": "Ingresa el CNPJ",
+      "required": "El CNPJ es obligatorio",
+      "minimun": "El CNPJ debe tener 14 dígitos"
+    },
+    "category": {
+      "label": "Categoría",
+      "placeholder": "seleccione la categoría",
+      "required": "La categoría es obligatoria"
+    },
+    "success": "Proveedor creado con éxito!"
+  },
+
   "ChangePassword": {
-    "title": "Cambiar Contraseña",
+    "title": "Cambiar información",
     "button": "Cambiar"
   },
   "language": {

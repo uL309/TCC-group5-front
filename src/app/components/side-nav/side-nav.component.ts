@@ -1,12 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
-import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatListModule } from '@angular/material/list';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { Router, RouterModule } from '@angular/router';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { RoleConfigs } from '../../core/models/user-role.config';
 import { UserRole } from '../../core/models/user-role.enum';
 import { AuthService } from '../../core/services/auth.service';
-import { RoleConfigs } from '../../core/models/user-role.config';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 interface NavItem {
   label: string;
@@ -41,6 +41,8 @@ export class SideNavComponent {
     { label: 'Home', icon: 'home', link: '/private/home', isConfig: false },
     { label: 'Peça', icon: 'settings', link: '/private/peca', isConfig: false,
       allowedRoles: [UserRole.ADMIN, UserRole.ENGENHEIRO] },
+    { label: 'Fornecedor', icon: 'people_alt', link: '/private/fornecedor', isConfig: false,
+      allowedRoles: [ UserRole.SUPERVISOR] },
     ...Object.values(RoleConfigs)
       .filter(
         (config) =>

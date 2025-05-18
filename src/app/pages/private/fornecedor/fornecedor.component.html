@@ -1,0 +1,118 @@
+<h2
+  class="mt-6 mb-5 text-xl font-bold text-center animate-fade-in delay-[300ms]"
+>
+  {{ "supplier.title" | translate }}
+</h2>
+<div class="flex flex-col md:flex-row md:items-center gap-4">
+  <div class="flex-1 flex items-center align-center">
+    <mat-form-field
+      appearance="outline"
+      class="w-full max-w-[300px] mb-[-20px]"
+    >
+      <mat-label>{{ "user.search.label" | translate }}</mat-label>
+      <input
+        matInput
+        [(ngModel)]="searchValue"
+        [placeholder]="'user.search.placeholder' | translate"
+        (keyup.enter)="applyFilter()"
+      />
+    </mat-form-field>
+
+    <button
+      mat-icon-button
+      color="primary"
+      class="ml-2"
+      (click)="applyFilter()"
+      [attr.aria-label]="'user.search.button' | translate"
+    >
+      <mat-icon>search</mat-icon>
+    </button>
+  </div>
+
+  <button mat-flat-button color="primary" (click)="openEditUserDialog()" class="h-10">
+    <mat-icon>person_add</mat-icon>
+    {{ "supplier.buttonregistry" | translate }}
+  </button>
+</div>
+
+<table
+  mat-table
+  [dataSource]="dataSource"
+  class="mat-elevation-z8 bg-transparent w-full"
+>
+  <ng-container matColumnDef="Nome_Fornecedor">
+    <th mat-header-cell *matHeaderCellDef>{{ "supplier.name.label" | translate }}</th>
+    <td mat-cell *matCellDef="let element">{{ element.name }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="Email_Fornecedor">
+    <th mat-header-cell *matHeaderCellDef>{{ "supplier.email.label" | translate }}</th>
+    <td mat-cell *matCellDef="let element">{{ element.email }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="Contato_Fornecedor">
+    <th mat-header-cell *matHeaderCellDef>
+      {{ "supplier.contact.label" | translate }}
+    </th>
+    <td mat-cell *matCellDef="let element">
+      {{ element.contato | mask: '(00) 00000-0000' }}
+    </td>
+  </ng-container>
+  <ng-container matColumnDef="Categoria_Fornecedor">
+    <th mat-header-cell *matHeaderCellDef>
+      {{ "supplier.category.label" | translate }}
+    </th>
+    <td mat-cell *matCellDef="let element">
+      {{ element.category }}
+    </td>
+  </ng-container>
+  <ng-container matColumnDef="Status_Fornecedor">
+    <th mat-header-cell *matHeaderCellDef>
+      {{ "user.status.title" | translate }}
+    </th>
+    <td mat-cell *matCellDef="let element">
+      @if(element.status == true){
+      {{ "user.status.active" | translate }}
+      }@else {
+      {{ "user.status.inactive" | translate }}
+      }
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="Acoes">
+    <th mat-header-cell *matHeaderCellDef>Ações</th>
+    <td mat-cell *matCellDef="let element">
+      <button mat-icon-button [matMenuTriggerFor]="menu">
+        <mat-icon>more_vert</mat-icon>
+      </button>
+      <mat-menu #menu="matMenu">
+        <button mat-menu-item (click)="openEditUserDialog(element)">
+          <span>
+            {{ "supplier.buttonupdate" | translate }}
+          </span>
+        </button>
+        <button mat-menu-item (click)="atualizarStatus(element)">
+          <span>{{
+            "user.changeTo"
+              | translate
+                : {
+                    status:
+                      ((element.Status_Engenheiro == true
+                        ? "user.status.inactive"
+                        : "user.status.active"
+                      ) | translate)
+                  }
+          }}</span>
+        </button>
+      </mat-menu>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+  <tr class="mat-row" *matNoDataRow>
+    <td class="mat-cell" colspan="4">
+      {{ "supplier.noEmployeeFound" | translate }}
+    </td>
+  </tr>
+</table>
