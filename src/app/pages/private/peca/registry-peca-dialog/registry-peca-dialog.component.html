@@ -1,0 +1,102 @@
+<div class="w-full flex items-center text-center p-4 pb-10">
+  <mat-dialog-content>
+    <app-default-manager-layout
+      [title]="
+        (isEditMode ? 'update' : 'register')
+          | translate : { type: ('peca.title' | translate) }
+      "
+      [showBackButton]="false"
+      [primaryBtnText]="'peca.button' | translate"
+      (submit)="submit()"
+      @staggerInputs
+    >
+      <form
+        [formGroup]="pecaForm"
+        class="w-full flex flex-col items-center gap-2"
+      >
+        <mat-form-field class="w-full stagger-input" appearance="outline">
+          <mat-label>{{ "peca.name.label" | translate }}</mat-label>
+          <input
+            type="text"
+            matInput
+            [placeholder]="'peca.name.placeholder' | translate"
+          />
+          @if (pecaForm.get('nome')?.hasError('required')) {
+          <mat-error>
+            <mat-icon>error</mat-icon>
+            {{ "peca.name.required" | translate }}
+          </mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field class="w-full stagger-input" appearance="outline">
+          <mat-label>{{ "peca.numSerie.label" | translate }}</mat-label>
+          <input
+            type="text"
+            matInput
+            [placeholder]="'peca.numSerie.placeholder' | translate"
+          />
+          @if (pecaForm.get('num_serie')?.hasError('required')) {
+          <mat-error>
+            <mat-icon>error</mat-icon>
+            {{ "peca.numSerie.required" | translate }}
+          </mat-error>
+          }
+        </mat-form-field>
+<mat-form-field class="w-full stagger-input" appearance="outline">
+  <mat-label>Choose a date</mat-label>
+  <input matInput [matDatepicker]="picker">
+  <mat-hint>MM/DD/YYYY</mat-hint>
+  <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+  <mat-datepicker #picker></mat-datepicker>
+</mat-form-field>
+
+
+        <mat-form-field class="w-full stagger-input" appearance="outline">
+          <mat-label>{{ "peca.status.label" | translate }}</mat-label>
+          <mat-select >
+            <mat-option value="ativo">{{ "peca.status.active" | translate }}</mat-option>
+            <mat-option value="inativo">{{ "peca.status.inactive" | translate }}</mat-option>
+          </mat-select>
+          @if (pecaForm.get('status')?.hasError('required')) {
+          <mat-error>
+            <mat-icon>error</mat-icon>
+            {{ "peca.status.required" | translate }}
+          </mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field class="w-full stagger-input" appearance="outline">
+          <mat-label>{{ "peca.categoria.label" | translate }}</mat-label>
+          <mat-select >
+            <mat-option value="Mangueiras">Mangueiras</mat-option>
+            <mat-option value="Partes de turbina">Partes de turbina</mat-option>
+            <mat-option value="Periódicos">Periódicos</mat-option>
+          </mat-select>
+          @if (pecaForm.get('categoria')?.hasError('required')) {
+          <mat-error>
+            <mat-icon>error</mat-icon>
+            {{ "peca.categoria.required" | translate }}
+          </mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field class="w-full stagger-input" appearance="outline">
+          <mat-label>{{ "peca.idEngenheiro.label" | translate }}</mat-label>
+          <input
+            type="number"
+            matInput
+            formControlName="Id_Engenheiro"
+            [placeholder]="'peca.idEngenheiro.label' | translate"
+          />
+          @if (pecaForm.get('id_engenheiro')?.hasError('required')) {
+          <mat-error>
+            <mat-icon>error</mat-icon>
+            {{ "peca.idEngenheiro.required" | translate }}
+          </mat-error>
+          }
+        </mat-form-field>
+      </form>
+    </app-default-manager-layout>
+  </mat-dialog-content>
+</div>

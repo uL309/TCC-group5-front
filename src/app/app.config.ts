@@ -12,6 +12,7 @@ import { provideNgxMask } from 'ngx-mask';
 import { provideToastr } from 'ngx-toastr';
 import { routes } from './app.routes';
 import { authInterceptor } from './core/interceptors/auth.interceptor';
+import { provideNativeDateAdapter } from '@angular/material/core';
 
 const httpLoaderFactory: (http: HttpClient) => TranslateHttpLoader = (
   http: HttpClient
@@ -24,6 +25,7 @@ export const appConfig: ApplicationConfig = {
     provideAnimations(),
     provideToastr(),
     provideNgxMask(),
+    provideNativeDateAdapter(),
     provideHttpClient(
       withFetch(),
       withInterceptors([ authInterceptor ])

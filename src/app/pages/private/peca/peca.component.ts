@@ -13,12 +13,13 @@ import { TranslateService } from '@ngx-translate/core';
 import { Router } from '@angular/router';
 import { MatTableDataSource } from '@angular/material/table';
 import { ToastrService } from 'ngx-toastr';
-import { Peca } from '../../../interfaces/peca'; // Example corrected path
+import { Peca } from '../../../interfaces/peca'; 
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatTableModule } from '@angular/material/table';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
+import { RegistryPecaDialogComponent } from './registry-peca-dialog/registry-peca-dialog.component';
 // import { PecaService } from 'src/app/core/services/peca.service';
 // import { RegistryPecaDialogComponent } from 'src/app/pages/private/peca/registry-peca-dialog/registry-peca-dialog.component';
 
@@ -43,7 +44,7 @@ import { TranslateModule } from '@ngx-translate/core';
   ]
 })
 export class PecaComponent implements OnInit {
-  // private dialog = inject(MatDialog);
+  private dialog = inject(MatDialog);
   private translate = inject(TranslateService);
   // private pecaService = inject(PecaService);
   private router = inject(Router);
@@ -106,20 +107,20 @@ export class PecaComponent implements OnInit {
     this.dataSource.filter = this.searchValue.trim().toLowerCase();
   }
 
-  // openEditPecaDialog(peca?: Peca): void {
-  //   const dialogRef = this.dialog.open(RegistryPecaDialogComponent, {
-  //     width: '100%',
-  //     maxWidth: '600px',
-  //     autoFocus: false,
-  //     data: { peca },
-  //   });
+   openEditPecaDialog(peca?: Peca): void {
+     const dialogRef = this.dialog.open(RegistryPecaDialogComponent, {
+       width: '100%',
+       maxWidth: '600px',
+       autoFocus: false,
+       data: { peca },
+     });
 
-  //   dialogRef.afterClosed().subscribe((result) => {
-  //     if (result !== undefined) {
-  //       this.listar();
-  //     }
-  //   });
-  // }
+     dialogRef.afterClosed().subscribe((result) => {
+       if (result !== undefined) {
+         //this.listar();
+       }
+     });
+   }
 
   // atualizarStatus(peca: Peca) {
   //   const updatedPeca: Peca = {

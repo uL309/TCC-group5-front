@@ -10,6 +10,7 @@ interface DecodedToken {
   firstAccess: boolean;
   cpf: string
   exp: number;
+  id: number
 }
 
 @Injectable({ providedIn: 'root' })
@@ -40,6 +41,7 @@ export class AuthService {
   isFirstAccess = computed(() => !!this.decoded?.firstAccess);
   userEmail = computed(() => this.decoded?.sub);
   userCpf = computed(() => this.decoded?.cpf);
+  userId = computed(() => this.decoded?.id);
 
   setToken(newToken: string) {
     sessionStorage.setItem('auth-token', newToken);

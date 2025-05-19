@@ -92,6 +92,42 @@
     "changeTo": "Change to {{status}}",
     "statusUpdated": "Status updated successfully!"
   },
+"peca": {
+  "title": "Aircraft part",
+  "buttonupdate": "Change information",
+  "buttonregistry": "New Part",
+  "button": "Register",
+  "name": {
+    "label": "Name",
+    "placeholder": "Enter the name",
+    "required": "Name is required"
+  },
+  "numSerie": {
+    "label": "Serial Number",
+    "placeholder": "Enter the serial number",
+    "required": "Serial number is required"
+  },
+  "dataAquisicao": {
+    "label": "Acquisition Date",
+    "placeholder": "Select the acquisition date",
+    "required": "Acquisition date is required"
+  },
+  "status": {
+    "label": "Status"
+  },
+  "idEngenheiro": {
+    "label": "Engineer ID"
+  },
+  "categoria": {
+    "label": "Category",
+    "placeholder": "Select the category",
+    "required": "Category is required"
+  },
+  "success": "Part registered successfully!",
+  "noPecaFound": "No part found"
+},
+
+
   "supplier": {
     "title": "Supplier",
     "buttonupdate": "Change information",

@@ -92,6 +92,41 @@
     "changeTo": "Alterar para {{status}}",
     "statusUpdated": "Status atualizado com sucesso!"
   },
+  "peca": {
+    "title": "Peça",
+    "buttonupdate": "Mudar informações",
+    "buttonregistry": "Nova Peça",
+    "button": "Cadastrar",
+    "name": {
+      "label": "Nome",
+      "placeholder": "Digite o nome",
+      "required": "O nome é obrigatório"
+    },
+    "numSerie": {
+      "label": "Numero de Série",
+      "placeholder": "Digite o Numero de Série",
+      "required": "O numero de série é obrigatóri"
+    },
+      "dataAquisicao": {
+      "label": "Data da aquisição",
+      "placeholder": "Selecione a data da aquisicao",
+      "required": "O numero de série é obrigatóri"
+    },
+      "status": {
+      "label": "Status"
+    },
+       "idEngenheiro": {
+      "label": "ID do Engenheiro"
+    },
+    "categoria": {
+      "label": "Categoria",
+      "placeholder": "Selecione a categoria",
+      "required": "A categoria é obrigatória"
+    },
+    "success": "Peça cadastrada com sucesso!",
+    "noPecaFound": "Nenhum peça encontrada"
+
+  },
   "supplier": {
     "title": "Fornecedor",
     "buttonupdate": "Mudar informações",
