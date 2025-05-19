@@ -28,4 +28,14 @@ export class LoginService {
       null
     );
   }
+
+  firstAccess(cpf: string, newPassword: string) {
+    return this.httpClient.put(
+      `${this.API}/first-access`,
+      { cpf, newPassword },
+      {
+        responseType: 'text',
+      }
+    );
+  }
 }

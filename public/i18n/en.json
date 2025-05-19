@@ -13,8 +13,22 @@
       "required": "Password is required",
       "toggle": "Toggle password visibility"
     },
+     "newPassword": {
+      "title": "Welcome! Set your new password",
+      "label": "New Password",
+      "placeholder": "Enter your new password",
+      "required": "New password is required",
+      "minLength": "Password must be at least 6 characters",
+      "button": "Create password"
+    },
+    "confirmPassword": {
+      "label": "Confirm New Password",
+      "placeholder": "Repeat your new password",
+      "required": "Password confirmation is required",
+      "mismatch": "Passwords do not match"
+    },
     "invalid": {
-      "credentials": "Invalid username or password"
+      "credentials": "Invalid email or password"
     },
     "success": "Login successful!"
   },
@@ -29,7 +43,8 @@
     "email": {
       "label": "Email",
       "placeholder": "Enter the Email",
-      "required": "Email is required"
+      "required": "Email is required",
+      "invalid": "Invalid email"
     },
     "password": {
       "label": "Password",

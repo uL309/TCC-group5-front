@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { DefaultPrivateLayoutComponent } from './components/default-private-layout/default-private-layout.component';
-import { AuthGuard } from './core/guards/auth.guard';
+import { authGuard } from './core/guards/auth.guard';
 import { roleGuard } from './core/guards/role.guard';
 import { RoleConfigs } from './core/models/user-role.config';
 import { UserRole } from './core/models/user-role.enum';
@@ -44,9 +44,17 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'new-password',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./pages/private/new-password/new-password.component').then(
+        (m) => m.NewPasswordComponent
+      ),
+  },
+  {
     path: 'private',
     component: DefaultPrivateLayoutComponent,
-    canActivate: [AuthGuard],
+    canActivate: [authGuard],
     children: [
       {
         path: 'home',
@@ -57,10 +65,7 @@ export const routes: Routes = [
       },
       {
         path: 'peca',
-        canActivate: [roleGuard([
-          UserRole.ADMIN,
-          UserRole.ENGENHEIRO
-        ])],
+        canActivate: [roleGuard([UserRole.ADMIN, UserRole.ENGENHEIRO])],
         loadComponent: () =>
           import('./pages/private/user/user.component').then(
             (m) => m.UserComponent
@@ -68,20 +73,20 @@ export const routes: Routes = [
       },
       {
         path: 'fornecedor',
-        canActivate: [roleGuard([
-          UserRole.ADMIN,
-          UserRole.SUPERVISOR
-        ])],
+        canActivate: [roleGuard([UserRole.ADMIN, UserRole.SUPERVISOR])],
         loadComponent: () =>
           import('./pages/private/fornecedor/fornecedor.component').then(
             (m) => m.FornecedorComponent
           ),
-          children: [
-            { path: 'create', 
-              loadComponent: () => import('./pages/private/fornecedor/registry-fornecedor-dialog/registry-fornecedor-dialog.component')
-              .then(m => m.RegistryFornecedorDialogComponent) },
-            ]
-
+        children: [
+          {
+            path: 'create',
+            loadComponent: () =>
+              import(
+                './pages/private/fornecedor/registry-fornecedor-dialog/registry-fornecedor-dialog.component'
+              ).then((m) => m.RegistryFornecedorDialogComponent),
+          },
+        ],
       },
       ...dynamicRoleRoutes,
     ],

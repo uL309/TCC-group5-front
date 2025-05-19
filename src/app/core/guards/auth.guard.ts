@@ -1,34 +1,24 @@
-import { Injectable } from '@angular/core';
+import { inject } from '@angular/core';
 import {
-  ActivatedRouteSnapshot,
-  CanActivate,
+  CanActivateFn,
   Router,
-  RouterStateSnapshot,
-  UrlTree,
 } from '@angular/router';
-import { Observable } from 'rxjs';
+import { AuthService } from '../services/auth.service';
 
-@Injectable({
-  providedIn: 'root',
-})
-export class AuthGuard implements CanActivate {
-  constructor(private router: Router) {}
+export const authGuard: CanActivateFn = (route, state) => {
+  const auth = inject(AuthService);
+  const router = inject(Router);
 
-  canActivate(
-    next: ActivatedRouteSnapshot,
-    state: RouterStateSnapshot
-  ):
-    | Observable<boolean | UrlTree>
-    | Promise<boolean | UrlTree>
-    | boolean
-    | UrlTree {
-    const authToken = sessionStorage.getItem('auth-token');
+  const hasToken = auth.token();
 
-    if (authToken) {
-      return true;
-    } else {
-      this.router.navigate(['/login']);
-      return false;
-    }
+  if (!hasToken) {
+    return router.createUrlTree(['/login']);
   }
-}
+
+  console.log(`state`, state);
+  if (auth.isFirstAccess() && state.url !== '/new-password') {
+    return router.createUrlTree(['/new-password']);
+  }
+
+  return true;
+};

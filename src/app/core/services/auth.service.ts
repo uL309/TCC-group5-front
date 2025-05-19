@@ -2,10 +2,13 @@
 import { Injectable, signal, computed } from '@angular/core';
 import { jwtDecode } from 'jwt-decode';
 import { UserRole } from '../models/user-role.enum';
+import { Usuario } from '../../interfaces/usuario';
 
 interface DecodedToken {
   sub: string;
-  role: string;
+  role: UserRole;
+  firstAccess: boolean;
+  cpf: string
   exp: number;
 }
 
@@ -19,7 +22,7 @@ export class AuthService {
   private get decoded(): DecodedToken | null {
     const t = this.token();
     try {
-      const decoded = t ? jwtDecode<DecodedToken>(t) : null;
+      const decoded: DecodedToken | null = t ? jwtDecode<DecodedToken>(t) : null;
       console.log('Decoded token:', decoded);
       return decoded;
     } catch {
@@ -34,6 +37,9 @@ export class AuthService {
 
   isAdmin = computed(() => this.role() === UserRole.ADMIN);
   isEngenheiro = computed(() => this.role() === UserRole.ENGENHEIRO);
+  isFirstAccess = computed(() => !!this.decoded?.firstAccess);
+  userEmail = computed(() => this.decoded?.sub);
+  userCpf = computed(() => this.decoded?.cpf);
 
   setToken(newToken: string) {
     sessionStorage.setItem('auth-token', newToken);
