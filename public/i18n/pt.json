@@ -13,8 +13,22 @@
       "required": "A senha é obrigatória",
       "toggle": "Mostrar/ocultar senha"
     },
+     "newPassword": {
+      "title": "Bem-vindo! Defina sua nova senha",
+      "label": "Nova Senha",
+      "placeholder": "Digite sua nova senha",
+      "required": "A nova senha é obrigatória",
+      "minLength": "A senha deve conter no mínimo 6 caracteres",
+      "button": "Criar senha"
+    },
+    "confirmPassword": {
+      "label": "Confirme a Nova Senha",
+      "placeholder": "Digite a senha novamente",
+      "required": "A confirmação da senha é obrigatória",
+      "mismatch": "As senhas não coincidem"
+    },
     "invalid": {
-      "credentials": "Usuário ou senha incorretos"
+      "credentials": "E-mail ou senha incorretos"
     },
     "success": "Login feito com sucesso!"
   },
@@ -27,9 +41,10 @@
       "required": "O nome é obrigatório"
     },
     "email": {
-      "label": "Email",
-      "placeholder": "Digite o Email",
-      "required": "O email é obrigatório"
+      "label": "E-mail",
+      "placeholder": "Digite o E-mail",
+      "required": "O e-mail é obrigatório",
+      "invalid": "E-mail inválido"
     },
     "password": {
       "label": "Senha",

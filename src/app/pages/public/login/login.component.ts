@@ -33,6 +33,7 @@ import {
 
 import { MatDialog } from '@angular/material/dialog';
 import { ForgotPasswordDialogComponent } from './forgot-password-dialog/forgot-password-dialog.component';
+import { EmailValidator } from '../../../validators/email.validator';
 
 interface LoginForm {
   user: FormControl;
@@ -88,7 +89,7 @@ export class LoginComponent {
   readonly user = signal('');
 
   readonly loginForm = new FormGroup<LoginForm>({
-    user: new FormControl('', [Validators.required]),
+    user: new FormControl('', [Validators.required, Validators.minLength(6), EmailValidator]),
     password: new FormControl('', [Validators.required]),
   });
 

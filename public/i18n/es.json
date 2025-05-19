@@ -13,8 +13,22 @@
       "required": "La contraseña es obligatoria",
       "toggle": "Mostrar/ocultar contraseña"
     },
+    "newPassword": {
+      "title": "¡Bienvenido! Establece tu nueva contraseña",
+      "label": "Nueva Contraseña",
+      "placeholder": "Ingresa tu nueva contraseña",
+      "required": "La nueva contraseña es obligatoria",
+      "minLength": "La contraseña debe tener al menos 6 caracteres",
+      "button": "Crear contraseña"
+    },
+    "confirmPassword": {
+      "label": "Confirmar Nueva Contraseña",
+      "placeholder": "Repite tu nueva contraseña",
+      "required": "La confirmación es obligatoria",
+      "mismatch": "Las contraseñas no coinciden"
+    },
     "invalid": {
-      "credentials": "Usuario o contraseña incorrectos"
+      "credentials": "E-mail o contraseña incorrectos"
     },
     "success": "¡Inicio de sesión exitoso!"
   },
@@ -29,7 +43,8 @@
     "email": {
       "label": "Email",
       "placeholder": "Ingresa el Email",
-      "required": "El Email es obligatorio"
+      "required": "El Email es obligatorio",
+      "invalid": "Email inválido"
     },
     "password": {
       "label": "Contraseña",

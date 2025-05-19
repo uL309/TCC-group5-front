@@ -10,19 +10,25 @@
     (ngSubmit)="submit()"
   >
     <mat-form-field class="w-full stagger-input" appearance="outline">
-      <mat-label>{{ "login.user.label" | translate }}</mat-label>
+      <mat-label>{{ "registry.email.label" | translate }}</mat-label>
       <input
         matInput
         formControlName="user"
-        [placeholder]="'login.user.placeholder' | translate"
+        [placeholder]="'registry.email.placeholder' | translate"
         (input)="resetErrors()"
         autocomplete="on"
         (keyup.enter)="submit()"
       />
+      @if (userControl.hasError('invalidEmail')) {
+      <mat-error>
+        <mat-icon>error</mat-icon>
+        {{ "registry.email.invalid" | translate }}
+      </mat-error>
+      }
       @if (userControl.hasError('required')) {
       <mat-error>
         <mat-icon>error</mat-icon>
-        {{ "login.user.required" | translate }}
+        {{ "registry.email.required" | translate }}
       </mat-error>
       }
     </mat-form-field>
