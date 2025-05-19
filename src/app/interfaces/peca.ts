@@ -1,0 +1,9 @@
+export interface Peca {
+  id?: number;
+  nome: string;
+  num_serie: string;
+  data_aquisicao: Date | string;
+  status: string;
+  categoria: string;
+  id_engenheiro: number;
+}
