@@ -67,8 +67,8 @@ export const routes: Routes = [
         path: 'peca',
         canActivate: [roleGuard([UserRole.ADMIN, UserRole.ENGENHEIRO])],
         loadComponent: () =>
-          import('./pages/private/user/user.component').then(
-            (m) => m.UserComponent
+          import('./pages/private/peca/peca.component').then(
+            (m) => m.PecaComponent
           ),
       },
       {
