@@ -92,6 +92,39 @@
     "changeTo": "Cambiar a {{status}}",
     "statusUpdated": "¡Estado actualizado con éxito!"
   },
+  "client": {
+    "title": "Clientes",
+    "buttonupdate": "Cambiar información",
+    "buttonregistry": "Nuevo Cliente",
+    "name": {
+      "label": "Nombre",
+      "placeholder": "Ingresa el nombre",
+      "required": "El nombre es obligatorio"
+    },
+    "email": {
+      "label": "Email",
+      "placeholder": "Ingresa el Email",
+      "required": "El Email es obligatorio"
+    },
+    "contact": {
+      "label": "Contacto",
+      "placeholder": "Ingresa el teléfono",
+      "required": "El teléfono es obligatorio"
+    },
+    "CPF": {
+      "label": "CPF",
+      "placeholder": "Ingresa el CPF",
+      "required": "El CPF es obligatorio",
+      "minimun": "El CPF debe tener 11 dígitos"
+    },
+    "search": {
+      "label": "Buscar",
+      "placeholder": "Escribe un nombre",
+      "button": "Buscar"
+    },
+    "success": "Cliente creado con éxito!",
+    "noClientFound": "No se encontró ningún cliente"
+  },
 "peca": {
   "title": "Pieza",
   "buttonupdate": "Cambiar información",
