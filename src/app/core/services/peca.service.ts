@@ -1,8 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Peca } from '../../interfaces/peca';
-import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -12,28 +12,24 @@ export class PecaService {
   constructor(private httpClient: HttpClient) { }
 
   cadastrar(peca: Peca): Observable<string> {
-    return this.httpClient.post(`${this.API}/pecas`, peca, {
-      responseType: 'text',
-    });
-  }
-
+      return this.httpClient.post(`${this.API}/cpeca`, peca, {
+        responseType: 'text',
+      });
+    }
   listar(): Observable<Peca[]> {
-    return this.httpClient.get<Peca[]>(`${this.API}/pecas`);
+    return this.httpClient.get<Peca[]>(`${this.API}/gpecas`);
   }
-
-  atualizar(peca: Peca): Observable<string> {
-    return this.httpClient.put(`${this.API}/pecas/${peca.id}`, peca, {
-      responseType: 'text',
-    });
-  }
-
-  remover(id: number): Observable<string> {
-    return this.httpClient.delete(`${this.API}/pecas/${id}`, {
-      responseType: 'text',
-    });
-  }
-
-  buscarPorId(id: number): Observable<Peca> {
-    return this.httpClient.get<Peca>(`${this.API}/pecas/${id}`);
-  }
+    
+    
+      atualizar(peca: Peca) : Observable<string>{
+        return this.httpClient.put(`${this.API}/upeca`, peca, {
+          responseType: 'text',
+        });
+      }
+    
+    
+      buscarPorId(id: string | null) : Observable<Peca>{
+        const url = `${this.API}/gpeca?param=${id}`
+        return this.httpClient.get<Peca>(url)
+      }
 }

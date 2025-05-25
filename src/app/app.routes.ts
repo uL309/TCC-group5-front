@@ -83,8 +83,8 @@ export const routes: Routes = [
             path: 'create',
             loadComponent: () =>
               import(
-                './pages/private/fornecedor/registry-fornecedor-dialog/registry-fornecedor-dialog.component'
-              ).then((m) => m.RegistryFornecedorDialogComponent),
+                './pages/private/peca/registry-peca-dialog/registry-peca-dialog.component'
+              ).then((m) => m.RegistryPecaDialogComponent),
           },
         ],
       },

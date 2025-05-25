@@ -21,6 +21,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
+import { MatDatepickerModule } from '@angular/material/datepicker';
 import {
   MAT_DIALOG_DATA,
   MatDialogContent,
@@ -30,25 +31,17 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
-import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { DefaultManagerLayoutComponent } from '../../../../components/default-manager-layout/default-manager-layout.component';
-import {
-  RoleConfig,
-  RoleConfigs,
-} from '../../../../core/models/user-role.config';
-import { UserRole } from '../../../../core/models/user-role.enum';
-import { UserService } from '../../../../core/services/user.service';
-import { Roles } from '../../../../interfaces/role';
-import { Usuario } from '../../../../interfaces/usuario';
-import { EmailValidator } from '../../../../validators/email.validator';
-import { MatDatepickerModule } from '@angular/material/datepicker';
 import { AuthService } from '../../../../core/services/auth.service';
+import { FornecedorService } from '../../../../core/services/fornecedor.service';
+import { PecaService } from '../../../../core/services/peca.service';
+import { Fornecedor } from '../../../../interfaces/fornecedor';
+import { Peca } from '../../../../interfaces/peca';
 
 export interface DialogData {
-  user: Usuario;
-  roletype: UserRole;
+  user: Peca;
 }
 
 @Component({
@@ -93,58 +86,49 @@ export interface DialogData {
 })
 export class RegistryPecaDialogComponent implements OnInit {
   readonly data = inject<DialogData>(MAT_DIALOG_DATA);
-
-  private route = inject(ActivatedRoute);
+  today = new Date();
   translate = inject(TranslateService);
   private toast = inject(ToastrService);
   pecaForm!: FormGroup;
   hide = signal(true);
   readonly dialogRef = inject(MatDialogRef<RegistryPecaDialogComponent>)
   private auth = inject(AuthService);
-
-  roles: Roles[] = [];
-  config!: RoleConfig | undefined;
-  user: Usuario = this.data.user;
+  user: Peca = this.data.user;
   isEditMode = !!this.user;
-  roleType: UserRole = this.data.roletype;
+  fornecedores : Fornecedor[] = [];
 
   constructor(
-    private router: Router,
-    private userService: UserService,
-    private toastService: ToastrService
+    private pecaService: PecaService,
+    private fornecedorService: FornecedorService
   ) {}
 
   ngOnInit(): void {
-    this.config = RoleConfigs[this.roleType as UserRole];
-    if (this.config) {
-      this.roles = [{ Role_ID: this.config.id, Role_Name: this.config.role }];
-    }
     this.pecaForm = new FormGroup({
-      Nome_Engenheiro: new FormControl('', [Validators.required]),
-      Email_Engenheiro: new FormControl('', [
-        Validators.required,
-        EmailValidator,
-        Validators.minLength(6),
-      ]),
-      Senha_Engenheiro: new FormControl(''),
-      Role_Engenheiro: new FormControl(this.config?.id ?? 0, [
-        Validators.required,
-      ]),
-      Status_Engenheiro: new FormControl(true),
-      Cpf_Engenheiro: new FormControl('', [Validators.required]), // <-- Adicionado CPF
-      Primeiro_Acesso: new FormControl(null, [Validators.required]),
-    Id_Engenheiro: new FormControl(this.auth?.userId(), [Validators.required]) // <-- Adicionado Primeiro Acesso
+      id: new FormControl(''),
+      nome: new FormControl('', [Validators.required]),
+      num_serie: new FormControl('', [Validators.required]),
+      data_aquisicao: new FormControl('', [Validators.required]),
+      status: new FormControl(true),
+      categoria: new FormControl('', [Validators.required]),
+      id_engenheiro: new FormControl(this.auth?.userId()),
+      fornecedor: new FormControl('', [Validators.required])
     });
-    this.pecaForm
-      .get('Senha_Engenheiro')
-      ?.addValidators(Validators.minLength(6));
     if (this.isEditMode) {
       this.pecaForm.patchValue(this.user);
+    } 
+  this.pecaForm.get('categoria')?.valueChanges.subscribe(categoria => {
+    if (categoria) {
+      this.fornecedorService.buscarPorCategoria(categoria).subscribe({
+        next: (fornecedores) => this.fornecedores = fornecedores,
+        error: (err) => {
+          this.fornecedores = [];
+          this.toast.error('Erro ao buscar fornecedores');
+        }
+      });
     } else {
-      this.pecaForm
-        .get('Senha_Engenheiro')
-        ?.addValidators(Validators.required);
+      this.fornecedores = [];
     }
+  });
   }
 
   submit() {
@@ -152,12 +136,11 @@ export class RegistryPecaDialogComponent implements OnInit {
       this.pecaForm.markAllAsTouched();
       return;
     }
-
     const serviceMethod = this.isEditMode
-      ? this.userService.atualizar
-      : this.userService.cadastrar;
+      ? this.pecaService.atualizar
+      : this.pecaService.cadastrar;
 
-    serviceMethod.call(this.userService, this.pecaForm.value).subscribe({
+    serviceMethod.call(this.pecaService, this.pecaForm.value).subscribe({
       next: (res) => {
         this.toast.success(this.translate.instant('success.generic'));
         this.dialogRef.close();

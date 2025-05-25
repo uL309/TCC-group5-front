@@ -1,24 +1,21 @@
-import { Component, OnInit, inject } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatDatepickerModule } from '@angular/material/datepicker';
+import { Component, OnInit, inject } from '@angular/core';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatNativeDateModule } from '@angular/material/core';
-import { ReactiveFormsModule } from '@angular/forms';
+import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatDialog } from '@angular/material/dialog';
-import { TranslateService } from '@ngx-translate/core';
-import { Router } from '@angular/router';
-import { MatTableDataSource } from '@angular/material/table';
-import { ToastrService } from 'ngx-toastr';
-import { Peca } from '../../../interfaces/peca'; 
+import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
 import { MatMenuModule } from '@angular/material/menu';
-import { MatTableModule } from '@angular/material/table';
-import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { Router } from '@angular/router';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { ToastrService } from 'ngx-toastr';
+import { UserRole } from '../../../core/models/user-role.enum';
+import { PecaService } from '../../../core/services/peca.service';
+import { Peca } from '../../../interfaces/peca';
 import { RegistryPecaDialogComponent } from './registry-peca-dialog/registry-peca-dialog.component';
 // import { PecaService } from 'src/app/core/services/peca.service';
 // import { RegistryPecaDialogComponent } from 'src/app/pages/private/peca/registry-peca-dialog/registry-peca-dialog.component';
@@ -46,7 +43,7 @@ import { RegistryPecaDialogComponent } from './registry-peca-dialog/registry-pec
 export class PecaComponent implements OnInit {
   private dialog = inject(MatDialog);
   private translate = inject(TranslateService);
-  // private pecaService = inject(PecaService);
+   private pecaService = inject(PecaService);
   private router = inject(Router);
   private toast = inject(ToastrService);
 
@@ -57,27 +54,20 @@ export class PecaComponent implements OnInit {
     'status',
     'categoria',
     'id_engenheiro',
+    'fornecedor',
     'acoes',
   ];
 
   dataSource = new MatTableDataSource<Peca>([]);
   searchValue = '';
-
+roleType!: UserRole;
   pecaForm!: FormGroup;
 
   constructor(private fb: FormBuilder) {}
 
   ngOnInit(): void {
-    this.pecaForm = this.fb.group({
-      nome: ['', Validators.required],
-      num_serie: ['', Validators.required],
-      data_aquisicao: ['', Validators.required],
-      status: ['', Validators.required],
-      categoria: ['', Validators.required],
-      id_engenheiro: [null, [Validators.required, Validators.min(1)]],
-    });
 
-    // this.listar();
+    this.listar();
 
     this.dataSource.filterPredicate = (data: Peca, filter: string) => {
       const ft = filter.trim().toLowerCase();
@@ -85,34 +75,46 @@ export class PecaComponent implements OnInit {
       const ativoText = this.translate.instant('peca.status.active').toLowerCase();
       const inativoText = this.translate.instant('peca.status.inactive').toLowerCase();
 
-      if (ft === ativoText) return data.status === 'ativo';
-      if (ft === inativoText) return data.status === 'inativo';
+      if (ft === ativoText) return data.status === true;
+      if (ft === inativoText) return data.status === false;
 
       return this.displayedColumns.some((col) => {
-        if (col === 'acoes') return false;
+        if (col === 'status') return false;
         const cell = (data as any)[col];
         return cell != null && cell.toString().toLowerCase().includes(ft);
       });
     };
   }
-
-  // listar() {
-  //   this.pecaService.listar().subscribe({
-  //     next: (pecas) => (this.dataSource.data = pecas),
-  //     error: (err) => console.error(err),
-  //   });
-  // }
+  listar() {
+    this.pecaService.listar().subscribe({
+      next: (users) => (this.dataSource.data = users),
+      error: (err) => console.error(err),
+    });
+  }
 
   applyFilter() {
     this.dataSource.filter = this.searchValue.trim().toLowerCase();
   }
+  atualizarStatus(usuario: Peca) {
+    const updatedUser: Peca = {
+      ...usuario,
+      status: !usuario.status,
+    };
 
-   openEditPecaDialog(peca?: Peca): void {
+    this.pecaService.atualizar(updatedUser).subscribe({
+      next: () => {
+        usuario.status = updatedUser.status;
+        this.toast.success(this.translate.instant('user.statusUpdated'));
+      },
+      error: (err) => console.error('Erro ao atualizar status', err),
+    });
+  }
+   openEditPecaDialog(user?: Peca): void {
      const dialogRef = this.dialog.open(RegistryPecaDialogComponent, {
        width: '100%',
        maxWidth: '600px',
        autoFocus: false,
-       data: { peca },
+       data: { user, roletype: this.roleType },
      });
 
      dialogRef.afterClosed().subscribe((result) => {
@@ -122,34 +124,7 @@ export class PecaComponent implements OnInit {
      });
    }
 
-  // atualizarStatus(peca: Peca) {
-  //   const updatedPeca: Peca = {
-  //     ...peca,
-  //     status: peca.status === 'ativo' ? 'inativo' : 'ativo',
-  //   };
 
-  //   this.pecaService.atualizar(updatedPeca).subscribe({
-  //     next: () => {
-  //       peca.status = updatedPeca.status;
-  //       this.toast.success(this.translate.instant('peca.statusUpdated'));
-  //     },
-  //     error: (err) => console.error('Erro ao atualizar status', err),
-  //   });
-  // }
 
-  onSubmit(): void {
-    if (this.pecaForm.valid) {
-      // Aqui você pode enviar os dados para o backend
-      console.log('Dados da peça:', this.pecaForm.value);
-      // Exemplo: this.pecaService.registrarPeca(this.pecaForm.value).subscribe(...)
-    }
-  }
+
 }
-
-// If you still need a module for some reason, import the standalone component instead of declaring it
-@NgModule({
-  imports: [
-    PecaComponent
-  ]
-})
-export class PecaModule { }

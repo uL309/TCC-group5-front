@@ -3,7 +3,8 @@ export interface Peca {
   nome: string;
   num_serie: string;
   data_aquisicao: Date | string;
-  status: string;
+  status: boolean;
   categoria: string;
   id_engenheiro: number;
+  fornecedor: string
 }

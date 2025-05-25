@@ -31,7 +31,7 @@
     </div>
   <button mat-flat-button color="primary" (click)="openEditPecaDialog()" class="h-10">
     <mat-icon>person_add</mat-icon>
-    {{ "supplier.buttonregistry" | translate }}
+    {{ "peca.buttonregistry" | translate }}
   </button>
 </div>
 
@@ -60,7 +60,7 @@
     <ng-container matColumnDef="status">
       <th mat-header-cell *matHeaderCellDef>{{ "peca.status.label" | translate }}</th>
       <td mat-cell *matCellDef="let element">
-        @if(element.status == 'ativo'){
+        @if(element.status == true){
           {{ "peca.status.active" | translate }}
         }@else{
           {{ "peca.status.inactive" | translate }}
@@ -78,6 +78,10 @@
       <td mat-cell *matCellDef="let element">{{ element.id_engenheiro }}</td>
     </ng-container>
 
+    <ng-container matColumnDef="fornecedor">
+    <th mat-header-cell *matHeaderCellDef>{{ "peca.supplier.label" | translate }}</th>
+      <td mat-cell *matCellDef="let element">{{ element.fornecedor }}</td>
+    </ng-container>
     <ng-container matColumnDef="acoes">
       <th mat-header-cell *matHeaderCellDef>Ações</th>
       <td mat-cell *matCellDef="let element">
@@ -85,18 +89,23 @@
           <mat-icon>more_vert</mat-icon>
         </button>
         <mat-menu #menu="matMenu">
-          <button mat-menu-item >
-            <span>{{
-              "peca.changeTo"
-                | translate
-                  : {
-                      status:
-                        ((element.status == 'ativo'
-                          ? "peca.status.inactive"
-                          : "peca.status.active"
-                        ) | translate)
-                    }
-            }}</span>
+        <button mat-menu-item (click)="openEditPecaDialog(element)">
+          <span>
+            {{ "supplier.buttonupdate" | translate }}
+          </span>
+        </button>
+          <button mat-menu-item (click)="atualizarStatus(element)" >
+           <span>{{
+            "user.changeTo"
+              | translate
+                : {
+                    status:
+                      ((element.status == true
+                        ? "user.status.inactive"
+                        : "user.status.active"
+                      ) | translate)
+                  }
+          }}</span>
           </button>
         </mat-menu>
       </td>
