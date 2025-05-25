@@ -55,7 +55,7 @@
         </button>
       </ng-container>
     </div>
-    <button mat-flat-button color="primary" (click)="openOsDialog()">
+    <button mat-flat-button color="primary" (click)="openRegistryOsDialog()">
       <mat-icon>add</mat-icon>
       {{ "orderList.createButton" | translate }}
     </button>
@@ -103,7 +103,7 @@
           <p class="mat-body-2 mb-2">{{ os.description }}</p>
           <mat-divider></mat-divider>
           <ul class="list-disc list-inside mt-2 mb-4 mat-body-2">
-            <li *ngFor="let piece of os.pieces">{{ piece }}</li>
+            <li *ngFor="let piece of os.pieces">{{ piece?.piece }}</li>
           </ul>
         </div>
         <div class="flex justify-between items-center mt-4">
@@ -117,7 +117,7 @@
           >
             {{ "orderList.status." + os.status | translate }}
           </span>
-          <button mat-icon-button color="primary" (click)="openOsDialog(os)">
+          <button mat-icon-button color="primary" (click)="openRegistryOsDialog(os)">
             <mat-icon>visibility</mat-icon>
           </button>
         </div>

@@ -1,4 +1,3 @@
-// registry-os-dialog.component.ts
 import { Component, OnInit, inject } from '@angular/core';
 import { FormBuilder, FormArray, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
@@ -6,12 +5,15 @@ import { CommonModule } from '@angular/common';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslateModule } from '@ngx-translate/core';
+import { UserRole } from '../../../../core/models/user-role.enum';
+import { AuthService } from '../../../../core/services/auth.service';
 
 export interface ServiceOrder {
   id?: number;
@@ -20,7 +22,7 @@ export interface ServiceOrder {
   date: Date;
   status: 'Pendente' | 'Andamento' | 'Concluída';
   description: string;
-  pieces: string[];
+  pieces: Array<{ piece: string; detail: string }>;
   hours: number;
 }
 
@@ -34,52 +36,76 @@ export interface ServiceOrder {
     MatFormFieldModule,
     MatInputModule,
     MatSelectModule,
+    MatAutocompleteModule,
     MatDatepickerModule,
     MatNativeDateModule,
     MatButtonModule,
     MatDividerModule,
     MatIconModule,
-    TranslateModule
+    TranslateModule,
   ],
   templateUrl: './registry-os-dialog.component.html',
-  styleUrls: ['./registry-os-dialog.component.scss']
+  styleUrls: ['./registry-os-dialog.component.scss'],
 })
 export class RegistryOsDialogComponent implements OnInit {
   private fb = inject(FormBuilder);
   private dialogRef = inject(MatDialogRef<RegistryOsDialogComponent>);
   protected data = inject(MAT_DIALOG_DATA) as { os?: ServiceOrder };
+  private auth = inject(AuthService);
+  public UserRole = UserRole;
+  readonly role: UserRole = this.auth.role();
 
   form!: FormGroup;
   engines = ['Motor A', 'Motor B', 'Motor C'];
   statuses: ServiceOrder['status'][] = ['Pendente', 'Andamento', 'Concluída'];
+  pieceOptions = ['Filtro de óleo', 'Parafuso M8', 'Anel de vedação', 'Óleo lubrificante'];
 
   ngOnInit() {
+    const requesterCpf = this.auth.userCpf();
     this.form = this.fb.group({
       engine: [this.data.os?.engine || '', Validators.required],
-      requester: [this.data.os?.requester || '', Validators.required],
+      requester: [
+        { value: this.data.os?.requester || requesterCpf,
+          disabled: this.role === UserRole.SUPERVISOR && !this.data.os },
+        Validators.required
+      ],
       date: [this.data.os?.date || new Date(), Validators.required],
       status: [this.data.os?.status || 'Pendente', Validators.required],
       description: [this.data.os?.description || ''],
-      pieces: this.fb.array((this.data.os?.pieces || ['']).map(p => this.fb.control(p))),
-      hours: [this.data.os?.hours || 0, Validators.min(0)]
+      pieces: this.fb.array(
+        (this.data.os?.pieces || []).map(p =>
+          this.fb.group({ piece: [p.piece, Validators.required], detail: [p.detail] })
+        )
+      ),
+      newPiece: [''],
+      newDetail: [''],
+      hours: [this.data.os?.hours || 0, Validators.min(0)],
     });
   }
 
-  get pieces() {
+  get pieces(): FormArray {
     return this.form.get('pieces') as FormArray;
   }
 
   addPiece() {
-    this.pieces.push(this.fb.control(''));
+    const piece = this.form.get('newPiece')?.value;
+    const detail = this.form.get('newDetail')?.value;
+    if (piece) {
+      this.pieces.push(
+        this.fb.group({ piece: [piece, Validators.required], detail: [detail] })
+      );
+      this.form.patchValue({ newPiece: '', newDetail: '' });
+    }
   }
 
-  removePiece(i: number) {
-    this.pieces.removeAt(i);
+  removePiece(index: number) {
+    this.pieces.removeAt(index);
   }
 
   submit() {
     if (this.form.valid) {
-      this.dialogRef.close({ ...this.data.os, ...this.form.value });
+      const { newPiece, newDetail, ...value } = this.form.getRawValue();
+      this.dialogRef.close({ ...this.data.os, ...value });
     }
   }
 }

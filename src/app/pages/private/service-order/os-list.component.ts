@@ -24,7 +24,8 @@ interface Os {
   requester: string;
   date: Date;
   engineer?: string;
-  pieces: string[];
+  // Agora cada peça inclui nome e detalhe
+  pieces: Array<{ piece: string; detail: string }>;
   status: 'Pendente' | 'Andamento' | 'Concluída';
   hours: number;
 }
@@ -42,7 +43,7 @@ interface Os {
     MatIconModule,
     MatFormFieldModule,
     MatInputModule,
-    MatDividerModule,
+    MatDividerModule
   ],
   templateUrl: './os-list.component.html',
   styleUrls: ['./os-list.component.scss'],
@@ -60,9 +61,9 @@ interface Os {
 })
 export class OsListComponent implements OnInit {
   private router = inject(Router);
+  private dialog = inject(MatDialog);
   readonly osList = signal<Os[]>([]);
   readonly today = signal<Date>(new Date());
-  private dialog = inject(MatDialog);
 
   // filtros
   readonly filterText = signal<string>('');
@@ -74,7 +75,7 @@ export class OsListComponent implements OnInit {
     'Concluída',
   ];
 
-  // Computed list: filter by status and search term across id, description, engine, pieces
+  // Lista filtrada: busca em id, descrição, motor, solicitante, engenheiro, e peças (nome)
   readonly filteredList = computed(() => {
     const term = this.filterText().toLowerCase();
     return this.osList()
@@ -84,25 +85,21 @@ export class OsListComponent implements OnInit {
       )
       .filter((os) => {
         if (!term) return true;
-        const inId = os.id.toString().includes(term);
-        const inDescription = os.description.toLowerCase().includes(term);
-        const inEngine = os.engine.toLowerCase().includes(term);
-        const inRequester = os.requester.toLowerCase().includes(term);
-        const inEngineer = os.engineer?.toLowerCase().includes(term) || false;
-        const inPieces = os.pieces.some((p) => p.toLowerCase().includes(term));
-        return (
-          inId ||
-          inDescription ||
-          inEngine ||
-          inRequester ||
-          inEngineer ||
-          inPieces
-        );
+        return [
+          os.id.toString(),
+          os.description,
+          os.engine,
+          os.requester,
+          os.engineer || '',
+        ]
+          .concat(os.pieces.map((p) => p.piece))
+          .some((field) => field.toLowerCase().includes(term));
       });
   });
 
   ngOnInit() {
     this.osList.set([
+      // Mock: cada peça agora tem detail vazio
       {
         id: 1,
         description: 'Troca de óleo do motor',
@@ -110,7 +107,10 @@ export class OsListComponent implements OnInit {
         requester: 'Maria Silva',
         date: new Date(2024, 5, 10),
         engineer: '',
-        pieces: ['Filtro de óleo', 'Parafuso M8'],
+        pieces: [
+          { piece: 'Filtro de óleo', detail: '' },
+          { piece: 'Parafuso M8', detail: '' },
+        ],
         status: 'Pendente',
         hours: 0,
       },
@@ -120,8 +120,11 @@ export class OsListComponent implements OnInit {
         engine: 'Motor B',
         requester: 'João Pereira',
         date: new Date(2024, 5, 8),
-        engineer: 'Eng. Carlos',
-        pieces: ['Óleo lubrificante', 'Anel de vedação'],
+        engineer: 'Carlos',
+        pieces: [
+          { piece: 'Óleo lubrificante', detail: '' },
+          { piece: 'Anel de vedação', detail: '' },
+        ],
         status: 'Andamento',
         hours: 3,
       },
@@ -132,7 +135,10 @@ export class OsListComponent implements OnInit {
         requester: 'Ana Souza',
         date: new Date(2024, 5, 5),
         engineer: '',
-        pieces: ['Parafuso M6', 'Arruela'],
+        pieces: [
+          { piece: 'Parafuso M6', detail: '' },
+          { piece: 'Arruela', detail: '' },
+        ],
         status: 'Concluída',
         hours: 5,
       },
@@ -145,26 +151,34 @@ export class OsListComponent implements OnInit {
   onStatusFilter(status: 'All' | Os['status']) {
     this.selectedStatus.set(status);
   }
+
   createOs() {
-    this.router.navigate(['/private/os/create']);
+    this.openRegistryOsDialog();
   }
-  viewOs(id: number) {
-    this.router.navigate([`/private/os/${id}`]);
+
+  viewOs(os: Os) {
+    // Usamos diretamente, pois Os tem mesma estrutura de ServiceOrder agora
+    const serviceOrder: ServiceOrder = {
+      ...os,
+    };
+    this.openRegistryOsDialog(serviceOrder);
   }
-  trackByOsId(_: number, os: Os) {
-    return os.id;
-  }
-  openOsDialog(os?: ServiceOrder) {
-    const ref = this.dialog.open(RegistryOsDialogComponent, {
+
+  openRegistryOsDialog(os?: ServiceOrder) {
+    const dialogRef = this.dialog.open(RegistryOsDialogComponent, {
       width: '100%',
-      maxWidth: '800px',
+      maxWidth: '600px',
       data: { os },
     });
-
-    ref.afterClosed().subscribe((result) => {
+    dialogRef.afterClosed().subscribe((result?: ServiceOrder) => {
       if (result) {
         console.log('OS salva/atualizada:', result);
+        // TODO: salvar no backend e atualizar this.osList
       }
     });
+  }
+
+  trackByOsId(_: number, os: Os) {
+    return os.id;
   }
 }
