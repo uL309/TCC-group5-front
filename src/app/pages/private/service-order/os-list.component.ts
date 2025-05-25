@@ -16,6 +16,9 @@ import {
   ServiceOrder,
 } from './registry-os-dialog/registry-os-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatButtonToggleModule } from '@angular/material/button-toggle';
+import { MatMenuModule } from '@angular/material/menu';
 
 @Component({
   selector: 'app-os-list',
@@ -30,7 +33,9 @@ import { MatDialog } from '@angular/material/dialog';
     MatIconModule,
     MatFormFieldModule,
     MatInputModule,
-    MatDividerModule
+    MatDividerModule,
+    MatButtonToggleModule,
+    MatMenuModule
   ],
   templateUrl: './os-list.component.html',
   styleUrls: ['./os-list.component.scss'],
@@ -50,6 +55,7 @@ export class OsListComponent implements OnInit {
   private dialog = inject(MatDialog);
   readonly osList = signal<ServiceOrder[]>([]);
   readonly today = signal<Date>(new Date());
+  private snack = inject(MatSnackBar);
 
   // filtros
   readonly filterText = signal<string>('');
@@ -166,5 +172,12 @@ export class OsListComponent implements OnInit {
 
   trackByOsId(_: number, os: ServiceOrder) {
     return os.id;
+  }
+
+  changeStatus(os: ServiceOrder, status: ServiceOrder['status']) {
+    os.status = status;
+    this.osList.update((list) =>
+      list.map((item) => (item.id === os.id ? os : item))
+    );
   }
 }
