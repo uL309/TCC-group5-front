@@ -47,7 +47,6 @@ import { MatDialog } from '@angular/material/dialog';
   ],
 })
 export class OsListComponent implements OnInit {
-  private router = inject(Router);
   private dialog = inject(MatDialog);
   readonly osList = signal<ServiceOrder[]>([]);
   readonly today = signal<Date>(new Date());
