@@ -95,7 +95,7 @@
               <strong>{{ "orderList.engineLabel" | translate }}:</strong>
               {{ os.engine }}
             </p>
-            <p *ngIf="os.status === 'Andamento'" class="mat-body-2">
+            <p *ngIf="os.status !== 'Pendente'" class="mat-body-2">
               <strong>{{ "orderList.engineerLabel" | translate }}:</strong>
               {{ os.engineer }}
             </p>
