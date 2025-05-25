@@ -1,0 +1,107 @@
+<h2
+  class="mt-6 mb-5 text-xl font-bold text-center animate-fade-in delay-[300ms]"
+>
+  {{ "motor.title" | translate }}
+</h2>
+<div class="flex flex-col md:flex-row md:items-center gap-4">
+  <div class="flex-1 flex items-center align-center">
+    <mat-form-field
+      appearance="outline"
+      class="w-full max-w-[300px] mb-[-20px]"
+    >
+      <mat-label>{{ "motor.search.label" | translate }}</mat-label>
+      <input
+        matInput
+        [(ngModel)]="searchValue"
+        [placeholder]="'motor.search.placeholder' | translate"
+        (keyup.enter)="applyFilter()"
+      />
+    </mat-form-field>
+
+    <button
+      mat-icon-button
+      color="primary"
+      class="ml-2"
+      (click)="applyFilter()"
+      [attr.aria-label]="'motor.search.button' | translate"
+    >
+      <mat-icon>search</mat-icon>
+    </button>
+  </div>
+
+  <button mat-flat-button color="primary" (click)="openEditMotorDialog()" class="h-10">
+    <mat-icon>add</mat-icon>
+    {{ "motor.buttonregistry" | translate }}
+  </button>
+</div>
+
+<table
+  mat-table
+  [dataSource]="dataSource"
+  class="mat-elevation-z8 bg-transparent w-full"
+>
+  <ng-container matColumnDef="marca">
+    <th mat-header-cell *matHeaderCellDef>{{ "motor.marca.label" | translate }}</th>
+    <td mat-cell *matCellDef="let element">{{ element.marca }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="serie_motor">
+    <th mat-header-cell *matHeaderCellDef>{{ "motor.serie.label" | translate }}</th>
+    <td mat-cell *matCellDef="let element">{{ element.serie_motor }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="data_cadastro">
+    <th mat-header-cell *matHeaderCellDef>{{ "motor.dataCadastro.label" | translate }}</th>
+    <td mat-cell *matCellDef="let element">
+      {{ element.data_cadastro | date:'dd/MM/yyyy' }}
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="status">
+    <th mat-header-cell *matHeaderCellDef>{{ "motor.status.label" | translate }}</th>
+    <td mat-cell *matCellDef="let element">
+      @if(element.status == true){
+        {{ "motor.status.active" | translate }}
+      }@else {
+        {{ "motor.status.inactive" | translate }}
+      }
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="acoes">
+    <th mat-header-cell *matHeaderCellDef>Ações</th>
+    <td mat-cell *matCellDef="let element">
+      <button mat-icon-button [matMenuTriggerFor]="menu">
+        <mat-icon>more_vert</mat-icon>
+      </button>
+      <mat-menu #menu="matMenu">
+        <button mat-menu-item (click)="openEditMotorDialog(element)">
+          <span>
+            {{ "motor.buttonupdate" | translate }}
+          </span>
+        </button>
+        <button mat-menu-item (click)="atualizarStatus(element)">
+          <span>{{
+            "motor.changeTo"
+              | translate
+                : {
+                    status:
+                      ((element.status == true
+                        ? "motor.status.inactive"
+                        : "motor.status.active"
+                      ) | translate)
+                  }
+          }}</span>
+        </button>
+      </mat-menu>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+  <tr class="mat-row" *matNoDataRow>
+    <td class="mat-cell" colspan="4">
+      {{ "motor.noMotorFound" | translate }}
+    </td>
+  </tr>
+</table>
