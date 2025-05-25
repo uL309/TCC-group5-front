@@ -125,40 +125,40 @@
     "success": "Cliente creado con éxito!",
     "noClientFound": "No se encontró ningún cliente"
   },
-"peca": {
-  "title": "Pieza",
-  "buttonupdate": "Cambiar información",
-  "buttonregistry": "Nueva Pieza",
-  "button": "Registrar",
-  "name": {
-    "label": "Nombre",
-    "placeholder": "Ingresa el nombre",
-    "required": "El nombre es obligatorio"
+  "peca": {
+    "title": "Pieza",
+    "buttonupdate": "Cambiar información",
+    "buttonregistry": "Nueva Pieza",
+    "button": "Registrar",
+    "name": {
+      "label": "Nombre",
+      "placeholder": "Ingresa el nombre",
+      "required": "El nombre es obligatorio"
+    },
+    "numSerie": {
+      "label": "Número de Serie",
+      "placeholder": "Ingresa el número de serie",
+      "required": "El número de serie es obligatorio"
+    },
+    "dataAquisicao": {
+      "label": "Fecha de adquisición",
+      "placeholder": "Selecciona la fecha de adquisición",
+      "required": "La fecha de adquisición es obligatoria"
+    },
+    "status": {
+      "label": "Estado"
+    },
+    "idEngenheiro": {
+      "label": "ID del Ingeniero"
+    },
+    "categoria": {
+      "label": "Categoría",
+      "placeholder": "Selecciona la categoría",
+      "required": "La categoría es obligatoria"
+    },
+    "success": "¡Pieza registrada con éxito!",
+    "noPecaFound": "No se encontró ninguna pieza"
   },
-  "numSerie": {
-    "label": "Número de Serie",
-    "placeholder": "Ingresa el número de serie",
-    "required": "El número de serie es obligatorio"
-  },
-  "dataAquisicao": {
-    "label": "Fecha de adquisición",
-    "placeholder": "Selecciona la fecha de adquisición",
-    "required": "La fecha de adquisición es obligatoria"
-  },
-  "status": {
-    "label": "Estado"
-  },
-  "idEngenheiro": {
-    "label": "ID del Ingeniero"
-  },
-  "categoria": {
-    "label": "Categoría",
-    "placeholder": "Selecciona la categoría",
-    "required": "La categoría es obligatoria"
-  },
-  "success": "¡Pieza registrada con éxito!",
-  "noPecaFound": "No se encontró ninguna pieza"
-},
   "supplier": {
     "title": "Proveedores",
     "buttonupdate": "Cambiar información",
@@ -233,7 +233,16 @@
   "update": "Actualizar",
   "orderList": {
     "title": "Órdenes de Servicio",
-    "createButton": "Nueva Orden",
-    "hours": "Horas"
+    "searchPlaceholder": "Buscar por código, descripción, motor, pieza...",
+    "all": "Todas",
+    "createButton": "Nueva OS",
+    "status": {
+      "Pendente": "Pendiente",
+      "Andamento": "En Progreso",
+      "Concluída": "Completada"
+    },
+    "requester": "Solicitante",
+    "motorLabel": "Motor",
+    "engineerLabel": "Ingeniero"
   }
 }

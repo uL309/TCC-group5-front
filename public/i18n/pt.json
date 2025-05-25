@@ -13,7 +13,7 @@
       "required": "A senha é obrigatória",
       "toggle": "Mostrar/ocultar senha"
     },
-     "newPassword": {
+    "newPassword": {
       "title": "Bem-vindo! Defina sua nova senha",
       "label": "Nova Senha",
       "placeholder": "Digite sua nova senha",
@@ -141,15 +141,15 @@
       "placeholder": "Digite o Numero de Série",
       "required": "O numero de série é obrigatóri"
     },
-      "dataAquisicao": {
+    "dataAquisicao": {
       "label": "Data da aquisição",
       "placeholder": "Selecione a data da aquisicao",
       "required": "O numero de série é obrigatóri"
     },
-      "status": {
+    "status": {
       "label": "Status"
     },
-       "idEngenheiro": {
+    "idEngenheiro": {
       "label": "ID do Engenheiro"
     },
     "categoria": {
@@ -159,7 +159,6 @@
     },
     "success": "Peça cadastrada com sucesso!",
     "noPecaFound": "Nenhum peça encontrada"
-
   },
   "supplier": {
     "title": "Fornecedor",
@@ -187,7 +186,7 @@
       "required": "O CNPJ é obrigatório",
       "minimun": "O CNPJ deve ter 14 dígitos"
     },
-      "category": {
+    "category": {
       "label": "Categoria",
       "placeholder": "Selecione a categoria",
       "required": "A categoria é obrigatória"
@@ -236,7 +235,16 @@
   "update": "Atualizar",
   "orderList": {
     "title": "Ordens de Serviço",
+    "searchPlaceholder": "Buscar por código, descrição, motor, peça...",
+    "all": "Todos",
     "createButton": "Nova OS",
-    "hours": "Horas"
+    "status": {
+      "Pendente": "Pendente",
+      "Andamento": "Em Andamento",
+      "Concluída": "Concluída"
+    },
+    "requester": "Solicitante",
+    "motorLabel": "Motor",
+    "engineerLabel": "Engenheiro"
   }
 }
