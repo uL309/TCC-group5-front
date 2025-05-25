@@ -92,6 +92,40 @@
     "changeTo": "Alterar para {{status}}",
     "statusUpdated": "Status atualizado com sucesso!"
   },
+  "client": {
+    "title": "Cliente",
+    "buttonupdate": "Mudar informações",
+    "buttonregistry": "Novo Cliente",
+    "button": "Cadastrar",
+    "name": {
+      "label": "Nome",
+      "placeholder": "Digite o nome",
+      "required": "O nome é obrigatório"
+    },
+    "email": {
+      "label": "Email",
+      "placeholder": "Digite o Email",
+      "required": "O email é obrigatório"
+    },
+    "contact": {
+      "label": "Contato",
+      "placeholder": "Digite o telefone de contato",
+      "required": "O telefone é obrigatório"
+    },
+    "CPF": {
+      "label": "CPF",
+      "placeholder": "Digite o CPF",
+      "required": "O CPF é obrigatório",
+      "minimun": "O CPF deve ter 11 dígitos"
+    },
+    "search": {
+      "label": "Pesquisar",
+      "placeholder": "Digite o nome",
+      "button": "Buscar"
+    },
+    "success": "Cliente cadastrado com sucesso!",
+    "noClientFound": "Nenhum cliente encontrado"
+  },
   "peca": {
     "title": "Peça",
     "buttonupdate": "Mudar informações",

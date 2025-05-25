@@ -92,6 +92,34 @@
     "changeTo": "Change to {{status}}",
     "statusUpdated": "Status updated successfully!"
   },
+  "client": {
+    "title": "Client",
+    "buttonupdate": "Change information",
+    "buttonregistry": "New Client",
+    "name": {
+      "label": "Name",
+      "placeholder": "Enter the name",
+      "required": "Name is required"
+    },
+    "email": {
+      "label": "Email",
+      "placeholder": "Enter the Email",
+      "required": "Email is required"
+    },
+    "contact": {
+      "label": "Contact",
+      "placeholder": "Enter the phone number",
+      "required": "Phone number is required"
+    },
+    "CPF": {
+      "label": "CPF",
+      "placeholder": "Enter the CPF",
+      "required": "CPF is required",
+      "minimun": "CPF must be 11 digits"
+    },
+    "success": "Client created successfully!",
+    "noClientFound": "No client found"
+  },
 "peca": {
   "title": "Aircraft part",
   "buttonupdate": "Change information",

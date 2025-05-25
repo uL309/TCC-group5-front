@@ -1,0 +1,87 @@
+<div class="w-full flex items-center text-center p-4 pb-10">
+  <mat-dialog-content>
+    <app-default-manager-layout
+      title=" {{
+        (isEditMode ? 'update' : 'register')
+          | translate : { type: ('client.title'| translate) }
+      }}"
+      [showBackButton]="false"
+      primaryBtnText="{{ 'client.button' | translate }}"
+      (submit)="submit()"
+      @staggerInputs
+    >
+      <form
+        [formGroup]="registryForm"
+        class="w-full flex flex-col items-center gap-2"
+      >
+        <mat-form-field class="w-full stagger-input" appearance="outline">
+          <mat-label>{{ "client.name.label" | translate }}</mat-label>
+          <input
+            type="text"
+            matInput
+            formControlName="name"
+            [placeholder]="'client.name.placeholder' | translate"
+          />
+          @if (registryForm.get('name')?.hasError('required')) {
+          <mat-error
+            ><mat-icon>error</mat-icon>
+            {{ "client.name.required" | translate }}</mat-error
+          >
+          }
+        </mat-form-field>
+        <mat-form-field class="w-full stagger-input" appearance="outline">
+          <mat-label>{{ "client.email.label" | translate }}</mat-label>
+          <input
+            type="text"
+            matInput
+            formControlName="email"
+            [placeholder]="'client.email.placeholder' | translate"
+          />
+          @if (registryForm.get('email')?.hasError('required')) {
+          <mat-error
+            ><mat-icon>error</mat-icon>
+            {{ "client.email.required" | translate }}</mat-error
+          >
+          }
+        </mat-form-field>
+        <mat-form-field class="w-full stagger-input" appearance="outline">
+          <mat-label>{{ "client.CPF.label" | translate }}</mat-label>
+          <input
+            type="text"
+            matInput
+            formControlName="CPF"
+            mask="000.000.000-00"
+            [placeholder]="'client.CPF.placeholder' | translate"
+          />
+          @if (registryForm.get('CPF')?.hasError('required')) {
+          <mat-error
+            ><mat-icon>error</mat-icon>
+            {{ "client.CPF.required" | translate }}</mat-error
+          >
+          }
+          @if (registryForm.get('CPF')?.hasError('minlength')) {
+          <mat-error
+            ><mat-icon>error</mat-icon>
+            {{ "client.CPF.minimun" | translate }}</mat-error
+          >
+          }
+        </mat-form-field>
+        <mat-form-field class="w-full stagger-input mb-2" appearance="outline">
+          <mat-label>{{ "client.contact.label" | translate }}</mat-label>
+          <input
+            matInput
+            formControlName="contato"
+            mask="(00) 00000-0000"
+            [placeholder]="'client.contact.placeholder' | translate"
+          />
+          @if (registryForm.get('contato')?.hasError('required')) {
+          <mat-error
+            ><mat-icon>error</mat-icon>
+            {{ "client.contact.required" | translate }}</mat-error
+          >
+          }
+        </mat-form-field>
+      </form>
+    </app-default-manager-layout>
+  </mat-dialog-content>
+</div>

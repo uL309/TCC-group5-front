@@ -88,6 +88,23 @@ export const routes: Routes = [
           },
         ],
       },
+            {
+        path: 'cliente',
+        canActivate: [roleGuard([UserRole.ADMIN, UserRole.AUDITOR])],
+        loadComponent: () =>
+          import('./pages/private/cliente/cliente.component').then(
+            (m) => m.ClienteComponent
+          ),
+        children: [
+          {
+            path: 'create',
+            loadComponent: () =>
+              import(
+                './pages/private/cliente/registry-cliente-dialog/registry-cliente-dialog.component'
+              ).then((m) => m.RegistryClienteDialogComponent),
+          },
+        ],
+      },
       ...dynamicRoleRoutes,
     ],
   },
