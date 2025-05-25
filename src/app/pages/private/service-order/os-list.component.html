@@ -3,13 +3,9 @@
   <div class="flex justify-between items-center mb-4">
     <div class="flex items-center space-x-4">
       <div>
-        <h1 class="mat-h2">{{ "orderList.title" | translate }}</h1>
+        <h2 class="text-xl font-bold animate-fade-in delay-[300ms]">{{ "orderList.title" | translate }}</h2>
         <p class="mat-caption">{{ today() | date : "longDate" }}</p>
       </div>
-      <button mat-flat-button color="primary" (click)="createOs()">
-        <mat-icon>add</mat-icon>
-        {{ "orderList.createButton" | translate }}
-      </button>
     </div>
     <mat-form-field appearance="outline" class="w-1/3">
       <mat-icon matPrefix>search</mat-icon>
@@ -23,33 +19,41 @@
   </div>
 
   <!-- Status Filters -->
-  <div class="flex space-x-2 mb-6">
-    <ng-container *ngFor="let status of statuses">
-      <button
-        *ngIf="selectedStatus() === status"
-        mat-flat-button
-        color="primary"
-        (click)="onStatusFilter(status)"
-      >
-        {{
-          status === "All"
-            ? ("orderList.all" | translate)
-            : ("orderList.status." + status | translate)
-        }}
+  <div class="flex justify-between items-center mb-6">
+    <div class="flex space-x-2">
+      <ng-container *ngFor="let status of statuses">
+        <button
+          *ngIf="selectedStatus() === status"
+          mat-flat-button
+          color="primary"
+          (click)="onStatusFilter(status)"
+        >
+          {{
+            status === "All"
+              ? ("orderList.all" | translate)
+              : ("orderList.status." + status | translate)
+          }}
+        </button>
+        <button
+          *ngIf="selectedStatus() !== status"
+          mat-stroked-button
+          color="primary"
+          (click)="onStatusFilter(status)"
+        >
+          {{
+            status === "All"
+              ? ("orderList.all" | translate)
+              : ("orderList.status." + status | translate)
+          }}
+        </button>
+      </ng-container>
+    </div>
+    <div>
+      <button mat-flat-button color="primary" (click)="createOs()">
+        <mat-icon>add</mat-icon>
+        {{ "orderList.createButton" | translate }}
       </button>
-      <button
-        *ngIf="selectedStatus() !== status"
-        mat-stroked-button
-        color="primary"
-        (click)="onStatusFilter(status)"
-      >
-        {{
-          status === "All"
-            ? ("orderList.all" | translate)
-            : ("orderList.status." + status | translate)
-        }}
-      </button>
-    </ng-container>
+    </div>
   </div>
 
   <!-- Cards List with Animation -->
