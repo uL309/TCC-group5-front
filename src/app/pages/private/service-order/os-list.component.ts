@@ -19,6 +19,8 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatMenuModule } from '@angular/material/menu';
+import { UserRole } from '../../../core/models/user-role.enum';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-os-list',
@@ -35,7 +37,7 @@ import { MatMenuModule } from '@angular/material/menu';
     MatInputModule,
     MatDividerModule,
     MatButtonToggleModule,
-    MatMenuModule
+    MatMenuModule,
   ],
   templateUrl: './os-list.component.html',
   styleUrls: ['./os-list.component.scss'],
@@ -55,7 +57,9 @@ export class OsListComponent implements OnInit {
   private dialog = inject(MatDialog);
   readonly osList = signal<ServiceOrder[]>([]);
   readonly today = signal<Date>(new Date());
-  private snack = inject(MatSnackBar);
+  private auth = inject(AuthService);
+  public UserRole = UserRole;
+  readonly role: UserRole = this.auth.role();
 
   // filtros
   readonly filterText = signal<string>('');

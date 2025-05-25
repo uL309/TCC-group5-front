@@ -116,15 +116,29 @@ export class RegistryOsDialogComponent implements OnInit {
   ngOnInit() {
     const requesterCpf = this.auth.userCpf();
     this.form = this.fb.group({
-      engine: [this.data.os?.engine || '', Validators.required],
-      requester: [
+      engine: [
         {
-          value: this.data.os?.requester || requesterCpf,
-          disabled: this.role === UserRole.SUPERVISOR && !this.data.os,
+          value: this.data.os?.engine || '',
+          disabled: this.role === UserRole.ENGENHEIRO,
         },
         Validators.required,
       ],
-      date: [this.data.os?.date || new Date(), Validators.required],
+      requester: [
+        {
+          value: this.data.os?.requester || requesterCpf,
+          disabled:
+            (this.role === UserRole.SUPERVISOR && !this.data.os) ||
+            this.role === UserRole.ENGENHEIRO,
+        },
+        Validators.required,
+      ],
+      date: [
+        {
+          value: this.data.os?.date || new Date(),
+          disabled: this.role === UserRole.ENGENHEIRO,
+        },
+        Validators.required,
+      ],
       status: [this.data.os?.status || 'Pendente', Validators.required],
       description: [this.data.os?.description || ''],
       pieces: this.fb.array(
@@ -137,6 +151,10 @@ export class RegistryOsDialogComponent implements OnInit {
       ),
       hours: [this.data.os?.hours || 0, Validators.min(0)],
     });
+
+    if (this.role === UserRole.AUDITOR) {
+      this.form.disable();
+    }
   }
 
   get pieces(): FormArray {

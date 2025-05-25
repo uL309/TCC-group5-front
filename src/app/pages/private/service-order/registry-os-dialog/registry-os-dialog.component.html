@@ -22,6 +22,7 @@
         appearance="outline"
         class="w-full stagger-input"
         *ngIf="!(role === UserRole.SUPERVISOR && !data.os)"
+       
       >
         <mat-label>{{ "orderList.requester" | translate }}</mat-label>
         <input matInput formControlName="requester" required />
@@ -57,7 +58,8 @@
     </mat-form-field>
 
     <!-- Pieces Section -->
-    <div>
+    <div class="mt-[-15px] mb-5">
+      @if(!(role == UserRole.AUDITOR || role == UserRole.ENGENHEIRO)){
       <button
         mat-button
         color="primary"
@@ -66,8 +68,9 @@
       >
         <mat-icon>add</mat-icon> {{ "orderList.addPiece" | translate }}
       </button>
+      }
       <div formArrayName="pieces">
-        <table class="w-full table-auto mt-2">
+        <table class="w-full table-auto mt-2 stagger-input">
           <thead>
             <tr>
               <th>{{ "orderList.piece" | translate }}</th>
@@ -82,14 +85,26 @@
             >
               <td>{{ grp.get("piece")?.value }}</td>
               <td>{{ grp.get("detail")?.value }}</td>
+              @if(!(role == UserRole.AUDITOR || role == UserRole.ENGENHEIRO)){
               <td>
-                  <button mat-icon-button color="accent" type="button" (click)="openAddPieceDialog(i)">
-                    <mat-icon>edit</mat-icon>
-                  </button>
-                  <button mat-icon-button color="warn" type="button" (click)="removePiece(i)">
-                    <mat-icon>delete</mat-icon>
-                  </button>
-                </td>
+                <button
+                  mat-icon-button
+                  color="accent"
+                  type="button"
+                  (click)="openAddPieceDialog(i)"
+                >
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button
+                  mat-icon-button
+                  color="warn"
+                  type="button"
+                  (click)="removePiece(i)"
+                >
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </td>
+              }
             </tr>
           </tbody>
         </table>
@@ -107,7 +122,12 @@
       <button mat-button mat-dialog-close>
         {{ "orderList.cancel" | translate }}
       </button>
-      <button mat-flat-button color="primary" [disabled]="form.invalid">
+      <button
+        *ngIf="role !== UserRole.AUDITOR"
+        mat-flat-button
+        color="primary"
+        [disabled]="form.invalid"
+      >
         {{ "orderList.save" | translate }}
       </button>
     </div>

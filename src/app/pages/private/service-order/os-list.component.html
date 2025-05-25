@@ -55,7 +55,13 @@
         </button>
       </ng-container>
     </div>
-    <button mat-flat-button color="primary" (click)="openRegistryOsDialog()">
+
+    <button
+      *ngIf="!(role == UserRole.AUDITOR || role == UserRole.ENGENHEIRO)"
+      mat-flat-button
+      color="primary"
+      (click)="openRegistryOsDialog()"
+    >
       <mat-icon>add</mat-icon>
       {{ "orderList.createButton" | translate }}
     </button>
@@ -82,7 +88,9 @@
         <div>
           <div class="flex justify-between items-center mb-2">
             <div>
-               <strong><h2 class="mat-subheading-2">OS #{{ os.id }}</h2></strong>
+              <strong
+                ><h2 class="mat-subheading-2">OS #{{ os.id }}</h2></strong
+              >
               <p class="mat-caption">{{ os.date | date : "dd/MM/yyyy" }}</p>
             </div>
             <p class="mat-caption">
@@ -145,9 +153,11 @@
           </mat-menu>
 
           <div class="flex items-center">
-            <button mat-icon-button [matMenuTriggerFor]="actionsMenu">
-              <mat-icon>more_vert</mat-icon>
-            </button>
+            @if (role != UserRole.AUDITOR) {
+              <button mat-icon-button [matMenuTriggerFor]="actionsMenu">
+                <mat-icon>more_vert</mat-icon>
+              </button>
+            }
             <button mat-icon-button (click)="openRegistryOsDialog(os)">
               <mat-icon>visibility</mat-icon>
             </button>
