@@ -31,7 +31,11 @@
         color="primary"
         (click)="onStatusFilter(status)"
       >
-        {{ status === "All" ? ("orderList.all" | translate) : status }}
+        {{
+          status === "All"
+            ? ("orderList.all" | translate)
+            : ("orderList.status." + status | translate)
+        }}
       </button>
       <button
         *ngIf="selectedStatus() !== status"
@@ -39,7 +43,11 @@
         color="primary"
         (click)="onStatusFilter(status)"
       >
-        {{ status === "All" ? ("orderList.all" | translate) : status }}
+        {{
+          status === "All"
+            ? ("orderList.all" | translate)
+            : ("orderList.status." + status | translate)
+        }}
       </button>
     </ng-container>
   </div>
@@ -98,7 +106,7 @@
               'bg-green-100 text-green-800': os.status === 'Concluída'
             }"
           >
-            {{ os.status }}
+            {{ "orderList.status." + os.status | translate }}
           </span>
           <button mat-icon-button color="primary" (click)="viewOs(os.id)">
             <mat-icon>visibility</mat-icon>

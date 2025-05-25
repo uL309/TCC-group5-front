@@ -68,14 +68,32 @@ export class OsListComponent implements OnInit {
     'Concluída',
   ];
 
-  readonly filteredList = computed(() =>
-    this.osList().filter(
-      (os) =>
-        (this.selectedStatus() === 'All' ||
-          os.status === this.selectedStatus()) &&
-        os.description.toLowerCase().includes(this.filterText().toLowerCase())
-    )
-  );
+  // Computed list: filter by status and search term across id, description, engine, pieces
+  readonly filteredList = computed(() => {
+    const term = this.filterText().toLowerCase();
+    return this.osList()
+      .filter(
+        (os) =>
+          this.selectedStatus() === 'All' || os.status === this.selectedStatus()
+      )
+      .filter((os) => {
+        if (!term) return true;
+        const inId = os.id.toString().includes(term);
+        const inDescription = os.description.toLowerCase().includes(term);
+        const inEngine = os.engine.toLowerCase().includes(term);
+        const inRequester = os.requester.toLowerCase().includes(term);
+        const inEngineer = os.engineer?.toLowerCase().includes(term) || false;
+        const inPieces = os.pieces.some((p) => p.toLowerCase().includes(term));
+        return (
+          inId ||
+          inDescription ||
+          inEngine ||
+          inRequester ||
+          inEngineer ||
+          inPieces
+        );
+      });
+  });
 
   ngOnInit() {
     this.osList.set([
