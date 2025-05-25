@@ -164,18 +164,6 @@ export class RegistryOsDialogComponent implements OnInit {
           );
         }
         this.cdr.detectChanges();
-        if (res) {
-          if (index !== undefined) {
-            this.pieces.at(index).patchValue(res);
-          } else {
-            this.pieces.push(
-              this.fb.group({
-                piece: [res.piece, Validators.required],
-                detail: [res.detail],
-              })
-            );
-          }
-        }
       }
     });
   }
