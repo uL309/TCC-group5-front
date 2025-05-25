@@ -1,25 +1,23 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { Router } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { RouterModule } from '@angular/router';
-import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, FormsModule } from '@angular/forms';
-import { MatNativeDateModule } from '@angular/material/core';
-import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { MatMenuModule } from '@angular/material/menu';
-import { MatTableModule } from '@angular/material/table';
+import { RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 
 interface Os {
   id: number;
   description: string;
   engine: string;
-  workPerformed: string;
-  attachedFiles: string[];
+  requester: string;
+  date: Date;
+  engineer?: string;
+  pieces: string[];
   status: 'Pendente' | 'Andamento' | 'Concluída';
   hours: number;
 }
@@ -28,22 +26,15 @@ interface Os {
   selector: 'app-os-list',
   standalone: true,
   imports: [
+    CommonModule,
+    RouterModule,
+    FormsModule,
+    TranslateModule,
     MatCardModule,
     MatButtonModule,
     MatIconModule,
-    RouterModule,
-    CommonModule,
     MatFormFieldModule,
     MatInputModule,
-    MatDatepickerModule,
-    MatButtonModule,
-    MatNativeDateModule,
-    ReactiveFormsModule,
-    MatIconModule,
-    MatMenuModule,
-    MatTableModule,
-    FormsModule,
-    TranslateModule,
   ],
   templateUrl: './os-list.component.html',
   styleUrls: ['./os-list.component.scss'],
@@ -51,16 +42,37 @@ interface Os {
 export class OsListComponent implements OnInit {
   private router = inject(Router);
   readonly osList = signal<Os[]>([]);
+  readonly today = signal<Date>(new Date());
+
+  // filtros
+  readonly filterText = signal<string>('');
+  readonly selectedStatus = signal<'All' | Os['status']>('All');
+  readonly statuses: ('All' | Os['status'])[] = [
+    'All',
+    'Pendente',
+    'Andamento',
+    'Concluída',
+  ];
+
+  readonly filteredList = computed(() =>
+    this.osList().filter(
+      (os) =>
+        (this.selectedStatus() === 'All' ||
+          os.status === this.selectedStatus()) &&
+        os.description.toLowerCase().includes(this.filterText().toLowerCase())
+    )
+  );
 
   ngOnInit() {
-    // Dados mockados
     this.osList.set([
       {
         id: 1,
         description: 'Troca de óleo do motor',
         engine: 'Motor A',
-        workPerformed: '',
-        attachedFiles: [],
+        requester: 'Maria Silva',
+        date: new Date(2024, 5, 10),
+        engineer: '',
+        pieces: ['Filtro de óleo', 'Parafuso M8'],
         status: 'Pendente',
         hours: 0,
       },
@@ -68,8 +80,10 @@ export class OsListComponent implements OnInit {
         id: 2,
         description: 'Manutenção preventiva',
         engine: 'Motor B',
-        workPerformed: '',
-        attachedFiles: [],
+        requester: 'João Pereira',
+        date: new Date(2024, 5, 8),
+        engineer: 'Eng. Carlos',
+        pieces: ['Óleo lubrificante', 'Anel de vedação'],
         status: 'Andamento',
         hours: 3,
       },
@@ -77,19 +91,29 @@ export class OsListComponent implements OnInit {
         id: 3,
         description: 'Reparo de peça',
         engine: 'Motor C',
-        workPerformed: '',
-        attachedFiles: [],
+        requester: 'Ana Souza',
+        date: new Date(2024, 5, 5),
+        engineer: '',
+        pieces: ['Parafuso M6', 'Arruela'],
         status: 'Concluída',
         hours: 5,
       },
     ]);
   }
 
+  onSearch(text: string) {
+    this.filterText.set(text);
+  }
+  onStatusFilter(status: 'All' | Os['status']) {
+    this.selectedStatus.set(status);
+  }
   createOs() {
     this.router.navigate(['/private/os/create']);
   }
-
   viewOs(id: number) {
     this.router.navigate([`/private/os/${id}`]);
+  }
+  trackByOsId(_: number, os: Os) {
+    return os.id;
   }
 }
