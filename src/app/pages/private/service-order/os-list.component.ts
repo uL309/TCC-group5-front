@@ -17,19 +17,6 @@ import {
 } from './registry-os-dialog/registry-os-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
 
-interface Os {
-  id: number;
-  description: string;
-  engine: string;
-  requester: string;
-  date: Date;
-  engineer?: string;
-  // Agora cada peça inclui nome e detalhe
-  pieces: Array<{ piece: string; detail: string }>;
-  status: 'Pendente' | 'Andamento' | 'Concluída';
-  hours: number;
-}
-
 @Component({
   selector: 'app-os-list',
   standalone: true,
@@ -62,13 +49,13 @@ interface Os {
 export class OsListComponent implements OnInit {
   private router = inject(Router);
   private dialog = inject(MatDialog);
-  readonly osList = signal<Os[]>([]);
+  readonly osList = signal<ServiceOrder[]>([]);
   readonly today = signal<Date>(new Date());
 
   // filtros
   readonly filterText = signal<string>('');
-  readonly selectedStatus = signal<'All' | Os['status']>('All');
-  readonly statuses: ('All' | Os['status'])[] = [
+  readonly selectedStatus = signal<'All' | ServiceOrder['status']>('All');
+  readonly statuses: ('All' | ServiceOrder['status'])[] = [
     'All',
     'Pendente',
     'Andamento',
@@ -86,7 +73,7 @@ export class OsListComponent implements OnInit {
       .filter((os) => {
         if (!term) return true;
         return [
-          os.id.toString(),
+          os?.id?.toString() || '',
           os.description,
           os.engine,
           os.requester,
@@ -148,7 +135,7 @@ export class OsListComponent implements OnInit {
   onSearch(text: string) {
     this.filterText.set(text);
   }
-  onStatusFilter(status: 'All' | Os['status']) {
+  onStatusFilter(status: 'All' | ServiceOrder['status']) {
     this.selectedStatus.set(status);
   }
 
@@ -156,7 +143,7 @@ export class OsListComponent implements OnInit {
     this.openRegistryOsDialog();
   }
 
-  viewOs(os: Os) {
+  viewOs(os: ServiceOrder) {
     // Usamos diretamente, pois Os tem mesma estrutura de ServiceOrder agora
     const serviceOrder: ServiceOrder = {
       ...os,
@@ -178,7 +165,7 @@ export class OsListComponent implements OnInit {
     });
   }
 
-  trackByOsId(_: number, os: Os) {
+  trackByOsId(_: number, os: ServiceOrder) {
     return os.id;
   }
 }

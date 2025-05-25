@@ -20,6 +20,7 @@ export interface ServiceOrder {
   engine: string;
   requester: string;
   date: Date;
+  engineer?: string;
   status: 'Pendente' | 'Andamento' | 'Concluída';
   description: string;
   pieces: Array<{ piece: string; detail: string }>;
