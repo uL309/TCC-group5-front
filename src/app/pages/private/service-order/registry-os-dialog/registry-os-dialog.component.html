@@ -56,59 +56,42 @@
       <textarea matInput formControlName="description" rows="3"></textarea>
     </mat-form-field>
 
-    <!-- Piece Autocomplete -->
-    <div>
-      <mat-form-field appearance="outline" class="w-full">
-        <mat-label>{{ "orderList.piece" | translate }}</mat-label>
-        <input
-          matInput
-          [matAutocomplete]="auto"
-          formControlName="newPiece"
-          placeholder="{{ 'orderList.piecePlaceholder' | translate }}"
-        />
-        <mat-autocomplete #auto="matAutocomplete">
-          <mat-option *ngFor="let opt of pieceOptions" [value]="opt">{{
-            opt
-          }}</mat-option>
-        </mat-autocomplete>
-      </mat-form-field>
-      <mat-form-field appearance="outline" class="w-full">
-        <mat-label>{{ "orderList.pieceDetail" | translate }}</mat-label>
-        <input
-          matInput
-          formControlName="newDetail"
-          placeholder="{{ 'orderList.detailPlaceholder' | translate }}"
-        />
-      </mat-form-field>
-      <button mat-button color="primary" type="button" (click)="addPiece()">
-        <mat-icon>add</mat-icon> {{ "orderList.addPiece" | translate }}
-      </button>
-    </div>
-
     <!-- Pieces Table -->
-    <table class="w-full table-auto mt-4">
-      <thead>
-        <tr>
-          <th>{{ "orderList.piece" | translate }}</th>
-          <th>{{ "orderList.detail" | translate }}</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr
-          *ngFor="let grp of pieces.controls; let i = index"
-          [formGroupName]="i"
-        >
-          <td>{{ grp.get("piece")?.value }}</td>
-          <td>{{ grp.get("detail")?.value }}</td>
-          <td>
-            <button mat-icon-button color="warn" (click)="removePiece(i)">
-              <mat-icon>delete</mat-icon>
-            </button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+    <!-- Pieces Section -->
+    <div>
+      <button
+        mat-button
+        color="primary"
+        type="button"
+        (click)="openAddPieceDialog()"
+      >
+        <mat-icon>add</mat-icon>
+        {{ "orderList.addPiece" | translate }}
+      </button>
+      <table class="w-full table-auto mt-2">
+        <thead>
+          <tr>
+            <th>{{ "orderList.piece" | translate }}</th>
+            <th>{{ "orderList.detail" | translate }}</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            *ngFor="let grp of pieces.controls; let i = index"
+            [formGroupName]="i"
+          >
+            <td>{{ grp.get("piece")?.value }}</td>
+            <td>{{ grp.get("detail")?.value }}</td>
+            <td>
+              <button mat-icon-button color="warn" (click)="removePiece(i)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
     <!-- Hours -->
     <mat-form-field appearance="outline" class="w-full">

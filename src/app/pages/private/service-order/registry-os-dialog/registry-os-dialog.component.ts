@@ -1,19 +1,20 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { FormBuilder, FormArray, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import { MatDialogRef, MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA, MatDialogModule, MatDialog } from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatNativeDateModule } from '@angular/material/core';
+import { MatNativeDateModule, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslateModule } from '@ngx-translate/core';
-import { UserRole } from '../../../../core/models/user-role.enum';
 import { AuthService } from '../../../../core/services/auth.service';
+import { UserRole } from '../../../../core/models/user-role.enum';
+import { AddPieceDialogComponent } from './add-piece-dialog.component';
 
 export interface ServiceOrder {
   id?: number;
@@ -43,31 +44,34 @@ export interface ServiceOrder {
     MatButtonModule,
     MatDividerModule,
     MatIconModule,
-    TranslateModule,
+    TranslateModule
   ],
   templateUrl: './registry-os-dialog.component.html',
   styleUrls: ['./registry-os-dialog.component.scss'],
+  providers: [{ provide: MAT_DATE_LOCALE, useValue: 'pt-BR' }]
 })
 export class RegistryOsDialogComponent implements OnInit {
   private fb = inject(FormBuilder);
   private dialogRef = inject(MatDialogRef<RegistryOsDialogComponent>);
   protected data = inject(MAT_DIALOG_DATA) as { os?: ServiceOrder };
   private auth = inject(AuthService);
+  private dialog = inject(MatDialog);
   public UserRole = UserRole;
   readonly role: UserRole = this.auth.role();
 
   form!: FormGroup;
   engines = ['Motor A', 'Motor B', 'Motor C'];
   statuses: ServiceOrder['status'][] = ['Pendente', 'Andamento', 'Concluída'];
-  pieceOptions = ['Filtro de óleo', 'Parafuso M8', 'Anel de vedação', 'Óleo lubrificante'];
 
   ngOnInit() {
     const requesterCpf = this.auth.userCpf();
     this.form = this.fb.group({
       engine: [this.data.os?.engine || '', Validators.required],
       requester: [
-        { value: this.data.os?.requester || requesterCpf,
-          disabled: this.role === UserRole.SUPERVISOR && !this.data.os },
+        {
+          value: this.data.os?.requester || requesterCpf,
+          disabled: this.role === UserRole.SUPERVISOR && !this.data.os
+        },
         Validators.required
       ],
       date: [this.data.os?.date || new Date(), Validators.required],
@@ -78,9 +82,7 @@ export class RegistryOsDialogComponent implements OnInit {
           this.fb.group({ piece: [p.piece, Validators.required], detail: [p.detail] })
         )
       ),
-      newPiece: [''],
-      newDetail: [''],
-      hours: [this.data.os?.hours || 0, Validators.min(0)],
+      hours: [this.data.os?.hours || 0, Validators.min(0)]
     });
   }
 
@@ -88,15 +90,13 @@ export class RegistryOsDialogComponent implements OnInit {
     return this.form.get('pieces') as FormArray;
   }
 
-  addPiece() {
-    const piece = this.form.get('newPiece')?.value;
-    const detail = this.form.get('newDetail')?.value;
-    if (piece) {
-      this.pieces.push(
-        this.fb.group({ piece: [piece, Validators.required], detail: [detail] })
-      );
-      this.form.patchValue({ newPiece: '', newDetail: '' });
-    }
+  openAddPieceDialog() {
+    const ref = this.dialog.open(AddPieceDialogComponent, { width: '400px', maxHeight: '80vh' });
+    ref.afterClosed().subscribe((res: { piece: string; detail: string } | undefined) => {
+      if (res) {
+        this.pieces.push(this.fb.group({ piece: [res.piece, Validators.required], detail: [res.detail] }));
+      }
+    });
   }
 
   removePiece(index: number) {
@@ -105,7 +105,7 @@ export class RegistryOsDialogComponent implements OnInit {
 
   submit() {
     if (this.form.valid) {
-      const { newPiece, newDetail, ...value } = this.form.getRawValue();
+      const value = this.form.getRawValue();
       this.dialogRef.close({ ...this.data.os, ...value });
     }
   }
