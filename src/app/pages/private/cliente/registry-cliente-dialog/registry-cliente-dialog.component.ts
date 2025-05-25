@@ -14,6 +14,7 @@ import { ToastrService } from 'ngx-toastr';
 import { DefaultManagerLayoutComponent } from '../../../../components/default-manager-layout/default-manager-layout.component';
 import { ClienteService } from '../../../../core/services/cliente.service';
 import { Cliente } from '../../../../interfaces/cliente';
+import { cpfValidator } from '../../../../validators/CPF.validator';
 export interface DialogData {
   user: Cliente;
 }
@@ -82,7 +83,8 @@ export class RegistryClienteDialogComponent {
     this.registryForm = new FormGroup({
       CPF: new FormControl('', [
         Validators.required,
-      Validators.minLength(11)], ),
+      Validators.minLength(11),
+    cpfValidator], ),
       name: new FormControl('', [Validators.required]),
       email: new FormControl('', [
         Validators.required,

@@ -32,6 +32,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
 import { ToastrService } from 'ngx-toastr';
 import { DefaultManagerLayoutComponent } from '../../../../components/default-manager-layout/default-manager-layout.component';
 import {
@@ -42,6 +43,7 @@ import { UserRole } from '../../../../core/models/user-role.enum';
 import { UserService } from '../../../../core/services/user.service';
 import { Roles } from '../../../../interfaces/role';
 import { Usuario } from '../../../../interfaces/usuario';
+import { cpfValidator } from '../../../../validators/CPF.validator';
 import { EmailValidator } from '../../../../validators/email.validator';
 
 export interface DialogData {
@@ -62,11 +64,13 @@ export interface DialogData {
     MatButtonModule,
     MatSelectModule,
     MatDialogContent,
+    NgxMaskDirective
   ],
   templateUrl: './registry-user-dialog.component.html',
   styleUrl: './registry-user-dialog.component.scss',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideNgxMask()],
   animations: [
     trigger('staggerInputs', [
       transition(':enter', [
@@ -128,7 +132,7 @@ export class RegistryUserDialogComponent implements OnInit {
         Validators.required,
       ]),
       Status_Engenheiro: new FormControl(true),
-      Cpf_Engenheiro: new FormControl('', [Validators.required]), // <-- Adicionado CPF
+      Cpf_Engenheiro: new FormControl('', [Validators.required, Validators.minLength(11), cpfValidator]), // <-- Adicionado CPF
       Primeiro_Acesso: new FormControl(null, [Validators.required]), // <-- Adicionado Primeiro Acesso
     });
     this.registryForm

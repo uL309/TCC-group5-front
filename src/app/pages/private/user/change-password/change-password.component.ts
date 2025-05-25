@@ -29,11 +29,10 @@ import { MatSelectModule } from '@angular/material/select';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
-import { DefaultLoginLayoutComponent } from '../../../../components/default-login-layout/default-login-layout.component';
-import { UserService } from '../../../../core/services/user.service';
 import { DefaultManagerLayoutComponent } from '../../../../components/default-manager-layout/default-manager-layout.component';
-import { UserRole } from '../../../../core/models/user-role.enum';
 import { RoleConfig, RoleConfigs } from '../../../../core/models/user-role.config';
+import { UserRole } from '../../../../core/models/user-role.enum';
+import { UserService } from '../../../../core/services/user.service';
 
 @Component({
   selector: 'app-change-password',

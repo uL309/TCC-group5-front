@@ -14,6 +14,7 @@ import { ToastrService } from 'ngx-toastr';
 import { DefaultManagerLayoutComponent } from '../../../../components/default-manager-layout/default-manager-layout.component';
 import { FornecedorService } from '../../../../core/services/fornecedor.service';
 import { Fornecedor } from '../../../../interfaces/fornecedor';
+import { cnpjValidator } from '../../../../validators/CNPJ.validator';
 export interface DialogData {
   user: Fornecedor;
 }
@@ -83,7 +84,9 @@ export class RegistryFornecedorDialogComponent {
     this.registryForm = new FormGroup({
       CNPJ: new FormControl('', [
         Validators.required,
-      Validators.minLength(14)], ),
+      Validators.minLength(14),
+    cnpjValidator],    
+    ),
       name: new FormControl('', [Validators.required]),
       email: new FormControl('', [
         Validators.required,

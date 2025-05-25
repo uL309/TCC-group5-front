@@ -87,6 +87,11 @@ export interface DialogData {
 export class RegistryPecaDialogComponent implements OnInit {
   readonly data = inject<DialogData>(MAT_DIALOG_DATA);
   today = new Date();
+  minDate: Date = (() => {
+  const date = new Date();
+  date.setFullYear(date.getFullYear() - 20);
+  return date;
+})();
   translate = inject(TranslateService);
   private toast = inject(ToastrService);
   pecaForm!: FormGroup;

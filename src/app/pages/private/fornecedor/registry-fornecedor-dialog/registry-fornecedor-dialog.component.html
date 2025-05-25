@@ -65,6 +65,12 @@
             {{ "supplier.CNPJ.minimun" | translate }}</mat-error
           >
           }
+          @if (registryForm.get('CNPJ')?.hasError('cnpjInvalido')) {
+          <mat-error>
+          <mat-icon>error</mat-icon>
+            {{"supplier.CNPJ.invalid" | translate}}
+          </mat-error>
+          }
         </mat-form-field>
         <mat-form-field class="w-full stagger-input mb-2" appearance="outline">
           <mat-label>{{ "supplier.contact.label" | translate }}</mat-label>

@@ -53,6 +53,8 @@
         [placeholder]="'peca.dataAquisicao.placeholder' | translate"
         [matDatepicker]="picker"
         [max] = "today"
+        [min] = "minDate"
+        readonly
         >
         <mat-hint>DD/MM/AAAA</mat-hint>
         <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
