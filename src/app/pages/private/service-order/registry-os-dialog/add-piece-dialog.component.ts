@@ -1,5 +1,10 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import {
+  FormBuilder,
+  FormGroup,
+  Validators,
+  ReactiveFormsModule,
+} from '@angular/forms';
 import { MatDialogRef, MatDialogModule } from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -19,10 +24,10 @@ import { TranslateModule } from '@ngx-translate/core';
     MatInputModule,
     MatButtonModule,
     MatIconModule,
-    TranslateModule
+    TranslateModule,
   ],
   template: `
-    <div class="p-4">
+    <div class="p-4 pb-10">
       <h3 class="text-lg font-medium mb-2">
         {{ 'orderList.addPieceTitle' | translate }}
       </h3>
@@ -39,13 +44,18 @@ import { TranslateModule } from '@ngx-translate/core';
           <button mat-button mat-dialog-close>
             {{ 'orderList.cancel' | translate }}
           </button>
-          <button mat-flat-button color="primary" [disabled]="form.invalid" (click)="save()">
+          <button
+            mat-flat-button
+            color="primary"
+            [disabled]="form.invalid"
+            (click)="save()"
+          >
             {{ 'orderList.add' | translate }}
           </button>
         </div>
       </form>
     </div>
-  `
+  `,
 })
 export class AddPieceDialogComponent implements OnInit {
   private fb = inject(FormBuilder);
@@ -55,7 +65,7 @@ export class AddPieceDialogComponent implements OnInit {
   ngOnInit() {
     this.form = this.fb.group({
       piece: ['', Validators.required],
-      detail: ['']
+      detail: [''],
     });
   }
 

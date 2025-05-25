@@ -1,4 +1,4 @@
-<div class="p-6 registry-os-dialog">
+<div class="p-6 mb-6 registry-os-dialog h-[80vh]" @staggerInputs>
   <h2 class="text-xl font-bold mb-4">
     {{
       data.os
@@ -9,7 +9,7 @@
   <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-4">
     <!-- Engine & Requester -->
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      <mat-form-field appearance="outline" class="w-full">
+      <mat-form-field appearance="outline" class="w-full stagger-input">
         <mat-label>{{ "orderList.engineLabel" | translate }}</mat-label>
         <mat-select formControlName="engine" required>
           <mat-option *ngFor="let eng of engines" [value]="eng">{{
@@ -20,7 +20,7 @@
 
       <mat-form-field
         appearance="outline"
-        class="w-full"
+        class="w-full stagger-input"
         *ngIf="!(role === UserRole.SUPERVISOR && !data.os)"
       >
         <mat-label>{{ "orderList.requester" | translate }}</mat-label>
@@ -29,7 +29,7 @@
     </div>
 
     <!-- Date & Status -->
-    <mat-form-field appearance="outline" class="w-full">
+    <mat-form-field appearance="outline" class="w-full stagger-input">
       <mat-label>{{ "orderList.date" | translate }}</mat-label>
       <input
         matInput
@@ -41,22 +41,21 @@
       <mat-datepicker #picker></mat-datepicker>
     </mat-form-field>
 
-    <mat-form-field appearance="outline" class="w-full">
+    <mat-form-field appearance="outline" class="w-full stagger-input">
       <mat-label>{{ "orderList.status" | translate }}</mat-label>
       <mat-select formControlName="status" required>
-        <mat-option *ngFor="let s of statuses" [value]="s">
-          {{ "orderList.status." + s | translate }}
-        </mat-option>
+        <mat-option *ngFor="let s of statuses" [value]="s">{{
+          "orderList.status." + s | translate
+        }}</mat-option>
       </mat-select>
     </mat-form-field>
 
     <!-- Description -->
-    <mat-form-field appearance="outline" class="w-full">
+    <mat-form-field appearance="outline" class="w-full stagger-input">
       <mat-label>{{ "orderList.description" | translate }}</mat-label>
       <textarea matInput formControlName="description" rows="3"></textarea>
     </mat-form-field>
 
-    <!-- Pieces Table -->
     <!-- Pieces Section -->
     <div>
       <button
@@ -65,36 +64,37 @@
         type="button"
         (click)="openAddPieceDialog()"
       >
-        <mat-icon>add</mat-icon>
-        {{ "orderList.addPiece" | translate }}
+        <mat-icon>add</mat-icon> {{ "orderList.addPiece" | translate }}
       </button>
-      <table class="w-full table-auto mt-2">
-        <thead>
-          <tr>
-            <th>{{ "orderList.piece" | translate }}</th>
-            <th>{{ "orderList.detail" | translate }}</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr
-            *ngFor="let grp of pieces.controls; let i = index"
-            [formGroupName]="i"
-          >
-            <td>{{ grp.get("piece")?.value }}</td>
-            <td>{{ grp.get("detail")?.value }}</td>
-            <td>
-              <button mat-icon-button color="warn" (click)="removePiece(i)">
-                <mat-icon>delete</mat-icon>
-              </button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <div formArrayName="pieces">
+        <table class="w-full table-auto mt-2">
+          <thead>
+            <tr>
+              <th>{{ "orderList.piece" | translate }}</th>
+              <th>{{ "orderList.detail" | translate }}</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              *ngFor="let grp of pieces.controls; let i = index"
+              [formGroupName]="i"
+            >
+              <td>{{ grp.get("piece")?.value }}</td>
+              <td>{{ grp.get("detail")?.value }}</td>
+              <td>
+                <button mat-icon-button color="warn" (click)="removePiece(i)">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <!-- Hours -->
-    <mat-form-field appearance="outline" class="w-full">
+    <mat-form-field appearance="outline" class="w-full stagger-input">
       <mat-label>{{ "orderList.hours" | translate }}</mat-label>
       <input matInput type="number" formControlName="hours" />
     </mat-form-field>

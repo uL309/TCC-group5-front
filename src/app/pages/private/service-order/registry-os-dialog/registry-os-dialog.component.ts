@@ -1,6 +1,25 @@
-import { Component, OnInit, inject } from '@angular/core';
-import { FormBuilder, FormArray, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import { MatDialogRef, MAT_DIALOG_DATA, MatDialogModule, MatDialog } from '@angular/material/dialog';
+import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import {
+  animate,
+  query,
+  stagger,
+  style,
+  transition,
+  trigger,
+} from '@angular/animations';
+import {
+  FormBuilder,
+  FormArray,
+  FormGroup,
+  Validators,
+  ReactiveFormsModule,
+} from '@angular/forms';
+import {
+  MatDialogRef,
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+  MatDialog,
+} from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -44,11 +63,32 @@ export interface ServiceOrder {
     MatButtonModule,
     MatDividerModule,
     MatIconModule,
-    TranslateModule
+    TranslateModule,
   ],
   templateUrl: './registry-os-dialog.component.html',
   styleUrls: ['./registry-os-dialog.component.scss'],
-  providers: [{ provide: MAT_DATE_LOCALE, useValue: 'pt-BR' }]
+  providers: [{ provide: MAT_DATE_LOCALE, useValue: 'pt-BR' }],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  animations: [
+    trigger('staggerInputs', [
+      transition(':enter', [
+        query(
+          '.stagger-input',
+          [
+            style({ opacity: 0, transform: 'translateY(12px)' }),
+            stagger(
+              150,
+              animate(
+                '400ms ease-out',
+                style({ opacity: 1, transform: 'none' })
+              )
+            ),
+          ],
+          { optional: true }
+        ),
+      ]),
+    ]),
+  ],
 })
 export class RegistryOsDialogComponent implements OnInit {
   private fb = inject(FormBuilder);
@@ -70,19 +110,22 @@ export class RegistryOsDialogComponent implements OnInit {
       requester: [
         {
           value: this.data.os?.requester || requesterCpf,
-          disabled: this.role === UserRole.SUPERVISOR && !this.data.os
+          disabled: this.role === UserRole.SUPERVISOR && !this.data.os,
         },
-        Validators.required
+        Validators.required,
       ],
       date: [this.data.os?.date || new Date(), Validators.required],
       status: [this.data.os?.status || 'Pendente', Validators.required],
       description: [this.data.os?.description || ''],
       pieces: this.fb.array(
-        (this.data.os?.pieces || []).map(p =>
-          this.fb.group({ piece: [p.piece, Validators.required], detail: [p.detail] })
+        (this.data.os?.pieces || []).map((p) =>
+          this.fb.group({
+            piece: [p.piece, Validators.required],
+            detail: [p.detail],
+          })
         )
       ),
-      hours: [this.data.os?.hours || 0, Validators.min(0)]
+      hours: [this.data.os?.hours || 0, Validators.min(0)],
     });
   }
 
@@ -91,12 +134,22 @@ export class RegistryOsDialogComponent implements OnInit {
   }
 
   openAddPieceDialog() {
-    const ref = this.dialog.open(AddPieceDialogComponent, { width: '400px', maxHeight: '80vh' });
-    ref.afterClosed().subscribe((res: { piece: string; detail: string } | undefined) => {
-      if (res) {
-        this.pieces.push(this.fb.group({ piece: [res.piece, Validators.required], detail: [res.detail] }));
-      }
+    const ref = this.dialog.open(AddPieceDialogComponent, {
+      width: '400px',
+      maxHeight: '80vh',
     });
+    ref
+      .afterClosed()
+      .subscribe((res: { piece: string; detail: string } | undefined) => {
+        if (res) {
+          this.pieces.push(
+            this.fb.group({
+              piece: [res.piece, Validators.required],
+              detail: [res.detail],
+            })
+          );
+        }
+      });
   }
 
   removePiece(index: number) {
