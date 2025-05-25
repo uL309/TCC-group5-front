@@ -1,4 +1,4 @@
-<div class="p-6 mb-6 registry-os-dialog h-[80vh]" @staggerInputs>
+<div class="p-6 registry-os-dialog h-[80vh]" @staggerInputs>
   <h2 class="text-xl font-bold mb-4">
     {{
       data.os
@@ -83,10 +83,13 @@
               <td>{{ grp.get("piece")?.value }}</td>
               <td>{{ grp.get("detail")?.value }}</td>
               <td>
-                <button mat-icon-button color="warn" (click)="removePiece(i)">
-                  <mat-icon>delete</mat-icon>
-                </button>
-              </td>
+                  <button mat-icon-button color="accent" type="button" (click)="openAddPieceDialog(i)">
+                    <mat-icon>edit</mat-icon>
+                  </button>
+                  <button mat-icon-button color="warn" type="button" (click)="removePiece(i)">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </td>
             </tr>
           </tbody>
         </table>
@@ -100,7 +103,7 @@
     </mat-form-field>
 
     <!-- Actions -->
-    <div class="flex justify-end space-x-2 pt-4 border-t">
+    <div class="flex justify-end space-x-2 pt-4 border-t pb-6">
       <button mat-button mat-dialog-close>
         {{ "orderList.cancel" | translate }}
       </button>

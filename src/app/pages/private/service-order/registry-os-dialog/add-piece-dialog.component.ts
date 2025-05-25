@@ -5,13 +5,22 @@ import {
   Validators,
   ReactiveFormsModule,
 } from '@angular/forms';
-import { MatDialogRef, MatDialogModule } from '@angular/material/dialog';
+import {
+  MatDialogRef,
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+} from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslateModule } from '@ngx-translate/core';
+
+export interface PieceData {
+  piece?: string;
+  detail?: string;
+}
 
 @Component({
   selector: 'app-add-piece-dialog',
@@ -27,9 +36,13 @@ import { TranslateModule } from '@ngx-translate/core';
     TranslateModule,
   ],
   template: `
-    <div class="p-4 pb-10">
+    <div class="p-4">
       <h3 class="text-lg font-medium mb-2">
-        {{ 'orderList.addPieceTitle' | translate }}
+        {{
+          data && data.piece
+            ? ('orderList.editPieceTitle' | translate)
+            : ('orderList.addPieceTitle' | translate)
+        }}
       </h3>
       <form [formGroup]="form" class="space-y-4">
         <mat-form-field appearance="outline" class="w-full">
@@ -50,7 +63,11 @@ import { TranslateModule } from '@ngx-translate/core';
             [disabled]="form.invalid"
             (click)="save()"
           >
-            {{ 'orderList.add' | translate }}
+            {{
+              data && data.piece
+                ? ('orderList.update' | translate)
+                : ('orderList.add' | translate)
+            }}
           </button>
         </div>
       </form>
@@ -60,12 +77,13 @@ import { TranslateModule } from '@ngx-translate/core';
 export class AddPieceDialogComponent implements OnInit {
   private fb = inject(FormBuilder);
   private dialogRef = inject(MatDialogRef<AddPieceDialogComponent>);
+  protected data = inject(MAT_DIALOG_DATA) as PieceData;
   form!: FormGroup;
 
   ngOnInit() {
     this.form = this.fb.group({
-      piece: ['', Validators.required],
-      detail: [''],
+      piece: [this.data.piece || '', Validators.required],
+      detail: [this.data.detail || ''],
     });
   }
 

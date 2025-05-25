@@ -1,4 +1,10 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  inject,
+  ChangeDetectorRef,
+} from '@angular/core';
 import {
   animate,
   query,
@@ -33,7 +39,10 @@ import { MatIconModule } from '@angular/material/icon';
 import { TranslateModule } from '@ngx-translate/core';
 import { AuthService } from '../../../../core/services/auth.service';
 import { UserRole } from '../../../../core/models/user-role.enum';
-import { AddPieceDialogComponent } from './add-piece-dialog.component';
+import {
+  AddPieceDialogComponent,
+  PieceData,
+} from './add-piece-dialog.component';
 
 export interface ServiceOrder {
   id?: number;
@@ -98,6 +107,7 @@ export class RegistryOsDialogComponent implements OnInit {
   private dialog = inject(MatDialog);
   public UserRole = UserRole;
   readonly role: UserRole = this.auth.role();
+  public cdr = inject(ChangeDetectorRef);
 
   form!: FormGroup;
   engines = ['Motor A', 'Motor B', 'Motor C'];
@@ -133,15 +143,19 @@ export class RegistryOsDialogComponent implements OnInit {
     return this.form.get('pieces') as FormArray;
   }
 
-  openAddPieceDialog() {
+  openAddPieceDialog(index?: number) {
+    const initial: PieceData =
+      index !== undefined ? this.pieces.at(index).value : {};
     const ref = this.dialog.open(AddPieceDialogComponent, {
       width: '400px',
       maxHeight: '80vh',
+      data: initial,
     });
-    ref
-      .afterClosed()
-      .subscribe((res: { piece: string; detail: string } | undefined) => {
-        if (res) {
+    ref.afterClosed().subscribe((res: PieceData | undefined) => {
+      if (res) {
+        if (index !== undefined) {
+          this.pieces.at(index).patchValue(res);
+        } else {
           this.pieces.push(
             this.fb.group({
               piece: [res.piece, Validators.required],
@@ -149,7 +163,21 @@ export class RegistryOsDialogComponent implements OnInit {
             })
           );
         }
-      });
+        this.cdr.detectChanges();
+        if (res) {
+          if (index !== undefined) {
+            this.pieces.at(index).patchValue(res);
+          } else {
+            this.pieces.push(
+              this.fb.group({
+                piece: [res.piece, Validators.required],
+                detail: [res.detail],
+              })
+            );
+          }
+        }
+      }
+    });
   }
 
   removePiece(index: number) {
