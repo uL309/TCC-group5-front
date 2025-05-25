@@ -226,5 +226,10 @@
   },
   "hello": "Hello, {{name}}",
   "register": "Register",
-  "update": "Update"
+  "update": "Update",
+  "orderList": {
+    "title": "Service Orders",
+    "createButton": "New Order",
+    "hours": "Hours"
+  }
 }

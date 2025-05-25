@@ -230,5 +230,10 @@
   },
   "hello": "Hola, {{name}}",
   "register": "Registrar",
-  "update": "Actualizar"
+  "update": "Actualizar",
+  "orderList": {
+    "title": "Órdenes de Servicio",
+    "createButton": "Nueva Orden",
+    "hours": "Horas"
+  }
 }

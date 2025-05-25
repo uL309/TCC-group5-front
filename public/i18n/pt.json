@@ -233,5 +233,10 @@
   },
   "hello": "Olá, {{name}}",
   "register": "Cadastrar",
-  "update": "Atualizar"
+  "update": "Atualizar",
+  "orderList": {
+    "title": "Ordens de Serviço",
+    "createButton": "Nova OS",
+    "hours": "Horas"
+  }
 }

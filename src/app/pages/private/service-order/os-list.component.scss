@@ -1,0 +1,14 @@
+.os-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+mat-card {
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+}
+
+mat-card:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}

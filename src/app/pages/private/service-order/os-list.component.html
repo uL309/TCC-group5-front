@@ -1,0 +1,61 @@
+<div class="p-6">
+  <div class="flex justify-between items-center mb-4">
+    <h1 class="text-2xl font-bold">{{ "orderList.title" | translate }}</h1>
+    <button
+      mat-flat-button
+      color="primary"
+      class="flex items-center gap-2"
+      (click)="createOs()"
+    >
+      <mat-icon>add</mat-icon>
+      {{ "orderList.createButton" | translate }}
+    </button>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    @for (os of osList(); track os.id) {
+    <mat-card
+      class="os-card"
+      [style.border-width.px]="0.5"
+      style="border-style: solid"
+      [style.border-color]="
+        os.status === 'Pendente'
+          ? '#facc15'
+          : os.status === 'Andamento'
+          ? '#60a5fa'
+          : os.status === 'Concluída'
+          ? '#4ade80'
+          : '#e5e7eb'
+      "
+    >
+      <mat-card-header>
+        <mat-card-title>OS #{{ os.id }}</mat-card-title>
+        <mat-card-subtitle>{{ os.engine }}</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <p>{{ os.description }}</p>
+        <p>
+          <strong>{{ "orderList.hours" | translate }}:</strong> {{ os.hours }}
+        </p>
+      </mat-card-content>
+
+      <mat-card-actions class="flex items-center justify-between">
+        <span
+          class="px-2 py-1 rounded-full text-xs font-medium"
+          [ngClass]="{
+            'bg-yellow-100 text-yellow-800': os.status === 'Pendente',
+            'bg-blue-100 text-blue-800': os.status === 'Andamento',
+            'bg-green-100 text-green-800': os.status === 'Concluída'
+          }"
+        >
+          {{ os.status }}
+        </span>
+        <button mat-icon-button (click)="viewOs(os.id)">
+          <mat-icon>visibility</mat-icon>
+        </button>
+      </mat-card-actions>
+    </mat-card>
+    }
+  </div>
+</div>

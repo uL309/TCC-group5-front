@@ -88,7 +88,7 @@ export const routes: Routes = [
           },
         ],
       },
-            {
+      {
         path: 'cliente',
         canActivate: [roleGuard([UserRole.ADMIN, UserRole.AUDITOR])],
         loadComponent: () =>
@@ -104,6 +104,23 @@ export const routes: Routes = [
               ).then((m) => m.RegistryClienteDialogComponent),
           },
         ],
+      },
+      {
+        path: 'service-order',
+        canActivate: [roleGuard([UserRole.ADMIN, UserRole.SUPERVISOR])],
+        loadComponent: () =>
+          import('./pages/private/service-order/os-list.component').then(
+            (m) => m.OsListComponent
+          ),
+        // children: [
+        //   {
+        //     path: 'create',
+        //     loadComponent: () =>
+        //       import(
+        //         './pages/private/fornecedor/registry-fornecedor-dialog/registry-fornecedor-dialog.component'
+        //       ).then((m) => m.RegistryFornecedorDialogComponent),
+        //   },
+        // ],
       },
       ...dynamicRoleRoutes,
     ],
