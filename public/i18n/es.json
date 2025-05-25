@@ -146,7 +146,11 @@
     "required": "La fecha de adquisición es obligatoria"
   },
   "status": {
-    "label": "Estado"
+    "label": "Estado",
+    "active": "Activo",
+    "inactive": "Inactivo",
+    "buttonActive": "Cambiar a Activo",
+    "buttonInactive": "Cambiar a Inactivo"
   },
   "idEngenheiro": {
     "label": "ID del Ingeniero"
@@ -155,6 +159,12 @@
     "label": "Categoría",
     "placeholder": "Selecciona la categoría",
     "required": "La categoría es obligatoria"
+  },
+  "supplier": {
+    "label": "Proveedor",
+    "placeholder": "Selecciona el proveedor",
+    "required": "El proveedor es obligatorio",
+    "noSupplierFound": "No se encontró ningún proveedor"
   },
   "success": "¡Pieza registrada con éxito!",
   "noPecaFound": "No se encontró ninguna pieza"
@@ -189,6 +199,7 @@
       "placeholder": "seleccione la categoría",
       "required": "La categoría es obligatoria"
     },
+    "ChangeTo": "Cambiar a {{status}}",
     "success": "Proveedor creado con éxito!"
   },
 
