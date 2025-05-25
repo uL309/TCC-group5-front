@@ -1,20 +1,10 @@
-<div class="p-6">
-  <!-- Header: título + criar + busca -->
+<div class="p-6 mat-typography">
   <div class="flex justify-between items-center mb-4">
     <div class="flex items-center space-x-4">
       <div>
-        <h1 class="text-2xl font-bold">{{ 'orderList.title' | translate }}</h1>
-        <p class="text-sm text-gray-500">{{ today() | date:'longDate' }}</p>
+        <h2 class="text-xl font-bold">{{ "orderList.title" | translate }}</h2>
+        <p class="mat-caption">{{ today() | date : "longDate" }}</p>
       </div>
-      <button
-        mat-flat-button
-        color="primary"
-        class="h-9"
-        (click)="createOs()"
-      >
-        <mat-icon>add</mat-icon>
-        {{ 'orderList.createButton' | translate }}
-      </button>
     </div>
     <mat-form-field appearance="outline" class="w-1/3">
       <mat-icon matPrefix>search</mat-icon>
@@ -27,23 +17,33 @@
     </mat-form-field>
   </div>
 
-  <!-- Filtros de status -->
-  <div class="flex space-x-2 mb-6">
-    <button
-      *ngFor="let status of statuses"
-      type="button"
-      class="px-4 py-1 rounded-full font-medium focus:outline-none"
-      [ngClass]="{
-        'bg-blue-600 text-white': selectedStatus() === status,
-        'border border-blue-600 text-blue-600': selectedStatus() !== status
-      }"
-      (click)="onStatusFilter(status)"
-    >
-      {{ status === 'All' ? ('orderList.all' | translate) : status }}
+  <div class="flex justify-between items-center mb-6">
+    <div class="flex space-x-2">
+      <ng-container *ngFor="let status of statuses">
+        <button
+          *ngIf="selectedStatus() === status"
+          mat-flat-button
+          color="primary"
+          (click)="onStatusFilter(status)"
+        >
+          {{ status === "All" ? ("orderList.all" | translate) : status }}
+        </button>
+        <button
+          *ngIf="selectedStatus() !== status"
+          mat-stroked-button
+          color="primary"
+          (click)="onStatusFilter(status)"
+        >
+          {{ status === "All" ? ("orderList.all" | translate) : status }}
+        </button>
+      </ng-container>
+    </div>
+    <button mat-flat-button color="primary" (click)="createOs()">
+      <mat-icon>add</mat-icon>
+      {{ "orderList.createButton" | translate }}
     </button>
   </div>
 
-  <!-- Lista de cards -->
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
     <ng-container *ngFor="let os of filteredList(); trackBy: trackByOsId">
       <mat-card
@@ -55,45 +55,47 @@
             ? '#facc15'
             : os.status === 'Andamento'
             ? '#60a5fa'
-            : os.status === 'Concluída'
-            ? '#4ade80'
-            : '#e5e7eb'
+            : '#4ade80'
         "
       >
         <div>
-          <!-- Header do card -->
           <div class="flex justify-between items-center mb-2">
             <div>
-              <h2 class="text-lg font-semibold">OS #{{ os.id }}</h2>
-              <p class="text-sm text-gray-500">{{ os.date | date:'dd/MM/yyyy' }}</p>
+              <h2 class="mat-subheading-2">OS #{{ os.id }}</h2>
+              <p class="mat-caption">{{ os.date | date : "dd/MM/yyyy" }}</p>
             </div>
-            <p class="text-sm"><strong>{{ 'orderList.requester' | translate }}:</strong> {{ os.requester }}</p>
+            <p class="mat-caption">
+              <strong>{{ "orderList.requester" | translate }}:</strong>
+              {{ os.requester }}
+            </p>
           </div>
-          <!-- Motor e engenheiro -->
           <div class="flex justify-between mb-2">
-            <p><strong>{{ 'orderList.motorLabel' | translate }}:</strong> {{ os.engine }}</p>
-            <p *ngIf="os.status === 'Andamento'"><strong>{{ 'orderList.engineerLabel' | translate }}:</strong> {{ os.engineer }}</p>
+            <p class="mat-body-2">
+              <strong>{{ "orderList.motorLabel" | translate }}:</strong>
+              {{ os.engine }}
+            </p>
+            <p *ngIf="os.status === 'Andamento'" class="mat-body-2">
+              <strong>{{ "orderList.engineerLabel" | translate }}:</strong>
+              {{ os.engineer }}
+            </p>
           </div>
-          <!-- Descrição -->
-          <p class="text-sm text-gray-700 mb-2">{{ os.description }}</p>
-          <!-- Divider e peças -->
-          <hr class="border-gray-200" />
-          <ul class="list-disc list-inside mt-2 mb-4 text-sm text-gray-600">
+          <p class="mat-body-2 mb-2">{{ os.description }}</p>
+          <mat-divider></mat-divider>
+          <ul class="list-disc list-inside mt-2 mb-4 mat-body-2">
             <li *ngFor="let piece of os.pieces">{{ piece }}</li>
           </ul>
         </div>
-        <!-- Status e ação -->
-        <div class="flex justify-between items-center">
-          <span class="px-2 py-1 rounded-full text-xs font-medium"
+        <div class="flex justify-between items-center mt-4">
+          <span
+            class="px-2 py-1 rounded-full text-xs font-medium"
             [ngClass]="{
               'bg-yellow-100 text-yellow-800': os.status === 'Pendente',
               'bg-blue-100 text-blue-800': os.status === 'Andamento',
               'bg-green-100 text-green-800': os.status === 'Concluída'
             }"
+            >{{ os.status }}</span
           >
-            {{ os.status }}
-          </span>
-          <button mat-icon-button (click)="viewOs(os.id)">
+          <button mat-icon-button color="primary" (click)="viewOs(os.id)">
             <mat-icon>visibility</mat-icon>
           </button>
         </div>

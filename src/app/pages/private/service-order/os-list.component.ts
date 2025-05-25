@@ -9,6 +9,8 @@ import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
+import { MatChipsModule } from '@angular/material/chips';
+import { MatDividerModule } from '@angular/material/divider';
 
 interface Os {
   id: number;
@@ -35,6 +37,9 @@ interface Os {
     MatIconModule,
     MatFormFieldModule,
     MatInputModule,
+    MatChipsModule,
+    MatDividerModule,
+    MatChipsModule,
   ],
   templateUrl: './os-list.component.html',
   styleUrls: ['./os-list.component.scss'],
