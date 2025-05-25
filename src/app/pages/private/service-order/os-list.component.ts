@@ -1,16 +1,16 @@
 import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { Router } from '@angular/router';
+import { trigger, transition, style, animate } from '@angular/animations';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { RouterModule } from '@angular/router';
+import { MatDividerModule } from '@angular/material/divider';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
-import { MatChipsModule } from '@angular/material/chips';
-import { MatDividerModule } from '@angular/material/divider';
+import { RouterModule } from '@angular/router';
 
 interface Os {
   id: number;
@@ -37,12 +37,21 @@ interface Os {
     MatIconModule,
     MatFormFieldModule,
     MatInputModule,
-    MatChipsModule,
     MatDividerModule,
-    MatChipsModule,
   ],
   templateUrl: './os-list.component.html',
   styleUrls: ['./os-list.component.scss'],
+  animations: [
+    trigger('listAnimation', [
+      transition('* <=> *', [
+        style({ opacity: 0, transform: 'translateY(-10px)' }),
+        animate(
+          '400ms ease-out',
+          style({ opacity: 1, transform: 'translateY(0)' })
+        ),
+      ]),
+    ]),
+  ],
 })
 export class OsListComponent implements OnInit {
   private router = inject(Router);
