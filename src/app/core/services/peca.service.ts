@@ -8,7 +8,7 @@ import { Peca } from '../../interfaces/peca';
   providedIn: 'root'
 })
 export class PecaService {
-private readonly API = environment.apiUrl;
+  private readonly API = environment.apiUrl;
   constructor(private httpClient: HttpClient) { }
 
   cadastrar(peca: Peca): Observable<string> {
