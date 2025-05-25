@@ -55,7 +55,7 @@
         </button>
       </ng-container>
     </div>
-    <button mat-flat-button color="primary" (click)="createOs()">
+    <button mat-flat-button color="primary" (click)="openOsDialog()">
       <mat-icon>add</mat-icon>
       {{ "orderList.createButton" | translate }}
     </button>
@@ -117,7 +117,7 @@
           >
             {{ "orderList.status." + os.status | translate }}
           </span>
-          <button mat-icon-button color="primary" (click)="viewOs(os.id)">
+          <button mat-icon-button color="primary" (click)="openOsDialog(os)">
             <mat-icon>visibility</mat-icon>
           </button>
         </div>

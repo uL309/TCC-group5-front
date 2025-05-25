@@ -11,6 +11,11 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { RouterModule } from '@angular/router';
+import {
+  RegistryOsDialogComponent,
+  ServiceOrder,
+} from './registry-os-dialog/registry-os-dialog.component';
+import { MatDialog } from '@angular/material/dialog';
 
 interface Os {
   id: number;
@@ -57,6 +62,7 @@ export class OsListComponent implements OnInit {
   private router = inject(Router);
   readonly osList = signal<Os[]>([]);
   readonly today = signal<Date>(new Date());
+  private dialog = inject(MatDialog);
 
   // filtros
   readonly filterText = signal<string>('');
@@ -147,5 +153,18 @@ export class OsListComponent implements OnInit {
   }
   trackByOsId(_: number, os: Os) {
     return os.id;
+  }
+  openOsDialog(os?: ServiceOrder) {
+    const ref = this.dialog.open(RegistryOsDialogComponent, {
+      width: '100%',
+      maxWidth: '800px',
+      data: { os },
+    });
+
+    ref.afterClosed().subscribe((result) => {
+      if (result) {
+        console.log('OS salva/atualizada:', result);
+      }
+    });
   }
 }
