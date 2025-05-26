@@ -62,6 +62,13 @@
         "supervisor": "Supervisor"
       }
     },
+        "CPF": {
+      "label": "CPF",
+      "placeholder": "Digite o CPF",
+      "required": "O CPF é obrigatório",
+      "minimun": "O CPF deve ter 11 dígitos",
+      "invalid": "CPF inválido"
+    },
     "success": "Cadastro feito com sucesso!"
   },
   "user": {
@@ -116,7 +123,8 @@
       "label": "CPF",
       "placeholder": "Digite o CPF",
       "required": "O CPF é obrigatório",
-      "minimun": "O CPF deve ter 11 dígitos"
+      "minimun": "O CPF deve ter 11 dígitos",
+      "invalid": "CPF inválido"
     },
     "search": {
       "label": "Pesquisar",
@@ -139,15 +147,19 @@
     "numSerie": {
       "label": "Numero de Série",
       "placeholder": "Digite o Numero de Série",
-      "required": "O numero de série é obrigatóri"
+      "required": "O numero de série é obrigatória"
     },
     "dataAquisicao": {
       "label": "Data da aquisição",
       "placeholder": "Selecione a data da aquisicao",
-      "required": "O numero de série é obrigatóri"
+      "required": "A data de aquisição é obrigatória"
     },
-    "status": {
-      "label": "Status"
+      "status": {
+      "label": "Status",
+      "active": "Ativo",
+      "inactive": "Inativo",
+      "buttonActive": "Mudar para Ativo",
+      "buttonInactive": "Mudar para Inativo"
     },
     "idEngenheiro": {
       "label": "ID do Engenheiro"
@@ -156,6 +168,12 @@
       "label": "Categoria",
       "placeholder": "Selecione a categoria",
       "required": "A categoria é obrigatória"
+    },
+    "supplier": {
+      "label": "Fornecedor",
+      "placeholder": "Selecione o fornecedor",
+      "required": "O fornecedor é obrigatório",
+      "noSupplierFound": "Nenhum fornecedor encontrado"
     },
     "success": "Peça cadastrada com sucesso!",
     "noPecaFound": "Nenhum peça encontrada"
@@ -184,13 +202,15 @@
       "label": "CNPJ",
       "placeholder": "Digite o CNPJ",
       "required": "O CNPJ é obrigatório",
-      "minimun": "O CNPJ deve ter 14 dígitos"
+      "minimun": "O CNPJ deve ter 14 dígitos",
+      "invalid": "CNPJ inválido"
     },
     "category": {
       "label": "Categoria",
       "placeholder": "Selecione a categoria",
       "required": "A categoria é obrigatória"
     },
+    "ChangeTo": "Alterar para {{status}}",
     "success": "Fornecedor cadastrado com sucesso!",
     "noEmployeeFound": "Nenhum fornecedor encontrado"
   },

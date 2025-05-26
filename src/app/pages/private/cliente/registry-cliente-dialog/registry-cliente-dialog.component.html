@@ -59,10 +59,16 @@
             {{ "client.CPF.required" | translate }}</mat-error
           >
           }
-          @if (registryForm.get('CPF')?.hasError('minlength')) {
+          @else if (registryForm.get('CPF')?.hasError('minlength')) {
           <mat-error
             ><mat-icon>error</mat-icon>
             {{ "client.CPF.minimun" | translate }}</mat-error
+          >
+          }
+          @else if (registryForm.get('CPF')?.hasError('cpfInvalido')) {
+          <mat-error
+            ><mat-icon>error</mat-icon>
+            {{ "client.CPF.invalid" | translate }}</mat-error
           >
           }
         </mat-form-field>

@@ -1,7 +1,10 @@
+import { registerLocaleData } from '@angular/common';
 import { HttpClient, provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
+import ptBr from '@angular/common/locales/pt';
 import {
   ApplicationConfig,
   importProvidersFrom,
+  LOCALE_ID,
   provideZoneChangeDetection,
 } from '@angular/core';
 import { provideAnimations } from '@angular/platform-browser/animations';
@@ -18,6 +21,8 @@ const httpLoaderFactory: (http: HttpClient) => TranslateHttpLoader = (
   http: HttpClient
 ) => new TranslateHttpLoader(http, './i18n/', '.json');
 
+registerLocaleData(ptBr);
+
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
@@ -30,8 +35,9 @@ export const appConfig: ApplicationConfig = {
       withFetch(),
       withInterceptors([ authInterceptor ])
     ),
+    { provide: LOCALE_ID, useValue: 'pt-BR' },
+    { provide: MAT_DATE_LOCALE, useValue: 'pt-BR' },
     provideHttpClient(withFetch()),
-    {provide: MAT_DATE_LOCALE, useValue: 'pt-BR'},
     importProvidersFrom([
       TranslateModule.forRoot({
         loader: {

@@ -28,7 +28,10 @@ private readonly API = environment.apiUrl;
       responseType: 'text',
     });
   }
-
+  buscarPorCategoria(categoria: string | null) : Observable<Fornecedor[]>{
+    const url = `${this.API}/gfornc?category=${categoria}`
+    return this.httpClient.get<Fornecedor[]>(url)
+  }
 
   buscarPorId(id: string | null) : Observable<Fornecedor>{
     const url = `${this.API}/gforn?param=${id}`

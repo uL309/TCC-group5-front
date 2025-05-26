@@ -62,6 +62,13 @@
         "supervisor": "Supervisor"
       }
     },
+    "CPF": {
+      "label": "CPF",
+      "placeholder": "Ingresa el CPF",
+      "required": "El CPF es obligatorio",
+      "minimun": "El CPF debe tener 11 dígitos",
+      "invalid": "CPF inválido"
+    },
     "success": "Registro exitoso!"
   },
   "user": {
@@ -115,7 +122,8 @@
       "label": "CPF",
       "placeholder": "Ingresa el CPF",
       "required": "El CPF es obligatorio",
-      "minimun": "El CPF debe tener 11 dígitos"
+      "minimun": "El CPF debe tener 11 dígitos",
+      "invalid": "CPF inválido"
     },
     "search": {
       "label": "Buscar",
@@ -146,7 +154,11 @@
       "required": "La fecha de adquisición es obligatoria"
     },
     "status": {
-      "label": "Estado"
+      "label": "Estado",
+      "active": "Activo",
+      "inactive": "Inactivo",
+      "buttonActive": "Cambiar a Activo",
+      "buttonInactive": "Cambiar a Inactivo"
     },
     "idEngenheiro": {
       "label": "ID del Ingeniero"
@@ -155,6 +167,12 @@
       "label": "Categoría",
       "placeholder": "Selecciona la categoría",
       "required": "La categoría es obligatoria"
+    },
+    "supplier": {
+      "label": "Proveedor",
+      "placeholder": "Selecciona el proveedor",
+      "required": "El proveedor es obligatorio",
+      "noSupplierFound": "No se encontró ningún proveedor"
     },
     "success": "¡Pieza registrada con éxito!",
     "noPecaFound": "No se encontró ninguna pieza"
@@ -182,13 +200,15 @@
       "label": "CNPJ",
       "placeholder": "Ingresa el CNPJ",
       "required": "El CNPJ es obligatorio",
-      "minimun": "El CNPJ debe tener 14 dígitos"
+      "minimun": "El CNPJ debe tener 14 dígitos",
+      "invalid": "CNPJ inválido"
     },
     "category": {
       "label": "Categoría",
       "placeholder": "seleccione la categoría",
       "required": "La categoría es obligatoria"
     },
+    "ChangeTo": "Cambiar a {{status}}",
     "success": "Proveedor creado con éxito!"
   },
 

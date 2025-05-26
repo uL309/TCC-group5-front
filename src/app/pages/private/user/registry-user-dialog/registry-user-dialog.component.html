@@ -52,13 +52,26 @@
           type="text"
           matInput
           formControlName="Cpf_Engenheiro"
-          placeholder="Digite o CPF"
+          mask="000.000.000-00"
+          [placeholder]="'registry.CPF.placeholder' | translate"
         />
         @if (registryForm.get('Cpf_Engenheiro')?.hasError('required')) {
           <mat-error>
             <mat-icon>error</mat-icon>
-            CPF é obrigatório
+            {{ "registry.CPF.required" | translate }}
           </mat-error>
+        }
+        @else if (registryForm.get('Cpf_Engenheiro')?.hasError('minlength')) {
+          <mat-error>
+            <mat-icon>error</mat-icon>
+            {{ "registry.CPF.minimun" | translate }}
+          </mat-error>
+        }
+        @else if (registryForm.get('Cpf_Engenheiro')?.hasError('cpfInvalido')) {
+          <mat-error>
+            <mat-icon>error</mat-icon>
+          {{ "registry.CPF.invalid" | translate }}
+        </mat-error>
         }
       </mat-form-field>
 
@@ -96,22 +109,7 @@
           >
           }
         </mat-form-field>
-        <!-- <mat-form-field class="w-full stagger-input mb-2" appearance="outline">
-      <mat-label>{{ "registry.role.label" | translate }}</mat-label>
-      <mat-select formControlName="Role_Engenheiro" [disabled]="true" required>
-        @for (role of roles; track role) {
-        <mat-option [value]="role.Role_ID">
-          {{`roles.${role.Role_Name}` | translate}}
-        </mat-option>
-        }
-      </mat-select>
-      @if (registryForm.get('Role_Engenheiro')?.hasError('required')) {
-      <mat-error
-        ><mat-icon>error</mat-icon>
-        {{ "registry.role.required" | translate }}</mat-error
-      >
-      }
-    </mat-form-field> -->
+
       </form>
     </app-default-manager-layout>
   </mat-dialog-content>
