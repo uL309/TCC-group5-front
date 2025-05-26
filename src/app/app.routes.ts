@@ -88,7 +88,7 @@ export const routes: Routes = [
           },
         ],
       },
-            {
+      {
         path: 'cliente',
         canActivate: [roleGuard([UserRole.ADMIN, UserRole.AUDITOR])],
         loadComponent: () =>
@@ -104,6 +104,14 @@ export const routes: Routes = [
               ).then((m) => m.RegistryClienteDialogComponent),
           },
         ],
+      },
+      {
+        path: 'service-order',
+        canActivate: [roleGuard([UserRole.ADMIN, UserRole.ENGENHEIRO, UserRole.SUPERVISOR, UserRole.AUDITOR])],
+        loadComponent: () =>
+          import('./pages/private/service-order/os-list.component').then(
+            (m) => m.OsListComponent
+          ),
       },
       ...dynamicRoleRoutes,
     ],

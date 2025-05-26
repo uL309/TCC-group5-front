@@ -1,0 +1,169 @@
+<!-- os-list.component.html -->
+<div class="p-6 mat-typography">
+  <!-- Header -->
+  <div
+    class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-4"
+  >
+    <div class="flex items-center space-x-4">
+      <div>
+        <h2 class="text-xl font-bold animate-fade-in delay-[300ms]">
+          {{ "orderList.title" | translate }}
+        </h2>
+        <p class="mat-caption">{{ today() | date : "longDate" }}</p>
+      </div>
+    </div>
+    <mat-form-field appearance="outline" class="w-full sm:w-1/3">
+      <mat-icon matPrefix>search</mat-icon>
+      <input
+        matInput
+        placeholder="{{ 'orderList.searchPlaceholder' | translate }}"
+        [ngModel]="filterText()"
+        (ngModelChange)="onSearch($event)"
+      />
+    </mat-form-field>
+  </div>
+
+  <!-- Status Filters and Add Button -->
+  <div
+    class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4"
+  >
+    <div class="flex flex-wrap gap-2">
+      <ng-container *ngFor="let status of statuses">
+        <button
+          *ngIf="selectedStatus() === status"
+          mat-flat-button
+          color="primary"
+          (click)="onStatusFilter(status)"
+        >
+          {{
+            status === "All"
+              ? ("orderList.all" | translate)
+              : ("orderList.status." + status | translate)
+          }}
+        </button>
+        <button
+          *ngIf="selectedStatus() !== status"
+          mat-stroked-button
+          color="primary"
+          (click)="onStatusFilter(status)"
+        >
+          {{
+            status === "All"
+              ? ("orderList.all" | translate)
+              : ("orderList.status." + status | translate)
+          }}
+        </button>
+      </ng-container>
+    </div>
+
+    <button
+      *ngIf="!(role == UserRole.AUDITOR || role == UserRole.ENGENHEIRO)"
+      mat-flat-button
+      color="primary"
+      (click)="openRegistryOsDialog()"
+    >
+      <mat-icon>add</mat-icon>
+      {{ "orderList.createButton" | translate }}
+    </button>
+  </div>
+
+  <!-- Cards List with Animation -->
+  <div
+    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+    [@listAnimation]="selectedStatus()"
+  >
+    <ng-container *ngFor="let os of filteredList(); trackBy: trackByOsId">
+      <mat-card
+        class="os-card p-4 flex flex-col justify-between shadow-none hover:shadow-lg dark:hover:shadow-lg transition-shadow duration-200"
+        [style.border-width.px]="1"
+        style="border-style: solid"
+        [style.border-color]="
+          os.status === 'Pendente'
+            ? '#facc15'
+            : os.status === 'Andamento'
+            ? '#60a5fa'
+            : '#4ade80'
+        "
+      >
+        <div>
+          <div class="flex justify-between items-center mb-2">
+            <div>
+              <strong
+                ><h2 class="mat-subheading-2">OS #{{ os.id }}</h2></strong
+              >
+              <p class="mat-caption">{{ os.date | date : "dd/MM/yyyy" }}</p>
+            </div>
+            <p class="mat-caption">
+              <strong>{{ "orderList.requester" | translate }}:</strong>
+              {{ os.requester }}
+            </p>
+          </div>
+          <div class="flex justify-between mb-2">
+            <p class="mat-body-2">
+              <strong>{{ "orderList.engineLabel" | translate }}:</strong>
+              {{ os.engine }}
+            </p>
+            <p *ngIf="os.status !== 'Pendente'" class="mat-body-2">
+              <strong>{{ "orderList.engineerLabel" | translate }}:</strong>
+              {{ os.engineer }}
+            </p>
+          </div>
+          <p class="mat-body-2 mb-2">{{ os.description }}</p>
+          <mat-divider></mat-divider>
+          <ul class="list-disc list-inside mt-2 mb-4 mat-body-2">
+            <li *ngFor="let piece of os.pieces">{{ piece?.piece }}</li>
+          </ul>
+        </div>
+        <div class="flex justify-between items-center mt-4">
+          <span
+            class="px-2 py-1 rounded-full text-xs font-medium"
+            [ngClass]="{
+              'bg-yellow-100 text-yellow-800': os.status === 'Pendente',
+              'bg-blue-100 text-blue-800': os.status === 'Andamento',
+              'bg-green-100 text-green-800': os.status === 'Concluída'
+            }"
+          >
+            {{ "orderList.status." + os.status | translate }}
+          </span>
+          <mat-menu #actionsMenu="matMenu">
+            <button
+              mat-menu-item
+              (click)="changeStatus(os, 'Pendente')"
+              [disabled]="os.status === 'Pendente'"
+            >
+              <mat-icon>schedule</mat-icon>
+              {{ "orderList.status.Pendente" | translate }}
+            </button>
+            <button
+              mat-menu-item
+              (click)="changeStatus(os, 'Andamento')"
+              [disabled]="os.status === 'Andamento'"
+            >
+              <mat-icon>build</mat-icon>
+              {{ "orderList.status.Andamento" | translate }}
+            </button>
+            <button
+              mat-menu-item
+              (click)="changeStatus(os, 'Concluída')"
+              [disabled]="os.status === 'Concluída'"
+            >
+              <mat-icon>check_circle</mat-icon>
+              {{ "orderList.status.Concluída" | translate }}
+            </button>
+          </mat-menu>
+
+          <div class="flex items-center">
+            @if (role != UserRole.AUDITOR) {
+              <button mat-icon-button [matMenuTriggerFor]="actionsMenu">
+                <mat-icon>more_vert</mat-icon>
+              </button>
+            }
+            <button mat-icon-button (click)="openRegistryOsDialog(os)">
+              <mat-icon>visibility</mat-icon>
+            </button>
+          </div>
+        </div>
+      </mat-card>
+    </ng-container>
+  </div>
+</div>

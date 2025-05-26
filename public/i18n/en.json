@@ -13,7 +13,7 @@
       "required": "Password is required",
       "toggle": "Toggle password visibility"
     },
-     "newPassword": {
+    "newPassword": {
       "title": "Welcome! Set your new password",
       "label": "New Password",
       "placeholder": "Enter your new password",
@@ -245,5 +245,36 @@
   },
   "hello": "Hello, {{name}}",
   "register": "Register",
-  "update": "Update"
+  "update": "Update",
+  "orderList": {
+    "title": "Service Orders",
+    "searchPlaceholder": "Search by ID, description, engine, part...",
+    "all": "All",
+    "createButton": "New Order",
+    "editTitle": "Edit Order",
+    "createTitle": "New Order",
+    "description": "Description",
+    "date": "Date",
+    "hours": "Hours",
+    "pieces": "Parts",
+    "piece": "Part",
+    "statusLabel": "Status",
+    "detail": "Detail",
+    "addPieceTitle": "Add Part",
+    "editPieceTitle": "Edit Part",
+    "addPiece": "Add Part",
+    "add": "Add",
+    "update": "Update",
+    "cancel": "Cancel",
+    "save": "Save",
+    "view": "View",
+    "status": {
+      "Pendente": "Pending",
+      "Andamento": "In Progress",
+      "Concluída": "Completed"
+    },
+    "requester": "Requester",
+    "engineLabel": "Engine",
+    "engineerLabel": "Engineer"
+  }
 }

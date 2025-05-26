@@ -62,7 +62,7 @@
         "supervisor": "Supervisor"
       }
     },
-      "CPF": {
+    "CPF": {
       "label": "CPF",
       "placeholder": "Ingresa el CPF",
       "required": "El CPF es obligatorio",
@@ -133,50 +133,50 @@
     "success": "Cliente creado con éxito!",
     "noClientFound": "No se encontró ningún cliente"
   },
-"peca": {
-  "title": "Pieza",
-  "buttonupdate": "Cambiar información",
-  "buttonregistry": "Nueva Pieza",
-  "button": "Registrar",
-  "name": {
-    "label": "Nombre",
-    "placeholder": "Ingresa el nombre",
-    "required": "El nombre es obligatorio"
+  "peca": {
+    "title": "Pieza",
+    "buttonupdate": "Cambiar información",
+    "buttonregistry": "Nueva Pieza",
+    "button": "Registrar",
+    "name": {
+      "label": "Nombre",
+      "placeholder": "Ingresa el nombre",
+      "required": "El nombre es obligatorio"
+    },
+    "numSerie": {
+      "label": "Número de Serie",
+      "placeholder": "Ingresa el número de serie",
+      "required": "El número de serie es obligatorio"
+    },
+    "dataAquisicao": {
+      "label": "Fecha de adquisición",
+      "placeholder": "Selecciona la fecha de adquisición",
+      "required": "La fecha de adquisición es obligatoria"
+    },
+    "status": {
+      "label": "Estado",
+      "active": "Activo",
+      "inactive": "Inactivo",
+      "buttonActive": "Cambiar a Activo",
+      "buttonInactive": "Cambiar a Inactivo"
+    },
+    "idEngenheiro": {
+      "label": "ID del Ingeniero"
+    },
+    "categoria": {
+      "label": "Categoría",
+      "placeholder": "Selecciona la categoría",
+      "required": "La categoría es obligatoria"
+    },
+    "supplier": {
+      "label": "Proveedor",
+      "placeholder": "Selecciona el proveedor",
+      "required": "El proveedor es obligatorio",
+      "noSupplierFound": "No se encontró ningún proveedor"
+    },
+    "success": "¡Pieza registrada con éxito!",
+    "noPecaFound": "No se encontró ninguna pieza"
   },
-  "numSerie": {
-    "label": "Número de Serie",
-    "placeholder": "Ingresa el número de serie",
-    "required": "El número de serie es obligatorio"
-  },
-  "dataAquisicao": {
-    "label": "Fecha de adquisición",
-    "placeholder": "Selecciona la fecha de adquisición",
-    "required": "La fecha de adquisición es obligatoria"
-  },
-  "status": {
-    "label": "Estado",
-    "active": "Activo",
-    "inactive": "Inactivo",
-    "buttonActive": "Cambiar a Activo",
-    "buttonInactive": "Cambiar a Inactivo"
-  },
-  "idEngenheiro": {
-    "label": "ID del Ingeniero"
-  },
-  "categoria": {
-    "label": "Categoría",
-    "placeholder": "Selecciona la categoría",
-    "required": "La categoría es obligatoria"
-  },
-  "supplier": {
-    "label": "Proveedor",
-    "placeholder": "Selecciona el proveedor",
-    "required": "El proveedor es obligatorio",
-    "noSupplierFound": "No se encontró ningún proveedor"
-  },
-  "success": "¡Pieza registrada con éxito!",
-  "noPecaFound": "No se encontró ninguna pieza"
-},
   "supplier": {
     "title": "Proveedores",
     "buttonupdate": "Cambiar información",
@@ -250,5 +250,36 @@
   },
   "hello": "Hola, {{name}}",
   "register": "Registrar",
-  "update": "Actualizar"
+  "update": "Actualizar",
+  "orderList": {
+    "title": "Órdenes de Servicio",
+    "searchPlaceholder": "Buscar por código, descripción, motor, pieza...",
+    "all": "Todas",
+    "createButton": "Nueva OS",
+    "editTitle": "Editar OS",
+    "createTitle": "Nueva OS",
+    "description": "Descripción",
+    "date": "Fecha",
+    "hours": "Horas",
+    "pieces": "Piezas",
+    "piece": "Pieza",
+    "statusLabel": "Estado",
+    "detail": "Detalle",
+    "addPieceTitle": "Agregar Pieza",
+    "editPieceTitle": "Editar Pieza",
+    "addPiece": "Agregar Pieza",
+    "add": "Agregar",
+    "update": "Actualizar",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "view": "Visualizar",
+    "status": {
+      "Pendente": "Pendiente",
+      "Andamento": "En Progreso",
+      "Concluída": "Completada"
+    },
+    "requester": "Solicitante",
+    "engineLabel": "Motor",
+    "engineerLabel": "Ingeniero"
+  }
 }

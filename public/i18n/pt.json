@@ -13,7 +13,7 @@
       "required": "A senha é obrigatória",
       "toggle": "Mostrar/ocultar senha"
     },
-     "newPassword": {
+    "newPassword": {
       "title": "Bem-vindo! Defina sua nova senha",
       "label": "Nova Senha",
       "placeholder": "Digite sua nova senha",
@@ -149,7 +149,7 @@
       "placeholder": "Digite o Numero de Série",
       "required": "O numero de série é obrigatória"
     },
-      "dataAquisicao": {
+    "dataAquisicao": {
       "label": "Data da aquisição",
       "placeholder": "Selecione a data da aquisicao",
       "required": "A data de aquisição é obrigatória"
@@ -161,7 +161,7 @@
       "buttonActive": "Mudar para Ativo",
       "buttonInactive": "Mudar para Inativo"
     },
-       "idEngenheiro": {
+    "idEngenheiro": {
       "label": "ID do Engenheiro"
     },
     "categoria": {
@@ -177,7 +177,6 @@
     },
     "success": "Peça cadastrada com sucesso!",
     "noPecaFound": "Nenhum peça encontrada"
-
   },
   "supplier": {
     "title": "Fornecedor",
@@ -206,7 +205,7 @@
       "minimun": "O CNPJ deve ter 14 dígitos",
       "invalid": "CNPJ inválido"
     },
-      "category": {
+    "category": {
       "label": "Categoria",
       "placeholder": "Selecione a categoria",
       "required": "A categoria é obrigatória"
@@ -253,5 +252,36 @@
   },
   "hello": "Olá, {{name}}",
   "register": "Cadastrar",
-  "update": "Atualizar"
+  "update": "Atualizar",
+  "orderList": {
+    "title": "Ordens de Serviço",
+    "searchPlaceholder": "Buscar por código, descrição, motor, peça...",
+    "all": "Todos",
+    "createButton": "Nova OS",
+    "editTitle": "Editar OS",
+    "createTitle": "Nova OS",
+    "description": "Descrição",
+    "date": "Data",
+    "hours": "Horas",
+    "pieces": "Peças",
+    "piece": "Peça",
+    "statusLabel": "Status",
+    "detail": "Detalhe",
+    "addPieceTitle": "Adicionar Peça",
+    "editPieceTitle": "Editar Peça",
+    "addPiece": "Adicionar Peça",
+    "add": "Adicionar",
+    "update": "Atualizar",
+    "cancel": "Cancelar",
+    "save": "Salvar",
+    "view": "Visualizar",
+    "status": {
+      "Pendente": "Pendente",
+      "Andamento": "Em Andamento",
+      "Concluída": "Concluída"
+    },
+    "requester": "Solicitante",
+    "engineLabel": "Motor",
+    "engineerLabel": "Engenheiro"
+  }
 }

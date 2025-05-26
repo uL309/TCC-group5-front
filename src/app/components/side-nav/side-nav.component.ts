@@ -39,12 +39,34 @@ export class SideNavComponent {
 
   menuItems: NavItem[] = [
     { label: 'Home', icon: 'home', link: '/private/home', isConfig: false },
-    { label: 'Peça', icon: 'settings', link: '/private/peca', isConfig: false,
-      allowedRoles: [UserRole.ADMIN, UserRole.ENGENHEIRO] },
-    { label: 'Fornecedor', icon: 'people_alt', link: '/private/fornecedor', isConfig: false,
-      allowedRoles: [ UserRole.SUPERVISOR] },
-    { label: 'Clientes', icon: 'manage_accounts', link: '/private/cliente', isConfig: false,
-      allowedRoles: [ UserRole.AUDITOR] },
+    {
+      label: 'peca.title',
+      icon: 'settings',
+      link: '/private/peca',
+      isConfig: false,
+      allowedRoles: [UserRole.ADMIN, UserRole.ENGENHEIRO],
+    },
+    {
+      label: 'orderList.title',
+      icon: 'assignment',
+      link: '/private/service-order',
+      isConfig: false,
+      allowedRoles: [UserRole.ADMIN, UserRole.ENGENHEIRO, UserRole.SUPERVISOR, UserRole.AUDITOR],
+    },
+    {
+      label: 'supplier.title',
+      icon: 'people_alt',
+      link: '/private/fornecedor',
+      isConfig: false,
+      allowedRoles: [UserRole.SUPERVISOR],
+    },
+    {
+      label: 'Clientes',
+      icon: 'manage_accounts',
+      link: '/private/cliente',
+      isConfig: false,
+      allowedRoles: [UserRole.AUDITOR],
+    },
     ...Object.values(RoleConfigs)
       .filter(
         (config) =>
