@@ -14,6 +14,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { MotorService } from 'src/app/core/services/motor.service';
 import { ToastrService } from 'ngx-toastr';
 import { CommonModule } from '@angular/common';
+import { RegistryMotorDialogComponent } from './registry-motor-dialog/registry-motor-dialog-component';
 
 @Component({
   selector: 'app-motor',
@@ -64,19 +65,17 @@ export class MotorComponent implements OnInit {
   }
 
   openEditMotorDialog(motor?: Motor): void {
-    // Implemente a abertura do dialog de edição/cadastro de motor
-    // Exemplo:
-    // const dialogRef = this.dialog.open(RegistryMotorDialogComponent, {
-    //   width: '100%',
-    //   maxWidth: '600px',
-    //   autoFocus: false,
-    //   data: { motor },
-    // });
-    // dialogRef.afterClosed().subscribe((result) => {
-    //   if (result !== undefined) {
-    //     this.listar();
-    //   }
-    // });
+    const dialogRef = this.dialog.open(RegistryMotorDialogComponent, {
+      width: '100%',
+      maxWidth: '600px',
+      autoFocus: false,
+      data: { motor },
+    });
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result !== undefined) {
+        this.listar();
+      }
+    });
   }
 
   atualizarStatus(motor: Motor): void {
