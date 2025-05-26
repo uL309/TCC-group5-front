@@ -47,6 +47,13 @@ export class SideNavComponent {
       allowedRoles: [UserRole.ADMIN, UserRole.ENGENHEIRO],
     },
     {
+      label: 'motor.title',
+      icon: 'precision_manufacturing',
+      link: '/private/motor',
+      isConfig: false,
+      allowedRoles: [UserRole.ADMIN, UserRole.SUPERVISOR],
+    },
+    {
       label: 'orderList.title',
       icon: 'assignment',
       link: '/private/service-order',
