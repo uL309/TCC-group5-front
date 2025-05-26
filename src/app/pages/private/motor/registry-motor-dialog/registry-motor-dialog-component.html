@@ -1,0 +1,83 @@
+<div class="w-full flex items-center text-center p-4 pb-10">
+  <mat-dialog-content>
+    <app-default-manager-layout
+      title=" {{
+        (isEditMode ? 'update' : 'register')
+          | translate : { type: ('motor.title'| translate) }
+      }}"
+      [showBackButton]="false"
+      primaryBtnText="{{ 'motor.button' | translate }}"
+      (submit)="submit()"
+      @staggerInputs
+    >
+      <form
+        [formGroup]="registryForm"
+        class="w-full flex flex-col items-center gap-2"
+      >
+        <mat-form-field class="w-full stagger-input" appearance="outline">
+          <mat-label>{{ "motor.marca.label" | translate }}</mat-label>
+          <input
+            type="text"
+            matInput
+            formControlName="marca"
+            [placeholder]="'motor.marca.placeholder' | translate"
+          />
+          @if (registryForm.get('marca')?.hasError('required')) {
+          <mat-error>
+            <mat-icon>error</mat-icon>
+            {{ "motor.marca.required" | translate }}
+          </mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field class="w-full stagger-input" appearance="outline">
+          <mat-label>{{ "motor.serie.label" | translate }}</mat-label>
+          <input
+            type="text"
+            matInput
+            formControlName="serie_motor"
+            [placeholder]="'motor.serie.placeholder' | translate"
+          />
+          @if (registryForm.get('serie_motor')?.hasError('required')) {
+          <mat-error>
+            <mat-icon>error</mat-icon>
+            {{ "motor.serie.required" | translate }}
+          </mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field class="w-full stagger-input" appearance="outline">
+          <mat-label>{{ "motor.dataCadastro.label" | translate }}</mat-label>
+          <input
+            matInput
+            [matDatepicker]="picker"
+            formControlName="data_cadastro"
+            [placeholder]="'motor.dataCadastro.placeholder' | translate"
+          />
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+          @if (registryForm.get('data_cadastro')?.hasError('required')) {
+          <mat-error>
+            <mat-icon>error</mat-icon>
+            {{ "motor.dataCadastro.required" | translate }}
+          </mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field class="w-full stagger-input" appearance="outline">
+          <mat-label>{{ "motor.status.label" | translate }}</mat-label>
+          <mat-select formControlName="status">
+            <mat-option [value]="true">{{ "motor.status.active" | translate }}</mat-option>
+            <mat-option [value]="false">{{ "motor.status.inactive" | translate }}</mat-option>
+          </mat-select>
+          @if (registryForm.get('status')?.hasError('required')) {
+          <mat-error>
+            <mat-icon>error</mat-icon>
+            {{ "motor.status.required" | translate }}
+          </mat-error>
+          }
+        </mat-form-field>
+      </form>
+    </app-default-manager-layout>
+  </mat-dialog-content>
+</div>
