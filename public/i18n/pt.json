@@ -246,6 +246,7 @@
       "subtitle": "Estamos desenvolvendo esta parte do site."
     }
   },
+  "loading": "Carregando...",
   "noEmployeeFound": "Nenhum funcionário encontrado",
   "success": {
     "generic": "Operação feita com sucesso!"

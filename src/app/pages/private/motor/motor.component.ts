@@ -1,19 +1,17 @@
-import { Component, OnInit, inject } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
-import { MatTableDataSource } from '@angular/material/table';
-import { TranslateService } from '@ngx-translate/core';
-import { Motor } from 'src/app/interfaces/motor';
-import { FormsModule } from '@angular/forms';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { MatMenuModule } from '@angular/material/menu';
-import { MatTableModule } from '@angular/material/table';
-import { TranslateModule } from '@ngx-translate/core';
-import { MotorService } from 'src/app/core/services/motor.service';
-import { ToastrService } from 'ngx-toastr';
 import { CommonModule } from '@angular/common';
+import { Component, OnInit, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { ToastrService } from 'ngx-toastr';
+import { MotorService } from 'src/app/core/services/motor.service';
+import { Motor } from 'src/app/interfaces/motor';
 import { RegistryMotorDialogComponent } from './registry-motor-dialog/registry-motor-dialog-component';
 
 @Component({
@@ -83,8 +81,11 @@ export class MotorComponent implements OnInit {
       ...motor,
       status: !motor.status,
     };
+      const loadingToast = this.toast.info(this.translate.instant('loading'), '', { disableTimeOut: true });
+
     this.motorService.atualizar(updatedMotor).subscribe({
       next: () => {
+        this.toast.clear(loadingToast.toastId);
         motor.status = updatedMotor.status;
         this.toast.success(this.translate.instant('motor.statusUpdated'));
       },

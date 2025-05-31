@@ -1,23 +1,23 @@
 // src/app/pages/private/admin/user.component.ts
 import { Component, inject, OnInit } from '@angular/core';
-import { FormBuilder, FormsModule } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 
-import { TranslateService, TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
 import { MatMenuModule } from '@angular/material/menu';
-import { MatTableModule, MatTableDataSource } from '@angular/material/table';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 
-import { Usuario } from '../../../interfaces/usuario';
-import { UserService } from '../../../core/services/user.service';
-import { UserRole } from '../../../core/models/user-role.enum';
+import { MatDialog } from '@angular/material/dialog';
 import { ToastrService } from 'ngx-toastr';
 import { RoleConfig, RoleConfigs } from '../../../core/models/user-role.config';
-import { MatDialog } from '@angular/material/dialog';
+import { UserRole } from '../../../core/models/user-role.enum';
+import { UserService } from '../../../core/services/user.service';
+import { Usuario } from '../../../interfaces/usuario';
 import { RegistryUserDialogComponent } from './registry-user-dialog/registry-user-dialog.component';
 
 @Component({
@@ -111,9 +111,10 @@ export class UserComponent implements OnInit {
       ...usuario,
       Status_Engenheiro: !usuario.Status_Engenheiro,
     };
-
+      const loadingToast = this.toast.info(this.translate.instant('loading'), '', { disableTimeOut: true });
     this.userService.atualizar(updatedUser).subscribe({
       next: () => {
+        this.toast.clear(loadingToast.toastId);
         usuario.Status_Engenheiro = updatedUser.Status_Engenheiro;
         this.toast.success(this.translate.instant('user.statusUpdated'));
       },

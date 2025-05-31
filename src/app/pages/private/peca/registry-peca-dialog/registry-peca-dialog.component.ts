@@ -136,26 +136,32 @@ export class RegistryPecaDialogComponent implements OnInit {
   });
   }
 
-  submit() {
-    if (this.pecaForm.invalid) {
-      this.pecaForm.markAllAsTouched();
-      return;
-    }
-    const serviceMethod = this.isEditMode
-      ? this.pecaService.atualizar
-      : this.pecaService.cadastrar;
-
-    serviceMethod.call(this.pecaService, this.pecaForm.value).subscribe({
-      next: (res) => {
-        this.toast.success(this.translate.instant('success.generic'));
-        this.dialogRef.close();
-      },
-      error: (err) => {
-        const message = err?.error || this.translate.instant('login.error');
-        this.toast.error(message);
-      },
-    });
+submit() {
+  if (this.pecaForm.invalid) {
+    this.pecaForm.markAllAsTouched();
+    return;
   }
+
+  // Exibe o toast de carregamento e guarda a referência
+  const loadingToast = this.toast.info(this.translate.instant('loading'), '', { disableTimeOut: true });
+
+  const serviceMethod = this.isEditMode
+    ? this.pecaService.atualizar
+    : this.pecaService.cadastrar;
+
+  serviceMethod.call(this.pecaService, this.pecaForm.value).subscribe({
+    next: (res) => {
+      this.toast.clear(loadingToast.toastId); // Remove o toast de carregamento
+      this.toast.success(this.translate.instant('success.generic'));
+      this.dialogRef.close();
+    },
+    error: (err) => {
+      this.toast.clear(loadingToast.toastId); // Remove o toast de carregamento
+      const message = err?.error || this.translate.instant('login.error');
+      this.toast.error(message);
+    },
+  });
+}
 
   clickEvent(event: MouseEvent) {
     this.hide.set(!this.hide());

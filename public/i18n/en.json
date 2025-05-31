@@ -239,6 +239,7 @@
       "subtitle": "We are developing this part of the site."
     }
   },
+  "loading": "Loading...",
   "noEmployeeFound": "No employee found",
   "success": {
     "generic": "Everything went fine!"
