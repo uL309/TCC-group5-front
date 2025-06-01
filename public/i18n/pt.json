@@ -175,8 +175,46 @@
       "required": "O fornecedor é obrigatório",
       "noSupplierFound": "Nenhum fornecedor encontrado"
     },
+    "search": {
+      "label": "Pesquisar",
+      "placeholder": "Digite o nome",
+      "button": "Buscar"
+    },
     "success": "Peça cadastrada com sucesso!",
     "noPecaFound": "Nenhum peça encontrada"
+  },
+  "motor": {
+    "title": "Motor",
+    "buttonupdate": "Mudar informações",
+    "buttonregistry": "Novo Motor",
+    "marca": {
+      "label": "Marca",
+      "placeholder": "Digite a marca",
+      "required": "A marca é obrigatória"
+    },
+    "serie": {
+      "label": "Número de Série",
+      "placeholder": "Digite o número de série",
+      "required": "O número de série é obrigatório"
+    },
+    "dataCadastro": {
+      "label": "Data de Cadastro",
+      "placeholder": "Selecione a data de cadastro",
+      "required": "A data de cadastro é obrigatória"
+    },
+    "status": {
+      "label": "Status",
+      "active": "Ativo",
+      "inactive": "Inativo",
+      "buttonActive": "Mudar para Ativo",
+      "buttonInactive": "Mudar para Inativo"
+    },
+    "search": {
+      "label": "Pesquisar",
+      "placeholder": "Digite a marca ou número de série",
+      "button": "Buscar"
+    },
+    "changeTo": "Alterar para {{status}}"
   },
   "supplier": {
     "title": "Fornecedor",
@@ -253,6 +291,7 @@
   "hello": "Olá, {{name}}",
   "register": "Cadastrar",
   "update": "Atualizar",
+  
   "orderList": {
     "title": "Ordens de Serviço",
     "searchPlaceholder": "Buscar por código, descrição, motor, peça...",
