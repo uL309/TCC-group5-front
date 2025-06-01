@@ -249,6 +249,7 @@
       "subtitle": "Estamos desarrollando esta parte del sitio."
     }
   },
+  "loading": "Cargando...",
   "noEmployeeFound": "No se encontró ningún empleado",
   "success": {
     "generic": "Todo salió bien!"

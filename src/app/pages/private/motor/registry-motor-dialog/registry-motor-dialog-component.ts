@@ -1,18 +1,17 @@
+import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { ToastrService } from 'ngx-toastr';
 import { MotorService } from 'src/app/core/services/motor.service';
 import { Motor } from 'src/app/interfaces/motor';
-import { CommonModule } from '@angular/common';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { MatSelectModule } from '@angular/material/select';
-import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatDialogModule } from '@angular/material/dialog';
-import { TranslateModule } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
 // Update the path below to the correct one for DefaultManagerLayoutComponent
 // Example: If the file is named default-manager-layout.component.tsx or is in a different folder, adjust accordingly
 import { DefaultManagerLayoutComponent } from 'src/app/components/default-manager-layout/default-manager-layout.component';
@@ -71,6 +70,7 @@ export class RegistryMotorDialogComponent implements OnInit {
   private motorService = inject(MotorService);
   private toastr = inject(ToastrService);
 
+  translate = inject(TranslateService);
   ngOnInit(): void {
     this.isEditMode = !!this.data.motor;
     this.registryForm = new FormBuilder().group({
@@ -86,35 +86,30 @@ export class RegistryMotorDialogComponent implements OnInit {
     });
   }
 
-  submit() {
-    if (this.registryForm.invalid) {
-      this.registryForm.markAllAsTouched();
-      return;
-    }
-
-    const motor: Motor = this.registryForm.value;
-
-    if (this.isEditMode && this.data.motor?.id) {
-      motor.id = this.data.motor.id;
-      this.motorService.atualizar(motor).subscribe({
-        next: () => {
-          this.toastr.success('Motor atualizado com sucesso!');
-          this.dialogRef.close(true);
-        },
-        error: () => {
-          this.toastr.error('Erro ao atualizar motor!');
-        },
-      });
-    } else {
-      this.motorService.cadastrar(motor).subscribe({
-        next: () => {
-          this.toastr.success('Motor cadastrado com sucesso!');
-          this.dialogRef.close(true);
-        },
-        error: () => {
-          this.toastr.error('Erro ao cadastrar motor!');
-        },
-      });
-    }
+submit() {
+  if (this.registryForm.invalid) {
+    this.registryForm.markAllAsTouched();
+    return;
   }
+
+  // Exibe o toast de carregamento e guarda a referência
+  const loadingToast = this.toastr.info(this.translate.instant('loading'), '', { disableTimeOut: true });
+
+  const serviceMethod = this.isEditMode
+    ? this.motorService.atualizar
+    : this.motorService.cadastrar;
+
+  serviceMethod.call(this.motorService, this.registryForm.value).subscribe({
+    next: (res) => {
+      this.toastr.clear(loadingToast.toastId); // Remove o toast de carregamento
+      this.toastr.success(this.translate.instant('success.generic'));
+      this.dialogRef.close();
+    },
+    error: (err) => {
+      this.toastr.clear(loadingToast.toastId); // Remove o toast de carregamento
+      const message = err?.error || this.translate.instant('login.error');
+      this.toastr.error(message);
+    },
+  });
+}
 }

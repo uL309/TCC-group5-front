@@ -1,37 +1,37 @@
 import {
+  animate,
+  query,
+  stagger,
+  style,
+  transition,
+  trigger,
+} from '@angular/animations';
+import {
   ChangeDetectionStrategy,
   Component,
   inject,
   signal,
 } from '@angular/core';
-import { DefaultLoginLayoutComponent } from '../../../components/default-login-layout/default-login-layout.component';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import {
   AbstractControl,
   FormControl,
   FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
   ValidationErrors,
   ValidatorFn,
   Validators,
-  ReactiveFormsModule,
-  FormsModule,
 } from '@angular/forms';
-import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
-import { AuthService } from '../../../core/services/auth.service';
-import {
-  trigger,
-  transition,
-  style,
-  animate,
-  query,
-  stagger,
-} from '@angular/animations';
-import { ToastrService } from 'ngx-toastr';
-import { LoginService } from '../../../core/services/login.service';
+import { MatInputModule } from '@angular/material/input';
 import { Router } from '@angular/router';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { ToastrService } from 'ngx-toastr';
+import { DefaultLoginLayoutComponent } from '../../../components/default-login-layout/default-login-layout.component';
+import { AuthService } from '../../../core/services/auth.service';
+import { LoginService } from '../../../core/services/login.service';
 
 @Component({
   selector: 'app-new-password',
@@ -139,8 +139,11 @@ export class NewPasswordComponent {
     if (this.form.valid) {
       const { password } = this.form.getRawValue();
       const cpf = this.auth?.userCpf() ?? '';
+      const loadingToast = this.toast.info('Carregando...', '', { disableTimeOut: true });
+
       this.loginService.firstAccess(cpf, password!.trim()).subscribe({
         next: () => {
+          this.toast.clear(loadingToast.toastId);
           this.toast.success(this.translate.instant('success.generic'));
           this.auth.clear();
           this.router.navigate(['/login']);

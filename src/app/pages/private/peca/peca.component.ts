@@ -100,9 +100,10 @@ roleType!: UserRole;
       ...usuario,
       status: !usuario.status,
     };
-
+    const loadingToast = this.toast.info(this.translate.instant('loading'), '', { disableTimeOut: true });
     this.pecaService.atualizar(updatedUser).subscribe({
       next: () => {
+        this.toast.clear(loadingToast.toastId);
         usuario.status = updatedUser.status;
         this.toast.success(this.translate.instant('user.statusUpdated'));
       },

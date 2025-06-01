@@ -100,31 +100,31 @@ export class RegistryClienteDialogComponent {
     } 
   }
 
-  submit() {
-    if (this.registryForm.invalid) {
-      this.registryForm.markAllAsTouched();
-      return;
-    }
-
-    const serviceMethod = this.isEditMode
-      ? this.clienteService.atualizar
-      : this.clienteService.cadastrar;
-
-    serviceMethod.call(this.clienteService, this.registryForm.value).subscribe({
-      next: (res) => {
-        this.toast.success(this.translate.instant('success.generic'));
-        this.dialogRef.close();
-      },
-      error: (err) => {
-        const message = err?.error || this.translate.instant('login.error');
-        this.toast.error(message);
-      },
-    });
+submit() {
+  if (this.registryForm.invalid) {
+    this.registryForm.markAllAsTouched();
+    return;
   }
 
-  clickEvent(event: MouseEvent) {
-    this.hide.set(!this.hide());
-    event.stopPropagation();
-  }
+  // Exibe o toast de carregamento e guarda a referência
+  const loadingToast = this.toast.info(this.translate.instant('loading'), '', { disableTimeOut: true });
+
+  const serviceMethod = this.isEditMode
+    ? this.clienteService.atualizar
+    : this.clienteService.cadastrar;
+
+  serviceMethod.call(this.clienteService, this.registryForm.value).subscribe({
+    next: (res) => {
+      this.toast.clear(loadingToast.toastId); // Remove o toast de carregamento
+      this.toast.success(this.translate.instant('success.generic'));
+      this.dialogRef.close();
+    },
+    error: (err) => {
+      this.toast.clear(loadingToast.toastId); // Remove o toast de carregamento
+      const message = err?.error || this.translate.instant('login.error');
+      this.toast.error(message);
+    },
+  });
+}
 
 }
