@@ -121,7 +121,9 @@ export class RegistryPecaDialogComponent implements OnInit {
     if (this.isEditMode) {
       this.pecaForm.patchValue(this.user);
     } 
-  this.pecaForm.get('categoria')?.valueChanges.subscribe(categoria => {
+ this.pecaForm.get('categoria')?.valueChanges.subscribe(categoria => {
+    // Sempre limpe o campo fornecedor ao trocar a categoria
+    this.pecaForm.get('fornecedor')?.setValue('');
     if (categoria) {
       this.fornecedorService.buscarPorCategoria(categoria).subscribe({
         next: (fornecedores) => this.fornecedores = fornecedores,
@@ -134,6 +136,7 @@ export class RegistryPecaDialogComponent implements OnInit {
       this.fornecedores = [];
     }
   });
+  
   }
 
 submit() {

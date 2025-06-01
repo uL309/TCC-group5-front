@@ -138,6 +138,11 @@
     "buttonupdate": "Cambiar información",
     "buttonregistry": "Nueva Pieza",
     "button": "Registrar",
+     "search": {
+      "label": "Buscar",
+      "placeholder": "Escribe un nombre",
+      "button": "Buscar"
+    },
     "name": {
       "label": "Nombre",
       "placeholder": "Ingresa el nombre",

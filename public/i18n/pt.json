@@ -139,6 +139,11 @@
     "buttonupdate": "Mudar informações",
     "buttonregistry": "Nova Peça",
     "button": "Cadastrar",
+    "search": {
+      "label": "Pesquisar",
+      "placeholder": "Digite o nome",
+      "button": "Buscar"
+    },
     "name": {
       "label": "Nome",
       "placeholder": "Digite o nome",

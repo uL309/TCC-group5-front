@@ -125,6 +125,11 @@
       "minimun": "CPF must be 11 digits",
       "invalid": "Invalid CPF"
     },
+     "search": {
+      "label": "Search",
+      "placeholder": "Type a name",
+      "button": "Search"
+    },
     "success": "Client created successfully!",
     "noClientFound": "No client found"
   },
@@ -133,6 +138,11 @@
   "buttonupdate": "Change information",
   "buttonregistry": "New Part",
   "button": "Register",
+   "search": {
+      "label": "Search",
+      "placeholder": "Type a name",
+      "button": "Search"
+    },
   "name": {
     "label": "Name",
     "placeholder": "Enter the name",
