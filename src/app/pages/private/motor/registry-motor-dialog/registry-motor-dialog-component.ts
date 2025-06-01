@@ -15,6 +15,7 @@ import { Motor } from 'src/app/interfaces/motor';
 // Update the path below to the correct one for DefaultManagerLayoutComponent
 // Example: If the file is named default-manager-layout.component.tsx or is in a different folder, adjust accordingly
 import { DefaultManagerLayoutComponent } from 'src/app/components/default-manager-layout/default-manager-layout.component';
+import { trigger, transition, query, style, stagger, animate } from '@angular/animations';
 
 @Component({
   selector: 'app-registry-motor-dialog',
@@ -33,12 +34,37 @@ import { DefaultManagerLayoutComponent } from 'src/app/components/default-manage
     MatDialogModule,
     TranslateModule,
     DefaultManagerLayoutComponent // Use o componente, não o módulo
+  ],
+  animations: [
+    trigger('staggerInputs', [
+      transition(':enter', [
+        query(
+          '.stagger-input',
+          [
+            style({ opacity: 0, transform: 'translateY(12px)' }),
+            stagger(
+              150,
+              animate(
+                '400ms ease-out',
+                style({ opacity: 1, transform: 'none' })
+              )
+            ),
+          ],
+          { optional: true }
+        ),
+      ]),
+    ]),
   ]
 })
 export class RegistryMotorDialogComponent implements OnInit {
   registryForm!: FormGroup;
   isEditMode = false;
-
+  today = new Date();
+  minDate: Date = (() => {
+  const date = new Date();
+  date.setFullYear(date.getFullYear() - 10);
+  return date;
+})();
   readonly data = inject<{ motor?: Motor }>(MAT_DIALOG_DATA);
   private dialogRef = inject(MatDialogRef<RegistryMotorDialogComponent>);
   private motorService = inject(MotorService);

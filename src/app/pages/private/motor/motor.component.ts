@@ -29,7 +29,6 @@ import { RegistryMotorDialogComponent } from './registry-motor-dialog/registry-m
     MatMenuModule,
     MatTableModule,
     TranslateModule,
-    // Adicione outros módulos se necessário
   ]
 })
 export class MotorComponent implements OnInit {

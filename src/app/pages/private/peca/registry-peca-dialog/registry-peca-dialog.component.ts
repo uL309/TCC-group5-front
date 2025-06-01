@@ -9,6 +9,7 @@ import {
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   inject,
   OnInit,
   signal
@@ -21,7 +22,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatDatepickerIntl, MatDatepickerModule } from '@angular/material/datepicker';
 import {
   MAT_DIALOG_DATA,
   MatDialogContent,
@@ -39,6 +40,8 @@ import { FornecedorService } from '../../../../core/services/fornecedor.service'
 import { PecaService } from '../../../../core/services/peca.service';
 import { Fornecedor } from '../../../../interfaces/fornecedor';
 import { Peca } from '../../../../interfaces/peca';
+import { LanguageService } from 'src/app/core/services/language.service';
+import { DateAdapter, MAT_DATE_LOCALE } from '@angular/material/core';
 
 export interface DialogData {
   user: Peca;
@@ -86,10 +89,12 @@ export interface DialogData {
 })
 export class RegistryPecaDialogComponent implements OnInit {
   readonly data = inject<DialogData>(MAT_DIALOG_DATA);
+  langService = inject(LanguageService);
+  currentLanguage = this.langService.currentLang;
   today = new Date();
   minDate: Date = (() => {
   const date = new Date();
-  date.setFullYear(date.getFullYear() - 20);
+  date.setFullYear(date.getFullYear() - 10);
   return date;
 })();
   translate = inject(TranslateService);
@@ -107,6 +112,15 @@ export class RegistryPecaDialogComponent implements OnInit {
     private fornecedorService: FornecedorService
   ) {}
 
+  
+  readonly dateFormatString = computed(() => {
+    if (this.currentLanguage() === 'pt') {
+      return 'DD/MM/YYYY';
+    } else if (this.currentLanguage()  === 'en') {
+      return 'MM/DD/YYYY';
+    }
+    return '';
+  });
   ngOnInit(): void {
     this.pecaForm = new FormGroup({
       id: new FormControl(''),

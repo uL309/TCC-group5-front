@@ -179,6 +179,11 @@
       "required": "El proveedor es obligatorio",
       "noSupplierFound": "No se encontró ningún proveedor"
     },
+    "search": {
+      "label": "Buscar",
+      "placeholder": "Escribe un nombre",
+      "button": "Buscar"
+    },
     "success": "¡Pieza registrada con éxito!",
     "noPecaFound": "No se encontró ninguna pieza"
   },
@@ -287,5 +292,41 @@
     "requester": "Solicitante",
     "engineLabel": "Motor",
     "engineerLabel": "Ingeniero"
+  },
+  "motor": {
+    "title": "Motor",
+    "buttonupdate": "Cambiar información",
+    "buttonregistry": "Nuevo Motor",
+    "name": {
+      "label": "Nombre",
+      "placeholder": "Ingresa el nombre",
+      "required": "El nombre es obligatorio"
+    },
+    "serie": {
+      "label": "Número de Serie",
+      "placeholder": "Ingresa el número de serie",
+      "required": "El número de serie es obligatorio"
+    },
+    "dataCadastro": {
+      "label": "Fecha de adquisición",
+      "placeholder": "Selecciona la fecha de adquisición",
+      "required": "La fecha de adquisición es obligatoria"
+    },
+    "status": {
+      "label": "Estado",
+      "active": "Activo",
+      "inactive": "Inactivo",
+      "buttonActive": "Cambiar a Activo",
+      "buttonInactive": "Cambiar a Inactivo"
+    },
+        "search": {
+      "label": "Buscar",
+      "placeholder": "Escribe un nombre",
+      "button": "Buscar"
+    },
+    "changeTo": "Cambiar a {{status}}"
   }
+  
+
 }
+

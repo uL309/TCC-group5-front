@@ -51,8 +51,11 @@
           <input
             matInput
             [matDatepicker]="picker"
+            [max]="today"
+            [min]="minDate"
             formControlName="data_cadastro"
             [placeholder]="'motor.dataCadastro.placeholder' | translate"
+            readonly
           />
           <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
           <mat-datepicker #picker></mat-datepicker>

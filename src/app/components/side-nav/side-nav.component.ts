@@ -41,7 +41,7 @@ export class SideNavComponent {
     { label: 'Home', icon: 'home', link: '/private/home', isConfig: false },
     {
       label: 'peca.title',
-      icon: 'settings',
+      icon: 'build',
       link: '/private/peca',
       isConfig: false,
       allowedRoles: [UserRole.ADMIN, UserRole.ENGENHEIRO],

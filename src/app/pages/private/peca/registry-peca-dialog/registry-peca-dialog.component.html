@@ -54,9 +54,8 @@
         [matDatepicker]="picker"
         [max] = "today"
         [min] = "minDate"
-        readonly
         >
-        <mat-hint>DD/MM/AAAA</mat-hint>
+        <mat-hint>{{ dateFormatString() }}</mat-hint>
         <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
         <mat-datepicker #picker></mat-datepicker>
         @if (pecaForm.get('data_aquisicao')?.hasError('required')) {
