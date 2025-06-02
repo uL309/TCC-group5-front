@@ -78,9 +78,9 @@
         [style.border-width.px]="1"
         style="border-style: solid"
         [style.border-color]="
-          os.status === 'Pendente'
+          os.status_descricao === 'Pendente'
             ? '#facc15'
-            : os.status === 'Andamento'
+            : os.status_descricao === 'Andamento'
             ? '#60a5fa'
             : '#4ade80'
         "
@@ -91,61 +91,58 @@
               <strong
                 ><h2 class="mat-subheading-2">OS #{{ os.id }}</h2></strong
               >
-              <p class="mat-caption">{{ os.date | date : "dd/MM/yyyy" }}</p>
+              <p class="mat-caption">
+                {{ os.data_abertura | date : "dd/MM/yyyy" }}
+                    @if(os.status_descricao){ - {{ os.data_fechamento | date : "dd/MM/yyyy" }}}
+              </p>
+          
             </div>
             <p class="mat-caption">
               <strong>{{ "orderList.requester" | translate }}:</strong>
-              {{ os.requester }}
+              {{ os.cliente_nome }}
             </p>
           </div>
           <div class="flex justify-between mb-2">
             <p class="mat-body-2">
               <strong>{{ "orderList.engineLabel" | translate }}:</strong>
-              {{ os.engine }}
-            </p>
-            <p *ngIf="os.status !== 'Pendente'" class="mat-body-2">
-              <strong>{{ "orderList.engineerLabel" | translate }}:</strong>
-              {{ os.engineer }}
+              {{ os.motor_nome }}
             </p>
           </div>
-          <p class="mat-body-2 mb-2">{{ os.description }}</p>
+          <p class="mat-body-2 mb-2">{{ os.descricao }}</p>
           <mat-divider></mat-divider>
-          <ul class="list-disc list-inside mt-2 mb-4 mat-body-2">
-            <li *ngFor="let piece of os.pieces">{{ piece?.piece }}</li>
-          </ul>
         </div>
         <div class="flex justify-between items-center mt-4">
           <span
             class="px-2 py-1 rounded-full text-xs font-medium"
             [ngClass]="{
-              'bg-yellow-100 text-yellow-800': os.status === 'Pendente',
-              'bg-blue-100 text-blue-800': os.status === 'Andamento',
-              'bg-green-100 text-green-800': os.status === 'Concluída'
+              'bg-yellow-100 text-yellow-800': os.status_descricao === 'Pendente',
+              'bg-blue-100 text-blue-800': os.status_descricao === 'Andamento',
+              'bg-green-100 text-green-800': os.status_descricao === 'Concluída'
             }"
           >
-            {{ "orderList.status." + os.status | translate }}
+            {{ "orderList.status." + os.status_descricao | translate }}
           </span>
           <mat-menu #actionsMenu="matMenu">
             <button
               mat-menu-item
-              (click)="changeStatus(os, 'Pendente')"
-              [disabled]="os.status === 'Pendente'"
+              (click)="changeStatus(os, 0)"
+              [disabled]="os.status_descricao === 'Pendente'"
             >
               <mat-icon>schedule</mat-icon>
               {{ "orderList.status.Pendente" | translate }}
             </button>
             <button
               mat-menu-item
-              (click)="changeStatus(os, 'Andamento')"
-              [disabled]="os.status === 'Andamento'"
+              (click)="changeStatus(os, 1)"
+              [disabled]="os.status_descricao === 'Andamento'"
             >
               <mat-icon>build</mat-icon>
               {{ "orderList.status.Andamento" | translate }}
             </button>
             <button
               mat-menu-item
-              (click)="changeStatus(os, 'Concluída')"
-              [disabled]="os.status === 'Concluída'"
+              (click)="changeStatus(os, 2)"
+              [disabled]="os.status_descricao === 'Concluída'"
             >
               <mat-icon>check_circle</mat-icon>
               {{ "orderList.status.Concluída" | translate }}
