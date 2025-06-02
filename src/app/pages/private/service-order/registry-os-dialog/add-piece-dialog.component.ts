@@ -16,10 +16,18 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslateModule } from '@ngx-translate/core';
+import { PecaService } from 'src/app/core/services/peca.service';
+import { Peca } from 'src/app/interfaces/peca';
+import { MatNativeDateModule } from '@angular/material/core';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatSelectModule } from '@angular/material/select';
 
 export interface PieceData {
   piece?: string;
-  detail?: string;
+  name?: string;
+  quantity?: number;
 }
 
 @Component({
@@ -34,6 +42,11 @@ export interface PieceData {
     MatButtonModule,
     MatIconModule,
     TranslateModule,
+    MatSelectModule,
+    MatAutocompleteModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
+    MatDividerModule,
   ],
   template: `
     <div class="p-4">
@@ -47,11 +60,15 @@ export interface PieceData {
       <form [formGroup]="form" class="space-y-4">
         <mat-form-field appearance="outline" class="w-full">
           <mat-label>{{ 'orderList.piece' | translate }}</mat-label>
-          <input matInput formControlName="piece" />
+          <mat-select formControlName="piece" required>
+            <mat-option *ngFor="let piece of pieces" [value]="piece.id">{{
+              piece.nome
+            }}</mat-option>
+          </mat-select>
         </mat-form-field>
         <mat-form-field appearance="outline" class="w-full">
-          <mat-label>{{ 'orderList.detail' | translate }}</mat-label>
-          <input matInput formControlName="detail" />
+          <mat-label>Quantidade</mat-label>
+          <input matInput type="number" formControlName="quantity" />
         </mat-form-field>
         <div class="flex justify-end space-x-2">
           <button mat-button mat-dialog-close>
@@ -75,20 +92,34 @@ export interface PieceData {
   `,
 })
 export class AddPieceDialogComponent implements OnInit {
+  private pecaService = inject(PecaService);
   private fb = inject(FormBuilder);
   private dialogRef = inject(MatDialogRef<AddPieceDialogComponent>);
   protected data = inject(MAT_DIALOG_DATA) as PieceData;
   form!: FormGroup;
+  pieces: Peca[] = [];
+
+  listar() {
+    this.pecaService.listar().subscribe({
+      next: (pieces) => (this.pieces = pieces),
+      error: (err) => console.error(err),
+    });
+  }
 
   ngOnInit() {
     this.form = this.fb.group({
       piece: [this.data.piece || '', Validators.required],
-      detail: [this.data.detail || ''],
+      name: [this.data.name],
+      quantity: [this.data.quantity || 0, [Validators.min(1), Validators.required]],
     });
+
+    this.listar()
   }
 
   save() {
     if (this.form.valid) {
+      this.form.value.name = this.pieces.find(
+        (p) => p.id === this.form.value.piece)?.nome || '';
       this.dialogRef.close(this.form.value);
     }
   }

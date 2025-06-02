@@ -1,0 +1,18 @@
+import { LinhaOrdem } from "./linha-ordem";
+
+export interface CabecalhoOrdem {
+  id?: number;
+  cliente: string;
+  cliente_nome: string;
+  motor: string;
+  motor_nome: string;
+  data_abertura: Date;
+  data_fechamento: Date;
+  descricao:string;
+  tempo_usado: Number;
+  status: Number;
+  supervisor: string;
+  supervisorNome: string;
+  status_descricao: string;
+  linhas?: LinhaOrdem[];
+}

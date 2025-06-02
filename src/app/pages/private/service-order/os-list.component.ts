@@ -11,16 +11,15 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { RouterModule } from '@angular/router';
-import {
-  RegistryOsDialogComponent,
-  ServiceOrder,
-} from './registry-os-dialog/registry-os-dialog.component';
+import { RegistryOsDialogComponent } from './registry-os-dialog/registry-os-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatMenuModule } from '@angular/material/menu';
 import { UserRole } from '../../../core/models/user-role.enum';
 import { AuthService } from '../../../core/services/auth.service';
+import { CabecalhoOrdemService } from 'src/app/core/services/cabecalho-ordem.service';
+import { CabecalhoOrdem } from 'src/app/interfaces/cabecalho-ordem';
 
 @Component({
   selector: 'app-os-list',
@@ -54,8 +53,9 @@ import { AuthService } from '../../../core/services/auth.service';
   ],
 })
 export class OsListComponent implements OnInit {
+  private cabecalhoOrdemService = inject(CabecalhoOrdemService);
   private dialog = inject(MatDialog);
-  readonly osList = signal<ServiceOrder[]>([]);
+  readonly osList = signal<CabecalhoOrdem[]>([]);
   readonly today = signal<Date>(new Date());
   private auth = inject(AuthService);
   public UserRole = UserRole;
@@ -63,8 +63,8 @@ export class OsListComponent implements OnInit {
 
   // filtros
   readonly filterText = signal<string>('');
-  readonly selectedStatus = signal<'All' | ServiceOrder['status']>('All');
-  readonly statuses: ('All' | ServiceOrder['status'])[] = [
+  readonly selectedStatus = signal<'All' | CabecalhoOrdem['status_descricao']>('All');
+  readonly statuses: ('All' | CabecalhoOrdem['status_descricao'])[] = [
     'All',
     'Pendente',
     'Andamento',
@@ -77,74 +77,39 @@ export class OsListComponent implements OnInit {
     return this.osList()
       .filter(
         (os) =>
-          this.selectedStatus() === 'All' || os.status === this.selectedStatus()
+          this.selectedStatus() === 'All' ||
+          os.status_descricao === this.selectedStatus()
       )
       .filter((os) => {
         if (!term) return true;
         return [
           os?.id?.toString() || '',
-          os.description,
-          os.engine,
-          os.requester,
-          os.engineer || '',
-        ]
-          .concat(os.pieces.map((p) => p.piece))
-          .some((field) => field.toLowerCase().includes(term));
+          os.descricao,
+          os.motor_nome || '',
+          os.supervisor,
+          os.cliente_nome || '',
+        ].some((field) => field.toLowerCase().includes(term));
       });
   });
 
   ngOnInit() {
-    this.osList.set([
-      // Mock: cada peça agora tem detail vazio
-      {
-        id: 1,
-        description: 'Troca de óleo do motor',
-        engine: 'Motor A',
-        requester: 'Maria Silva',
-        date: new Date(2024, 5, 10),
-        engineer: '',
-        pieces: [
-          { piece: 'Filtro de óleo', detail: '' },
-          { piece: 'Parafuso M8', detail: '' },
-        ],
-        status: 'Pendente',
-        hours: 0,
-      },
-      {
-        id: 2,
-        description: 'Manutenção preventiva',
-        engine: 'Motor B',
-        requester: 'João Pereira',
-        date: new Date(2024, 5, 8),
-        engineer: 'Carlos',
-        pieces: [
-          { piece: 'Óleo lubrificante', detail: '' },
-          { piece: 'Anel de vedação', detail: '' },
-        ],
-        status: 'Andamento',
-        hours: 3,
-      },
-      {
-        id: 3,
-        description: 'Reparo de peça',
-        engine: 'Motor C',
-        requester: 'Ana Souza',
-        date: new Date(2024, 5, 5),
-        engineer: '',
-        pieces: [
-          { piece: 'Parafuso M6', detail: '' },
-          { piece: 'Arruela', detail: '' },
-        ],
-        status: 'Concluída',
-        hours: 5,
-      },
-    ]);
+    this.listar();
+    setInterval(() => {
+      this.today.set(new Date());
+    }, 1000);
+  }
+
+  listar() {
+    this.cabecalhoOrdemService.listar().subscribe({
+      next: (ordens) => this.osList.set(ordens),
+      error: (err) => console.error(err),
+    });
   }
 
   onSearch(text: string) {
     this.filterText.set(text);
   }
-  onStatusFilter(status: 'All' | ServiceOrder['status']) {
+  onStatusFilter(status: 'All' | CabecalhoOrdem['status_descricao']) {
     this.selectedStatus.set(status);
   }
 
@@ -152,21 +117,21 @@ export class OsListComponent implements OnInit {
     this.openRegistryOsDialog();
   }
 
-  viewOs(os: ServiceOrder) {
-    // Usamos diretamente, pois Os tem mesma estrutura de ServiceOrder agora
-    const serviceOrder: ServiceOrder = {
+  viewOs(os: CabecalhoOrdem) {
+    // Usamos diretamente, pois Os tem mesma estrutura de CabecalhoOrdem agora
+    const CabecalhoOrdem: CabecalhoOrdem = {
       ...os,
     };
-    this.openRegistryOsDialog(serviceOrder);
+    this.openRegistryOsDialog(CabecalhoOrdem);
   }
 
-  openRegistryOsDialog(os?: ServiceOrder) {
+  openRegistryOsDialog(os?: CabecalhoOrdem) {
     const dialogRef = this.dialog.open(RegistryOsDialogComponent, {
       width: '100%',
       maxWidth: '600px',
       data: { os },
     });
-    dialogRef.afterClosed().subscribe((result?: ServiceOrder) => {
+    dialogRef.afterClosed().subscribe((result?: CabecalhoOrdem) => {
       if (result) {
         console.log('OS salva/atualizada:', result);
         // TODO: salvar no backend e atualizar this.osList
@@ -174,14 +139,14 @@ export class OsListComponent implements OnInit {
     });
   }
 
-  trackByOsId(_: number, os: ServiceOrder) {
+  trackByOsId(_: number, os: CabecalhoOrdem) {
     return os.id;
   }
 
-  changeStatus(os: ServiceOrder, status: ServiceOrder['status']) {
-    os.status = status;
-    this.osList.update((list) =>
-      list.map((item) => (item.id === os.id ? os : item))
-    );
+  changeStatus(os: CabecalhoOrdem, status: CabecalhoOrdem['status_descricao']) {
+    // os.status = status;
+    // this.osList.update((list) =>
+    //   list.map((item) => (item.id === os.id ? os : item))
+    // );
   }
 }
