@@ -125,7 +125,7 @@
           <mat-menu #actionsMenu="matMenu">
             <button
               mat-menu-item
-              (click)="changeStatus(os, 'Pendente')"
+              (click)="changeStatus(os, 0)"
               [disabled]="os.status_descricao === 'Pendente'"
             >
               <mat-icon>schedule</mat-icon>
@@ -133,7 +133,7 @@
             </button>
             <button
               mat-menu-item
-              (click)="changeStatus(os, 'Andamento')"
+              (click)="changeStatus(os, 1)"
               [disabled]="os.status_descricao === 'Andamento'"
             >
               <mat-icon>build</mat-icon>
@@ -141,7 +141,7 @@
             </button>
             <button
               mat-menu-item
-              (click)="changeStatus(os, 'Concluída')"
+              (click)="changeStatus(os, 2)"
               [disabled]="os.status_descricao === 'Concluída'"
             >
               <mat-icon>check_circle</mat-icon>

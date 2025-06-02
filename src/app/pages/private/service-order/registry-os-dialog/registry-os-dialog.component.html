@@ -45,8 +45,8 @@
     <mat-form-field appearance="outline" class="w-full stagger-input">
       <mat-label>{{ "orderList.statusLabel" | translate }}</mat-label>
       <mat-select formControlName="status" required>
-        <mat-option *ngFor="let s of statuses" [value]="s">{{
-          "orderList.status." + s | translate
+        <mat-option *ngFor="let s of statuses" [value]="s.id">{{
+          "orderList.status." + s.status_nome| translate
         }}</mat-option>
       </mat-select>
     </mat-form-field>

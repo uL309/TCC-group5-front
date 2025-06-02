@@ -1,5 +1,5 @@
+import { CabecalhoOrdem } from './../../../interfaces/cabecalho-ordem';
 import { Component, OnInit, inject, signal, computed } from '@angular/core';
-import { Router } from '@angular/router';
 import { trigger, transition, style, animate } from '@angular/animations';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
@@ -9,7 +9,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatDividerModule } from '@angular/material/divider';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { RouterModule } from '@angular/router';
 import { RegistryOsDialogComponent } from './registry-os-dialog/registry-os-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
@@ -19,7 +19,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { UserRole } from '../../../core/models/user-role.enum';
 import { AuthService } from '../../../core/services/auth.service';
 import { CabecalhoOrdemService } from 'src/app/core/services/cabecalho-ordem.service';
-import { CabecalhoOrdem } from 'src/app/interfaces/cabecalho-ordem';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-os-list',
@@ -54,6 +54,8 @@ import { CabecalhoOrdem } from 'src/app/interfaces/cabecalho-ordem';
 })
 export class OsListComponent implements OnInit {
   private cabecalhoOrdemService = inject(CabecalhoOrdemService);
+  translate = inject(TranslateService);
+  private toast = inject(ToastrService);
   private dialog = inject(MatDialog);
   readonly osList = signal<CabecalhoOrdem[]>([]);
   readonly today = signal<Date>(new Date());
@@ -63,7 +65,9 @@ export class OsListComponent implements OnInit {
 
   // filtros
   readonly filterText = signal<string>('');
-  readonly selectedStatus = signal<'All' | CabecalhoOrdem['status_descricao']>('All');
+  readonly selectedStatus = signal<'All' | CabecalhoOrdem['status_descricao']>(
+    'All'
+  );
   readonly statuses: ('All' | CabecalhoOrdem['status_descricao'])[] = [
     'All',
     'Pendente',
@@ -118,7 +122,6 @@ export class OsListComponent implements OnInit {
   }
 
   viewOs(os: CabecalhoOrdem) {
-    // Usamos diretamente, pois Os tem mesma estrutura de CabecalhoOrdem agora
     const CabecalhoOrdem: CabecalhoOrdem = {
       ...os,
     };
@@ -133,8 +136,9 @@ export class OsListComponent implements OnInit {
     });
     dialogRef.afterClosed().subscribe((result?: CabecalhoOrdem) => {
       if (result) {
-        console.log('OS salva/atualizada:', result);
-        // TODO: salvar no backend e atualizar this.osList
+        setTimeout(() => {
+          this.listar();
+        }, 100);
       }
     });
   }
@@ -143,10 +147,20 @@ export class OsListComponent implements OnInit {
     return os.id;
   }
 
-  changeStatus(os: CabecalhoOrdem, status: CabecalhoOrdem['status_descricao']) {
-    // os.status = status;
-    // this.osList.update((list) =>
-    //   list.map((item) => (item.id === os.id ? os : item))
-    // );
+  changeStatus(os: CabecalhoOrdem, status: CabecalhoOrdem['status']) {
+    this.cabecalhoOrdemService
+      .atualizarStatus(Number(os.id), status)
+      .subscribe({
+        next: () => {
+          setTimeout(() => {
+            this.listar();
+          }, 100);
+          this.toast.success(this.translate.instant('success.generic'));
+        },
+        error: (err: { error: any }) => {
+          const message = err?.error || this.translate.instant('login.error');
+          this.toast.error(message);
+        },
+      });
   }
 }
