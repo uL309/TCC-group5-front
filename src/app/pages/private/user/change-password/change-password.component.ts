@@ -91,16 +91,16 @@ export class ChangePasswordComponent implements OnInit {
     this.config = RoleConfigs[this.roleType as UserRole];
     this.routePath = this.config?.path;
     this.registryForm = this.formbuilder.group({
-      ID_Engenheiro: [],
-      Email_Engenheiro: [{ value: '', disabled: true }],
-      Senha_Engenheiro: new FormControl('', [Validators.required]),
+      id: [],
+      email: [{ value: '', disabled: true }],
+      senha: new FormControl('', [Validators.required]),
     });
     const id = this.route.snapshot.paramMap.get('id');
 
     this.userService.buscarPorId(id, this.roleType).subscribe((usuario) => {
       this.registryForm.patchValue({
-        ID_Engenheiro: usuario.ID_Engenheiro,
-        Email_Engenheiro: usuario.Email_Engenheiro,
+        id: usuario.id,
+        email: usuario.email,
       });
     });
   }
