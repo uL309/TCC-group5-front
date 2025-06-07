@@ -65,14 +65,14 @@ export class SideNavComponent {
       icon: 'people_alt',
       link: '/private/fornecedor',
       isConfig: false,
-      allowedRoles: [UserRole.SUPERVISOR],
+      allowedRoles: [UserRole.SUPERVISOR, UserRole.ADMIN],
     },
     {
       label: 'Clientes',
       icon: 'manage_accounts',
       link: '/private/cliente',
       isConfig: false,
-      allowedRoles: [UserRole.AUDITOR],
+      allowedRoles: [UserRole.AUDITOR, UserRole.ADMIN],
     },
     ...Object.values(RoleConfigs)
       .filter(

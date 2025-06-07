@@ -81,7 +81,7 @@ export class RegistryClienteDialogComponent {
   ngOnInit(): void {
 
     this.registryForm = new FormGroup({
-      CPF: new FormControl('', [
+      cpf: new FormControl('', [
         Validators.required,
       Validators.minLength(11),
     cpfValidator], ),

@@ -66,20 +66,6 @@
           </mat-error>
           }
         </mat-form-field>
-
-        <mat-form-field class="w-full stagger-input" appearance="outline">
-          <mat-label>{{ "motor.status.label" | translate }}</mat-label>
-          <mat-select formControlName="status">
-            <mat-option [value]="true">{{ "motor.status.active" | translate }}</mat-option>
-            <mat-option [value]="false">{{ "motor.status.inactive" | translate }}</mat-option>
-          </mat-select>
-          @if (registryForm.get('status')?.hasError('required')) {
-          <mat-error>
-            <mat-icon>error</mat-icon>
-            {{ "motor.status.required" | translate }}
-          </mat-error>
-          }
-        </mat-form-field>
       </form>
     </app-default-manager-layout>
   </mat-dialog-content>

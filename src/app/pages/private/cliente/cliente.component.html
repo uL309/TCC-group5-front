@@ -63,7 +63,7 @@
       {{ "client.CPF.label" | translate }}
     </th>
     <td mat-cell *matCellDef="let element">
-      {{ element.CPF | mask: '000.000.000-00' }}
+      {{ element.cpf | mask: '000.000.000-00' }}
     </td>
   </ng-container>
   <ng-container matColumnDef="Status_Cliente">

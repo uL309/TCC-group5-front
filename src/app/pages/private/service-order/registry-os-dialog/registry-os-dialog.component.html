@@ -18,11 +18,10 @@
         </mat-select>
       </mat-form-field>
 
-      <mat-form-field appearance="outline" class="w-full stagger-input"
-      *ngIf="!(role === UserRole.SUPERVISOR && !data.os)">
+      <mat-form-field appearance="outline" class="w-full stagger-input">
         <mat-label>{{ "orderList.requester" | translate }}</mat-label>
         <mat-select formControlName="requester" required>
-          <mat-option *ngFor="let cust of customers" [value]="cust.CPF">{{
+          <mat-option *ngFor="let cust of customers" [value]="cust.cpf">{{
             cust?.name
           }}</mat-option>
         </mat-select>
@@ -59,7 +58,7 @@
 
     <!-- Pieces Section -->
     <div class="mt-[-15px] mb-5">
-      @if(!(role == UserRole.AUDITOR || role == UserRole.ENGENHEIRO)){
+      @if(!(role == UserRole.AUDITOR || role == UserRole.SUPERVISOR)){
       <button
         mat-button
         color="primary"

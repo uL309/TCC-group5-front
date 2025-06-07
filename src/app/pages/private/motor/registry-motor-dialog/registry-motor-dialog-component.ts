@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
@@ -14,9 +14,11 @@ import { MotorService } from 'src/app/core/services/motor.service';
 import { Motor } from 'src/app/interfaces/motor';
 // Update the path below to the correct one for DefaultManagerLayoutComponent
 // Example: If the file is named default-manager-layout.component.tsx or is in a different folder, adjust accordingly
+import { animate, query, stagger, style, transition, trigger } from '@angular/animations';
 import { DefaultManagerLayoutComponent } from 'src/app/components/default-manager-layout/default-manager-layout.component';
-import { trigger, transition, query, style, stagger, animate } from '@angular/animations';
-
+export interface DialogData {
+  user: Motor;
+}
 @Component({
   selector: 'app-registry-motor-dialog',
   templateUrl: './registry-motor-dialog-component.html',
@@ -58,32 +60,32 @@ import { trigger, transition, query, style, stagger, animate } from '@angular/an
 })
 export class RegistryMotorDialogComponent implements OnInit {
   registryForm!: FormGroup;
-  isEditMode = false;
   today = new Date();
   minDate: Date = (() => {
   const date = new Date();
   date.setFullYear(date.getFullYear() - 10);
   return date;
 })();
-  readonly data = inject<{ motor?: Motor }>(MAT_DIALOG_DATA);
+  readonly data = inject<DialogData>(MAT_DIALOG_DATA);
   private dialogRef = inject(MatDialogRef<RegistryMotorDialogComponent>);
   private motorService = inject(MotorService);
   private toastr = inject(ToastrService);
 
+  user: Motor = this.data.user;
+  isEditMode = !!this.user;
   translate = inject(TranslateService);
   ngOnInit(): void {
-    this.isEditMode = !!this.data.motor;
-    this.registryForm = new FormBuilder().group({
-      marca: [this.data.motor?.marca || '', Validators.required],
-      serie_motor: [this.data.motor?.serie_motor || '', Validators.required],
-      data_cadastro: [this.data.motor?.data_cadastro || '', Validators.required],
-      status: [
-        typeof this.data.motor?.status === 'boolean'
-          ? this.data.motor.status
-          : true,
-        Validators.required,
-      ],
+      this.registryForm = new FormGroup({
+      id : new FormControl(''),
+      marca: new FormControl('', [Validators.required]),
+      serie_motor: new FormControl('', [Validators.required]),
+      data_cadastro: new FormControl('', [Validators.required]),
+      status: new FormControl(true),
     });
+
+    if (this.isEditMode) {
+      this.registryForm.patchValue(this.user);
+    } 
   }
 
 submit() {

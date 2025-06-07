@@ -66,7 +66,7 @@ export class MotorComponent implements OnInit {
       width: '100%',
       maxWidth: '600px',
       autoFocus: false,
-      data: { motor },
+      data: { user: motor },
     });
     dialogRef.afterClosed().subscribe((result) => {
       if (result !== undefined) {

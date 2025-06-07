@@ -87,8 +87,8 @@
             @if(fornecedores.length == 0) {
             <mat-option disabled>{{ "peca.supplier.noSupplierFound" | translate }}</mat-option>
             } @else {
-            @for (fornecedor of fornecedores; track fornecedor.CNPJ) {
-            <mat-option [value]="fornecedor.CNPJ">{{ fornecedor.name }}</mat-option>
+            @for (fornecedor of fornecedores; track fornecedor.cnpj) {
+            <mat-option [value]="fornecedor.cnpj">{{ fornecedor.name }}</mat-option>
             }
           }
           </mat-select>

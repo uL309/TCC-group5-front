@@ -20,7 +20,7 @@ export class UserService {
   }
 
   listar(role: UserRole): Observable<Usuario[]> {
-    return this.httpClient.get<Usuario[]>(`${this.API}/gel?param=${role}`);
+    return this.httpClient.get<Usuario[]>(`${this.API}/gel?role=${role}`);
   }
 
 

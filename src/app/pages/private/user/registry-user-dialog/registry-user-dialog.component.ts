@@ -121,6 +121,7 @@ export class RegistryUserDialogComponent implements OnInit {
     }
 
     this.registryForm = new FormGroup({
+      id: new FormControl(''),
       nome: new FormControl('', [Validators.required]),
       email: new FormControl('', [
         Validators.required,

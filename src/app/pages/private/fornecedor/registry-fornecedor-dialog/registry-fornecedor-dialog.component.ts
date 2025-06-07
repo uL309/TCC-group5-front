@@ -82,7 +82,7 @@ export class RegistryFornecedorDialogComponent {
   ngOnInit(): void {
 
     this.registryForm = new FormGroup({
-      CNPJ: new FormControl('', [
+      cnpj: new FormControl('', [
         Validators.required,
       Validators.minLength(14),
     cnpjValidator],    
@@ -94,7 +94,7 @@ export class RegistryFornecedorDialogComponent {
         Validators.minLength(6),
       ]),
       contato: new FormControl('', [Validators.required]),
-      category: new FormControl('', [Validators.required]),
+      categoria: new FormControl('', [Validators.required]),
       status: new FormControl(true),
     });
 
