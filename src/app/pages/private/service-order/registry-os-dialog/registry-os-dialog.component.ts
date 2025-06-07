@@ -258,24 +258,23 @@ export class RegistryOsDialogComponent implements OnInit {
       ? this.cabecalhoOrdemService.atualizar
       : this.cabecalhoOrdemService.cadastrar;
 
-      console.log("this.form.value.pieces", this.form.value.pieces)
-
+      
     const os: CabecalhoOrdem = {
       id: this.id ?? undefined,
-      status: this.form.value.status,
-      data_abertura: new Date(this.form.value.date),
+      status: this.form.controls['status'].value,
+      data_abertura: new Date(this.form.controls['date'].value),
       data_fechamento: this.originalData &&
         !this.originalData.data_fechamento &&
-        this.form.value.status === 2
+        this.form.controls['status'].value === 2
         ? new Date()
         : this.originalData?.data_fechamento ?? new Date(),
-      motor: this.form.value.engine?.toString(),
-      cliente: this.form.value.requester,
-      descricao: this.form.value.description,
+      motor: this.form.controls['engine'].value?.toString(),
+      cliente: this.form.controls['requester'].value,
+      descricao: this.form.controls['description'].value,
       supervisor: !this.id
         ? this.auth.userId()?.toString() ?? ''
         : (this.originalData?.supervisor ?? ''),
-      linhas: this.form.value.pieces.map((p: any) => ({
+      linhas: this.form.controls['pieces'].value?.map((p: any) => ({
         peca: p.piece,
         peca_nome: p.name,
         quantidade: [p.quantity],
