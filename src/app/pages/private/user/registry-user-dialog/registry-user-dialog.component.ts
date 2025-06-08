@@ -121,28 +121,29 @@ export class RegistryUserDialogComponent implements OnInit {
     }
 
     this.registryForm = new FormGroup({
-      Nome_Engenheiro: new FormControl('', [Validators.required]),
-      Email_Engenheiro: new FormControl('', [
+      id: new FormControl(''),
+      nome: new FormControl('', [Validators.required]),
+      email: new FormControl('', [
         Validators.required,
         EmailValidator,
         Validators.minLength(6),
       ]),
-      Senha_Engenheiro: new FormControl(''),
-      Role_Engenheiro: new FormControl(this.config?.id ?? 0, [
+      senha: new FormControl(''),
+      role: new FormControl(this.config?.id ?? 0, [
         Validators.required,
       ]),
-      Status_Engenheiro: new FormControl(true),
-      Cpf_Engenheiro: new FormControl('', [Validators.required, Validators.minLength(11), cpfValidator]), // <-- Adicionado CPF
-      Primeiro_Acesso: new FormControl(null, [Validators.required]), // <-- Adicionado Primeiro Acesso
+      status: new FormControl(true),
+      cpf: new FormControl('', [Validators.required, Validators.minLength(11), cpfValidator]), // <-- Adicionado CPF
+      primeiro_acesso: new FormControl(null, [Validators.required]), // <-- Adicionado Primeiro Acesso
     });
     this.registryForm
-      .get('Senha_Engenheiro')
+      .get('senha')
       ?.addValidators(Validators.minLength(6));
     if (this.isEditMode) {
       this.registryForm.patchValue(this.user);
     } else {
       this.registryForm
-        .get('Senha_Engenheiro')
+        .get('senha')
         ?.addValidators(Validators.required);
     }
   }

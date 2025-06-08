@@ -19,10 +19,10 @@
           <input
             type="text"
             matInput
-            formControlName="Nome_Engenheiro"
+            formControlName="nome"
             [placeholder]="'registry.name.placeholder' | translate"
           />
-          @if (registryForm.get('Nome_Engenheiro')?.hasError('required')) {
+          @if (registryForm.get('nome')?.hasError('required')) {
           <mat-error
             ><mat-icon>error</mat-icon>
             {{ "registry.name.required" | translate }}</mat-error
@@ -34,10 +34,10 @@
           <input
             type="text"
             matInput
-            formControlName="Email_Engenheiro"
+            formControlName="email"
             [placeholder]="'registry.email.placeholder' | translate"
           />
-          @if (registryForm.get('Email_Engenheiro')?.hasError('required')) {
+          @if (registryForm.get('email')?.hasError('required')) {
           <mat-error
             ><mat-icon>error</mat-icon>
             {{ "registry.email.required" | translate }}</mat-error
@@ -51,23 +51,23 @@
         <input
           type="text"
           matInput
-          formControlName="Cpf_Engenheiro"
+          formControlName="cpf"
           mask="000.000.000-00"
           [placeholder]="'registry.CPF.placeholder' | translate"
         />
-        @if (registryForm.get('Cpf_Engenheiro')?.hasError('required')) {
+        @if (registryForm.get('cpf')?.hasError('required')) {
           <mat-error>
             <mat-icon>error</mat-icon>
             {{ "registry.CPF.required" | translate }}
           </mat-error>
         }
-        @else if (registryForm.get('Cpf_Engenheiro')?.hasError('minlength')) {
+        @else if (registryForm.get('cpf')?.hasError('minlength')) {
           <mat-error>
             <mat-icon>error</mat-icon>
             {{ "registry.CPF.minimun" | translate }}
           </mat-error>
         }
-        @else if (registryForm.get('Cpf_Engenheiro')?.hasError('cpfInvalido')) {
+        @else if (registryForm.get('cpf')?.hasError('cpfInvalido')) {
           <mat-error>
             <mat-icon>error</mat-icon>
           {{ "registry.CPF.invalid" | translate }}
@@ -78,7 +78,7 @@
         <div class="w-full stagger-input mb-2">
           <mat-form-field class="w-full" appearance="outline">
             <mat-label>Primeiro acesso</mat-label>
-            <mat-select formControlName="Primeiro_Acesso">
+            <mat-select formControlName="primeiro_acesso">
               <mat-option [value]="true">Sim</mat-option>
               <mat-option [value]="false">Não</mat-option>
             </mat-select>
@@ -88,7 +88,7 @@
           <mat-label>{{ "registry.password.label" | translate }}</mat-label>
           <input
             matInput
-            formControlName="Senha_Engenheiro"
+            formControlName="senha"
             [type]="hide() ? 'password' : 'text'"
             [placeholder]="'registry.password.placeholder' | translate"
           />
@@ -102,7 +102,7 @@
           >
             <mat-icon>{{ hide() ? "visibility_off" : "visibility" }}</mat-icon>
           </button>
-          @if (registryForm.get('Senha_Engenheiro')?.hasError('required')) {
+          @if (registryForm.get('senha')?.hasError('required')) {
           <mat-error
             ><mat-icon>error</mat-icon>
             {{ "registry.password.required" | translate }}</mat-error

@@ -1,11 +1,4 @@
 import {
-  ChangeDetectionStrategy,
-  Component,
-  OnInit,
-  inject,
-  ChangeDetectorRef,
-} from '@angular/core';
-import {
   animate,
   query,
   stagger,
@@ -13,44 +6,51 @@ import {
   transition,
   trigger,
 } from '@angular/animations';
-import {
-  FormBuilder,
-  FormArray,
-  FormGroup,
-  Validators,
-  ReactiveFormsModule,
-} from '@angular/forms';
-import {
-  MatDialogRef,
-  MAT_DIALOG_DATA,
-  MatDialogModule,
-  MatDialog,
-} from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  OnInit,
+  inject,
+} from '@angular/core';
+import {
+  FormArray,
+  FormBuilder,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { MatButtonModule } from '@angular/material/button';
+import { MAT_DATE_LOCALE, MatNativeDateModule } from '@angular/material/core';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import {
+  MAT_DIALOG_DATA,
+  MatDialog,
+  MatDialogModule,
+  MatDialogRef,
+} from '@angular/material/dialog';
+import { MatDividerModule } from '@angular/material/divider';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
-import { MatAutocompleteModule } from '@angular/material/autocomplete';
-import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatNativeDateModule, MAT_DATE_LOCALE } from '@angular/material/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatDividerModule } from '@angular/material/divider';
-import { MatIconModule } from '@angular/material/icon';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { AuthService } from '../../../../core/services/auth.service';
+import { ToastrService } from 'ngx-toastr';
+import { forkJoin } from 'rxjs';
+import { CabecalhoOrdemService } from 'src/app/core/services/cabecalho-ordem.service';
+import { ClienteService } from 'src/app/core/services/cliente.service';
+import { MotorService } from 'src/app/core/services/motor.service';
+import { CabecalhoOrdem } from 'src/app/interfaces/cabecalho-ordem';
+import { Cliente } from 'src/app/interfaces/cliente';
+import { Motor } from 'src/app/interfaces/motor';
 import { UserRole } from '../../../../core/models/user-role.enum';
+import { AuthService } from '../../../../core/services/auth.service';
 import {
   AddPieceDialogComponent,
   PieceData,
 } from './add-piece-dialog.component';
-import { CabecalhoOrdemService } from 'src/app/core/services/cabecalho-ordem.service';
-import { CabecalhoOrdem } from 'src/app/interfaces/cabecalho-ordem';
-import { MotorService } from 'src/app/core/services/motor.service';
-import { Motor } from 'src/app/interfaces/motor';
-import { ClienteService } from 'src/app/core/services/cliente.service';
-import { Cliente } from 'src/app/interfaces/cliente';
-import { forkJoin } from 'rxjs';
-import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-registry-os-dialog',
@@ -134,7 +134,7 @@ export class RegistryOsDialogComponent implements OnInit {
         {
           value: '',
           disabled:
-            (this.role === UserRole.SUPERVISOR && !this.data.os) ||
+           
             this.role === UserRole.ENGENHEIRO,
         },
         Validators.required,
@@ -258,24 +258,23 @@ export class RegistryOsDialogComponent implements OnInit {
       ? this.cabecalhoOrdemService.atualizar
       : this.cabecalhoOrdemService.cadastrar;
 
-      console.log("this.form.value.pieces", this.form.value.pieces)
-
+      
     const os: CabecalhoOrdem = {
       id: this.id ?? undefined,
-      status: this.form.value.status,
-      data_abertura: this.form.value.date,
+      status: this.form.controls['status'].value,
+      data_abertura: new Date(this.form.controls['date'].value),
       data_fechamento: this.originalData &&
         !this.originalData.data_fechamento &&
-        this.form.value.status === 2
+        this.form.controls['status'].value === 2
         ? new Date()
         : this.originalData?.data_fechamento ?? new Date(),
-      motor: this.form.value.engine.toString(),
-      cliente: this.form.value.requester,
-      descricao: this.form.value.description,
+      motor: this.form.controls['engine'].value?.toString(),
+      cliente: this.form.controls['requester'].value,
+      descricao: this.form.controls['description'].value,
       supervisor: !this.id
-        ? this.auth.userId.toString()
+        ? this.auth.userId()?.toString() ?? ''
         : (this.originalData?.supervisor ?? ''),
-      linhas: this.form.value.pieces.map((p: any) => ({
+      linhas: this.form.controls['pieces'].value?.map((p: any) => ({
         peca: p.piece,
         peca_nome: p.name,
         quantidade: [p.quantity],

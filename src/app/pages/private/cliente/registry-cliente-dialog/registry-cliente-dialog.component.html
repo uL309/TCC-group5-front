@@ -49,23 +49,23 @@
           <input
             type="text"
             matInput
-            formControlName="CPF"
+            formControlName="cpf"
             mask="000.000.000-00"
             [placeholder]="'client.CPF.placeholder' | translate"
           />
-          @if (registryForm.get('CPF')?.hasError('required')) {
+          @if (registryForm.get('cpf')?.hasError('required')) {
           <mat-error
             ><mat-icon>error</mat-icon>
             {{ "client.CPF.required" | translate }}</mat-error
           >
           }
-          @else if (registryForm.get('CPF')?.hasError('minlength')) {
+          @else if (registryForm.get('cpf')?.hasError('minlength')) {
           <mat-error
             ><mat-icon>error</mat-icon>
             {{ "client.CPF.minimun" | translate }}</mat-error
           >
           }
-          @else if (registryForm.get('CPF')?.hasError('cpfInvalido')) {
+          @else if (registryForm.get('cpf')?.hasError('cpfInvalido')) {
           <mat-error
             ><mat-icon>error</mat-icon>
             {{ "client.CPF.invalid" | translate }}</mat-error

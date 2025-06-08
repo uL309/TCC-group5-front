@@ -1,8 +1,8 @@
 export interface Fornecedor {
-  CNPJ: string;
+  cnpj: string;
   name: string;
   email: string;
   contato: string;
-  category: string;
+  categoria: string;
   status: boolean;
 }

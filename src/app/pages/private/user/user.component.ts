@@ -76,8 +76,8 @@ export class UserComponent implements OnInit {
         .instant('user.status.inactive')
         .toLowerCase();
 
-      if (ft === ativoText) return data.Status_Engenheiro === true;
-      if (ft === inativoText) return data.Status_Engenheiro === false;
+      if (ft === ativoText) return data.status === true;
+      if (ft === inativoText) return data.status === false;
 
       return this.displayedColumns.some((col) => {
         if (col === 'Status_Engenheiro') return false;
@@ -109,13 +109,13 @@ export class UserComponent implements OnInit {
   atualizarStatus(usuario: Usuario) {
     const updatedUser: Usuario = {
       ...usuario,
-      Status_Engenheiro: !usuario.Status_Engenheiro,
+      status: !usuario.status,
     };
       const loadingToast = this.toast.info(this.translate.instant('loading'), '', { disableTimeOut: true });
     this.userService.atualizar(updatedUser).subscribe({
       next: () => {
         this.toast.clear(loadingToast.toastId);
-        usuario.Status_Engenheiro = updatedUser.Status_Engenheiro;
+        usuario.status = updatedUser.status;
         this.toast.success(this.translate.instant('user.statusUpdated'));
       },
       error: (err) => console.error('Erro ao atualizar status', err),
