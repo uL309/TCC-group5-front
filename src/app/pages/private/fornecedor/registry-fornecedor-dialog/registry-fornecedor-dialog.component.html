@@ -68,7 +68,7 @@
           }
           @if (!registryForm.get('cnpj')?.hasError('required') &&
               registryForm.get('cnpj')?.hasError('cnpjInvalido')&&
-              registryForm.get('cnpj')?.hasError('minlength')) {
+              !registryForm.get('cnpj')?.hasError('minlength')) {
           <mat-error>
           <mat-icon>error</mat-icon>
             {{"supplier.CNPJ.invalid" | translate}}
