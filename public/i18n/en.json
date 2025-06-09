@@ -138,11 +138,6 @@
   "buttonupdate": "Change information",
   "buttonregistry": "New Part",
   "button": "Register",
-   "search": {
-      "label": "Search",
-      "placeholder": "Type a name",
-      "button": "Search"
-    },
   "name": {
     "label": "Name",
     "placeholder": "Enter the name",
