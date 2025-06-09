@@ -28,6 +28,7 @@ export interface PieceData {
   piece?: string;
   name?: string;
   quantity?: number;
+  hours?: number;
 }
 
 @Component({
@@ -66,10 +67,17 @@ export interface PieceData {
             }}</mat-option>
           </mat-select>
         </mat-form-field>
-        <mat-form-field appearance="outline" class="w-full">
-          <mat-label>Quantidade</mat-label>
-          <input matInput type="number" formControlName="quantity" />
-        </mat-form-field>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label>Quantidade</mat-label>
+            <input matInput type="number" formControlName="quantity" />
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="w-full stagger-input">
+            <mat-label>{{ 'orderList.hours' | translate }}</mat-label>
+            <input matInput type="number" formControlName="hours" />
+          </mat-form-field>
+        </div>
+
         <div class="flex justify-end space-x-2">
           <button mat-button mat-dialog-close>
             {{ 'orderList.cancel' | translate }}
@@ -107,19 +115,24 @@ export class AddPieceDialogComponent implements OnInit {
   }
 
   ngOnInit() {
+    console.log('Initializing AddPieceDialogComponent with data:', this.data);
     this.form = this.fb.group({
       piece: [this.data.piece || '', Validators.required],
       name: [this.data.name],
-      quantity: [this.data.quantity || 0, [Validators.min(1), Validators.required]],
+      quantity: [
+        this.data.quantity || 0,
+        [Validators.min(1), Validators.required],
+      ],
+      hours: [this.data.hours || 0, Validators.min(0)],
     });
 
-    this.listar()
+    this.listar();
   }
 
   save() {
     if (this.form.valid) {
-      this.form.value.name = this.pieces.find(
-        (p) => p.id === this.form.value.piece)?.nome || '';
+      this.form.value.name =
+        this.pieces.find((p) => p.id === this.form.value.piece)?.nome || '';
       this.dialogRef.close(this.form.value);
     }
   }

@@ -135,11 +135,9 @@ export class OsListComponent implements OnInit {
       data: { os },
     });
     dialogRef.afterClosed().subscribe((result?: CabecalhoOrdem) => {
-      if (result) {
-        setTimeout(() => {
-          this.listar();
-        }, 100);
-      }
+      setTimeout(() => {
+        this.listar();
+      }, 100);
     });
   }
 
