@@ -105,7 +105,13 @@ export class MotorComponent implements OnInit {
 
   listar() {
     this.motorService.listar().subscribe({
-      next: (motores) => (this.dataSource.data = motores),
+      next: (motores) => {
+        this.dataSource.data = motores.sort((a, b) => {
+          const dateA = new Date(a.data_cadastro).getTime();
+          const dateB = new Date(b.data_cadastro).getTime();
+          return dateB - dateA;
+        });
+      },
       error: (err) => console.error(err),
     });
   }

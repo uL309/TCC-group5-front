@@ -40,17 +40,17 @@
   [dataSource]="dataSource"
   class="mat-elevation-z8 bg-transparent w-full"
 >
-  <ng-container matColumnDef="Nome_Fornecedor">
+  <ng-container matColumnDef="name">
     <th mat-header-cell *matHeaderCellDef>{{ "supplier.name.label" | translate }}</th>
     <td mat-cell *matCellDef="let element">{{ element.name }}</td>
   </ng-container>
 
-  <ng-container matColumnDef="Email_Fornecedor">
+  <ng-container matColumnDef="email">
     <th mat-header-cell *matHeaderCellDef>{{ "supplier.email.label" | translate }}</th>
     <td mat-cell *matCellDef="let element">{{ element.email }}</td>
   </ng-container>
 
-  <ng-container matColumnDef="Contato_Fornecedor">
+  <ng-container matColumnDef="contato">
     <th mat-header-cell *matHeaderCellDef>
       {{ "supplier.contact.label" | translate }}
     </th>
@@ -58,7 +58,7 @@
       {{ element.contato | mask: '(00) 00000-0000' }}
     </td>
   </ng-container>
-  <ng-container matColumnDef="Categoria_Fornecedor">
+  <ng-container matColumnDef="categoria">
     <th mat-header-cell *matHeaderCellDef>
       {{ "supplier.category.label" | translate }}
     </th>
@@ -66,7 +66,7 @@
       {{ element.categoria }}
     </td>
   </ng-container>
-  <ng-container matColumnDef="Status_Fornecedor">
+  <ng-container matColumnDef="status">
     <th mat-header-cell *matHeaderCellDef>
       {{ "user.status.title" | translate }}
     </th>
