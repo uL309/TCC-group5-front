@@ -145,9 +145,9 @@
       "required": "O nome é obrigatório"
     },
     "numSerie": {
-      "label": "Numero de Série",
-      "placeholder": "Digite o Numero de Série",
-      "required": "O numero de série é obrigatória"
+      "label": "Número de Série",
+      "placeholder": "Digite o Número de Série",
+      "required": "O número de série é obrigatória"
     },
     "dataAquisicao": {
       "label": "Data da aquisição",

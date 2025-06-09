@@ -1,6 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
-import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import {
+  FormBuilder,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+} from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
@@ -37,43 +42,45 @@ import { RegistryPecaDialogComponent } from './registry-peca-dialog/registry-pec
     MatMenuModule,
     MatTableModule,
     FormsModule,
-    TranslateModule
-  ]
+    TranslateModule,
+  ],
 })
 export class PecaComponent implements OnInit {
   private dialog = inject(MatDialog);
   private translate = inject(TranslateService);
-   private pecaService = inject(PecaService);
+  private pecaService = inject(PecaService);
   private router = inject(Router);
   private toast = inject(ToastrService);
 
   displayedColumns = [
     'nome',
     'num_serie',
+    'categoria',
+    'fornecedor',
     'data_aquisicao',
     'status',
-    'categoria',
-    'id_engenheiro',
-    'fornecedor',
     'acoes',
   ];
 
   dataSource = new MatTableDataSource<Peca>([]);
   searchValue = '';
-roleType!: UserRole;
+  roleType!: UserRole;
   pecaForm!: FormGroup;
 
   constructor(private fb: FormBuilder) {}
 
   ngOnInit(): void {
-
     this.listar();
 
     this.dataSource.filterPredicate = (data: Peca, filter: string) => {
       const ft = filter.trim().toLowerCase();
 
-      const ativoText = this.translate.instant('peca.status.active').toLowerCase();
-      const inativoText = this.translate.instant('peca.status.inactive').toLowerCase();
+      const ativoText = this.translate
+        .instant('user.status.active')
+        .toLowerCase();
+      const inativoText = this.translate
+        .instant('user.status.inactive')
+        .toLowerCase();
 
       if (ft === ativoText) return data.status === true;
       if (ft === inativoText) return data.status === false;
@@ -87,7 +94,14 @@ roleType!: UserRole;
   }
   listar() {
     this.pecaService.listar().subscribe({
-      next: (users) => (this.dataSource.data = users),
+      next: (users) => {
+        // Ordena pelo mais recente (data_aquisicao decrescente)
+        this.dataSource.data = users.sort((a, b) => {
+          const dateA = new Date(a.data_aquisicao).getTime();
+          const dateB = new Date(b.data_aquisicao).getTime();
+          return dateB - dateA;
+        });
+      },
       error: (err) => console.error(err),
     });
   }
@@ -95,37 +109,32 @@ roleType!: UserRole;
   applyFilter() {
     this.dataSource.filter = this.searchValue.trim().toLowerCase();
   }
-  atualizarStatus(usuario: Peca) {
-    const updatedUser: Peca = {
-      ...usuario,
-      status: !usuario.status,
+  atualizarStatus(peca: Peca) {
+    const updatedPecas: Peca = {
+      ...peca,
+      status: !peca.status,
     };
-    const loadingToast = this.toast.info(this.translate.instant('loading'), '', { disableTimeOut: true });
-    this.pecaService.atualizar(updatedUser).subscribe({
+
+    this.pecaService.atualizar(updatedPecas).subscribe({
       next: () => {
-        this.toast.clear(loadingToast.toastId);
-        usuario.status = updatedUser.status;
+        peca.status = updatedPecas.status;
         this.toast.success(this.translate.instant('user.statusUpdated'));
       },
       error: (err) => console.error('Erro ao atualizar status', err),
     });
   }
-   openEditPecaDialog(user?: Peca): void {
-     const dialogRef = this.dialog.open(RegistryPecaDialogComponent, {
-       width: '100%',
-       maxWidth: '600px',
-       autoFocus: false,
-       data: { user, roletype: this.roleType },
-     });
+  openEditPecaDialog(user?: Peca): void {
+    const dialogRef = this.dialog.open(RegistryPecaDialogComponent, {
+      width: '100%',
+      maxWidth: '600px',
+      autoFocus: false,
+      data: { user, roletype: this.roleType },
+    });
 
-     dialogRef.afterClosed().subscribe((result) => {
-       if (result !== undefined) {
-         //this.listar();
-       }
-     });
-   }
-
-
-
-
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        this.listar();
+      }
+    });
+  }
 }

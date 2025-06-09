@@ -117,7 +117,7 @@ submit() {
     next: (res) => {
       this.toast.clear(loadingToast.toastId); // Remove o toast de carregamento
       this.toast.success(this.translate.instant('success.generic'));
-      this.dialogRef.close();
+      this.dialogRef.close(true);
     },
     error: (err) => {
       this.toast.clear(loadingToast.toastId); // Remove o toast de carregamento

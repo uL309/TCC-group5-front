@@ -69,7 +69,7 @@ export class MotorComponent implements OnInit {
       data: { user: motor },
     });
     dialogRef.afterClosed().subscribe((result) => {
-      if (result !== undefined) {
+      if (result) {
         this.listar();
       }
     });

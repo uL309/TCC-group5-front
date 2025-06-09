@@ -7,5 +7,6 @@ export interface Peca {
   status: boolean;
   categoria: string;
   id_engenheiro: number;
-  fornecedor: string
+  fornecedor: string;
+  fornecedor_nome?: string;
 }
