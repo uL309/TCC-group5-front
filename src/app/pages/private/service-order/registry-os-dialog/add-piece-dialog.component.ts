@@ -70,7 +70,7 @@ export interface PieceData {
         </mat-form-field>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <mat-form-field appearance="outline" class="w-full">
-            <mat-label>Quantidade</mat-label>
+            <mat-label>{{ 'orderList.quantity' | translate }}</mat-label>
             <input matInput type="number" formControlName="quantity" />
           </mat-form-field>
           <mat-form-field appearance="outline" class="w-full stagger-input">

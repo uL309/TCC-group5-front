@@ -79,8 +79,8 @@
           <thead>
             <tr>
               <th>{{ "orderList.piece" | translate }}</th>
-              <th>Quantidade</th>
-              <th>Total de Horas</th>
+              <th>{{ "orderList.quantity" | translate }}</th>
+              <th>{{ "orderList.totalHours" | translate }}</th>
             </tr>
           </thead>
           <tbody>
@@ -121,18 +121,16 @@
 
     <mat-card class="shadow-lg rounded-lg stagger-input p-6">
       <mat-card-title>
-        <h3 class="font-bold mb-4">Resumo de Tempo de Serviço</h3>
+        <h3 class="font-bold mb-4">{{ "orderList.timeSummary" | translate }}</h3>
       </mat-card-title>
 
       <div class="grid grid-cols-2 gap-6 mb-4">
         <div class="flex flex-col">
-          <span class="text-sm text-gray-500">Peças</span>
-          <span class="text-lg font-medium text-[#60a5fa]"
-            >{{ totalPieceHours }}h</span
-          >
+          <span class="text-sm text-gray-500">{{ "orderList.pieces" | translate }}</span>
+          <span class="text-lg font-medium text-[#60a5fa]">{{ totalPieceHours }}h</span>
         </div>
         <div class="flex flex-col">
-          <span class="text-sm text-gray-500">Ordem</span>
+          <span class="text-sm text-gray-500">{{ "orderList.order" | translate }}</span>
           <span class="text-lg font-medium text-[#60a5fa]">
             {{ form.get("hours")?.value }}h
           </span>
@@ -142,7 +140,7 @@
       <mat-divider class="mb-4"></mat-divider>
 
       <div class="flex justify-between items-center mt-2">
-        <span class="text-sm font-medium">Total do Serviço</span>
+        <span class="text-sm font-medium">{{ "orderList.totalService" | translate }}</span>
         <span class="text-2xl font-bold text-[#4ade80]">
           {{ form.get("hours")?.value + totalPieceHours }}h
         </span>

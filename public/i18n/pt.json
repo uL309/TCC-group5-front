@@ -322,6 +322,11 @@
     },
     "requester": "Solicitante",
     "engineLabel": "Motor",
-    "engineerLabel": "Engenheiro"
+    "engineerLabel": "Engenheiro",
+    "quantity": "Quantidade",
+    "totalHours": "Total de Horas",
+    "timeSummary": "Resumo de Tempo de Serviço",
+    "order": "Ordem",
+    "totalService": "Total do Serviço"
   }
 }

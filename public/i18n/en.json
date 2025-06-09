@@ -320,6 +320,11 @@
     },
     "requester": "Requester",
     "engineLabel": "Engine",
-    "engineerLabel": "Engineer"
+    "engineerLabel": "Engineer",
+    "quantity": "Quantity",
+    "totalHours": "Total Hours",
+    "timeSummary": "Service Time Summary",
+    "order": "Order",
+    "totalService": "Total Service"
   }
 }
