@@ -6,7 +6,7 @@
           | translate : { type: ('peca.title'| translate) }
       }}"
       [showBackButton]="false"
-      primaryBtnText="{{ 'peca.button' | translate }}"
+      primaryBtnText="{{ (isEditMode ? 'peca.buttonupdate' : 'peca.buttonregistry') | translate }}"
       (submit)="submit()"
       @staggerInputs
     >

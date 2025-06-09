@@ -6,7 +6,7 @@
           | translate : { type: ('motor.title'| translate) }
       }}"
       [showBackButton]="false"
-      primaryBtnText="{{ 'motor.button' | translate }}"
+      primaryBtnText="{{   (isEditMode ? 'motor.buttonupdate' : 'motor.buttonregistry') | translate }}"
       (submit)="submit()"
       @staggerInputs
     >
@@ -57,7 +57,10 @@
             [placeholder]="'motor.dataCadastro.placeholder' | translate"
             readonly
           />
-          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker-toggle
+            matIconSuffix
+            [for]="picker"
+          ></mat-datepicker-toggle>
           <mat-datepicker #picker></mat-datepicker>
           @if (registryForm.get('data_cadastro')?.hasError('required')) {
           <mat-error>

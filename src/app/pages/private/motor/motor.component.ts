@@ -29,11 +29,17 @@ import { RegistryMotorDialogComponent } from './registry-motor-dialog/registry-m
     MatMenuModule,
     MatTableModule,
     TranslateModule,
-  ]
+  ],
 })
 export class MotorComponent implements OnInit {
   searchValue = '';
-  displayedColumns: string[] = ['marca', 'serie_motor', 'data_cadastro', 'status', 'acoes'];
+  displayedColumns: string[] = [
+    'marca',
+    'serie_motor',
+    'data_cadastro',
+    'status',
+    'acoes',
+  ];
   dataSource = new MatTableDataSource<Motor>([]);
 
   private dialog = inject(MatDialog);
@@ -45,12 +51,16 @@ export class MotorComponent implements OnInit {
     this.listar();
     this.dataSource.filterPredicate = (data: Motor, filter: string) => {
       const ft = filter.trim().toLowerCase();
-      const ativoText = this.translate.instant('motor.status.active').toLowerCase();
-      const inativoText = this.translate.instant('motor.status.inactive').toLowerCase();
+      const ativoText = this.translate
+        .instant('motor.status.active')
+        .toLowerCase();
+      const inativoText = this.translate
+        .instant('motor.status.inactive')
+        .toLowerCase();
       if (ft === ativoText) return data.status === true;
       if (ft === inativoText) return data.status === false;
       return this.displayedColumns.some((col) => {
-        if (col === 'acoes') return false;
+        if (col === 'status') return false;
         const cell = (data as any)[col];
         return cell != null && cell.toString().toLowerCase().includes(ft);
       });
@@ -80,11 +90,9 @@ export class MotorComponent implements OnInit {
       ...motor,
       status: !motor.status,
     };
-      const loadingToast = this.toast.info(this.translate.instant('loading'), '', { disableTimeOut: true });
 
     this.motorService.atualizar(updatedMotor).subscribe({
       next: () => {
-        this.toast.clear(loadingToast.toastId);
         motor.status = updatedMotor.status;
         this.toast.success(this.translate.instant('motor.statusUpdated'));
       },

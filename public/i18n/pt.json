@@ -62,7 +62,7 @@
         "supervisor": "Supervisor"
       }
     },
-        "CPF": {
+    "CPF": {
       "label": "CPF",
       "placeholder": "Digite o CPF",
       "required": "O CPF é obrigatório",
@@ -154,7 +154,7 @@
       "placeholder": "Selecione a data da aquisicao",
       "required": "A data de aquisição é obrigatória"
     },
-      "status": {
+    "status": {
       "label": "Status",
       "active": "Ativo",
       "inactive": "Inativo",
@@ -293,7 +293,7 @@
   "hello": "Olá, {{name}}",
   "register": "Cadastrar",
   "update": "Atualizar",
-  
+
   "orderList": {
     "title": "Ordens de Serviço",
     "searchPlaceholder": "Buscar por código, descrição, motor...",
