@@ -144,8 +144,8 @@ private dialog = inject(MatDialog);
       });
 
       dialogRef.afterClosed().subscribe((result) => {
-        if (result !== undefined) {
-          // this.user.set(result);
+        if (result) {
+          this.listar()
         }
       });
     }

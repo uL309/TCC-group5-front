@@ -121,7 +121,7 @@ submit() {
     },
     error: (err) => {
       this.toast.clear(loadingToast.toastId); // Remove o toast de carregamento
-      const message = err?.error || this.translate.instant('login.error');
+      const message = err?.error || this.translate.instant('error.unexpected');
       this.toast.error(message);
     },
   });

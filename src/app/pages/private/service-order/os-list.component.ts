@@ -159,7 +159,7 @@ export class OsListComponent implements OnInit {
           this.toast.success(this.translate.instant('success.generic'));
         },
         error: (err: { error: any }) => {
-          const message = err?.error || this.translate.instant('login.error');
+          const message = err?.error || this.translate.instant('error.unexpected');
           this.toast.error(message);
         },
       });

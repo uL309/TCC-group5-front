@@ -179,7 +179,7 @@ export class RegistryPecaDialogComponent implements OnInit {
         this.dialogRef.close(true);
       },
       error: (err) => {
-        const message = err?.error || this.translate.instant('login.error');
+        const message = err?.error || this.translate.instant('error.unexpected');
         this.toast.error(message);
       },
     });

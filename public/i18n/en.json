@@ -248,7 +248,8 @@
       "placeholder": "Select the category",
       "required": "The Category is required"
     },
-    "success": " Supplier created successfully!"
+    "success": " Supplier created successfully!",
+    "cnpjAlreadyExists": "There is already a supplier registered with this CNPJ."
   },
   "ChangePassword": {
     "title": "Change information",

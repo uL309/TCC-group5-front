@@ -294,7 +294,7 @@ export class RegistryOsDialogComponent implements OnInit {
         this.dialogRef.close(true);
       },
       error: (err: { error: any }) => {
-        const message = err?.error || this.translate.instant('login.error');
+        const message = err?.error || this.translate.instant('error.unexpected');
         this.toast.error(message);
       },
     });

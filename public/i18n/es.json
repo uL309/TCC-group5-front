@@ -248,7 +248,8 @@
       "required": "La categoría es obligatoria"
     },
     "ChangeTo": "Cambiar a {{status}}",
-    "success": "Proveedor creado con éxito!"
+    "success": "Proveedor creado con éxito!",
+    "cnpjAlreadyExists": "Ya existe un proveedor registrado con este CNPJ."
   },
 
   "ChangePassword": {
