@@ -291,7 +291,8 @@
     "totalHours": "Total de Horas",
     "timeSummary": "Resumen de Tiempo de Servicio",
     "order": "Orden",
-    "totalService": "Total del Servicio"
+    "totalService": "Total del Servicio",
+    "noMotorFound": "No se encontraron motores"
   },
   "motor": {
     "title": "Motor",

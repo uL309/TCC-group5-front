@@ -214,7 +214,8 @@
       "placeholder": "Digite a marca ou número de série",
       "button": "Buscar"
     },
-    "changeTo": "Alterar para {{status}}"
+    "changeTo": "Alterar para {{status}}",
+    "noMotorFound": "Nenhum motor encontrado"
   },
   "supplier": {
     "title": "Fornecedor",
