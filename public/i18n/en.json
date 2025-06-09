@@ -298,7 +298,7 @@
   "update": "Update",
   "orderList": {
     "title": "Service Orders",
-    "searchPlaceholder": "Search by ID, description, engine, part...",
+    "searchPlaceholder": "Search by ID, description, engine...",
     "all": "All",
     "createButton": "New Order",
     "editTitle": "Edit Order",

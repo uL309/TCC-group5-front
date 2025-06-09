@@ -300,7 +300,7 @@
   
   "orderList": {
     "title": "Ordens de Serviço",
-    "searchPlaceholder": "Buscar por código, descrição, motor, peça...",
+    "searchPlaceholder": "Buscar por código, descrição, motor...",
     "all": "Todos",
     "createButton": "Nova OS",
     "editTitle": "Editar OS",

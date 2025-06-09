@@ -264,7 +264,7 @@
   "update": "Actualizar",
   "orderList": {
     "title": "Órdenes de Servicio",
-    "searchPlaceholder": "Buscar por código, descripción, motor, pieza...",
+    "searchPlaceholder": "Buscar por código, descripción, motor...",
     "all": "Todas",
     "createButton": "Nueva OS",
     "editTitle": "Editar OS",

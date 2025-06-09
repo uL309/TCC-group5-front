@@ -88,9 +88,11 @@ export class OsListComponent implements OnInit {
         if (!term) return true;
         return [
           os?.id?.toString() || '',
-          os.descricao,
+          "#" + os?.id?.toString() || '',
+          "OS #" + os?.id?.toString() || '',
+          os.descricao || '',
           os.motor_nome || '',
-          os.supervisor,
+          os.supervisor || '',
           os.cliente_nome || '',
         ].some((field) => field.toLowerCase().includes(term));
       });

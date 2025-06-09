@@ -29,6 +29,7 @@ export interface PieceData {
   name?: string;
   quantity?: number;
   hours?: number;
+  engineer?: string;
 }
 
 @Component({
@@ -124,6 +125,7 @@ export class AddPieceDialogComponent implements OnInit {
         [Validators.min(1), Validators.required],
       ],
       hours: [this.data.hours || 0, Validators.min(0)],
+      engineer: [this.data.engineer || ''],
     });
 
     this.listar();

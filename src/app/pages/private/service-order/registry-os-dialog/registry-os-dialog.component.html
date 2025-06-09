@@ -64,7 +64,7 @@
 
     <!-- Pieces Section -->
     <div class="mt-[-15px] mb-5 stagger-input">
-      @if(!(role == UserRole.AUDITOR || role == UserRole.SUPERVISOR)){
+      @if(!(role == UserRole.SUPERVISOR) && !isToDisable){
       <button
         mat-button
         color="primary"
@@ -91,7 +91,7 @@
               <td>{{ grp.get("name")?.value }}</td>
               <td>{{ grp.get("quantity")?.value }}</td>
               <td>{{ grp.get("hours")?.value }}h</td>
-              @if(!(role == UserRole.AUDITOR || role == UserRole.SUPERVISOR)){
+              @if(!(role == UserRole.SUPERVISOR) && !isToDisable){
               <td class="text-right">
                 <div class="flex justify-end space-x-2">
                   <button
@@ -155,7 +155,7 @@
         {{ "orderList.cancel" | translate }}
       </button>
       <button
-        *ngIf="role !== UserRole.AUDITOR"
+        *ngIf="!isToDisable"
         mat-flat-button
         color="primary"
         [disabled]="form.invalid"

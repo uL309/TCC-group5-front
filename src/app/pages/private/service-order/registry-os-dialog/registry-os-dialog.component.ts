@@ -177,6 +177,9 @@ export class RegistryOsDialogComponent implements OnInit {
           os?: CabecalhoOrdem;
         };
         if (resultsWithOs.os) {
+          if (resultsWithOs.os?.status === 2) {
+            this.form.disable();
+          }
           this.originalData = resultsWithOs.os;
           const piecesArray = this.fb.array(
             (resultsWithOs.os?.linhas || []).map((p) =>
@@ -185,6 +188,7 @@ export class RegistryOsDialogComponent implements OnInit {
                 name: [p.peca_nome],
                 quantity: [p?.quantidade[0], Validators.min(0)],
                 hours: [p.tempo_gasto || 0, Validators.min(0)],
+                engineer: [p.engenheiro || ''],
               })
             )
           );
@@ -230,6 +234,7 @@ export class RegistryOsDialogComponent implements OnInit {
               name: [res.name, Validators.required],
               quantity: [res.quantity],
               hours: [res.hours || 0],
+              engineer: [res.engineer || ''],
             })
           );
         }
@@ -280,6 +285,11 @@ export class RegistryOsDialogComponent implements OnInit {
         peca_nome: p.name,
         quantidade: [p.quantity],
         tempo_gasto: p.hours || 0,
+        engenheiro: !p.engineer
+          ? this.auth.isEngenheiro()
+            ? this.auth.userId()?.toString() || undefined
+            : undefined
+          : p.engineer,
         status: 0,
       })),
       tempo_usado: this.form.controls['hours'].value || 0,
@@ -304,5 +314,9 @@ export class RegistryOsDialogComponent implements OnInit {
       (acc: number, grp: any) => acc + (grp.get('hours')?.value || 0),
       0
     );
+  }
+
+  get isToDisable() {
+    return !(this.role !== UserRole.AUDITOR) || this.originalData?.status === 2; 
   }
 }
