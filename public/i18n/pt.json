@@ -132,7 +132,8 @@
       "button": "Buscar"
     },
     "success": "Cliente cadastrado com sucesso!",
-    "noClientFound": "Nenhum cliente encontrado"
+    "noClientFound": "Nenhum cliente encontrado",
+    "cpfAlreadyExists": "Já existe um cliente cadastrado com este CPF."
   },
   "peca": {
     "title": "Peça",

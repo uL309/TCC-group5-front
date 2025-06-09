@@ -131,7 +131,8 @@
       "button": "Search"
     },
     "success": "Client created successfully!",
-    "noClientFound": "No client found"
+    "noClientFound": "No client found",
+    "cpfAlreadyExists": "There is already a client registered with this CPF."
   },
   "peca": {
     "title": "Aircraft part",

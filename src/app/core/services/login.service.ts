@@ -23,8 +23,9 @@ export class LoginService {
   }
 
   forgotPassword(email: string) {
+    const encodedEmail = encodeURIComponent(email);
     return this.httpClient.post(
-      `${this.API}/reset-password?email=${email}`,
+      `${this.API}/reset-password?username=${encodedEmail}`,
       null
     );
   }

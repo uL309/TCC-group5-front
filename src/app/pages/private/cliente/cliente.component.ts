@@ -66,11 +66,11 @@ private dialog = inject(MatDialog);
   routePath!: string;
 
   displayedColumns = [
-    'Nome_Cliente',
-    'Email_Cliente',
-    'CPF_Cliente',
-    'Contato_Cliente',
-    'Status_Cliente',
+    'name',
+    'email',
+    'cpf',
+    'contato',
+    'status',
     'Acoes',
   ];
 
@@ -94,7 +94,7 @@ private dialog = inject(MatDialog);
       if (ft === inativoText) return data.status === false;
 
       return this.displayedColumns.some((col) => {
-        if (col === 'Status_Cliente') return false;
+        if (col === 'status') return false;
         const cell = (data as any)[col];
         return cell != null && cell.toString().toLowerCase().includes(ft);
       });
@@ -125,11 +125,9 @@ private dialog = inject(MatDialog);
       ...usuario,
       status: !usuario.status,
     };
-  const loadingToast = this.toast.info(this.translate.instant('loading'), '', { disableTimeOut: true });
-
     this.userService.atualizar(updatedUser).subscribe({
       next: () => {
-        this.toast.clear(loadingToast.toastId);
+
         usuario.status = updatedUser.status;
         this.toast.success(this.translate.instant('user.statusUpdated'));
       },
@@ -146,8 +144,8 @@ private dialog = inject(MatDialog);
       });
 
       dialogRef.afterClosed().subscribe((result) => {
-        if (result !== undefined) {
-          // this.user.set(result);
+        if (result) {
+          this.listar();
         }
       });
     }

@@ -6,7 +6,9 @@
           | translate : { type: ('roles.' + roleType | translate) }
       }}"
       [showBackButton]="false"
-      primaryBtnText="{{ 'registry.button' | translate }}"
+      primaryBtnText="{{
+        (isEditMode ? 'user.buttonpassword' : 'user.buttonregistry') | translate
+      }}"
       (submit)="submit()"
       @staggerInputs
     >
@@ -43,37 +45,34 @@
             {{ "registry.email.required" | translate }}</mat-error
           >
           }
-
         </mat-form-field>
 
         <mat-form-field class="w-full stagger-input" appearance="outline">
-        <mat-label>CPF</mat-label>
-        <input
-          type="text"
-          matInput
-          formControlName="cpf"
-          mask="000.000.000-00"
-          [placeholder]="'registry.CPF.placeholder' | translate"
-        />
-        @if (registryForm.get('cpf')?.hasError('required')) {
+          <mat-label>CPF</mat-label>
+          <input
+            type="text"
+            matInput
+            formControlName="cpf"
+            mask="000.000.000-00"
+            [placeholder]="'registry.CPF.placeholder' | translate"
+          />
+          @if (registryForm.get('cpf')?.hasError('required')) {
           <mat-error>
             <mat-icon>error</mat-icon>
             {{ "registry.CPF.required" | translate }}
           </mat-error>
-        }
-        @else if (registryForm.get('cpf')?.hasError('minlength')) {
+          } @else if (registryForm.get('cpf')?.hasError('minlength')) {
           <mat-error>
             <mat-icon>error</mat-icon>
             {{ "registry.CPF.minimun" | translate }}
           </mat-error>
-        }
-        @else if (registryForm.get('cpf')?.hasError('cpfInvalido')) {
+          } @else if (registryForm.get('cpf')?.hasError('cpfInvalido')) {
           <mat-error>
             <mat-icon>error</mat-icon>
-          {{ "registry.CPF.invalid" | translate }}
-        </mat-error>
-        }
-      </mat-form-field>
+            {{ "registry.CPF.invalid" | translate }}
+          </mat-error>
+          }
+        </mat-form-field>
 
         <div class="w-full stagger-input mb-2">
           <mat-form-field class="w-full" appearance="outline">
@@ -102,14 +101,17 @@
           >
             <mat-icon>{{ hide() ? "visibility_off" : "visibility" }}</mat-icon>
           </button>
-          @if (registryForm.get('senha')?.hasError('required')) {
+          @if (registryForm.get('senha')?.hasError('minlength')) {
+          <mat-error>
+            {{ "login.newPassword.minLength" | translate }}
+          </mat-error>
+          } @if (registryForm.get('senha')?.hasError('required')) {
           <mat-error
             ><mat-icon>error</mat-icon>
             {{ "registry.password.required" | translate }}</mat-error
           >
           }
         </mat-form-field>
-
       </form>
     </app-default-manager-layout>
   </mat-dialog-content>
