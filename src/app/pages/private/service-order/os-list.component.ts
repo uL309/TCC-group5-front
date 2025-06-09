@@ -88,9 +88,11 @@ export class OsListComponent implements OnInit {
         if (!term) return true;
         return [
           os?.id?.toString() || '',
-          os.descricao,
+          "#" + os?.id?.toString() || '',
+          "OS #" + os?.id?.toString() || '',
+          os.descricao || '',
           os.motor_nome || '',
-          os.supervisor,
+          os.supervisor || '',
           os.cliente_nome || '',
         ].some((field) => field.toLowerCase().includes(term));
       });
@@ -135,11 +137,10 @@ export class OsListComponent implements OnInit {
       data: { os },
     });
     dialogRef.afterClosed().subscribe((result?: CabecalhoOrdem) => {
-      if (result) {
-        setTimeout(() => {
-          this.listar();
-        }, 100);
-      }
+      if (!result) return;
+      setTimeout(() => {
+        this.listar();
+      }, 100);
     });
   }
 
@@ -158,7 +159,7 @@ export class OsListComponent implements OnInit {
           this.toast.success(this.translate.instant('success.generic'));
         },
         error: (err: { error: any }) => {
-          const message = err?.error || this.translate.instant('login.error');
+          const message = err?.error || this.translate.instant('error.unexpected');
           this.toast.error(message);
         },
       });

@@ -40,17 +40,17 @@
   [dataSource]="dataSource"
   class="mat-elevation-z8 bg-transparent w-full"
 >
-  <ng-container matColumnDef="Nome_Cliente">
+  <ng-container matColumnDef="name">
     <th mat-header-cell *matHeaderCellDef>{{ "client.name.label" | translate }}</th>
     <td mat-cell *matCellDef="let element">{{ element.name }}</td>
   </ng-container>
 
-  <ng-container matColumnDef="Email_Cliente">
+  <ng-container matColumnDef="email">
     <th mat-header-cell *matHeaderCellDef>{{ "client.email.label" | translate }}</th>
     <td mat-cell *matCellDef="let element">{{ element.email }}</td>
   </ng-container>
 
-  <ng-container matColumnDef="Contato_Cliente">
+  <ng-container matColumnDef="contato">
     <th mat-header-cell *matHeaderCellDef>
       {{ "client.contact.label" | translate }}
     </th>
@@ -58,7 +58,7 @@
       {{ element.contato | mask: '(00) 00000-0000' }}
     </td>
   </ng-container>
-  <ng-container matColumnDef="CPF_Cliente">
+  <ng-container matColumnDef="cpf">
     <th mat-header-cell *matHeaderCellDef>
       {{ "client.CPF.label" | translate }}
     </th>
@@ -66,7 +66,7 @@
       {{ element.cpf | mask: '000.000.000-00' }}
     </td>
   </ng-container>
-  <ng-container matColumnDef="Status_Cliente">
+  <ng-container matColumnDef="status">
     <th mat-header-cell *matHeaderCellDef>
       {{ "user.status.title" | translate }}
     </th>

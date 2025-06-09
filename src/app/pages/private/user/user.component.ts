@@ -19,6 +19,7 @@ import { UserRole } from '../../../core/models/user-role.enum';
 import { UserService } from '../../../core/services/user.service';
 import { Usuario } from '../../../interfaces/usuario';
 import { RegistryUserDialogComponent } from './registry-user-dialog/registry-user-dialog.component';
+import { NgxMaskPipe } from 'ngx-mask';
 
 @Component({
   selector: 'app-user',
@@ -32,6 +33,7 @@ import { RegistryUserDialogComponent } from './registry-user-dialog/registry-use
     MatMenuModule,
     MatTableModule,
     TranslateModule,
+    NgxMaskPipe
   ],
   templateUrl: './user.component.html',
   styleUrls: ['./user.component.scss'],
@@ -48,12 +50,12 @@ export class UserComponent implements OnInit {
   routePath!: string;
 
   displayedColumns = [
-    'Nome_Engenheiro',
-    'Email_Engenheiro',
-    'Role_Engenheiro',
-    'Status_Engenheiro',
-    'Cpf_Engenheiro',
-    'Primeiro_Acesso',
+    'nome',
+    'email',
+    'role',
+    'status',
+    'cpf',
+    'primeiro_acesso',
     'Acoes',
   ];
 
@@ -80,7 +82,7 @@ export class UserComponent implements OnInit {
       if (ft === inativoText) return data.status === false;
 
       return this.displayedColumns.some((col) => {
-        if (col === 'Status_Engenheiro') return false;
+        if (col === 'status') return false;
         const cell = (data as any)[col];
         return cell != null && cell.toString().toLowerCase().includes(ft);
       });
@@ -111,10 +113,9 @@ export class UserComponent implements OnInit {
       ...usuario,
       status: !usuario.status,
     };
-      const loadingToast = this.toast.info(this.translate.instant('loading'), '', { disableTimeOut: true });
+    
     this.userService.atualizar(updatedUser).subscribe({
       next: () => {
-        this.toast.clear(loadingToast.toastId);
         usuario.status = updatedUser.status;
         this.toast.success(this.translate.instant('user.statusUpdated'));
       },
@@ -131,8 +132,8 @@ export class UserComponent implements OnInit {
       });
 
       dialogRef.afterClosed().subscribe((result) => {
-        if (result !== undefined) {
-          // this.user.set(result);
+        if (result) {
+          this.listar()
         }
       });
     }

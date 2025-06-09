@@ -139,11 +139,10 @@ export class NewPasswordComponent {
     if (this.form.valid) {
       const { password } = this.form.getRawValue();
       const cpf = this.auth?.userCpf() ?? '';
-      const loadingToast = this.toast.info('Carregando...', '', { disableTimeOut: true });
 
       this.loginService.firstAccess(cpf, password!.trim()).subscribe({
         next: () => {
-          this.toast.clear(loadingToast.toastId);
+
           this.toast.success(this.translate.instant('success.generic'));
           this.auth.clear();
           this.router.navigate(['/login']);

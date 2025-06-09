@@ -1,8 +1,30 @@
-import { animate, query, stagger, style, transition, trigger } from '@angular/animations';
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  animate,
+  query,
+  stagger,
+  style,
+  transition,
+  trigger,
+} from '@angular/animations';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  signal,
+} from '@angular/core';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { MAT_DIALOG_DATA, MatDialogContent, MatDialogRef } from '@angular/material/dialog';
+import {
+  MAT_DIALOG_DATA,
+  MatDialogContent,
+  MatDialogRef,
+} from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
@@ -22,7 +44,7 @@ export interface DialogData {
 @Component({
   selector: 'app-registry-fornecedor-dialog',
   imports: [
-      DefaultManagerLayoutComponent,
+    DefaultManagerLayoutComponent,
     TranslateModule,
     FormsModule,
     MatFormFieldModule,
@@ -32,7 +54,7 @@ export interface DialogData {
     MatButtonModule,
     MatSelectModule,
     MatDialogContent,
-    NgxMaskDirective
+    NgxMaskDirective,
   ],
   templateUrl: './registry-fornecedor-dialog.component.html',
   styleUrl: './registry-fornecedor-dialog.component.scss',
@@ -58,10 +80,10 @@ export interface DialogData {
         ),
       ]),
     ]),
-  ]
+  ],
 })
 export class RegistryFornecedorDialogComponent {
- readonly data = inject<DialogData>(MAT_DIALOG_DATA);
+  readonly data = inject<DialogData>(MAT_DIALOG_DATA);
 
   private route = inject(ActivatedRoute);
   translate = inject(TranslateService);
@@ -80,13 +102,12 @@ export class RegistryFornecedorDialogComponent {
   ) {}
 
   ngOnInit(): void {
-
     this.registryForm = new FormGroup({
       cnpj: new FormControl('', [
         Validators.required,
-      Validators.minLength(14),
-    cnpjValidator],    
-    ),
+        Validators.minLength(14),
+        cnpjValidator,
+      ]),
       name: new FormControl('', [Validators.required]),
       email: new FormControl('', [
         Validators.required,
@@ -100,39 +121,51 @@ export class RegistryFornecedorDialogComponent {
 
     if (this.isEditMode) {
       this.registryForm.patchValue(this.user);
-    } 
+      this.registryForm.get('cnpj')?.disable();
+    }
   }
 
-submit() {
-  if (this.registryForm.invalid) {
-    this.registryForm.markAllAsTouched();
-    return;
+  submit() {
+    if (this.registryForm.invalid) {
+      this.registryForm.markAllAsTouched();
+      return;
+    }
+
+    const serviceMethod = this.isEditMode
+      ? this.fornecedorService.atualizar
+      : this.fornecedorService.cadastrar;
+
+    var fornecedor = this.registryForm.value;
+    fornecedor.cnpj = this.registryForm.get('cnpj')?.value;
+
+    serviceMethod
+      .call(this.fornecedorService, fornecedor)
+      .subscribe({
+        next: (res) => {
+          this.toast.success(this.translate.instant('success.generic'));
+          this.dialogRef.close(true);
+        },
+        error: (err) => {
+          if (
+            err.status === 400 &&
+            err.error &&
+            typeof err.error === 'string' &&
+            err.error.includes('already exists')
+          ) {
+            this.toast.error(
+              this.translate.instant('supplier.cnpjAlreadyExists')
+            );
+          } else {
+            const message =
+              err?.error || this.translate.instant('error.unexpected');
+            this.toast.error(message);
+          }
+        },
+      });
   }
-
-  // Exibe o toast de carregamento e guarda a referência
-  const loadingToast = this.toast.info(this.translate.instant('loading'), '', { disableTimeOut: true });
-
-  const serviceMethod = this.isEditMode
-    ? this.fornecedorService.atualizar
-    : this.fornecedorService.cadastrar;
-
-  serviceMethod.call(this.fornecedorService, this.registryForm.value).subscribe({
-    next: (res) => {
-      this.toast.clear(loadingToast.toastId); // Remove o toast de carregamento
-      this.toast.success(this.translate.instant('success.generic'));
-      this.dialogRef.close();
-    },
-    error: (err) => {
-      this.toast.clear(loadingToast.toastId); // Remove o toast de carregamento
-      const message = err?.error || this.translate.instant('login.error');
-      this.toast.error(message);
-    },
-  });
-}
 
   clickEvent(event: MouseEvent) {
     this.hide.set(!this.hide());
     event.stopPropagation();
   }
-
 }

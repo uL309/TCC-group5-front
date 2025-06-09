@@ -1,8 +1,30 @@
-import { animate, query, stagger, style, transition, trigger } from '@angular/animations';
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  animate,
+  query,
+  stagger,
+  style,
+  transition,
+  trigger,
+} from '@angular/animations';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  signal,
+} from '@angular/core';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { MAT_DIALOG_DATA, MatDialogContent, MatDialogRef } from '@angular/material/dialog';
+import {
+  MAT_DIALOG_DATA,
+  MatDialogContent,
+  MatDialogRef,
+} from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
@@ -21,7 +43,7 @@ export interface DialogData {
 @Component({
   selector: 'app-registry-cliente',
   imports: [
-       DefaultManagerLayoutComponent,
+    DefaultManagerLayoutComponent,
     TranslateModule,
     FormsModule,
     MatFormFieldModule,
@@ -31,14 +53,14 @@ export interface DialogData {
     MatButtonModule,
     MatSelectModule,
     MatDialogContent,
-    NgxMaskDirective
+    NgxMaskDirective,
   ],
   templateUrl: './registry-cliente-dialog.component.html',
   styleUrl: './registry-cliente-dialog.component.scss',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [provideNgxMask()],
-    animations: [
+  animations: [
     trigger('staggerInputs', [
       transition(':enter', [
         query(
@@ -57,10 +79,10 @@ export interface DialogData {
         ),
       ]),
     ]),
-  ]
+  ],
 })
 export class RegistryClienteDialogComponent {
- readonly data = inject<DialogData>(MAT_DIALOG_DATA);
+  readonly data = inject<DialogData>(MAT_DIALOG_DATA);
 
   private route = inject(ActivatedRoute);
   translate = inject(TranslateService);
@@ -79,12 +101,12 @@ export class RegistryClienteDialogComponent {
   ) {}
 
   ngOnInit(): void {
-
     this.registryForm = new FormGroup({
       cpf: new FormControl('', [
         Validators.required,
-      Validators.minLength(11),
-    cpfValidator], ),
+        Validators.minLength(11),
+        cpfValidator,
+      ]),
       name: new FormControl('', [Validators.required]),
       email: new FormControl('', [
         Validators.required,
@@ -97,34 +119,44 @@ export class RegistryClienteDialogComponent {
 
     if (this.isEditMode) {
       this.registryForm.patchValue(this.user);
-    } 
+      this.registryForm.get('cpf')?.disable();
+    }
   }
 
-submit() {
-  if (this.registryForm.invalid) {
-    this.registryForm.markAllAsTouched();
-    return;
+  submit() {
+    if (this.registryForm.invalid) {
+      this.registryForm.markAllAsTouched();
+      return;
+    }
+
+    var cliente = this.registryForm.value;
+    cliente.cpf = this.registryForm.get('cpf')?.value;
+
+    const serviceMethod = this.isEditMode
+      ? this.clienteService.atualizar
+      : this.clienteService.cadastrar;
+
+    serviceMethod.call(this.clienteService, cliente).subscribe({
+      next: (res) => {
+        this.toast.success(this.translate.instant('success.generic'));
+        this.dialogRef.close(true);
+      },
+      error: (err) => {
+        if (
+          err.status === 400 &&
+          err.error &&
+          typeof err.error === 'string' &&
+          err.error.includes('already exists')
+        ) {
+          this.toast.error(
+            this.translate.instant('client.cpfAlreadyExists')
+          );
+        } else {
+          const message =
+            err?.error || this.translate.instant('error.unexpected');
+          this.toast.error(message);
+        }
+      },
+    });
   }
-
-  // Exibe o toast de carregamento e guarda a referência
-  const loadingToast = this.toast.info(this.translate.instant('loading'), '', { disableTimeOut: true });
-
-  const serviceMethod = this.isEditMode
-    ? this.clienteService.atualizar
-    : this.clienteService.cadastrar;
-
-  serviceMethod.call(this.clienteService, this.registryForm.value).subscribe({
-    next: (res) => {
-      this.toast.clear(loadingToast.toastId); // Remove o toast de carregamento
-      this.toast.success(this.translate.instant('success.generic'));
-      this.dialogRef.close();
-    },
-    error: (err) => {
-      this.toast.clear(loadingToast.toastId); // Remove o toast de carregamento
-      const message = err?.error || this.translate.instant('login.error');
-      this.toast.error(message);
-    },
-  });
-}
-
 }

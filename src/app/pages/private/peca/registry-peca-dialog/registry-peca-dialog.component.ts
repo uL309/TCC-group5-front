@@ -12,7 +12,7 @@ import {
   computed,
   inject,
   OnInit,
-  signal
+  signal,
 } from '@angular/core';
 import {
   FormControl,
@@ -22,7 +22,10 @@ import {
   Validators,
 } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { MatDatepickerIntl, MatDatepickerModule } from '@angular/material/datepicker';
+import {
+  MatDatepickerIntl,
+  MatDatepickerModule,
+} from '@angular/material/datepicker';
 import {
   MAT_DIALOG_DATA,
   MatDialogContent,
@@ -60,7 +63,7 @@ export interface DialogData {
     MatButtonModule,
     MatSelectModule,
     MatDialogContent,
-    MatDatepickerModule
+    MatDatepickerModule,
   ],
   templateUrl: './registry-peca-dialog.component.html',
   styleUrl: './registry-peca-dialog.component.scss',
@@ -93,30 +96,29 @@ export class RegistryPecaDialogComponent implements OnInit {
   currentLanguage = this.langService.currentLang;
   today = new Date();
   minDate: Date = (() => {
-  const date = new Date();
-  date.setFullYear(date.getFullYear() - 10);
-  return date;
-})();
+    const date = new Date();
+    date.setFullYear(date.getFullYear() - 10);
+    return date;
+  })();
   translate = inject(TranslateService);
   private toast = inject(ToastrService);
   pecaForm!: FormGroup;
   hide = signal(true);
-  readonly dialogRef = inject(MatDialogRef<RegistryPecaDialogComponent>)
+  readonly dialogRef = inject(MatDialogRef<RegistryPecaDialogComponent>);
   private auth = inject(AuthService);
   user: Peca = this.data.user;
   isEditMode = !!this.user;
-  fornecedores : Fornecedor[] = [];
+  fornecedores: Fornecedor[] = [];
 
   constructor(
     private pecaService: PecaService,
     private fornecedorService: FornecedorService
   ) {}
 
-  
   readonly dateFormatString = computed(() => {
     if (this.currentLanguage() === 'pt') {
       return 'DD/MM/YYYY';
-    } else if (this.currentLanguage()  === 'en') {
+    } else if (this.currentLanguage() === 'en') {
       return 'MM/DD/YYYY';
     }
     return '';
@@ -130,55 +132,58 @@ export class RegistryPecaDialogComponent implements OnInit {
       status: new FormControl(true),
       categoria: new FormControl('', [Validators.required]),
       id_engenheiro: new FormControl(this.auth?.userId()),
-      fornecedor: new FormControl('', [Validators.required])
+      fornecedor: new FormControl('', [Validators.required]),
     });
     if (this.isEditMode) {
-      this.pecaForm.patchValue(this.user);
-    } 
- this.pecaForm.get('categoria')?.valueChanges.subscribe(categoria => {
-    // Sempre limpe o campo fornecedor ao trocar a categoria
-    this.pecaForm.get('fornecedor')?.setValue('');
-    if (categoria) {
-      this.fornecedorService.buscarPorCategoria(categoria).subscribe({
-        next: (fornecedores) => this.fornecedores = fornecedores,
-        error: (err) => {
-          this.fornecedores = [];
-          this.toast.error('Erro ao buscar fornecedores');
-        }
+      // Busca fornecedores e só faz patch do fornecedor após carregar
+      this.buscarFornecedoresPorCategoria(this.user?.categoria, () => {
+        this.pecaForm.patchValue(this.user);
       });
-    } else {
-      this.fornecedores = [];
     }
-  });
-  
+    this.pecaForm.get('categoria')?.valueChanges.subscribe((categoria) => {
+      this.pecaForm.get('fornecedor')?.setValue('');
+      if (categoria) {
+        this.buscarFornecedoresPorCategoria(categoria);
+      } else {
+        this.fornecedores = [];
+      }
+    });
   }
 
-submit() {
-  if (this.pecaForm.invalid) {
-    this.pecaForm.markAllAsTouched();
-    return;
+  buscarFornecedoresPorCategoria(categoria: string, afterLoad?: () => void) {
+    this.fornecedorService.buscarPorCategoria(categoria).subscribe({
+      next: (fornecedores) => {
+        this.fornecedores = fornecedores;
+        if (afterLoad) afterLoad();
+      },
+      error: (err) => {
+        this.fornecedores = [];
+        this.toast.error('Erro ao buscar fornecedores');
+      },
+    });
   }
 
-  // Exibe o toast de carregamento e guarda a referência
-  const loadingToast = this.toast.info(this.translate.instant('loading'), '', { disableTimeOut: true });
+  submit() {
+    if (this.pecaForm.invalid) {
+      this.pecaForm.markAllAsTouched();
+      return;
+    }
 
-  const serviceMethod = this.isEditMode
-    ? this.pecaService.atualizar
-    : this.pecaService.cadastrar;
+    const serviceMethod = this.isEditMode
+      ? this.pecaService.atualizar
+      : this.pecaService.cadastrar;
 
-  serviceMethod.call(this.pecaService, this.pecaForm.value).subscribe({
-    next: (res) => {
-      this.toast.clear(loadingToast.toastId); // Remove o toast de carregamento
-      this.toast.success(this.translate.instant('success.generic'));
-      this.dialogRef.close();
-    },
-    error: (err) => {
-      this.toast.clear(loadingToast.toastId); // Remove o toast de carregamento
-      const message = err?.error || this.translate.instant('login.error');
-      this.toast.error(message);
-    },
-  });
-}
+    serviceMethod.call(this.pecaService, this.pecaForm.value).subscribe({
+      next: (res) => {
+        this.toast.success(this.translate.instant('success.generic'));
+        this.dialogRef.close(true);
+      },
+      error: (err) => {
+        const message = err?.error || this.translate.instant('error.unexpected');
+        this.toast.error(message);
+      },
+    });
+  }
 
   clickEvent(event: MouseEvent) {
     this.hide.set(!this.hide());

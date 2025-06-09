@@ -62,7 +62,7 @@
         "supervisor": "Supervisor"
       }
     },
-        "CPF": {
+    "CPF": {
       "label": "CPF",
       "placeholder": "Digite o CPF",
       "required": "O CPF é obrigatório",
@@ -132,34 +132,30 @@
       "button": "Buscar"
     },
     "success": "Cliente cadastrado com sucesso!",
-    "noClientFound": "Nenhum cliente encontrado"
+    "noClientFound": "Nenhum cliente encontrado",
+    "cpfAlreadyExists": "Já existe um cliente cadastrado com este CPF."
   },
   "peca": {
     "title": "Peça",
     "buttonupdate": "Mudar informações",
     "buttonregistry": "Nova Peça",
     "button": "Cadastrar",
-    "search": {
-      "label": "Pesquisar",
-      "placeholder": "Digite o nome",
-      "button": "Buscar"
-    },
     "name": {
       "label": "Nome",
       "placeholder": "Digite o nome",
       "required": "O nome é obrigatório"
     },
     "numSerie": {
-      "label": "Numero de Série",
-      "placeholder": "Digite o Numero de Série",
-      "required": "O numero de série é obrigatória"
+      "label": "Número de Série",
+      "placeholder": "Digite o Número de Série",
+      "required": "O número de série é obrigatória"
     },
     "dataAquisicao": {
       "label": "Data da aquisição",
       "placeholder": "Selecione a data da aquisicao",
       "required": "A data de aquisição é obrigatória"
     },
-      "status": {
+    "status": {
       "label": "Status",
       "active": "Ativo",
       "inactive": "Inativo",
@@ -219,7 +215,8 @@
       "placeholder": "Digite a marca ou número de série",
       "button": "Buscar"
     },
-    "changeTo": "Alterar para {{status}}"
+    "changeTo": "Alterar para {{status}}",
+    "noMotorFound": "Nenhum motor encontrado"
   },
   "supplier": {
     "title": "Fornecedor",
@@ -255,7 +252,8 @@
     },
     "ChangeTo": "Alterar para {{status}}",
     "success": "Fornecedor cadastrado com sucesso!",
-    "noEmployeeFound": "Nenhum fornecedor encontrado"
+    "noEmployeeFound": "Nenhum fornecedor encontrado",
+    "cnpjAlreadyExists": "Já existe um fornecedor cadastrado com este CNPJ."
   },
   "ChangePassword": {
     "title": "Alterar informações",
@@ -297,10 +295,10 @@
   "hello": "Olá, {{name}}",
   "register": "Cadastrar",
   "update": "Atualizar",
-  
+
   "orderList": {
     "title": "Ordens de Serviço",
-    "searchPlaceholder": "Buscar por código, descrição, motor, peça...",
+    "searchPlaceholder": "Buscar por código, descrição, motor...",
     "all": "Todos",
     "createButton": "Nova OS",
     "editTitle": "Editar OS",
@@ -327,6 +325,11 @@
     },
     "requester": "Solicitante",
     "engineLabel": "Motor",
-    "engineerLabel": "Engenheiro"
+    "engineerLabel": "Engenheiro",
+    "quantity": "Quantidade",
+    "totalHours": "Total de Horas",
+    "timeSummary": "Resumo de Tempo de Serviço",
+    "order": "Ordem",
+    "totalService": "Total do Serviço"
   }
 }

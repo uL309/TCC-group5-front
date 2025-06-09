@@ -93,23 +93,18 @@ submit() {
     this.registryForm.markAllAsTouched();
     return;
   }
-
-  // Exibe o toast de carregamento e guarda a referência
-  const loadingToast = this.toastr.info(this.translate.instant('loading'), '', { disableTimeOut: true });
-
+  
   const serviceMethod = this.isEditMode
     ? this.motorService.atualizar
     : this.motorService.cadastrar;
 
   serviceMethod.call(this.motorService, this.registryForm.value).subscribe({
     next: (res) => {
-      this.toastr.clear(loadingToast.toastId); // Remove o toast de carregamento
       this.toastr.success(this.translate.instant('success.generic'));
-      this.dialogRef.close();
+      this.dialogRef.close(true);
     },
     error: (err) => {
-      this.toastr.clear(loadingToast.toastId); // Remove o toast de carregamento
-      const message = err?.error || this.translate.instant('login.error');
+      const message = err?.error || this.translate.instant('error.unexpected');
       this.toastr.error(message);
     },
   });

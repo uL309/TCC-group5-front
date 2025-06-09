@@ -62,7 +62,7 @@
         "supervisor": "Supervisor"
       }
     },
-     "CPF": {
+    "CPF": {
       "label": "CPF",
       "placeholder": "Enter the CPF",
       "required": "CPF is required",
@@ -125,69 +125,65 @@
       "minimun": "CPF must be 11 digits",
       "invalid": "Invalid CPF"
     },
-     "search": {
+    "search": {
       "label": "Search",
       "placeholder": "Type a name",
       "button": "Search"
     },
     "success": "Client created successfully!",
-    "noClientFound": "No client found"
+    "noClientFound": "No client found",
+    "cpfAlreadyExists": "There is already a client registered with this CPF."
   },
-"peca": {
-  "title": "Aircraft part",
-  "buttonupdate": "Change information",
-  "buttonregistry": "New Part",
-  "button": "Register",
-   "search": {
+  "peca": {
+    "title": "Aircraft part",
+    "buttonupdate": "Change information",
+    "buttonregistry": "New Part",
+    "button": "Register",
+    "name": {
+      "label": "Name",
+      "placeholder": "Enter the name",
+      "required": "Name is required"
+    },
+    "numSerie": {
+      "label": "Serial Number",
+      "placeholder": "Enter the serial number",
+      "required": "Serial number is required"
+    },
+    "dataAquisicao": {
+      "label": "Acquisition Date",
+      "placeholder": "Select the acquisition date",
+      "required": "Acquisition date is required"
+    },
+    "status": {
+      "label": "Status",
+      "active": "Active",
+      "inactive": "Inactive",
+      "buttonActive": "Change to Active",
+      "buttonInactive": "Change to Inactive"
+    },
+    "idEngenheiro": {
+      "label": "Engineer ID"
+    },
+    "categoria": {
+      "label": "Category",
+      "placeholder": "Select the category",
+      "required": "Category is required"
+    },
+    "supplier": {
+      "label": "Supplier",
+      "placeholder": "Select the supplier",
+      "required": "Supplier is required",
+      "NosupplierFound": "No supplier found"
+    },
+    "search": {
       "label": "Search",
       "placeholder": "Type a name",
       "button": "Search"
     },
-  "name": {
-    "label": "Name",
-    "placeholder": "Enter the name",
-    "required": "Name is required"
+    "success": "Part registered successfully!",
+    "noPecaFound": "No part found"
   },
-  "numSerie": {
-    "label": "Serial Number",
-    "placeholder": "Enter the serial number",
-    "required": "Serial number is required"
-  },
-  "dataAquisicao": {
-    "label": "Acquisition Date",
-    "placeholder": "Select the acquisition date",
-    "required": "Acquisition date is required"
-  },
-  "status": {
-    "label": "Status",
-    "active": "Active",
-    "inactive": "Inactive",
-    "buttonActive": "Change to Active",
-    "buttonInactive": "Change to Inactive"
-  },
-  "idEngenheiro": {
-    "label": "Engineer ID"
-  },
-  "categoria": {
-    "label": "Category",
-    "placeholder": "Select the category",
-    "required": "Category is required"
-  },
-  "supplier": {
-    "label": "Supplier",
-    "placeholder": "Select the supplier",
-    "required": "Supplier is required",
-    "NosupplierFound": "No supplier found"
-  },
-  "search": {
-    "label": "Search",
-    "placeholder": "Type a name",
-    "button": "Search"
-  },
-  "success": "Part registered successfully!",
-  "noPecaFound": "No part found"
-},
-"motor": {
+  "motor": {
     "title": "Engine",
     "changeTo": "Change to {{status}}",
     "buttonupdate": "Change information",
@@ -214,14 +210,13 @@
       "buttonActive": "Change to Active",
       "buttonInactive": "Change to Inactive"
     },
-    "search":{
+    "search": {
       "label": "Search",
       "placeholder": "Type a name",
       "button": "Search"
-    }
-    
-  
-},
+    },
+    "noMotorFound": "No engines found"
+  },
 
   "supplier": {
     "title": "Supplier",
@@ -254,7 +249,8 @@
       "placeholder": "Select the category",
       "required": "The Category is required"
     },
-    "success": " Supplier created successfully!"
+    "success": " Supplier created successfully!",
+    "cnpjAlreadyExists": "There is already a supplier registered with this CNPJ."
   },
   "ChangePassword": {
     "title": "Change information",
@@ -298,7 +294,7 @@
   "update": "Update",
   "orderList": {
     "title": "Service Orders",
-    "searchPlaceholder": "Search by ID, description, engine, part...",
+    "searchPlaceholder": "Search by ID, description, engine...",
     "all": "All",
     "createButton": "New Order",
     "editTitle": "Edit Order",
@@ -325,6 +321,11 @@
     },
     "requester": "Requester",
     "engineLabel": "Engine",
-    "engineerLabel": "Engineer"
+    "engineerLabel": "Engineer",
+    "quantity": "Quantity",
+    "totalHours": "Total Hours",
+    "timeSummary": "Service Time Summary",
+    "order": "Order",
+    "totalService": "Total Service"
   }
 }

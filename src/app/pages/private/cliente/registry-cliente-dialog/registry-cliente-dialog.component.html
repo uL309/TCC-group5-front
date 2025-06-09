@@ -6,7 +6,7 @@
           | translate : { type: ('client.title'| translate) }
       }}"
       [showBackButton]="false"
-      primaryBtnText="{{ 'client.button' | translate }}"
+      primaryBtnText="{{ (isEditMode ? 'client.buttonupdate' : 'client.buttonregistry') | translate }}"
       (submit)="submit()"
       @staggerInputs
     >

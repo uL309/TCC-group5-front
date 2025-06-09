@@ -154,22 +154,17 @@ submit() {
     return;
   }
 
-  // Exibe o toast de carregamento e guarda a referência
-  const loadingToast = this.toast.info(this.translate.instant('loading'), '', { disableTimeOut: true });
-
   const serviceMethod = this.isEditMode
     ? this.userService.atualizar
     : this.userService.cadastrar;
 
   serviceMethod.call(this.userService, this.registryForm.value).subscribe({
     next: (res) => {
-      this.toast.clear(loadingToast.toastId); // Remove o toast de carregamento
       this.toast.success(this.translate.instant('success.generic'));
-      this.dialogRef.close();
+      this.dialogRef.close(true);
     },
     error: (err) => {
-      this.toast.clear(loadingToast.toastId); // Remove o toast de carregamento
-      const message = err?.error || this.translate.instant('login.error');
+      const message = err?.error || this.translate.instant('error.unexpected');
       this.toast.error(message);
     },
   });

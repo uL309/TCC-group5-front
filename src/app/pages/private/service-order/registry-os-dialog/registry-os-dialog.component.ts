@@ -51,6 +51,7 @@ import {
   AddPieceDialogComponent,
   PieceData,
 } from './add-piece-dialog.component';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
   selector: 'app-registry-os-dialog',
@@ -69,6 +70,7 @@ import {
     MatDividerModule,
     MatIconModule,
     TranslateModule,
+    MatCardModule,
   ],
   templateUrl: './registry-os-dialog.component.html',
   styleUrls: ['./registry-os-dialog.component.scss'],
@@ -116,9 +118,9 @@ export class RegistryOsDialogComponent implements OnInit {
   engines: Motor[] = [];
   customers: Cliente[] = [];
   statuses = [
-    {id: 0, status_nome:'Pendente'},
-    {id: 1, status_nome:'Andamento'},
-    {id: 2, status_nome:'Concluída'},
+    { id: 0, status_nome: 'Pendente' },
+    { id: 1, status_nome: 'Andamento' },
+    { id: 2, status_nome: 'Concluída' },
   ];
 
   ngOnInit() {
@@ -133,9 +135,7 @@ export class RegistryOsDialogComponent implements OnInit {
       requester: [
         {
           value: '',
-          disabled:
-           
-            this.role === UserRole.ENGENHEIRO,
+          disabled: this.role === UserRole.ENGENHEIRO,
         },
         Validators.required,
       ],
@@ -149,7 +149,7 @@ export class RegistryOsDialogComponent implements OnInit {
       status: ['Pendente', Validators.required],
       description: [''],
       pieces: this.fb.array([]), // inicia com array vazio
-      // hours: [0, Validators.min(0)],
+      hours: [0, Validators.min(0)],
     });
     if (this.role === UserRole.AUDITOR) {
       this.form.disable();
@@ -177,13 +177,18 @@ export class RegistryOsDialogComponent implements OnInit {
           os?: CabecalhoOrdem;
         };
         if (resultsWithOs.os) {
+          if (resultsWithOs.os?.status === 2) {
+            this.form.disable();
+          }
           this.originalData = resultsWithOs.os;
           const piecesArray = this.fb.array(
             (resultsWithOs.os?.linhas || []).map((p) =>
               this.fb.group({
-                piece: [p.id, Validators.required],
+                piece: [p.peca, Validators.required],
                 name: [p.peca_nome],
                 quantity: [p?.quantidade[0], Validators.min(0)],
+                hours: [p.tempo_gasto || 0, Validators.min(0)],
+                engineer: [p.engenheiro || ''],
               })
             )
           );
@@ -194,6 +199,7 @@ export class RegistryOsDialogComponent implements OnInit {
             date: new Date(resultsWithOs.os.data_abertura),
             status: resultsWithOs.os.status,
             description: resultsWithOs.os.descricao,
+            hours: resultsWithOs.os.tempo_usado || 0,
           });
 
           this.form.setControl('pieces', piecesArray);
@@ -227,11 +233,11 @@ export class RegistryOsDialogComponent implements OnInit {
               piece: [res.piece, Validators.required],
               name: [res.name, Validators.required],
               quantity: [res.quantity],
+              hours: [res.hours || 0],
+              engineer: [res.engineer || ''],
             })
           );
         }
-        console.log('Piece added/updated:', res);
-        console.log('this.form', this.form);
         this.cdr.detectChanges();
       }
     });
@@ -247,54 +253,61 @@ export class RegistryOsDialogComponent implements OnInit {
       return;
     }
 
-    // Exibe o toast de carregamento e guarda a referência
-    const loadingToast = this.toast.info(
-      this.translate.instant('loading'),
-      '',
-      { disableTimeOut: true }
-    );
-
     const serviceMethod = this.id
       ? this.cabecalhoOrdemService.atualizar
       : this.cabecalhoOrdemService.cadastrar;
 
-      
     const os: CabecalhoOrdem = {
       id: this.id ?? undefined,
       status: this.form.controls['status'].value,
       data_abertura: new Date(this.form.controls['date'].value),
-      data_fechamento: this.originalData &&
+      data_fechamento:
+        this.originalData &&
         !this.originalData.data_fechamento &&
         this.form.controls['status'].value === 2
-        ? new Date()
-        : this.originalData?.data_fechamento ?? new Date(),
+          ? new Date()
+          : this.originalData?.data_fechamento ?? new Date(),
       motor: this.form.controls['engine'].value?.toString(),
       cliente: this.form.controls['requester'].value,
       descricao: this.form.controls['description'].value,
       supervisor: !this.id
         ? this.auth.userId()?.toString() ?? ''
-        : (this.originalData?.supervisor ?? ''),
+        : this.originalData?.supervisor ?? '',
       linhas: this.form.controls['pieces'].value?.map((p: any) => ({
         peca: p.piece,
         peca_nome: p.name,
         quantidade: [p.quantity],
-        tempo_gasto: 0,
+        tempo_gasto: p.hours || 0,
+        engenheiro: !p.engineer
+          ? this.auth.isEngenheiro()
+            ? this.auth.userId()?.toString() || undefined
+            : undefined
+          : p.engineer,
         status: 0,
       })),
-
+      tempo_usado: this.form.controls['hours'].value || 0,
     };
 
     serviceMethod.call(this.cabecalhoOrdemService, os).subscribe({
       next: () => {
-        this.toast.clear(loadingToast.toastId); // Remove o toast de carregamento
         this.toast.success(this.translate.instant('success.generic'));
-        this.dialogRef.close();
+        this.dialogRef.close(true);
       },
       error: (err: { error: any }) => {
-        this.toast.clear(loadingToast.toastId); // Remove o toast de carregamento
-        const message = err?.error || this.translate.instant('login.error');
+        const message = err?.error || this.translate.instant('error.unexpected');
         this.toast.error(message);
       },
     });
+  }
+
+  get totalPieceHours(): number {
+    return this.pieces?.controls?.reduce(
+      (acc: number, grp: any) => acc + (grp.get('hours')?.value || 0),
+      0
+    );
+  }
+
+  get isToDisable() {
+    return !(this.role !== UserRole.AUDITOR) || this.originalData?.status === 2; 
   }
 }

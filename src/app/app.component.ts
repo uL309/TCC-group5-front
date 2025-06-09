@@ -3,6 +3,7 @@ import { RouterOutlet } from '@angular/router';
 import { ThemeToggleButtonComponent } from './shared/theme-toggle-button/theme-toggle-button.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { LanguageToggleButtonComponent } from './shared/language-toggle-button/language-toggle-button.component';
+import { NgxSpinnerModule } from 'ngx-spinner';
 
 @Component({
   selector: 'app-root',
@@ -11,6 +12,7 @@ import { LanguageToggleButtonComponent } from './shared/language-toggle-button/l
     ThemeToggleButtonComponent,
     TranslateModule,
     LanguageToggleButtonComponent,
+    NgxSpinnerModule
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
