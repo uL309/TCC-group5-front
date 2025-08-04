@@ -18,14 +18,14 @@
       >
         <mat-form-field class="w-full stagger-input" appearance="outline">
           <mat-label>{{ "registry.name.label" | translate }}</mat-label>
-          <input
+          <input data-cy="registry-name"
             type="text"
             matInput
             formControlName="nome"
             [placeholder]="'registry.name.placeholder' | translate"
           />
           @if (registryForm.get('nome')?.hasError('required')) {
-          <mat-error
+          <mat-error data-cy="registry-name-error"
             ><mat-icon>error</mat-icon>
             {{ "registry.name.required" | translate }}</mat-error
           >
@@ -34,15 +34,22 @@
         <mat-form-field class="w-full stagger-input" appearance="outline">
           <mat-label>{{ "registry.email.label" | translate }}</mat-label>
           <input
+          data-cy="registry-email"
             type="text"
             matInput
             formControlName="email"
             [placeholder]="'registry.email.placeholder' | translate"
           />
           @if (registryForm.get('email')?.hasError('required')) {
-          <mat-error
+          <mat-error data-cy="registry-email-error"
             ><mat-icon>error</mat-icon>
             {{ "registry.email.required" | translate }}</mat-error
+          >
+          }
+          @else if (registryForm.get('email')?.hasError('invalidEmail')) {
+          <mat-error data-cy="registry-email-error-invalid"
+            ><mat-icon>error</mat-icon>
+            {{ "registry.email.invalid" | translate }}</mat-error
           >
           }
         </mat-form-field>
@@ -50,6 +57,7 @@
         <mat-form-field class="w-full stagger-input" appearance="outline">
           <mat-label>CPF</mat-label>
           <input
+          data-cy="registry-CPF"
             type="text"
             matInput
             formControlName="cpf"
@@ -57,17 +65,17 @@
             [placeholder]="'registry.CPF.placeholder' | translate"
           />
           @if (registryForm.get('cpf')?.hasError('required')) {
-          <mat-error>
+          <mat-error data-cy="registry-CPF-error">
             <mat-icon>error</mat-icon>
             {{ "registry.CPF.required" | translate }}
           </mat-error>
           } @else if (registryForm.get('cpf')?.hasError('minlength')) {
-          <mat-error>
+          <mat-error data-cy="registry-CPF-minimun">
             <mat-icon>error</mat-icon>
             {{ "registry.CPF.minimun" | translate }}
           </mat-error>
           } @else if (registryForm.get('cpf')?.hasError('cpfInvalido')) {
-          <mat-error>
+          <mat-error data-cy="registry-CPF-invalid">
             <mat-icon>error</mat-icon>
             {{ "registry.CPF.invalid" | translate }}
           </mat-error>
@@ -76,16 +84,29 @@
 
         <div class="w-full stagger-input mb-2">
           <mat-form-field class="w-full" appearance="outline">
-            <mat-label>Primeiro acesso</mat-label>
+            <mat-label data-cy="registry-firstAccess">
+              {{ "registry.firstAccess.label" | translate }}
+            </mat-label>
             <mat-select formControlName="primeiro_acesso">
-              <mat-option [value]="true">Sim</mat-option>
-              <mat-option [value]="false">Não</mat-option>
+              <mat-option  data-cy="firstAccess-yes" [value]="true">
+                {{ "registry.firstAccess.yes" | translate }}
+              </mat-option>
+              <mat-option data-cy="firstAccess-no" [value]="false">
+                {{ "registry.firstAccess.no" | translate }}
+              </mat-option>
             </mat-select>
+            @if (registryForm.get('primeiro_acesso')?.hasError('required')) {
+          <mat-error data-cy="registry-firstAccess-error">
+            <mat-icon>error</mat-icon>
+            {{ "registry.firstAccess.required" | translate }}
+          </mat-error>
+          } 
           </mat-form-field>
         </div>
         <mat-form-field class="w-full stagger-input mb-2" appearance="outline">
           <mat-label>{{ "registry.password.label" | translate }}</mat-label>
           <input
+          data-cy="registry-password"
             matInput
             formControlName="senha"
             [type]="hide() ? 'password' : 'text'"
@@ -102,11 +123,11 @@
             <mat-icon>{{ hide() ? "visibility_off" : "visibility" }}</mat-icon>
           </button>
           @if (registryForm.get('senha')?.hasError('minlength')) {
-          <mat-error>
+          <mat-error data-cy="registry-password-error-length">
             {{ "login.newPassword.minLength" | translate }}
           </mat-error>
           } @if (registryForm.get('senha')?.hasError('required')) {
-          <mat-error
+          <mat-error data-cy="registry-password-error"
             ><mat-icon>error</mat-icon>
             {{ "registry.password.required" | translate }}</mat-error
           >

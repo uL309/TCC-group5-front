@@ -69,6 +69,13 @@
       "minimun": "CPF must be 11 digits",
       "invalid": "Invalid CPF"
     },
+        "firstAccess":{
+      "title": "First Access",
+      "label": "First access",
+      "required": "First access is required",
+      "yes": "Yes",
+      "no": "No"
+    },
     "success": "Registry successful!"
   },
   "user": {
@@ -84,6 +91,7 @@
       "auditor": "Auditor",
       "supervisor": "Supervisor"
     },
+
     "status": {
       "title": "Status",
       "active": "Active",

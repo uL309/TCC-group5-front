@@ -21,6 +21,7 @@
       class="flex flex-col items-center justify-center w-full gap-6 animate-fade-in delay-[400ms]"
     >
       <button
+      
         class="stagger-input w-full flex items-center justify-center"
         mat-flat-button
         (click)="submit()"
@@ -34,7 +35,7 @@
           class="absolute"
         ></mat-progress-spinner>
         } @else {
-        <span>{{ primaryBtnText }}</span>
+        <span data-cy="submit-button">{{ primaryBtnText }}</span>
         }
       </button>
     </div>

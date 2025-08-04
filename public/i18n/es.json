@@ -69,6 +69,13 @@
       "minimun": "El CPF debe tener 11 dígitos",
       "invalid": "CPF inválido"
     },
+        "firstAccess": {
+      "title": "Primer Acceso",
+      "label": "¿Es tu primer acceso?",
+      "required": "La selección es obligatoria",
+      "yes": "Sí",
+      "no": "No"
+    },
     "success": "Registro exitoso!"
   },
   "user": {
@@ -84,6 +91,7 @@
       "auditor": "Auditor",
       "supervisor": "Supervisor"
     },
+
     "status": {
       "title": "Estado",
       "active": "Activo",

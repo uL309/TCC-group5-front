@@ -1,0 +1,13 @@
+{
+    "usuarios-engenheiro": [
+        {
+            "nome": "Marcel engenheiro",
+            "email": "marcel.engenheiro@mail.com",
+            "senha": "senha123",
+            "role": "ENGENHEIRO",
+            "status": true,
+            "cpf": "78796118008",
+            "primeiro_acesso": false
+        }
+    ]
+}

@@ -23,6 +23,7 @@ import {
 } from '@angular/forms';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
 import { MAT_DATE_LOCALE, MatNativeDateModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import {
@@ -51,7 +52,6 @@ import {
   AddPieceDialogComponent,
   PieceData,
 } from './add-piece-dialog.component';
-import { MatCardModule } from '@angular/material/card';
 
 @Component({
   selector: 'app-registry-os-dialog',
@@ -150,6 +150,7 @@ export class RegistryOsDialogComponent implements OnInit {
       description: [''],
       pieces: this.fb.array([]), // inicia com array vazio
       hours: [0, Validators.min(0)],
+      valor: [0, Validators.min(0)],
     });
     if (this.role === UserRole.AUDITOR) {
       this.form.disable();
@@ -200,6 +201,7 @@ export class RegistryOsDialogComponent implements OnInit {
             status: resultsWithOs.os.status,
             description: resultsWithOs.os.descricao,
             hours: resultsWithOs.os.tempo_usado || 0,
+            valor: resultsWithOs.os.valor || 0,
           });
 
           this.form.setControl('pieces', piecesArray);
@@ -273,6 +275,7 @@ export class RegistryOsDialogComponent implements OnInit {
       supervisor: !this.id
         ? this.auth.userId()?.toString() ?? ''
         : this.originalData?.supervisor ?? '',
+      valor: this.form.controls['valor'].value || 0,
       linhas: this.form.controls['pieces'].value?.map((p: any) => ({
         peca: p.piece,
         peca_nome: p.name,

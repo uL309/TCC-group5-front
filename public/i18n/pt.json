@@ -62,6 +62,13 @@
         "supervisor": "Supervisor"
       }
     },
+      "firstAccess": {
+      "title": "Primeiro Acesso",
+      "label": "Primeiro acesso",
+      "required": "O primeiro acesso é obrigatório",
+      "yes": "Sim",
+      "no": "Não"
+    },
     "CPF": {
       "label": "CPF",
       "placeholder": "Digite o CPF",
@@ -84,6 +91,7 @@
       "auditor": "Auditor",
       "supervisor": "Supervisor"
     },
+
     "status": {
       "title": "Status",
       "active": "Ativo",

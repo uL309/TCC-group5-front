@@ -1,0 +1,59 @@
+import { ELEMENTSUSER } from "./element-registryUser";
+const el= ELEMENTSUSER;
+
+class RegistryUser {
+    acessarDialogCadastro(){
+        cy.visit("http://localhost:4200/private/engineer");
+        cy.contains("button", "Novo Cadastro").click();
+    }
+
+       cadastrarUsuario(){
+        cy.get(el.name).type("Marcel Engenheiro");
+        cy.get(el.email).type("marcel-engenheiro@gmail.com");
+        cy.get(el.CPF).type("78796118008");
+        cy.get(el.firstAccess).click();
+        cy.get(el.firstAccessYes).click();
+        cy.get(el.password).type("Senha123");
+  }
+
+  /*
+    cadastrarUsuario(usuario){
+        cy.get(el.name).type(usuario.nome);
+        cy.get(el.email).type(usuario.email);
+        cy.get(el.CPF).type(usuario.cpf);
+        cy.get(el.registryButton).click();
+           if (usuario.primeiro_acesso) {
+        cy.get(el.firstAccessYes).click();
+        } else {
+        cy.get(el.firstAccessNo).click();
+        }
+        cy.get(el.password).type(usuario.senha);
+  }*/
+
+  submeterCadastro(){
+    cy.get(el.registryButton).click();
+  }
+
+    verificarErroCampoObrigatorio(campo) {
+        
+        cy.get(el[`${campo}Error`]).should('be.visible');
+    }
+
+
+    verificarErroEmailInvalido() {
+        cy.get(el.emailInvalid).should('be.visible');
+    }
+
+    verificarErroCPFMinimo() {
+        cy.get(el.CPFMinimun).should('be.visible');
+    }
+
+    verificarErroCPFInvalido() {
+        cy.get(el.CPFInvalid).should('be.visible');
+    }
+
+    verificarErroSenhaMinimo(){
+        cy.get(el.PasswordMinimun).should('be.visible')
+    }
+}
+export default new RegistryUser();
