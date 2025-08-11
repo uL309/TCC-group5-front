@@ -16,14 +16,14 @@
       >
         <mat-form-field class="w-full stagger-input" appearance="outline">
           <mat-label>{{ "peca.name.label" | translate }}</mat-label>
-          <input
+          <input data-cy="registry-name"
             type="text"
             matInput
             formControlName="nome"
             [placeholder]="'peca.name.placeholder' | translate"
           />
           @if (pecaForm.get('nome')?.hasError('required')) {
-          <mat-error>
+          <mat-error data-cy="registry-name-error">
             <mat-icon>error</mat-icon>
             {{ "peca.name.required" | translate }}
           </mat-error>
@@ -32,14 +32,14 @@
 
         <mat-form-field class="w-full stagger-input" appearance="outline">
           <mat-label>{{ "peca.numSerie.label" | translate }}</mat-label>
-          <input
+          <input data-cy="registry-serie"
             type="text"
             matInput
             formControlName="num_serie"
             [placeholder]="'peca.numSerie.placeholder' | translate"
           />
           @if (pecaForm.get('num_serie')?.hasError('required')) {
-          <mat-error>
+          <mat-error data-cy="registry-serie-error">
             <mat-icon>error</mat-icon>
             {{ "peca.numSerie.required" | translate }}
           </mat-error>
@@ -48,18 +48,20 @@
       
       <mat-form-field class="w-full stagger-input" appearance="outline">
         <mat-label>{{ "peca.dataAquisicao.label" | translate }}</mat-label>
-        <input matInput 
+        <input
+        matInput 
         formControlName="data_aquisicao"
         [placeholder]="'peca.dataAquisicao.placeholder' | translate"
         [matDatepicker]="picker"
         [max] = "today"
         [min] = "minDate"
+        readonly
         >
         <mat-hint>{{ dateFormatString() }}</mat-hint>
-        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker-toggle data-cy="registry-data" matIconSuffix [for]="picker"></mat-datepicker-toggle>
         <mat-datepicker #picker></mat-datepicker>
         @if (pecaForm.get('data_aquisicao')?.hasError('required')) {
-          <mat-error>
+          <mat-error data-cy="registry-data-error">
             <mat-icon>error</mat-icon>
             {{ "peca.dataAquisicao.required" | translate }}
           </mat-error>
@@ -67,14 +69,14 @@
       </mat-form-field>
 
         <mat-form-field class="w-full stagger-input" appearance="outline">
-          <mat-label>{{ "peca.categoria.label" | translate }}</mat-label>
+          <mat-label data-cy="registry-category">{{ "peca.categoria.label" | translate }}</mat-label>
           <mat-select formControlName="categoria">
-            <mat-option value="Mangueiras">Mangueiras</mat-option>
-            <mat-option value="Partes de turbina">Partes de turbina</mat-option>
-            <mat-option value="Periódicos">Periódicos</mat-option>
+            <mat-option data-cy="registry-category-hoses" value="Mangueiras">Mangueiras</mat-option>
+            <mat-option data-cy="registry-category-turbine-parts" value="Partes de turbina">Partes de turbina</mat-option>
+            <mat-option data-cy="registry-category-periodicals" value="Periódicos">Periódicos</mat-option>
           </mat-select>
           @if (pecaForm.get('categoria')?.hasError('required')) {
-          <mat-error>
+          <mat-error data-cy="registry-category-error">
             <mat-icon>error</mat-icon>
             {{ "peca.categoria.required" | translate }}
           </mat-error>
@@ -82,7 +84,7 @@
         </mat-form-field>
 
         <mat-form-field class="w-full stagger-input" appearance="outline">
-          <mat-label>{{ "peca.supplier.label" | translate }}</mat-label>
+          <mat-label data-cy="registry-supplier">{{ "peca.supplier.label" | translate }}</mat-label>
           <mat-select formControlName="fornecedor">
             @if(fornecedores.length == 0) {
             <mat-option disabled>{{ "peca.supplier.noSupplierFound" | translate }}</mat-option>

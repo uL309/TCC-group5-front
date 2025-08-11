@@ -16,14 +16,14 @@
       >
         <mat-form-field class="w-full stagger-input" appearance="outline">
           <mat-label>{{ "motor.marca.label" | translate }}</mat-label>
-          <input
+          <input data-cy="registry-motor-marca"
             type="text"
             matInput
             formControlName="marca"
             [placeholder]="'motor.marca.placeholder' | translate"
           />
           @if (registryForm.get('marca')?.hasError('required')) {
-          <mat-error>
+          <mat-error data-cy="registry-motor-marca-error">
             <mat-icon>error</mat-icon>
             {{ "motor.marca.required" | translate }}
           </mat-error>
@@ -32,14 +32,14 @@
 
         <mat-form-field class="w-full stagger-input" appearance="outline">
           <mat-label>{{ "motor.serie.label" | translate }}</mat-label>
-          <input
+          <input data-cy="registry-motor-serie"
             type="text"
             matInput
             formControlName="serie_motor"
             [placeholder]="'motor.serie.placeholder' | translate"
           />
           @if (registryForm.get('serie_motor')?.hasError('required')) {
-          <mat-error>
+          <mat-error data-cy="registry-motor-serie-error">
             <mat-icon>error</mat-icon>
             {{ "motor.serie.required" | translate }}
           </mat-error>
@@ -48,7 +48,7 @@
 
         <mat-form-field class="w-full stagger-input" appearance="outline">
           <mat-label>{{ "motor.dataCadastro.label" | translate }}</mat-label>
-          <input
+          <input data-cy="registry-motor-data"
             matInput
             [matDatepicker]="picker"
             [max]="today"
@@ -63,7 +63,7 @@
           ></mat-datepicker-toggle>
           <mat-datepicker #picker></mat-datepicker>
           @if (registryForm.get('data_cadastro')?.hasError('required')) {
-          <mat-error>
+          <mat-error data-cy="registry-motor-data-error">
             <mat-icon>error</mat-icon>
             {{ "motor.dataCadastro.required" | translate }}
           </mat-error>

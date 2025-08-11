@@ -16,14 +16,14 @@
       >
         <mat-form-field class="w-full stagger-input" appearance="outline">
           <mat-label>{{ "supplier.name.label" | translate }}</mat-label>
-          <input
+          <input data-cy="registry-name"
             type="text"
             matInput
             formControlName="name"
             [placeholder]="'supplier.name.placeholder' | translate"
           />
           @if (registryForm.get('name')?.hasError('required')) {
-          <mat-error
+          <mat-error data-cy="registry-name-error"
             ><mat-icon>error</mat-icon>
             {{ "supplier.name.required" | translate }}</mat-error
           >
@@ -31,14 +31,14 @@
         </mat-form-field>
         <mat-form-field class="w-full stagger-input" appearance="outline">
           <mat-label>{{ "supplier.email.label" | translate }}</mat-label>
-          <input
+          <input data-cy="registry-email"
             type="text"
             matInput
             formControlName="email"
             [placeholder]="'supplier.email.placeholder' | translate"
           />
           @if (registryForm.get('email')?.hasError('required')) {
-          <mat-error
+          <mat-error data-cy="registry-email-error"
             ><mat-icon>error</mat-icon>
             {{ "supplier.email.required" | translate }}</mat-error
           >
@@ -46,7 +46,7 @@
         </mat-form-field>
         <mat-form-field class="w-full stagger-input" appearance="outline">
           <mat-label>{{ "supplier.CNPJ.label" | translate }}</mat-label>
-          <input
+          <input data-cy="registry-CNPJ"
             type="text"
             matInput
             formControlName="cnpj"
@@ -54,14 +54,14 @@
             [placeholder]="'supplier.CNPJ.placeholder' | translate"
           />
           @if (registryForm.get('cnpj')?.hasError('required')) {
-          <mat-error
+          <mat-error data-cy="registry-CNPJ-error"
             ><mat-icon>error</mat-icon>
             {{ "supplier.CNPJ.required" | translate }}</mat-error
           >
           }
           @if (!registryForm.get('cnpj')?.hasError('required') &&
               registryForm.get('cnpj')?.hasError('minlength')) {
-          <mat-error
+          <mat-error data-cy="registry-CNPJ-error-minlength"
             ><mat-icon>error</mat-icon>
             {{ "supplier.CNPJ.minimun" | translate }}</mat-error
           >
@@ -69,7 +69,7 @@
           @if (!registryForm.get('cnpj')?.hasError('required') &&
               registryForm.get('cnpj')?.hasError('cnpjInvalido')&&
               !registryForm.get('cnpj')?.hasError('minlength')) {
-          <mat-error>
+          <mat-error data-cy="registry-CNPJ-error-invalid">
           <mat-icon>error</mat-icon>
             {{"supplier.CNPJ.invalid" | translate}}
           </mat-error>
@@ -77,10 +77,10 @@
         </mat-form-field>
         <mat-form-field class="w-full stagger-input mb-2" appearance="outline">
           <mat-label>{{ "supplier.contact.label" | translate }}</mat-label>
-          <input
+          <input data-cy="registry-contact"
             matInput
             formControlName="contato"
-            mask="(00) 00000-0000"
+            mask="(00) 00000-0000||(00) 0000-0000"
             [placeholder]="'supplier.contact.placeholder' | translate"
           />
           @if (registryForm.get('contato')?.hasError('required')) {
@@ -89,13 +89,18 @@
             {{ "supplier.contact.required" | translate }}</mat-error
           >
           }
+          @else if (registryForm.get('contato')?.hasError('minlength')) {
+          <mat-error data-cy="registry-contact-error-minLength"
+            ><mat-icon>error</mat-icon>
+            {{ "supplier.contact.minimun" | translate }}</mat-error>
+          }
         </mat-form-field>
         <mat-form-field class="w-full stagger-input mb-2" appearance="outline">
-            <mat-label>{{ "supplier.category.label" | translate}}</mat-label>
+            <mat-label data-cy="registry-category">{{ "supplier.category.label" | translate}}</mat-label>
             <mat-select formControlName="categoria">
-            <mat-option value="Mangueiras">Mangueiras</mat-option>
-            <mat-option value="Partes de turbina">Partes de turbina</mat-option>
-            <mat-option value="Periódicos">Periódicos</mat-option>
+            <mat-option data-cy="registry-category-hoses" value="Mangueiras">Mangueiras</mat-option>
+            <mat-option data-cy="registry-category-turbine-parts">Partes de turbina</mat-option>
+            <mat-option data-cy="registry-category-periodicals" value="Periódicos">Periódicos</mat-option>
             </mat-select>
             @if (registryForm.get('categoria')?.hasError('required')) {
           <mat-error

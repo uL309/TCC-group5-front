@@ -7,15 +7,16 @@ export const ELEMENTSUSER = {
     emailInvalid: '[data-cy="registry-email-error-invalid"]',
     CPF:'[data-cy="registry-CPF"]',
     CPFError: '[data-cy="registry-CPF-error"]',
-    CPFMinimun: '[data-cy="registry-CPF-error-minimun"]',
-    CPFInvalid: '[data-cy="registry-CPF-error-invalid"]',
+    CPFMinimun: '[data-cy="registry-CPF-minimun"]',
+    CPFInvalid: '[data-cy="registry-CPF-invalid"]',
     firstAccess:'[data-cy="registry-firstAccess"]',
-    firstAccessError: '[data-cy="registry-CPF-error"]',
+    firstAccessError: '[data-cy="registry-firstAccess-error"]',
     firstAccessYes: '[data-cy="firstAccess-yes"]',
     firstAccessNo: '[data-cy="firstAccess-no"]',
     password: '[data-cy="registry-password"]',
-    PasswordError: '[data-cy="registry-password-error"]',
-    PasswordMinimun: '[data-cy="registry-password-error-length"]',
+    passwordError: '[data-cy="registry-password-error"]',
+    passwordMinimun: '[data-cy="registry-password-error-length"]',
     registryButton: '[data-cy="submit-button"]',
     buttonPassword: 'button[aria-label="Mostrar/ocultar senha"]'
+    //buttonAction:
 }

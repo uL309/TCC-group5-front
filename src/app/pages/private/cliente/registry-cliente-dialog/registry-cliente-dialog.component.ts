@@ -33,6 +33,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
 import { ToastrService } from 'ngx-toastr';
+import { EmailValidator } from 'src/app/validators/email.validator';
 import { DefaultManagerLayoutComponent } from '../../../../components/default-manager-layout/default-manager-layout.component';
 import { ClienteService } from '../../../../core/services/cliente.service';
 import { Cliente } from '../../../../interfaces/cliente';
@@ -110,10 +111,10 @@ export class RegistryClienteDialogComponent {
       name: new FormControl('', [Validators.required]),
       email: new FormControl('', [
         Validators.required,
-        Validators.email,
+        EmailValidator,
         Validators.minLength(6),
       ]),
-      contato: new FormControl('', [Validators.required]),
+      contato: new FormControl('', [Validators.required, Validators.minLength(10)]),
       status: new FormControl(true),
     });
 

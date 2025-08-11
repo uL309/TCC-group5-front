@@ -114,7 +114,7 @@ export class RegistryFornecedorDialogComponent {
         Validators.email,
         Validators.minLength(6),
       ]),
-      contato: new FormControl('', [Validators.required]),
+      contato: new FormControl('', [Validators.required, Validators.minLength(10)]),
       categoria: new FormControl('', [Validators.required]),
       status: new FormControl(true),
     });

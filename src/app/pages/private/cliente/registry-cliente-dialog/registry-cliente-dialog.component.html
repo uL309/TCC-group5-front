@@ -16,14 +16,14 @@
       >
         <mat-form-field class="w-full stagger-input" appearance="outline">
           <mat-label>{{ "client.name.label" | translate }}</mat-label>
-          <input
+          <input data-cy="registry-name"
             type="text"
             matInput
             formControlName="name"
             [placeholder]="'client.name.placeholder' | translate"
           />
           @if (registryForm.get('name')?.hasError('required')) {
-          <mat-error
+          <mat-error data-cy="registry-name-error"
             ><mat-icon>error</mat-icon>
             {{ "client.name.required" | translate }}</mat-error
           >
@@ -31,22 +31,28 @@
         </mat-form-field>
         <mat-form-field class="w-full stagger-input" appearance="outline">
           <mat-label>{{ "client.email.label" | translate }}</mat-label>
-          <input
+          <input data-cy="registry-email"
             type="text"
             matInput
             formControlName="email"
             [placeholder]="'client.email.placeholder' | translate"
           />
           @if (registryForm.get('email')?.hasError('required')) {
-          <mat-error
+          <mat-error data-cy="registry-email-error"
             ><mat-icon>error</mat-icon>
             {{ "client.email.required" | translate }}</mat-error
+          >
+          }
+          @else if (registryForm.get('email')?.hasError('invalidEmail')) {
+          <mat-error data-cy="registry-email-error-invalid"
+            ><mat-icon>error</mat-icon>
+            {{ "client.email.invalid" | translate }}</mat-error
           >
           }
         </mat-form-field>
         <mat-form-field class="w-full stagger-input" appearance="outline">
           <mat-label>{{ "client.CPF.label" | translate }}</mat-label>
-          <input
+          <input data-cy="registry-CPF"
             type="text"
             matInput
             formControlName="cpf"
@@ -54,19 +60,19 @@
             [placeholder]="'client.CPF.placeholder' | translate"
           />
           @if (registryForm.get('cpf')?.hasError('required')) {
-          <mat-error
+          <mat-error data-cy="registry-CPF-error"
             ><mat-icon>error</mat-icon>
             {{ "client.CPF.required" | translate }}</mat-error
           >
           }
           @else if (registryForm.get('cpf')?.hasError('minlength')) {
-          <mat-error
+          <mat-error data-cy="registry-CPF-error-minLength"
             ><mat-icon>error</mat-icon>
             {{ "client.CPF.minimun" | translate }}</mat-error
           >
           }
           @else if (registryForm.get('cpf')?.hasError('cpfInvalido')) {
-          <mat-error
+          <mat-error data-cy="registry-CPF-error-invalid"
             ><mat-icon>error</mat-icon>
             {{ "client.CPF.invalid" | translate }}</mat-error
           >
@@ -74,17 +80,22 @@
         </mat-form-field>
         <mat-form-field class="w-full stagger-input mb-2" appearance="outline">
           <mat-label>{{ "client.contact.label" | translate }}</mat-label>
-          <input
+          <input data-cy="registry-contact"
             matInput
             formControlName="contato"
-            mask="(00) 00000-0000"
+            mask="(00) 00000-0000||(00) 0000-0000"
             [placeholder]="'client.contact.placeholder' | translate"
           />
           @if (registryForm.get('contato')?.hasError('required')) {
-          <mat-error
+          <mat-error data-cy="registry-contact-error"
             ><mat-icon>error</mat-icon>
             {{ "client.contact.required" | translate }}</mat-error
           >
+          }
+          @else if(registryForm.get('contato')?.hasError('minlength')) {
+          <mat-error data-cy="registry-contact-error-minLength"
+            ><mat-icon>error</mat-icon>
+            {{ "client.contact.minimun" | translate }}</mat-error>
           }
         </mat-form-field>
       </form>

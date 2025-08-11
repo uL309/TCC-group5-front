@@ -119,12 +119,14 @@
     "email": {
       "label": "Email",
       "placeholder": "Enter the Email",
-      "required": "Email is required"
+      "required": "Email is required",
+      "invalid": "Invalid email"
     },
     "contact": {
       "label": "Contact",
       "placeholder": "Enter the phone number",
-      "required": "Phone number is required"
+      "required": "Phone number is required",
+      "minimun": "Phone number must be at least 10 digits"
     },
     "CPF": {
       "label": "CPF",
@@ -243,7 +245,8 @@
     "contact": {
       "label": "Contact",
       "placeholder": "Enter the phone number",
-      "required": "Phone number is required"
+      "required": "Phone number is required",
+      "minimun": "Phone number must be at least 10 digits"
     },
     "CNPJ": {
       "label": "CNPJ",

@@ -4,7 +4,7 @@ describe('Teste para apresentar lista de usuários', () => {
         
         cy.request({
             method: 'GET',
-            url: 'http://localhost:8080/gel?role=ROLE_SUPERVISOR',
+            url: 'http://localhost:8080/gel?role=ROLE_ENGENHEIRO',
             headers: Cypress.env()
         }).then((response) => {
             expect(response.status).to.eq(200);
