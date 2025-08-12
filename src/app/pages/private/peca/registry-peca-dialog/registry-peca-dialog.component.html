@@ -68,6 +68,36 @@
           }
       </mat-form-field>
 
+      <mat-form-field class="w-full stagger-input" appearance="outline">
+        <mat-label>Valor (R$)</mat-label>
+        <input 
+          type="number" 
+          matInput 
+          formControlName="valor" 
+          placeholder="Valor da peça"
+          min="0"
+          step="0.01"
+        >
+        @if (pecaForm.get('valor')?.hasError('required')) {
+          <mat-error>
+            <mat-icon>error</mat-icon>
+            Valor é obrigatório
+          </mat-error>
+        }
+        @if (pecaForm.get('valor')?.hasError('min')) {
+          <mat-error>
+            <mat-icon>error</mat-icon>
+            Valor deve ser positivo
+          </mat-error>
+        }
+        @if (pecaForm.get('valor')?.hasError('pattern')) {
+          <mat-error>
+            <mat-icon>error</mat-icon>
+            Valor deve ter no máximo 2 casas decimais
+          </mat-error>
+        }
+      </mat-form-field>
+
         <mat-form-field class="w-full stagger-input" appearance="outline">
           <mat-label data-cy="registry-category">{{ "peca.categoria.label" | translate }}</mat-label>
           <mat-select formControlName="categoria">

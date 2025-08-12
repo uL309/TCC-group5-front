@@ -58,6 +58,7 @@ export class PecaComponent implements OnInit {
     'categoria',
     'fornecedor',
     'data_aquisicao',
+    'valor',
     'status',
     'acoes',
   ];

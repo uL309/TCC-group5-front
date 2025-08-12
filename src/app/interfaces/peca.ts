@@ -9,4 +9,5 @@ export interface Peca {
   id_engenheiro: number;
   fornecedor: string;
   fornecedor_nome?: string;
+  valor?: number;
 }

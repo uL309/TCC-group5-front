@@ -133,6 +133,11 @@ export class RegistryPecaDialogComponent implements OnInit {
       categoria: new FormControl('', [Validators.required]),
       id_engenheiro: new FormControl(this.auth?.userId()),
       fornecedor: new FormControl('', [Validators.required]),
+      valor: new FormControl('', [
+        Validators.required,
+        Validators.min(0),
+        Validators.pattern(/^\d+(\.\d{1,2})?$/)
+      ]),
     });
     if (this.isEditMode) {
       // Busca fornecedores e só faz patch do fornecedor após carregar
