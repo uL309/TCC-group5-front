@@ -17,6 +17,7 @@ import { UserRole } from '../../../core/models/user-role.enum';
 import { FornecedorService } from '../../../core/services/fornecedor.service';
 import { Fornecedor } from '../../../interfaces/fornecedor';
 import { RegistryFornecedorDialogComponent } from './registry-fornecedor-dialog/registry-fornecedor-dialog.component';
+import { DataSectionComponent } from 'src/app/shared/data-section/data-section.component';
 
 @Component({
   selector: 'app-fornecedor',
@@ -28,7 +29,8 @@ import { RegistryFornecedorDialogComponent } from './registry-fornecedor-dialog/
     MatMenuModule,
     MatTableModule,
     TranslateModule,
-    NgxMaskPipe],
+    NgxMaskPipe,
+    DataSectionComponent],
   templateUrl: './fornecedor.component.html',
   styleUrl: './fornecedor.component.scss',
   standalone: true,

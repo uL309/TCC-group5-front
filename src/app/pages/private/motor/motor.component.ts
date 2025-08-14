@@ -13,6 +13,7 @@ import { ToastrService } from 'ngx-toastr';
 import { MotorService } from 'src/app/core/services/motor.service';
 import { Motor } from 'src/app/interfaces/motor';
 import { RegistryMotorDialogComponent } from './registry-motor-dialog/registry-motor-dialog-component';
+import { DataSectionComponent } from 'src/app/shared/data-section/data-section.component';
 
 @Component({
   selector: 'app-motor',
@@ -29,6 +30,7 @@ import { RegistryMotorDialogComponent } from './registry-motor-dialog/registry-m
     MatMenuModule,
     MatTableModule,
     TranslateModule,
+    DataSectionComponent
   ],
 })
 export class MotorComponent implements OnInit {

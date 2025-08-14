@@ -20,6 +20,7 @@ import { UserService } from '../../../core/services/user.service';
 import { Usuario } from '../../../interfaces/usuario';
 import { RegistryUserDialogComponent } from './registry-user-dialog/registry-user-dialog.component';
 import { NgxMaskPipe } from 'ngx-mask';
+import { DataSectionComponent } from 'src/app/shared/data-section/data-section.component';
 
 @Component({
   selector: 'app-user',
@@ -33,7 +34,8 @@ import { NgxMaskPipe } from 'ngx-mask';
     MatMenuModule,
     MatTableModule,
     TranslateModule,
-    NgxMaskPipe
+  NgxMaskPipe,
+  DataSectionComponent
   ],
   templateUrl: './user.component.html',
   styleUrls: ['./user.component.scss'],
