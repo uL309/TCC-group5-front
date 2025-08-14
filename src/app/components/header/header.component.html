@@ -1,6 +1,7 @@
 <header class="h-[50px] flex items-center flex-row-reverse sm:flex-row justify-between">
   <div class="flex-1 flex items-center sm:justify-start justify-end">
     <img
+      *ngIf="!(sideNavExpanded && isScreenVerySmall)"
       class="h-[32px] w-auto transition-opacity duration-300 ease-in-out hidden sm:block"
       [src]="
         themeService.isDarkMode()
