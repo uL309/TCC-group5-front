@@ -1,0 +1,13 @@
+
+.side-nav-mobile-expanded {
+	@media (max-width: 639px) {
+		position: fixed !important;
+		top: 0;
+		left: 0;
+		width: 100vw !important;
+		height: 100vh !important;
+		z-index: 50;
+		color: #fff !important;
+        background-color: var(--bg-color);
+	}
+}
