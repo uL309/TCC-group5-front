@@ -10,5 +10,5 @@ import { HeaderComponent } from '../header/header.component';
   styleUrl: './default-private-layout.component.scss'
 })
 export class DefaultPrivateLayoutComponent {
-
+  sideNavExpanded = false;
 }

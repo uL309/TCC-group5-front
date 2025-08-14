@@ -1,4 +1,6 @@
-import { Component, inject } from '@angular/core';
+
+import { Component, inject, Input, HostListener } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatListModule } from '@angular/material/list';
@@ -10,12 +12,15 @@ import { ThemeService } from '../../core/services/theme.service';
 
 @Component({
   selector: 'app-header',
-  imports: [MatIconModule, MatTooltipModule, TranslateModule, RouterModule],
+  imports: [CommonModule, MatIconModule, MatTooltipModule, TranslateModule, RouterModule],
   standalone: true,
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
 })
 export class HeaderComponent {
+  @Input() sideNavExpanded!: boolean;
+  isScreenVerySmall = window.innerWidth < 750;
+
   private auth = inject(AuthService);
   private router = inject(Router);
   themeService = inject(ThemeService);
@@ -23,9 +28,13 @@ export class HeaderComponent {
   role = this.auth.role;
   username: string = sessionStorage.getItem('username') || 'Usuário';
 
+  @HostListener('window:resize')
+  onResize() {
+    this.isScreenVerySmall = window.innerWidth < 750;
+  }
+
   logout() {
     this.auth.clear();
     this.router.navigate(['/login']);
   }
-
 }

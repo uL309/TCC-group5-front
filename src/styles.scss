@@ -14,10 +14,12 @@ $dark-text: map.get($neutral, 87); // #d8d9e6
   --bg-detail: #0069ff;
   --alert: #ff3b3b;
   --dark-text-typography-02: #{map.get($primary, 20)};
+  --bg-color: #{map.get($neutral, 100)};
 }
 
 body.dark {
   --bg-detail: #011128;
+  --bg-color: #{map.get($neutral, 6)};
 }
 
 html {
