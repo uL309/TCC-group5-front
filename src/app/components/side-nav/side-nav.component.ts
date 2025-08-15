@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, Output, EventEmitter } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
 import { MatTooltipModule } from '@angular/material/tooltip';
@@ -30,12 +30,14 @@ interface NavItem {
   templateUrl: './side-nav.component.html',
   styleUrl: './side-nav.component.scss',
 })
-export class SideNavComponent {
-  private auth = inject(AuthService);
-  private router = inject(Router);
-  translate = inject(TranslateService);
+  export class SideNavComponent {
+    @Output() expandedChange = new EventEmitter<boolean>();
 
-  isExpanded = false;
+    private auth = inject(AuthService);
+    private router = inject(Router);
+    translate = inject(TranslateService);
+
+    isExpanded = false;
 
   menuItems: NavItem[] = [
     { label: 'Home', icon: 'home', link: '/private/home', isConfig: false },
@@ -100,6 +102,7 @@ export class SideNavComponent {
 
   toggle() {
     this.isExpanded = !this.isExpanded;
+    this.expandedChange.emit(this.isExpanded);
   }
   logout() {
     this.auth.clear();

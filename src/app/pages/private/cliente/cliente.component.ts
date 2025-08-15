@@ -17,6 +17,7 @@ import { UserRole } from '../../../core/models/user-role.enum';
 import { ClienteService } from '../../../core/services/cliente.service';
 import { Cliente } from '../../../interfaces/cliente';
 import { RegistryClienteDialogComponent } from './registry-cliente-dialog/registry-cliente-dialog.component';
+import { DataSectionComponent } from 'src/app/shared/data-section/data-section.component';
 
 @Component({
   selector: 'app-cliente',
@@ -29,7 +30,8 @@ import { RegistryClienteDialogComponent } from './registry-cliente-dialog/regist
     MatMenuModule,
     MatTableModule,
     TranslateModule,
-    NgxMaskPipe
+  NgxMaskPipe,
+  DataSectionComponent
   ],
   templateUrl: './cliente.component.html',
   styleUrl: './cliente.component.scss',

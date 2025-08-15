@@ -35,12 +35,12 @@
   </button>
 </div>
 
-<table
-  data-cy="user-list"
-  mat-table
-  [dataSource]="dataSource"
-  class="mat-elevation-z8 bg-transparent w-full"
->
+<app-data-section>
+  <table
+    data-cy="user-list"
+    mat-table
+    [dataSource]="dataSource"
+  >
   <ng-container   matColumnDef="nome">
     <th  data-cy="user-name" mat-header-cell *matHeaderCellDef>{{ "user.name" | translate }}</th>
     <td    mat-cell *matCellDef="let element" data-cy="user-name">{{ element.nome }}</td>

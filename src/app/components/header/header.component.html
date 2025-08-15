@@ -1,18 +1,19 @@
-<header class="h-[50px] flex align-middle items-center justify-between">
-  <div>
+<header class="h-[50px] flex items-center flex-row-reverse sm:flex-row justify-between">
+  <div class="flex-1 flex items-center sm:justify-start justify-end">
     <img
-        class="h-[32px] w-auto transition-opacity duration-300 ease-in-out"
-        [src]="
-          themeService.isDarkMode()
-            ? '/assets/img/logo_dark_horizontal.webp'
-            : '/assets/img/logo_light_horizontal.webp'
-        "
-        alt="Logo AirTrack"
-      />
+      *ngIf="!(sideNavExpanded && isScreenVerySmall)"
+      class="h-[32px] w-auto transition-opacity duration-300 ease-in-out hidden sm:block"
+      [src]="
+        themeService.isDarkMode()
+          ? '/assets/img/logo_dark_horizontal.webp'
+          : '/assets/img/logo_light_horizontal.webp'
+      "
+      alt="Logo AirTrack"
+    />
   </div>
-  <div class="mr-[100px] text-right">
-    <h4 class="text-lg font-bold mb-0 text-[var(--mat-sys-primary)]">{{ 'hello' | translate:{ name: username } }}</h4>
-    <p class="text-sm text-gray-500">
+  <div class="flex flex-col justify-center ml-2 mr-0 sm:mr-[100px] w-full sm:w-auto text-left sm:text-right">
+    <h4 class="text-lg font-bold mb-0 text-[var(--mat-sys-primary)] truncate">{{ 'hello' | translate:{ name: username } }}</h4>
+    <p class="text-sm text-gray-500 truncate">
       {{ `roles.${role()}` | translate }}
     </p>
   </div>

@@ -22,6 +22,7 @@ import { UserRole } from '../../../core/models/user-role.enum';
 import { PecaService } from '../../../core/services/peca.service';
 import { Peca } from '../../../interfaces/peca';
 import { RegistryPecaDialogComponent } from './registry-peca-dialog/registry-peca-dialog.component';
+import { DataSectionComponent } from 'src/app/shared/data-section/data-section.component';
 // import { PecaService } from 'src/app/core/services/peca.service';
 // import { RegistryPecaDialogComponent } from 'src/app/pages/private/peca/registry-peca-dialog/registry-peca-dialog.component';
 
@@ -43,6 +44,7 @@ import { RegistryPecaDialogComponent } from './registry-peca-dialog/registry-pec
     MatTableModule,
     FormsModule,
     TranslateModule,
+    DataSectionComponent
   ],
 })
 export class PecaComponent implements OnInit {
@@ -58,6 +60,7 @@ export class PecaComponent implements OnInit {
     'categoria',
     'fornecedor',
     'data_aquisicao',
+    'valor',
     'status',
     'acoes',
   ];

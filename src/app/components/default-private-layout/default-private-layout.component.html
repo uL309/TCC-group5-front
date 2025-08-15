@@ -1,10 +1,10 @@
 <div class="flex h-screen">
   <!-- Sidebar -->
-  <app-side-nav />
+  <app-side-nav (expandedChange)="sideNavExpanded = $event" />
 
   <!-- Content -->
   <div class="flex-1 p-6 pt-4 overflow-auto w-full h-full">
-    <app-header />
+    <app-header [sideNavExpanded]="sideNavExpanded" />
     <div class="mt-4 h-[calc(100%-82px)]">
       <router-outlet />
     </div>
