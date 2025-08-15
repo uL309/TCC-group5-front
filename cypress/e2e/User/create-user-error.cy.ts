@@ -1,5 +1,6 @@
-import RegistryUser from "../support/pages/create-user/registryUser-page";
-describe("Teste de criar usuario - Engenheiro", () => {
+import { AUTH_TOKEN } from "cypress/support/token";
+import RegistryUser from "../../support/pages/user/registryUser-page";
+describe("Validação das mensagens de erro do cadastro do Engenheiro", () => {
   beforeEach(() => {
    /* cy.visit('http://localhost:4200/login');
     cy.intercept('POST', 'http://localhost:8080/login').as('LoginSuccess');
@@ -10,7 +11,7 @@ describe("Teste de criar usuario - Engenheiro", () => {
     cy.url().should('include', '/private');*/
     cy.visit('http://localhost:4200/login', {
       onBeforeLoad(win) {
-        win.sessionStorage.setItem('auth-token', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJsb2dpbi1hdXRoLUJhY2tlbmQiLCJzdWIiOiJyYWZhX2VsX2ZlbGlwZSthZG1pbkBob3RtYWlsLmNvbSIsInJvbGUiOiJST0xFX0FETUlOIiwiZmlyc3RBY2Nlc3MiOmZhbHNlLCJjcGYiOiIxNTM0NTY3ODkwMSIsImlkIjo0LCJleHAiOjE3NTQ4OTY0MTh9.R0WjEBfv-Y0xR4T99CuGpbKbmJFBTC44bD39oJT7kQQ');
+        win.sessionStorage.setItem('auth-token', AUTH_TOKEN);
       }
     });
   });
@@ -18,7 +19,7 @@ describe("Teste de criar usuario - Engenheiro", () => {
     cy.clearCookies();
     cy.clearAllSessionStorage();
   });
-  it("Deve apresentar mensagens de erro", () => {
+  it("Deve apresentar mensagens de erro de campo obrigatório", () => {
     RegistryUser.acessarDialogCadastroEngenheiro();
     RegistryUser.submeterCadastro();
     RegistryUser.verificarErroCampoObrigatorio('name');

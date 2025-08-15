@@ -4,4 +4,5 @@ export interface Motor {
   data_cadastro: Date | string;
   status: Boolean;
   serie_motor: string;
+  horas_operacao: number;
 }

@@ -33,6 +33,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
 import { ToastrService } from 'ngx-toastr';
+import { dddValidator } from 'src/app/validators/DDD.validator';
+import { EmailValidator } from 'src/app/validators/email.validator';
 import { DefaultManagerLayoutComponent } from '../../../../components/default-manager-layout/default-manager-layout.component';
 import { FornecedorService } from '../../../../core/services/fornecedor.service';
 import { Fornecedor } from '../../../../interfaces/fornecedor';
@@ -111,10 +113,10 @@ export class RegistryFornecedorDialogComponent {
       name: new FormControl('', [Validators.required]),
       email: new FormControl('', [
         Validators.required,
-        Validators.email,
+        EmailValidator,
         Validators.minLength(6),
       ]),
-      contato: new FormControl('', [Validators.required, Validators.minLength(10)]),
+      contato: new FormControl('', [Validators.required, Validators.minLength(10), dddValidator]),
       categoria: new FormControl('', [Validators.required]),
       status: new FormControl(true),
     });

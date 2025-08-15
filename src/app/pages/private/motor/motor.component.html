@@ -56,7 +56,12 @@
       {{ element.data_cadastro | date:'dd/MM/yyyy' }}
     </td>
   </ng-container>
-
+<ng-container matColumnDef="horas_operacao">
+    <th mat-header-cell *matHeaderCellDef>{{ "motor.horasOperacao.label" | translate}}</th>
+    <td mat-cell *matCellDef="let element">
+      {{ element.horas_operacao }}
+    </td>
+  </ng-container>
   <ng-container matColumnDef="status">
     <th mat-header-cell *matHeaderCellDef>{{ "motor.status.label" | translate }}</th>
     <td mat-cell *matCellDef="let element">

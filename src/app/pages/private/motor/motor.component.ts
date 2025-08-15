@@ -37,6 +37,7 @@ export class MotorComponent implements OnInit {
     'marca',
     'serie_motor',
     'data_cadastro',
+    'horas_operacao',
     'status',
     'acoes',
   ];

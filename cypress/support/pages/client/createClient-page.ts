@@ -31,7 +31,7 @@ class RegistryClient {
     cy.get(el.registryButton).click();
   }
 
-    verificarErroCampoObrigatorio(campo) {
+    verificarErroCampoObrigatorio(campo: any) {
         
         cy.get(el[`${campo}Error`]).should('be.visible');
     }
@@ -43,7 +43,7 @@ class RegistryClient {
         cy.get(el.emailInvalid).should('be.visible');
     }
 
-    verificarErroCNPJMinimo() {
+    verificarErroCPFMinimo() {
         cy.get(el.CPF).type("1");
         this.submeterCadastro();
         cy.get(el.CPFMinimun).should('be.visible');
@@ -59,6 +59,11 @@ class RegistryClient {
         cy.get(el.contact).type("1");
         this.submeterCadastro();
         cy.get(el.contactMinimun).should('be.visible')
+    }
+        verificarErroContatoInvalido(){
+        cy.get(el.contact).type("01234567890");
+        this.submeterCadastro();
+        cy.get(el.contactInvalid).should('be.visible')
     }
 }
 export default new RegistryClient();

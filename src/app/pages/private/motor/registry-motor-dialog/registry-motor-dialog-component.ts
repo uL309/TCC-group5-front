@@ -81,6 +81,7 @@ export class RegistryMotorDialogComponent implements OnInit {
       serie_motor: new FormControl('', [Validators.required]),
       data_cadastro: new FormControl('', [Validators.required]),
       status: new FormControl(true),
+      horas_operacao: new FormControl('', [Validators.required, Validators.min(1)]),
     });
 
     if (this.isEditMode) {

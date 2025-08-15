@@ -126,7 +126,8 @@
       "label": "Contacto",
       "placeholder": "Ingresa el teléfono",
       "required": "El teléfono es obligatorio",
-      "minimun": "El teléfono debe tener al menos 10 dígitos"
+      "minimun": "El teléfono debe tener al menos 10 dígitos",
+      "invalidDDD": "DDD inválido"
     },
     "CPF": {
       "label": "CPF",
@@ -219,6 +220,12 @@
       "buttonActive": "Cambiar a Activo",
       "buttonInactive": "Cambiar a Inactivo"
     },
+    "horasOperacao": {
+      "label": "Horas de Operación",
+      "placeholder": "Ingresa las horas de operación",
+      "required": "Las horas de operación son obligatorias",
+      "minimun": "Las horas de operación deben ser mayores que 0"
+    },
     "search": {
       "label": "Buscar",
       "placeholder": "Escribe un nombre",
@@ -239,13 +246,15 @@
     "email": {
       "label": "Email",
       "placeholder": "Ingresa el Email",
-      "required": "El Email es obligatorio"
+      "required": "El Email es obligatorio",
+      "invalid": "Email inválido"
     },
     "contact": {
       "label": "Contacto",
       "placeholder": "Ingresa el teléfono",
       "required": "El teléfono es obligatorio",
-      "minimun": "El teléfono debe tener al menos 10 dígitos"
+      "minimun": "El teléfono debe tener al menos 10 dígitos",
+      "invalidDDD": "DDD inválido"
     },
     "CNPJ": {
       "label": "CNPJ",

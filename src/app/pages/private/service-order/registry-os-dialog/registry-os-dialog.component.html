@@ -32,6 +32,7 @@
     <mat-form-field appearance="outline" class="w-full stagger-input">
       <mat-label>{{ "orderList.date" | translate }}</mat-label>
       <input
+        data-cy="registry-date"
         matInput
         [matDatepicker]="picker"
         formControlName="date"

@@ -14,7 +14,7 @@ class RegistryUser {
         cy.visit("http://localhost:4200/private/auditor");
         cy.contains("button", "Novo Cadastro").click();
     }
-    cadastrarUsuario(){
+    cadastrarEngenheiro(){
         cy.get(el.name).type("Marcel Engenheiro");
         cy.get(el.email).type("marcel-engenheiro@gmail.com");
         cy.get(el.CPF).type("78796118008");
@@ -22,7 +22,22 @@ class RegistryUser {
         cy.get(el.firstAccessYes).click();
         cy.get(el.password).type("Senha123");
   }
-
+    cadastrarAuditor(){
+        cy.get(el.name).type("Marcel Auditor");
+        cy.get(el.email).type("marcel-auditor@gmail.com");
+        cy.get(el.CPF).type("44265036040");
+        cy.get(el.firstAccess).click();
+        cy.get(el.firstAccessYes).click();
+        cy.get(el.password).type("Senha123");
+  }
+    cadastrarSupervisor(){
+        cy.get(el.name).type("Marcel Supervisor");
+        cy.get(el.email).type("marcel-supervisor@gmail.com");
+        cy.get(el.CPF).type("49601201009");
+        cy.get(el.firstAccess).click();
+        cy.get(el.firstAccessYes).click();
+        cy.get(el.password).type("Senha123");
+  }
   /*
     cadastrarUsuario(usuario){
         cy.get(el.name).type(usuario.nome);

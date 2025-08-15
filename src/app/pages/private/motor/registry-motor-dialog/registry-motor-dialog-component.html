@@ -69,6 +69,28 @@
           </mat-error>
           }
         </mat-form-field>
+
+        <mat-form-field class="w-full stagger-input" appearance="outline">
+          <mat-label>{{ "motor.horasOperacao.label" | translate }}</mat-label>
+          <input data-cy="registry-motor-hora"
+            matInput
+            formControlName="horas_operacao"
+            [placeholder]="'motor.horasOperacao.placeholder' | translate"
+          />
+
+          @if (registryForm.get('horas_operacao')?.hasError('required')) {
+          <mat-error data-cy="registry-motor-hora-error">
+            <mat-icon>error</mat-icon>
+            {{ "motor.horasOperacao.required" | translate }}
+          </mat-error>
+          }
+          @if (registryForm.get('horas_operacao')?.hasError('min')) {
+          <mat-error data-cy="registry-motor-hora-min-error">
+            <mat-icon>error</mat-icon>
+            {{ "motor.horasOperacao.minimun" | translate }}
+          </mat-error>
+          }
+        </mat-form-field>
       </form>
     </app-default-manager-layout>
   </mat-dialog-content>

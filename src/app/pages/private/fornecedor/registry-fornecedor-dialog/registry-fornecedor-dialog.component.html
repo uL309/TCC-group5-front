@@ -43,6 +43,11 @@
             {{ "supplier.email.required" | translate }}</mat-error
           >
           }
+          @else if (registryForm.get('email')?.hasError('invalidEmail')) {
+          <mat-error data-cy="registry-email-error-invalid"
+            ><mat-icon>error</mat-icon>
+            {{ "supplier.email.invalid" | translate }}</mat-error>
+          }
         </mat-form-field>
         <mat-form-field class="w-full stagger-input" appearance="outline">
           <mat-label>{{ "supplier.CNPJ.label" | translate }}</mat-label>
@@ -61,7 +66,7 @@
           }
           @if (!registryForm.get('cnpj')?.hasError('required') &&
               registryForm.get('cnpj')?.hasError('minlength')) {
-          <mat-error data-cy="registry-CNPJ-error-minlength"
+          <mat-error data-cy="registry-CNPJ-error-minLength"
             ><mat-icon>error</mat-icon>
             {{ "supplier.CNPJ.minimun" | translate }}</mat-error
           >
@@ -84,7 +89,7 @@
             [placeholder]="'supplier.contact.placeholder' | translate"
           />
           @if (registryForm.get('contato')?.hasError('required')) {
-          <mat-error
+          <mat-error data-cy="registry-contact-error"
             ><mat-icon>error</mat-icon>
             {{ "supplier.contact.required" | translate }}</mat-error
           >
@@ -93,6 +98,11 @@
           <mat-error data-cy="registry-contact-error-minLength"
             ><mat-icon>error</mat-icon>
             {{ "supplier.contact.minimun" | translate }}</mat-error>
+          }
+          @else if (registryForm.get('contato')?.hasError('invalidDDD')) {
+          <mat-error data-cy="registry-contact-error-invalid"
+            ><mat-icon>error</mat-icon>
+            {{ "supplier.contact.invalidDDD" | translate }}</mat-error>
           }
         </mat-form-field>
         <mat-form-field class="w-full stagger-input mb-2" appearance="outline">

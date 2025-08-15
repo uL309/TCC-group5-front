@@ -1,4 +1,4 @@
-import Login from '../support/pages/login/login-page';
+import Login from '../../support/pages/login/login-page';
 describe('Teste de acesso tela login', () => {
 
   beforeEach(() => {

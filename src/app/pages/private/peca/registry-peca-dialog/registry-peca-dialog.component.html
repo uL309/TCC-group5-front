@@ -95,7 +95,7 @@
           }
           </mat-select>
           @if (pecaForm.get('fornecedor')?.hasError('required')) {
-          <mat-error>
+          <mat-error data-cy="registry-supplier-error">
             <mat-icon>error</mat-icon>
             {{ "peca.supplier.required" | translate }}
           </mat-error>

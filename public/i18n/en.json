@@ -126,7 +126,8 @@
       "label": "Contact",
       "placeholder": "Enter the phone number",
       "required": "Phone number is required",
-      "minimun": "Phone number must be at least 10 digits"
+      "minimun": "Phone number must be at least 10 digits",
+      "invalidDDD": "Invalid DDD"
     },
     "CPF": {
       "label": "CPF",
@@ -220,6 +221,12 @@
       "buttonActive": "Change to Active",
       "buttonInactive": "Change to Inactive"
     },
+    "horasOperacao": {
+      "label": "Operating Hours",
+      "placeholder": "Enter the operating hours",
+      "required": "Operating hours are required",
+      "minimun": "Operating hours must be greater than 0"
+    },
     "search": {
       "label": "Search",
       "placeholder": "Type a name",
@@ -240,13 +247,15 @@
     "email": {
       "label": "Email",
       "placeholder": "Enter the Email",
-      "required": "Email is required"
+      "required": "Email is required",
+      "invalid": "Invalid email"
     },
     "contact": {
       "label": "Contact",
       "placeholder": "Enter the phone number",
       "required": "Phone number is required",
-      "minimun": "Phone number must be at least 10 digits"
+      "minimun": "Phone number must be at least 10 digits",
+      "invalidDDD": "Invalid DDD"
     },
     "CNPJ": {
       "label": "CNPJ",

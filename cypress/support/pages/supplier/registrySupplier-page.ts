@@ -62,5 +62,10 @@ class RegistrySupplier {
         this.submeterCadastro();
         cy.get(el.contactMinimun).should('be.visible')
     }
+    verificarErroContatoInvalido(){
+        cy.get(el.contact).type("0123456789");
+        this.submeterCadastro();
+        cy.get(el.contactInvalid).should('be.visible')
+    }
 }
 export default new RegistrySupplier();

@@ -97,6 +97,11 @@
             ><mat-icon>error</mat-icon>
             {{ "client.contact.minimun" | translate }}</mat-error>
           }
+          @else if (registryForm.get('contato')?.hasError('invalidDDD')) {
+          <mat-error data-cy="registry-contact-error-invalid"
+            ><mat-icon>error</mat-icon>
+            {{ "client.contact.invalidDDD" | translate }}</mat-error>
+          }
         </mat-form-field>
       </form>
     </app-default-manager-layout>
