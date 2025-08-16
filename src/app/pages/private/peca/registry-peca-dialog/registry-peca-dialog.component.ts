@@ -44,7 +44,7 @@ import { PecaService } from '../../../../core/services/peca.service';
 import { Fornecedor } from '../../../../interfaces/fornecedor';
 import { Peca } from '../../../../interfaces/peca';
 import { LanguageService } from 'src/app/core/services/language.service';
-import { DateAdapter, MAT_DATE_LOCALE } from '@angular/material/core';
+import { NgxMaskDirective } from 'ngx-mask';
 
 export interface DialogData {
   user: Peca;
@@ -64,6 +64,7 @@ export interface DialogData {
     MatSelectModule,
     MatDialogContent,
     MatDatepickerModule,
+    NgxMaskDirective
   ],
   templateUrl: './registry-peca-dialog.component.html',
   styleUrl: './registry-peca-dialog.component.scss',

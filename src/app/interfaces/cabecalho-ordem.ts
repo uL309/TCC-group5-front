@@ -12,7 +12,7 @@ export interface CabecalhoOrdem {
   tempo_usado?: Number;
   status: Number;
   supervisor: string;
-  valor: number;
+  valor_hora: number;
   supervisor_nome?: string;
   status_descricao?: string;
   linhas?: LinhaOrdem[];
