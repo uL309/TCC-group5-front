@@ -7,13 +7,12 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatDividerModule } from '@angular/material/divider';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { RouterModule } from '@angular/router';
 import { RegistryOsDialogComponent } from './registry-os-dialog/registry-os-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatMenuModule } from '@angular/material/menu';
 import { UserRole } from '../../../core/models/user-role.enum';
@@ -40,6 +39,7 @@ import { ToastrService } from 'ngx-toastr';
   ],
   templateUrl: './os-list.component.html',
   styleUrls: ['./os-list.component.scss'],
+  providers: [DecimalPipe],
   animations: [
     trigger('listAnimation', [
       transition('* <=> *', [

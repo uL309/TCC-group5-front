@@ -66,22 +66,22 @@
       <mat-label>{{ "peca.value.label" | translate }} (R$)</mat-label>
       <input
         matInput
-        formControlName="valor"
+        formControlName="valor_hora"
         mask="separator.2"
         thousandSeparator="."
         decimalMarker=","
       />
-      @if (form.get('valor')?.hasError('required')) {
+      @if (form.get('valor_hora')?.hasError('required')) {
       <mat-error>
         <mat-icon>error</mat-icon>
         {{ "peca.value.required" | translate }}
       </mat-error>
-      } @else if (form.get('valor')?.hasError('min')) {
+      } @else if (form.get('valor_hora')?.hasError('min')) {
       <mat-error>
         <mat-icon>error</mat-icon>
         {{ "peca.value.min" | translate }}
       </mat-error>
-      } @else if (form.get('valor')?.hasError('pattern')) {
+      } @else if (form.get('valor_hora')?.hasError('pattern')) {
       <mat-error>
         <mat-icon>error</mat-icon>
         {{ "peca.value.pattern" | translate }}
