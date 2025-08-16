@@ -64,8 +64,30 @@
     </mat-form-field>
 
     <mat-form-field appearance="outline" class="w-full stagger-input">
-      <mat-label>Valor</mat-label>
-      <input matInput type="number" formControlName="valor" />
+      <mat-label>{{ "peca.value.label" | translate }} (R$)</mat-label>
+      <input
+        matInput
+        formControlName="valor_hora"
+        mask="separator.2"
+        thousandSeparator="."
+        decimalMarker=","
+      />
+      @if (form.get('valor_hora')?.hasError('required')) {
+      <mat-error>
+        <mat-icon>error</mat-icon>
+        {{ "peca.value.required" | translate }}
+      </mat-error>
+      } @else if (form.get('valor_hora')?.hasError('min')) {
+      <mat-error>
+        <mat-icon>error</mat-icon>
+        {{ "peca.value.min" | translate }}
+      </mat-error>
+      } @else if (form.get('valor_hora')?.hasError('pattern')) {
+      <mat-error>
+        <mat-icon>error</mat-icon>
+        {{ "peca.value.pattern" | translate }}
+      </mat-error>
+      }
     </mat-form-field>
     <!-- Pieces Section -->
     <div class="mt-[-15px] mb-5 stagger-input">
@@ -126,16 +148,24 @@
 
     <mat-card class="shadow-lg rounded-lg stagger-input p-6">
       <mat-card-title>
-        <h3 class="font-bold mb-4">{{ "orderList.timeSummary" | translate }}</h3>
+        <h3 class="font-bold mb-4">
+          {{ "orderList.timeSummary" | translate }}
+        </h3>
       </mat-card-title>
 
       <div class="grid grid-cols-2 gap-6 mb-4">
         <div class="flex flex-col">
-          <span class="text-sm text-gray-500">{{ "orderList.pieces" | translate }}</span>
-          <span class="text-lg font-medium text-[#60a5fa]">{{ totalPieceHours }}h</span>
+          <span class="text-sm text-gray-500">{{
+            "orderList.pieces" | translate
+          }}</span>
+          <span class="text-lg font-medium text-[#60a5fa]"
+            >{{ totalPieceHours }}h</span
+          >
         </div>
         <div class="flex flex-col">
-          <span class="text-sm text-gray-500">{{ "orderList.order" | translate }}</span>
+          <span class="text-sm text-gray-500">{{
+            "orderList.order" | translate
+          }}</span>
           <span class="text-lg font-medium text-[#60a5fa]">
             {{ form.get("hours")?.value }}h
           </span>
@@ -145,7 +175,9 @@
       <mat-divider class="mb-4"></mat-divider>
 
       <div class="flex justify-between items-center mt-2">
-        <span class="text-sm font-medium">{{ "orderList.totalService" | translate }}</span>
+        <span class="text-sm font-medium">{{
+          "orderList.totalService" | translate
+        }}</span>
         <span class="text-2xl font-bold text-[#4ade80]">
           {{ form.get("hours")?.value + totalPieceHours }}h
         </span>

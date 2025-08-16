@@ -110,8 +110,8 @@
           </div>
            <div class="flex justify-between mb-2">
             <p class="mat-body-2">
-              <strong>Valor:</strong>
-              {{ os.valor }}
+              <strong>{{ "peca.value.label" | translate}}: </strong>R$ 
+              {{ os.valor_hora | number:'1.2-2' }}
             </p>
           </div>
           <p class="mat-body-2 mb-2">{{ os.descricao }}</p>

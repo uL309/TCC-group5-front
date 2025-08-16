@@ -69,7 +69,7 @@
       "minimun": "CPF must be 11 digits",
       "invalid": "Invalid CPF"
     },
-        "firstAccess":{
+    "firstAccess": {
       "title": "First Access",
       "label": "First access",
       "required": "First access is required",
@@ -192,7 +192,14 @@
       "button": "Search"
     },
     "success": "Part registered successfully!",
-    "noPecaFound": "No part found"
+    "noPecaFound": "No part found",
+    "value": {
+      "label": "Value",
+      "placeholder": "Part value",
+      "required": "Value is required",
+      "min": "Value must be positive",
+      "pattern": "Value must have at most 2 decimal places"
+    }
   },
   "motor": {
     "title": "Engine",

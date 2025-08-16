@@ -52,6 +52,7 @@ import {
   AddPieceDialogComponent,
   PieceData,
 } from './add-piece-dialog.component';
+import { NgxMaskDirective } from 'ngx-mask';
 
 @Component({
   selector: 'app-registry-os-dialog',
@@ -71,6 +72,7 @@ import {
     MatIconModule,
     TranslateModule,
     MatCardModule,
+    NgxMaskDirective
   ],
   templateUrl: './registry-os-dialog.component.html',
   styleUrls: ['./registry-os-dialog.component.scss'],
@@ -150,7 +152,7 @@ export class RegistryOsDialogComponent implements OnInit {
       description: [''],
       pieces: this.fb.array([]), // inicia com array vazio
       hours: [0, Validators.min(0)],
-      valor: [0, Validators.min(0)],
+      valor_hora: [0, Validators.compose([Validators.min(0), Validators.pattern(/^\d+(\.\d{1,2})?$/)])],
     });
     if (this.role === UserRole.AUDITOR) {
       this.form.disable();
@@ -201,7 +203,7 @@ export class RegistryOsDialogComponent implements OnInit {
             status: resultsWithOs.os.status,
             description: resultsWithOs.os.descricao,
             hours: resultsWithOs.os.tempo_usado || 0,
-            valor: resultsWithOs.os.valor || 0,
+            valor_hora: resultsWithOs.os.valor_hora || 0,
           });
 
           this.form.setControl('pieces', piecesArray);
@@ -275,7 +277,7 @@ export class RegistryOsDialogComponent implements OnInit {
       supervisor: !this.id
         ? this.auth.userId()?.toString() ?? ''
         : this.originalData?.supervisor ?? '',
-      valor: this.form.controls['valor'].value || 0,
+      valor_hora: this.form.controls['valor_hora'].value || 0,
       linhas: this.form.controls['pieces'].value?.map((p: any) => ({
         peca: p.piece,
         peca_nome: p.name,
