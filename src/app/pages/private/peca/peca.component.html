@@ -68,7 +68,7 @@
     </ng-container>
 
     <ng-container matColumnDef="valor">
-      <th mat-header-cell *matHeaderCellDef>Valor (R$)</th>
+      <th mat-header-cell *matHeaderCellDef>{{ "peca.value.label" | translate}} (R$)</th>
       <td mat-cell *matCellDef="let element">
         {{ element.valor | number:'1.2-2' }}
       </td>
