@@ -192,7 +192,14 @@
       "button": "Buscar"
     },
     "success": "Peça cadastrada com sucesso!",
-    "noPecaFound": "Nenhum peça encontrada"
+    "noPecaFound": "Nenhum peça encontrada",
+    "value": {
+      "label": "Valor",
+      "placeholder": "Valor da peça",
+      "required": "Valor é obrigatório",
+      "min": "Valor deve ser positivo",
+      "pattern": "Valor deve ter no máximo 2 casas decimais"
+    }
   },
   "motor": {
     "title": "Motor",

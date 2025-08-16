@@ -52,6 +52,7 @@ import {
   AddPieceDialogComponent,
   PieceData,
 } from './add-piece-dialog.component';
+import { NgxMaskDirective } from 'ngx-mask';
 
 @Component({
   selector: 'app-registry-os-dialog',
@@ -71,6 +72,7 @@ import {
     MatIconModule,
     TranslateModule,
     MatCardModule,
+    NgxMaskDirective
   ],
   templateUrl: './registry-os-dialog.component.html',
   styleUrls: ['./registry-os-dialog.component.scss'],
@@ -150,7 +152,7 @@ export class RegistryOsDialogComponent implements OnInit {
       description: [''],
       pieces: this.fb.array([]), // inicia com array vazio
       hours: [0, Validators.min(0)],
-      valor: [0, Validators.min(0)],
+      valor: [0, Validators.compose([Validators.min(0), Validators.pattern(/^\d+(\.\d{1,2})?$/)])],
     });
     if (this.role === UserRole.AUDITOR) {
       this.form.disable();

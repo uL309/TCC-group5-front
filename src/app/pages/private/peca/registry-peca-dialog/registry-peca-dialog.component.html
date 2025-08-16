@@ -1,12 +1,14 @@
 <div class="w-full flex items-center text-center p-4 pb-10">
   <mat-dialog-content>
     <app-default-manager-layout
-       title=" {{
+      title=" {{
         (isEditMode ? 'update' : 'register')
-          | translate : { type: ('peca.title'| translate) }
+          | translate : { type: ('peca.title' | translate) }
       }}"
       [showBackButton]="false"
-      primaryBtnText="{{ (isEditMode ? 'peca.buttonupdate' : 'peca.buttonregistry') | translate }}"
+      primaryBtnText="{{
+        (isEditMode ? 'peca.buttonupdate' : 'peca.buttonregistry') | translate
+      }}"
       (submit)="submit()"
       @staggerInputs
     >
@@ -16,7 +18,8 @@
       >
         <mat-form-field class="w-full stagger-input" appearance="outline">
           <mat-label>{{ "peca.name.label" | translate }}</mat-label>
-          <input data-cy="registry-name"
+          <input
+            data-cy="registry-name"
             type="text"
             matInput
             formControlName="nome"
@@ -32,7 +35,8 @@
 
         <mat-form-field class="w-full stagger-input" appearance="outline">
           <mat-label>{{ "peca.numSerie.label" | translate }}</mat-label>
-          <input data-cy="registry-serie"
+          <input
+            data-cy="registry-serie"
             type="text"
             matInput
             formControlName="num_serie"
@@ -45,65 +49,79 @@
           </mat-error>
           }
         </mat-form-field>
-      
-      <mat-form-field class="w-full stagger-input" appearance="outline">
-        <mat-label>{{ "peca.dataAquisicao.label" | translate }}</mat-label>
-        <input
-        matInput 
-        formControlName="data_aquisicao"
-        [placeholder]="'peca.dataAquisicao.placeholder' | translate"
-        [matDatepicker]="picker"
-        [max] = "today"
-        [min] = "minDate"
-        readonly
-        >
-        <mat-hint>{{ dateFormatString() }}</mat-hint>
-        <mat-datepicker-toggle data-cy="registry-data" matIconSuffix [for]="picker"></mat-datepicker-toggle>
-        <mat-datepicker #picker></mat-datepicker>
-        @if (pecaForm.get('data_aquisicao')?.hasError('required')) {
+
+        <mat-form-field class="w-full stagger-input" appearance="outline">
+          <mat-label>{{ "peca.dataAquisicao.label" | translate }}</mat-label>
+          <input
+            matInput
+            formControlName="data_aquisicao"
+            [placeholder]="'peca.dataAquisicao.placeholder' | translate"
+            [matDatepicker]="picker"
+            [max]="today"
+            [min]="minDate"
+            readonly
+          />
+          <mat-hint>{{ dateFormatString() }}</mat-hint>
+          <mat-datepicker-toggle
+            data-cy="registry-data"
+            matIconSuffix
+            [for]="picker"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+          @if (pecaForm.get('data_aquisicao')?.hasError('required')) {
           <mat-error data-cy="registry-data-error">
             <mat-icon>error</mat-icon>
             {{ "peca.dataAquisicao.required" | translate }}
           </mat-error>
           }
-      </mat-form-field>
-
-      <mat-form-field class="w-full stagger-input" appearance="outline">
-        <mat-label>Valor (R$)</mat-label>
-        <input 
-          type="number" 
-          matInput 
-          formControlName="valor" 
-          placeholder="Valor da peça"
-          min="0"
-          step="0.01"
-        >
-        @if (pecaForm.get('valor')?.hasError('required')) {
-          <mat-error>
-            <mat-icon>error</mat-icon>
-            Valor é obrigatório
-          </mat-error>
-        }
-        @if (pecaForm.get('valor')?.hasError('min')) {
-          <mat-error>
-            <mat-icon>error</mat-icon>
-            Valor deve ser positivo
-          </mat-error>
-        }
-        @if (pecaForm.get('valor')?.hasError('pattern')) {
-          <mat-error>
-            <mat-icon>error</mat-icon>
-            Valor deve ter no máximo 2 casas decimais
-          </mat-error>
-        }
-      </mat-form-field>
+        </mat-form-field>
 
         <mat-form-field class="w-full stagger-input" appearance="outline">
-          <mat-label data-cy="registry-category">{{ "peca.categoria.label" | translate }}</mat-label>
+          <mat-label>{{ "peca.value.label" | translate }} (R$)</mat-label>
+          <input
+            matInput
+            formControlName="valor"
+            [placeholder]="'peca.value.placeholder' | translate"
+            mask="separator.2"
+            thousandSeparator="."
+            decimalMarker=","
+          />
+          @if (pecaForm.get('valor')?.hasError('required')) {
+          <mat-error>
+            <mat-icon>error</mat-icon>
+            {{ "peca.value.required" | translate }}
+          </mat-error>
+          } @else if (pecaForm.get('valor')?.hasError('min')) {
+          <mat-error>
+            <mat-icon>error</mat-icon>
+            {{ "peca.value.min" | translate }}
+          </mat-error>
+          } @else if (pecaForm.get('valor')?.hasError('pattern')) {
+          <mat-error>
+            <mat-icon>error</mat-icon>
+            {{ "peca.value.pattern" | translate }}
+          </mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field class="w-full stagger-input" appearance="outline">
+          <mat-label data-cy="registry-category">{{
+            "peca.categoria.label" | translate
+          }}</mat-label>
           <mat-select formControlName="categoria">
-            <mat-option data-cy="registry-category-hoses" value="Mangueiras">Mangueiras</mat-option>
-            <mat-option data-cy="registry-category-turbine-parts" value="Partes de turbina">Partes de turbina</mat-option>
-            <mat-option data-cy="registry-category-periodicals" value="Periódicos">Periódicos</mat-option>
+            <mat-option data-cy="registry-category-hoses" value="Mangueiras"
+              >Mangueiras</mat-option
+            >
+            <mat-option
+              data-cy="registry-category-turbine-parts"
+              value="Partes de turbina"
+              >Partes de turbina</mat-option
+            >
+            <mat-option
+              data-cy="registry-category-periodicals"
+              value="Periódicos"
+              >Periódicos</mat-option
+            >
           </mat-select>
           @if (pecaForm.get('categoria')?.hasError('required')) {
           <mat-error data-cy="registry-category-error">
@@ -114,15 +132,19 @@
         </mat-form-field>
 
         <mat-form-field class="w-full stagger-input" appearance="outline">
-          <mat-label data-cy="registry-supplier">{{ "peca.supplier.label" | translate }}</mat-label>
+          <mat-label data-cy="registry-supplier">{{
+            "peca.supplier.label" | translate
+          }}</mat-label>
           <mat-select formControlName="fornecedor">
             @if(fornecedores.length == 0) {
-            <mat-option disabled>{{ "peca.supplier.noSupplierFound" | translate }}</mat-option>
-            } @else {
-            @for (fornecedor of fornecedores; track fornecedor.cnpj) {
-            <mat-option [value]="fornecedor.cnpj">{{ fornecedor.name }}</mat-option>
-            }
-          }
+            <mat-option disabled>{{
+              "peca.supplier.noSupplierFound" | translate
+            }}</mat-option>
+            } @else { @for (fornecedor of fornecedores; track fornecedor.cnpj) {
+            <mat-option [value]="fornecedor.cnpj">{{
+              fornecedor.name
+            }}</mat-option>
+            } }
           </mat-select>
           @if (pecaForm.get('fornecedor')?.hasError('required')) {
           <mat-error>
@@ -131,8 +153,6 @@
           </mat-error>
           }
         </mat-form-field>
-
-        
       </form>
     </app-default-manager-layout>
   </mat-dialog-content>

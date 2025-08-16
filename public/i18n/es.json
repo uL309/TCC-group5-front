@@ -69,7 +69,7 @@
       "minimun": "El CPF debe tener 11 dígitos",
       "invalid": "CPF inválido"
     },
-        "firstAccess": {
+    "firstAccess": {
       "title": "Primer Acceso",
       "label": "¿Es tu primer acceso?",
       "required": "La selección es obligatoria",
@@ -191,7 +191,14 @@
       "button": "Buscar"
     },
     "success": "¡Pieza registrada con éxito!",
-    "noPecaFound": "No se encontró ninguna pieza"
+    "noPecaFound": "No se encontró ninguna pieza",
+    "value": {
+      "label": "Valor",
+      "placeholder": "Valor de la pieza",
+      "required": "El valor es obligatorio",
+      "min": "El valor debe ser positivo",
+      "pattern": "El valor debe tener como máximo 2 decimales"
+    }
   },
   "motor": {
     "title": "Motor",
