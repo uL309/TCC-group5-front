@@ -1,0 +1,57 @@
+<div class="relative">
+  <!-- Bell Icon -->
+  <button type="button"
+    class="relative focus:outline-none"
+    aria-label="Notificações"
+    (click)="showDropdown ? closeDropdown() : openDropdown()"
+    [attr.aria-expanded]="showDropdown">
+    <span class="material-icons text-2xl">notifications</span>
+    <span *ngIf="unreadCount > 0"
+      class="absolute -top-1 -right-1 bg-red-600 text-xs text-white rounded-full px-1.5 py-0.5 min-w-[20px] flex items-center justify-center border-2 border-white select-none">
+      {{ unreadCount }}
+    </span>
+  </button>
+
+  <!-- Dropdown -->
+  <div *ngIf="showDropdown"
+    #dropdown
+    class="absolute right-0 mt-2 w-96 max-w-[95vw] bg-white dark:bg-gray-800 shadow-lg rounded-lg z-50 border border-gray-200 dark:border-gray-700"
+    tabindex="0"
+    role="menu"
+    aria-label="Lista de notificações">
+    <div class="flex items-center justify-between px-4 py-2 border-b border-gray-200 dark:border-gray-700">
+      <span class="font-semibold">Notificações</span>
+      <button type="button" class="text-xs text-blue-600 hover:underline disabled:opacity-50" (click)="markAllAsRead()" [disabled]="markingAll">
+        Marcar todas como lidas
+      </button>
+    </div>
+    <div class="max-h-96 overflow-y-auto">
+      <ng-container *ngIf="!loading; else loadingTpl">
+        <ng-container *ngIf="notifications.length; else emptyTpl">
+          <div *ngFor="let n of notifications" class="group flex items-start gap-2 px-4 py-3 border-b border-gray-100 dark:border-gray-700"
+            [ngClass]="n.status === 'ACTIVE' ? 'bg-blue-50 dark:bg-blue-900 font-semibold' : ''">
+            <div class="flex-1">
+              <div class="text-sm mb-1">{{ n.title }}</div>
+              <div class="text-xs text-gray-700 dark:text-gray-200" [innerHTML]="getNotificationBody(n.body)"></div>
+              <div class="text-[11px] text-gray-400 mt-1">{{ n.createdAt | date:'dd/MM/yyyy HH:mm' }}</div>
+            </div>
+            <button type="button" *ngIf="n.status === 'ACTIVE'" (click)="markAsRead(n)" aria-label="Marcar como lida">
+              <span class="material-icons text-green-600">done</span>
+            </button>
+          </div>
+          <button *ngIf="!last" type="button" class="w-full text-xs text-blue-600 hover:underline py-2" (click)="loadMore()" [disabled]="loadingMore">
+            Ver mais...
+          </button>
+        </ng-container>
+      </ng-container>
+      <ng-template #loadingTpl>
+        <div class="flex justify-center py-6">
+          <span class="material-icons animate-spin text-3xl text-blue-500">autorenew</span>
+        </div>
+      </ng-template>
+      <ng-template #emptyTpl>
+        <div class="text-center text-gray-400 py-8">Nenhuma notificação encontrada.</div>
+      </ng-template>
+    </div>
+  </div>
+</div>
