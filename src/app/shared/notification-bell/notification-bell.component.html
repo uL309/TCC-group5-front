@@ -17,36 +17,47 @@
   <!-- Dropdown -->
   <div *ngIf="showDropdown"
     #dropdown
-    class="absolute right-0 mt-2 w-96 max-w-[95vw] z-50"
+    [ngClass]="{
+      'absolute right-0 mt-2 w-96 max-w-[95vw] z-50': !isMobile,
+      'fixed inset-0 z-[9999] flex flex-col bg-white dark:bg-gray-900': isMobile
+    }"
     style="min-width:320px;">
     <mat-card
-      class="bg-white dark:bg-gray-800 shadow-lg rounded-2xl border border-gray-200 dark:border-gray-700 p-0"
+      class="bg-white dark:bg-gray-800 shadow-lg rounded-2xl border border-gray-200 dark:border-gray-700 p-0 h-full"
       tabindex="0"
       role="menu"
       aria-label="Lista de notificações">
-      <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700" [ngClass]="{'px-4 py-4': isMobile, 'px-6 py-4': !isMobile}">
         <span class="font-semibold text-lg">Notificações</span>
-        <button mat-icon-button [disabled]="markingAll" (click)="markAllAsRead()" aria-label="Marcar todas como lidas">
-          <mat-icon>done_all</mat-icon>
-        </button>
+        <div class="flex items-center gap-2">
+          <button *ngIf="isMobile" mat-icon-button (click)="closeDropdown()" aria-label="Fechar">
+            <mat-icon>close</mat-icon>
+          </button>
+          <button mat-icon-button [disabled]="markingAll" (click)="markAllAsRead()" aria-label="Marcar todas como lidas">
+            <mat-icon>done_all</mat-icon>
+          </button>
+        </div>
       </div>
-      <div class="max-h-96 overflow-y-auto divide-y divide-gray-100 dark:divide-gray-700">
+      <div [ngClass]="{
+        'max-h-96 overflow-y-auto divide-y divide-gray-100 dark:divide-gray-700': !isMobile,
+        'flex-1 overflow-y-auto divide-y divide-gray-100 dark:divide-gray-700': isMobile
+      }">
         <ng-container *ngIf="!loading; else loadingTpl">
           <ng-container *ngIf="notifications.length; else emptyTpl">
             <div *ngFor="let n of notifications"
-              class="flex items-center px-6 py-4 gap-4 group text-left"
-              [ngClass]="n.status === 'ACTIVE' ? 'bg-blue-50 dark:bg-blue-900' : ''">
-              <!-- Avatar Dot (menor, detalhe) -->
+              [ngClass]="[
+                'flex items-center gap-4 group text-left',
+                isMobile ? 'px-4 py-4' : 'px-6 py-4',
+                n.status === 'ACTIVE' ? 'bg-blue-50 dark:bg-blue-900' : ''
+              ]">
               <div class="flex-shrink-0 flex items-center h-full">
                 <span [ngClass]="n.status === 'ACTIVE' ? 'bg-blue-500' : 'bg-gray-300'" class="block w-2.5 h-2.5 rounded-full mt-0.5"></span>
               </div>
-              <!-- Content -->
               <div class="flex-1 min-w-0 text-left">
                 <div class="font-semibold text-gray-900 dark:text-gray-100 text-sm mb-0.5">{{ n.title }}</div>
                 <div class="text-xs text-gray-600 dark:text-gray-300 mb-1" [innerHTML]="getNotificationBody(n.body)"></div>
                 <div class="text-[11px] text-gray-400 mt-1">{{ n.createdAt | date:'dd/MM/yyyy HH:mm' }}</div>
               </div>
-              <!-- Menu/Action -->
               <div class="flex flex-col items-end gap-2">
                 <button mat-icon-button [matMenuTriggerFor]="notifMenu" aria-label="Ações da notificação">
                   <mat-icon>more_vert</mat-icon>

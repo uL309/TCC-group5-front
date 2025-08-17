@@ -1,5 +1,11 @@
-
-import { Component, OnInit, OnDestroy, HostListener, ElementRef, ViewChild } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  OnDestroy,
+  HostListener,
+  ElementRef,
+  ViewChild,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
@@ -12,9 +18,15 @@ import { NotificationService } from '../../core/services/notification.service';
 @Component({
   selector: 'app-notification-bell',
   standalone: true,
-  imports: [CommonModule, MatCardModule, MatIconModule, MatProgressSpinnerModule, MatMenuModule],
+  imports: [
+    CommonModule,
+    MatCardModule,
+    MatIconModule,
+    MatProgressSpinnerModule,
+    MatMenuModule,
+  ],
   templateUrl: './notification-bell.component.html',
-  styleUrls: ['./notification-bell.component.scss']
+  styleUrls: ['./notification-bell.component.scss'],
 })
 export class NotificationBellComponent implements OnInit, OnDestroy {
   notifications: any[] = [];
@@ -36,6 +48,10 @@ export class NotificationBellComponent implements OnInit, OnDestroy {
     private el: ElementRef
   ) {}
 
+  get isMobile(): boolean {
+    return window.innerWidth < 640;
+  }
+
   ngOnInit() {
     this.fetchUnreadCount();
     this.pollingSub = interval(30000).subscribe(() => this.fetchUnreadCount());
@@ -46,8 +62,9 @@ export class NotificationBellComponent implements OnInit, OnDestroy {
   }
 
   fetchUnreadCount() {
-    this.notificationService.getUnreadCount()
-      .subscribe(res => this.unreadCount = res.count);
+    this.notificationService
+      .getUnreadCount()
+      .subscribe((res) => (this.unreadCount = res.count));
   }
 
   openDropdown() {
@@ -64,8 +81,9 @@ export class NotificationBellComponent implements OnInit, OnDestroy {
 
   fetchNotifications() {
     this.loading = true;
-    this.notificationService.getNotifications(this.page, this.size)
-      .subscribe(res => {
+    this.notificationService
+      .getNotifications(this.page, this.size)
+      .subscribe((res) => {
         this.notifications = [...this.notifications, ...res.content];
         this.last = res.last;
         this.loading = false;
@@ -76,8 +94,9 @@ export class NotificationBellComponent implements OnInit, OnDestroy {
     if (this.last) return;
     this.page += 1;
     this.loadingMore = true;
-    this.notificationService.getNotifications(this.page, this.size)
-      .subscribe(res => {
+    this.notificationService
+      .getNotifications(this.page, this.size)
+      .subscribe((res) => {
         this.notifications = [...this.notifications, ...res.content];
         this.last = res.last;
         this.loadingMore = false;
@@ -93,15 +112,13 @@ export class NotificationBellComponent implements OnInit, OnDestroy {
   }
 
   markAllAsRead() {
-    const unread = this.notifications.filter(n => n.status === 'ACTIVE');
+    const unread = this.notifications.filter((n) => n.status === 'ACTIVE');
     if (!unread.length) return;
     this.markingAll = true;
     Promise.all(
-      unread.map(n =>
-        this.notificationService.markAsRead(n.id).toPromise()
-      )
+      unread.map((n) => this.notificationService.markAsRead(n.id).toPromise())
     ).then(() => {
-      unread.forEach(n => n.status = 'READ');
+      unread.forEach((n) => (n.status = 'READ'));
       this.fetchUnreadCount();
       this.markingAll = false;
     });
