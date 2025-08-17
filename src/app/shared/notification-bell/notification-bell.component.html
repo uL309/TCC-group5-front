@@ -1,57 +1,78 @@
 <div class="relative">
   <!-- Bell Icon -->
-  <button type="button"
-    class="relative focus:outline-none"
+  <button mat-icon-button type="button"
+    class="relative"
     aria-label="Notificações"
     (click)="showDropdown ? closeDropdown() : openDropdown()"
     [attr.aria-expanded]="showDropdown">
-    <span class="material-icons text-2xl">notifications</span>
+    <mat-icon>notifications</mat-icon>
     <span *ngIf="unreadCount > 0"
       class="absolute -top-1 -right-1 bg-red-600 text-xs text-white rounded-full px-1.5 py-0.5 min-w-[20px] flex items-center justify-center border-2 border-white select-none">
       {{ unreadCount }}
     </span>
+    <!-- Bolinha azul para não lida -->
+    <span *ngIf="unreadCount > 0" class="absolute top-0 right-0 w-2 h-2 bg-blue-500 rounded-full border-2 border-white"></span>
   </button>
 
   <!-- Dropdown -->
   <div *ngIf="showDropdown"
     #dropdown
-    class="absolute right-0 mt-2 w-96 max-w-[95vw] bg-white dark:bg-gray-800 shadow-lg rounded-lg z-50 border border-gray-200 dark:border-gray-700"
-    tabindex="0"
-    role="menu"
-    aria-label="Lista de notificações">
-    <div class="flex items-center justify-between px-4 py-2 border-b border-gray-200 dark:border-gray-700">
-      <span class="font-semibold">Notificações</span>
-      <button type="button" class="text-xs text-blue-600 hover:underline disabled:opacity-50" (click)="markAllAsRead()" [disabled]="markingAll">
-        Marcar todas como lidas
-      </button>
-    </div>
-    <div class="max-h-96 overflow-y-auto">
-      <ng-container *ngIf="!loading; else loadingTpl">
-        <ng-container *ngIf="notifications.length; else emptyTpl">
-          <div *ngFor="let n of notifications" class="group flex items-start gap-2 px-4 py-3 border-b border-gray-100 dark:border-gray-700"
-            [ngClass]="n.status === 'ACTIVE' ? 'bg-blue-50 dark:bg-blue-900 font-semibold' : ''">
-            <div class="flex-1">
-              <div class="text-sm mb-1">{{ n.title }}</div>
-              <div class="text-xs text-gray-700 dark:text-gray-200" [innerHTML]="getNotificationBody(n.body)"></div>
-              <div class="text-[11px] text-gray-400 mt-1">{{ n.createdAt | date:'dd/MM/yyyy HH:mm' }}</div>
+    class="absolute right-0 mt-2 w-96 max-w-[95vw] z-50"
+    style="min-width:320px;">
+    <mat-card
+      class="bg-white dark:bg-gray-800 shadow-lg rounded-2xl border border-gray-200 dark:border-gray-700 p-0"
+      tabindex="0"
+      role="menu"
+      aria-label="Lista de notificações">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+        <span class="font-semibold text-lg">Notificações</span>
+        <button mat-icon-button [disabled]="markingAll" (click)="markAllAsRead()" aria-label="Marcar todas como lidas">
+          <mat-icon>done_all</mat-icon>
+        </button>
+      </div>
+      <div class="max-h-96 overflow-y-auto divide-y divide-gray-100 dark:divide-gray-700">
+        <ng-container *ngIf="!loading; else loadingTpl">
+          <ng-container *ngIf="notifications.length; else emptyTpl">
+            <div *ngFor="let n of notifications"
+              class="flex items-center px-6 py-4 gap-4 group text-left"
+              [ngClass]="n.status === 'ACTIVE' ? 'bg-blue-50 dark:bg-blue-900' : ''">
+              <!-- Avatar Dot (menor, detalhe) -->
+              <div class="flex-shrink-0 flex items-center h-full">
+                <span [ngClass]="n.status === 'ACTIVE' ? 'bg-blue-500' : 'bg-gray-300'" class="block w-2.5 h-2.5 rounded-full mt-0.5"></span>
+              </div>
+              <!-- Content -->
+              <div class="flex-1 min-w-0 text-left">
+                <div class="font-semibold text-gray-900 dark:text-gray-100 text-sm mb-0.5">{{ n.title }}</div>
+                <div class="text-xs text-gray-600 dark:text-gray-300 mb-1" [innerHTML]="getNotificationBody(n.body)"></div>
+                <div class="text-[11px] text-gray-400 mt-1">{{ n.createdAt | date:'dd/MM/yyyy HH:mm' }}</div>
+              </div>
+              <!-- Menu/Action -->
+              <div class="flex flex-col items-end gap-2">
+                <button mat-icon-button [matMenuTriggerFor]="notifMenu" aria-label="Ações da notificação">
+                  <mat-icon>more_vert</mat-icon>
+                </button>
+                <mat-menu #notifMenu="matMenu">
+                  <button mat-menu-item *ngIf="n.status === 'ACTIVE'" (click)="markAsRead(n)">
+                    <mat-icon>done</mat-icon>
+                    Marcar como lida
+                  </button>
+                </mat-menu>
+              </div>
             </div>
-            <button type="button" *ngIf="n.status === 'ACTIVE'" (click)="markAsRead(n)" aria-label="Marcar como lida">
-              <span class="material-icons text-green-600">done</span>
+            <button *ngIf="!last" mat-stroked-button color="primary" class="w-full text-xs py-2 rounded-b-2xl" (click)="loadMore()" [disabled]="loadingMore">
+              Ver mais...
             </button>
-          </div>
-          <button *ngIf="!last" type="button" class="w-full text-xs text-blue-600 hover:underline py-2" (click)="loadMore()" [disabled]="loadingMore">
-            Ver mais...
-          </button>
+          </ng-container>
         </ng-container>
-      </ng-container>
-      <ng-template #loadingTpl>
-        <div class="flex justify-center py-6">
-          <span class="material-icons animate-spin text-3xl text-blue-500">autorenew</span>
-        </div>
-      </ng-template>
-      <ng-template #emptyTpl>
-        <div class="text-center text-gray-400 py-8">Nenhuma notificação encontrada.</div>
-      </ng-template>
-    </div>
+        <ng-template #loadingTpl>
+          <div class="flex justify-center py-6">
+            <mat-spinner diameter="32" color="primary"></mat-spinner>
+          </div>
+        </ng-template>
+        <ng-template #emptyTpl>
+          <div class="text-center text-gray-400 py-8">Nenhuma notificação encontrada.</div>
+        </ng-template>
+      </div>
+    </mat-card>
   </div>
 </div>
