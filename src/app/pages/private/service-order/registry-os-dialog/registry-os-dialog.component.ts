@@ -115,6 +115,7 @@ export class RegistryOsDialogComponent implements OnInit {
   readonly role: UserRole = this.auth.role();
   public cdr = inject(ChangeDetectorRef);
   originalData: CabecalhoOrdem | undefined;
+  shouldHidePieceActions: boolean = false;
 
   form!: FormGroup;
   engines: Motor[] = [];
@@ -148,7 +149,7 @@ export class RegistryOsDialogComponent implements OnInit {
         },
         Validators.required,
       ],
-      status: ['Pendente', Validators.required],
+      status: [0, Validators.required],
       description: [''],
       pieces: this.fb.array([]), // inicia com array vazio
       hours: [0, Validators.min(0)],
@@ -182,6 +183,10 @@ export class RegistryOsDialogComponent implements OnInit {
         if (resultsWithOs.os) {
           if (resultsWithOs.os?.status === 2) {
             this.form.disable();
+            this.shouldHidePieceActions = true;
+            if (this.role == UserRole.SUPERVISOR || this.role == UserRole.ADMIN) {
+              this.form.get('status')?.enable();
+            }
           }
           this.originalData = resultsWithOs.os;
           const piecesArray = this.fb.array(
@@ -217,6 +222,10 @@ export class RegistryOsDialogComponent implements OnInit {
 
   get pieces(): FormArray {
     return this.form.get('pieces') as FormArray;
+  }
+
+  get exibeStatus(): boolean {
+    return this.role === UserRole.ADMIN || (this.id !== null && this.role !== UserRole.ENGENHEIRO);
   }
 
   openAddPieceDialog(index?: number) {
@@ -261,6 +270,7 @@ export class RegistryOsDialogComponent implements OnInit {
       ? this.cabecalhoOrdemService.atualizar
       : this.cabecalhoOrdemService.cadastrar;
 
+      console.log(`this.form.controls['status'].value`, this.form.controls['status'].value)
     const os: CabecalhoOrdem = {
       id: this.id ?? undefined,
       status: this.form.controls['status'].value,
@@ -313,6 +323,6 @@ export class RegistryOsDialogComponent implements OnInit {
   }
 
   get isToDisable() {
-    return !(this.role !== UserRole.AUDITOR) || this.originalData?.status === 2; 
+    return !(this.role !== UserRole.AUDITOR); 
   }
 }

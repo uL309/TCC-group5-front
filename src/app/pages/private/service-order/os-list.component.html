@@ -156,7 +156,7 @@
           </mat-menu>
 
           <div class="flex items-center">
-            @if (role != UserRole.AUDITOR) {
+            @if (role != UserRole.ENGENHEIRO && role != UserRole.AUDITOR) {
               <button mat-icon-button [matMenuTriggerFor]="actionsMenu">
                 <mat-icon>more_vert</mat-icon>
               </button>
