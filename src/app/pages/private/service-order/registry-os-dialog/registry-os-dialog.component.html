@@ -1,4 +1,4 @@
-<div class="p-6 registry-os-dialog h-[80vh]" @staggerInputs>
+<div class="p-6 registry-os-dialog h-full max-h-[80vh]" @staggerInputs>
   <h2 class="text-xl font-bold mb-4">
     {{
       data.os
@@ -41,14 +41,17 @@
       <mat-datepicker #picker></mat-datepicker>
     </mat-form-field>
 
-    <mat-form-field appearance="outline" class="w-full stagger-input">
-      <mat-label>{{ "orderList.statusLabel" | translate }}</mat-label>
-      <mat-select formControlName="status" required>
-        <mat-option *ngFor="let s of statuses" [value]="s.id">{{
-          "orderList.status." + s.status_nome | translate
-        }}</mat-option>
-      </mat-select>
-    </mat-form-field>
+    <!-- Status List -->
+    @if (exibeStatus) {
+      <mat-form-field appearance="outline" class="w-full stagger-input">
+        <mat-label>{{ "orderList.statusLabel" | translate }}</mat-label>
+        <mat-select formControlName="status" required>
+          <mat-option *ngFor="let s of statuses" [value]="s.id">{{
+            "orderList.status." + s.status_nome | translate
+          }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+  }
 
     <!-- Description -->
     <mat-form-field appearance="outline" class="w-full stagger-input">
@@ -56,133 +59,141 @@
       <textarea matInput formControlName="description" rows="3"></textarea>
     </mat-form-field>
 
-    <!-- Hours -->
-    <mat-form-field appearance="outline" class="w-full stagger-input">
-      <mat-label>{{ "orderList.hours" | translate }}</mat-label>
-      <input matInput type="number" formControlName="hours" />
-    </mat-form-field>
+    
+    @if (id || role == UserRole.ADMIN) {
+      <!-- Hours -->
+      <mat-form-field appearance="outline" class="w-full stagger-input">
+        <mat-label>{{ "orderList.hours" | translate }}</mat-label>
+        <input matInput type="number" formControlName="hours" />
+      </mat-form-field>
 
-    <mat-form-field appearance="outline" class="w-full stagger-input">
-      <mat-label>{{ "peca.value.label" | translate }} (R$)</mat-label>
-      <input
-        matInput
-        formControlName="valor_hora"
-        mask="separator.2"
-        thousandSeparator="."
-        decimalMarker=","
-      />
-      @if (form.get('valor_hora')?.hasError('required')) {
-      <mat-error>
-        <mat-icon>error</mat-icon>
-        {{ "peca.value.required" | translate }}
-      </mat-error>
-      } @else if (form.get('valor_hora')?.hasError('min')) {
-      <mat-error>
-        <mat-icon>error</mat-icon>
-        {{ "peca.value.min" | translate }}
-      </mat-error>
-      } @else if (form.get('valor_hora')?.hasError('pattern')) {
-      <mat-error>
-        <mat-icon>error</mat-icon>
-        {{ "peca.value.pattern" | translate }}
-      </mat-error>
-      }
-    </mat-form-field>
-    <!-- Pieces Section -->
-    <div class="mt-[-15px] mb-5 stagger-input">
-      @if(!(role == UserRole.SUPERVISOR) && !isToDisable){
-      <button
-        mat-button
-        color="primary"
-        type="button"
-        (click)="openAddPieceDialog()"
-      >
-        <mat-icon>add</mat-icon> {{ "orderList.addPiece" | translate }}
-      </button>
-      }
-      <div *ngIf="(pieces?.controls?.length || 0) > 0" formArrayName="pieces">
-        <table class="w-full table-auto mt-2 stagger-input">
-          <thead>
-            <tr>
-              <th>{{ "orderList.piece" | translate }}</th>
-              <th>{{ "orderList.quantity" | translate }}</th>
-              <th>{{ "orderList.totalHours" | translate }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr
-              *ngFor="let grp of pieces.controls; let i = index"
-              [formGroupName]="i"
-            >
-              <td>{{ grp.get("name")?.value }}</td>
-              <td>{{ grp.get("quantity")?.value }}</td>
-              <td>{{ grp.get("hours")?.value }}h</td>
-              @if(!(role == UserRole.SUPERVISOR) && !isToDisable){
-              <td class="text-right">
-                <div class="flex justify-end space-x-2">
-                  <button
-                    mat-icon-button
-                    color="accent"
-                    type="button"
-                    (click)="openAddPieceDialog(i)"
-                  >
-                    <mat-icon>edit</mat-icon>
-                  </button>
-                  <button
-                    mat-icon-button
-                    color="warn"
-                    type="button"
-                    (click)="removePiece(i)"
-                  >
-                    <mat-icon>delete</mat-icon>
-                  </button>
-                </div>
-              </td>
-              }
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
+      <!-- Valor Hora -->
+      <mat-form-field appearance="outline" class="w-full stagger-input">
+        <mat-label>{{ "peca.value.label" | translate }} (R$)</mat-label>
+        <input
+          matInput
+          formControlName="valor_hora"
+          mask="separator.2"
+          thousandSeparator="."
+          decimalMarker=","
+        />
+        @if (form.get('valor_hora')?.hasError('required')) {
+        <mat-error>
+          <mat-icon>error</mat-icon>
+          {{ "peca.value.required" | translate }}
+        </mat-error>
+        } @else if (form.get('valor_hora')?.hasError('min')) {
+        <mat-error>
+          <mat-icon>error</mat-icon>
+          {{ "peca.value.min" | translate }}
+        </mat-error>
+        } @else if (form.get('valor_hora')?.hasError('pattern')) {
+        <mat-error>
+          <mat-icon>error</mat-icon>
+          {{ "peca.value.pattern" | translate }}
+        </mat-error>
+        }
+      </mat-form-field>
 
-    <mat-card class="shadow-lg rounded-lg stagger-input p-6">
-      <mat-card-title>
-        <h3 class="font-bold mb-4">
-          {{ "orderList.timeSummary" | translate }}
-        </h3>
-      </mat-card-title>
-
-      <div class="grid grid-cols-2 gap-6 mb-4">
-        <div class="flex flex-col">
-          <span class="text-sm text-gray-500">{{
-            "orderList.pieces" | translate
-          }}</span>
-          <span class="text-lg font-medium text-[#60a5fa]"
-            >{{ totalPieceHours }}h</span
-          >
+      <!-- Pieces Section -->
+      <div class="mt-[-15px] mb-5 stagger-input">
+        @if(!(role == UserRole.SUPERVISOR) && !isToDisable && !shouldHidePieceActions){
+        <button
+          mat-button
+          color="primary"
+          type="button"
+          (click)="openAddPieceDialog()"
+        >
+          <mat-icon>add</mat-icon> {{ "orderList.addPiece" | translate }}
+        </button>
+        }
+        <div *ngIf="(pieces?.controls?.length || 0) > 0" formArrayName="pieces">
+          <table class="w-full table-auto mt-2 stagger-input">
+            <thead>
+              <tr>
+                <th>{{ "orderList.piece" | translate }}</th>
+                <th>{{ "orderList.quantity" | translate }}</th>
+                <th>{{ "orderList.totalHours" | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                *ngFor="let grp of pieces.controls; let i = index"
+                [formGroupName]="i"
+              >
+                <td class="max-w-[150px] overflow-hidden text-ellipsis whitespace-nowrap" title="{{ grp.get('name')?.value }}">
+                  {{ grp.get("name")?.value }}
+                </td>
+                <td>{{ grp.get("quantity")?.value }}</td>
+                <td>{{ grp.get("hours")?.value }}h</td>
+                @if(!(role == UserRole.SUPERVISOR) && !isToDisable && !shouldHidePieceActions){
+                <td class="text-right">
+                  <div class="flex justify-end space-x-2">
+                    <button
+                      mat-icon-button
+                      color="accent"
+                      type="button"
+                      (click)="openAddPieceDialog(i)"
+                    >
+                      <mat-icon>edit</mat-icon>
+                    </button>
+                    <button
+                      mat-icon-button
+                      color="warn"
+                      type="button"
+                      (click)="removePiece(i)"
+                    >
+                      <mat-icon>delete</mat-icon>
+                    </button>
+                  </div>
+                </td>
+                }
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <div class="flex flex-col">
-          <span class="text-sm text-gray-500">{{
-            "orderList.order" | translate
+      </div>
+
+      <!-- Total Horas -->
+      <mat-card class="shadow-lg rounded-lg stagger-input p-6">
+        <mat-card-title>
+          <h3 class="font-bold mb-4">
+            {{ "orderList.timeSummary" | translate }}
+          </h3>
+        </mat-card-title>
+
+        <div class="grid grid-cols-2 gap-6 mb-4">
+          <div class="flex flex-col">
+            <span class="text-sm text-gray-500">{{
+              "orderList.pieces" | translate
+            }}</span>
+            <span class="text-lg font-medium text-[#60a5fa]"
+              >{{ totalPieceHours }}h</span
+            >
+          </div>
+          <div class="flex flex-col">
+            <span class="text-sm text-gray-500">{{
+              "orderList.order" | translate
+            }}</span>
+            <span class="text-lg font-medium text-[#60a5fa]">
+              {{ form.get("hours")?.value }}h
+            </span>
+          </div>
+        </div>
+
+        <mat-divider class="mb-4"></mat-divider>
+
+        <div class="flex justify-between items-center mt-2">
+          <span class="text-sm font-medium">{{
+            "orderList.totalService" | translate
           }}</span>
-          <span class="text-lg font-medium text-[#60a5fa]">
-            {{ form.get("hours")?.value }}h
+          <span class="text-2xl font-bold text-[#4ade80]">
+            {{ form.get("hours")?.value + totalPieceHours }}h
           </span>
         </div>
-      </div>
+      </mat-card>
 
-      <mat-divider class="mb-4"></mat-divider>
-
-      <div class="flex justify-between items-center mt-2">
-        <span class="text-sm font-medium">{{
-          "orderList.totalService" | translate
-        }}</span>
-        <span class="text-2xl font-bold text-[#4ade80]">
-          {{ form.get("hours")?.value + totalPieceHours }}h
-        </span>
-      </div>
-    </mat-card>
-
+    }
     <!-- Actions -->
     <div class="flex justify-end space-x-2 pt-4 border-t pb-6">
       <button mat-button mat-dialog-close>

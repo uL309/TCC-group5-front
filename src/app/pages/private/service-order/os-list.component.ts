@@ -133,7 +133,7 @@ export class OsListComponent implements OnInit {
   openRegistryOsDialog(os?: CabecalhoOrdem) {
     const dialogRef = this.dialog.open(RegistryOsDialogComponent, {
       width: '100%',
-      maxWidth: '600px',
+      maxWidth: '700px',
       data: { os },
     });
     dialogRef.afterClosed().subscribe((result?: CabecalhoOrdem) => {
