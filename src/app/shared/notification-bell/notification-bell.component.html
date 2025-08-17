@@ -7,11 +7,9 @@
     [attr.aria-expanded]="showDropdown">
     <mat-icon>notifications</mat-icon>
     <span *ngIf="unreadCount > 0"
-      class="absolute -top-1 -right-1 bg-red-600 text-xs text-white rounded-full px-1.5 py-0.5 min-w-[20px] flex items-center justify-center border-2 border-white select-none">
+      class="absolute -top-1 -right-1 bg-red-600 text-xs text-white rounded-full px-0.5 py-0.5 min-w-[20px] flex items-center justify-center border-1 border-white select-none">
       {{ unreadCount }}
     </span>
-    <!-- Bolinha azul para não lida -->
-    <span *ngIf="unreadCount > 0" class="absolute top-0 right-0 w-2 h-2 bg-blue-500 rounded-full border-2 border-white"></span>
   </button>
 
   <!-- Dropdown -->

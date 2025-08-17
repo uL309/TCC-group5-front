@@ -8,8 +8,8 @@ export class NotificationService {
   private readonly API = `${environment.apiUrl}/notifications`;
   constructor(private http: HttpClient) {}
 
-  getUnreadCount(): Observable<{ count: number }> {
-    return this.http.get<{ count: number }>(`${this.API}/unread/count`, { headers: { skipLoadingInterceptor: 'true' } });
+  getUnreadCount(): Observable<number> {
+    return this.http.get<number>(`${this.API}/unread/count`, { headers: { skipLoadingInterceptor: 'true' } });
   }
 
   getNotifications(page = 0, size = 10): Observable<any> {

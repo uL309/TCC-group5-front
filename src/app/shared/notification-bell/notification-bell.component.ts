@@ -30,7 +30,7 @@ import { NotificationService } from '../../core/services/notification.service';
 })
 export class NotificationBellComponent implements OnInit, OnDestroy {
   notifications: any[] = [];
-  unreadCount = 0;
+  unreadCount: number = 0;
   loading = false;
   showDropdown = false;
   page = 0;
@@ -62,9 +62,9 @@ export class NotificationBellComponent implements OnInit, OnDestroy {
   }
 
   fetchUnreadCount() {
-    this.notificationService
-      .getUnreadCount()
-      .subscribe((res) => (this.unreadCount = res.count));
+    this.notificationService.getUnreadCount().subscribe((res) => {
+      this.unreadCount = res;
+    });
   }
 
   openDropdown() {
