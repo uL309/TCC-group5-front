@@ -56,15 +56,12 @@
                 <div class="text-[11px] text-gray-500 mt-1">{{ n.createdAt | date:'dd/MM/yyyy HH:mm' }}</div>
               </div>
               <div class="flex flex-col items-end gap-2">
-                <button *ngIf="n.status === 'ACTIVE'" class="cursor-pointer" mat-icon-button [matMenuTriggerFor]="notifMenu" aria-label="Ações da notificação">
-                  <mat-icon>more_vert</mat-icon>
-                </button>
-                <mat-menu #notifMenu="matMenu">
-                  <button mat-menu-item (click)="markAsRead(n)">
+                <button *ngIf="n.status === 'ACTIVE'" class="cursor-pointer" mat-icon-button aria-label="Ações da notificação">
+                  <button mat-icon-button class="cursor-pointer hover:text-blue-500" (click)="markAsRead(n)">
                     <mat-icon>done</mat-icon>
-                    Marcar como lida
                   </button>
-                </mat-menu>
+                </button>
+
               </div>
             </div>
             <button *ngIf="!last" mat-stroked-button color="primary" class="w-full text-xs py-2 rounded-b-2xl" (click)="loadMore()" [disabled]="loadingMore">
