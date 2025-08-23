@@ -76,6 +76,13 @@ interface NavItem {
       isConfig: false,
       allowedRoles: [UserRole.AUDITOR, UserRole.ADMIN],
     },
+    {
+      label: 'Logs do Sistema',
+      icon: 'receipt_long',
+      link: '/private/logs',
+      isConfig: false,
+      allowedRoles: [UserRole.ADMIN],
+    },
     ...Object.values(RoleConfigs)
       .filter(
         (config) =>

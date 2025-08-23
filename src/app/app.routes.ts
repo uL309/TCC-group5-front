@@ -121,6 +121,14 @@ export const routes: Routes = [
             (m) => m.MotorComponent
           ),
       },
+      {
+        path: 'logs',
+        canActivate: [roleGuard([UserRole.ADMIN])],
+        loadComponent: () =>
+          import('./pages/private/logs/logs.component').then(
+            (m) => m.LogsComponent
+          ),
+      },
       ...dynamicRoleRoutes,
     ],
   },
