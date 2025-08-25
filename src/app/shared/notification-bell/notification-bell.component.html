@@ -2,7 +2,7 @@
   <!-- Bell Icon -->
   <button mat-icon-button type="button"
     class="relative cursor-pointer"
-    aria-label="Notificações"
+    [attr.aria-label]="'notificationBell.title' | translate"
     (click)="showDropdown ? closeDropdown() : openDropdown()"
     [attr.aria-expanded]="showDropdown">
     <mat-icon>notifications</mat-icon>
@@ -26,12 +26,12 @@
       role="menu"
       aria-label="Lista de notificações">
       <div class="flex items-center justify-between border-b border-gray-100! px-6 py-4">
-        <span class="font-semibold text-lg ">Notificações</span>
+  <span class="font-semibold text-lg ">{{ 'notificationBell.title' | translate }}</span>
         <div class="flex items-center gap-2">
-          <button mat-icon-button [disabled]="markingAll" (click)="markAllAsRead()" class="cursor-pointer text-[var(--mat-sys-primary)]" aria-label="Marcar todas como lidas">
+          <button mat-icon-button [disabled]="markingAll" (click)="markAllAsRead()" class="cursor-pointer text-[var(--mat-sys-primary)]" [attr.aria-label]="'notificationBell.markAll' | translate">
             <mat-icon>done_all</mat-icon>
           </button>
-          <button *ngIf="isMobile" mat-icon-button (click)="closeDropdown()" class="cursor-pointer" aria-label="Fechar">
+          <button *ngIf="isMobile" mat-icon-button (click)="closeDropdown()" class="cursor-pointer" [attr.aria-label]="'notificationBell.close' | translate">
             <mat-icon>close</mat-icon>
           </button>
         </div>
@@ -65,7 +65,7 @@
               </div>
             </div>
             <button *ngIf="!last" mat-stroked-button color="primary" class="w-full text-xs py-2 rounded-b-2xl" (click)="loadMore()" [disabled]="loadingMore">
-              Ver mais...
+              {{ 'notificationBell.seeMore' | translate }}
             </button>
           </ng-container>
         </ng-container>
@@ -75,7 +75,7 @@
           </div>
         </ng-template>
         <ng-template #emptyTpl>
-          <div class="text-center text-gray-400 py-8">Nenhuma notificação encontrada.</div>
+          <div class="text-center text-gray-400 py-8">{{ 'notificationBell.empty' | translate }}</div>
         </ng-template>
       </div>
     </mat-card>

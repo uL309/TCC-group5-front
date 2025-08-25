@@ -34,11 +34,11 @@
     >
       {{
         !disabled
-          ? "Arraste seus arquivos aqui ou clique para selecionar"
-          : "Visualização de anexos"
+          ? ('fileUpload.dragDrop' | translate)
+          : ('fileUpload.viewOnly' | translate)
       }}
     </span>
-    <span class="text-xs text-gray-400 mt-1">PDF, Word, Excel</span>
+  <span class="text-xs text-gray-400 mt-1">{{ 'fileUpload.acceptedTypes' | translate }}</span>
   </label>
 
   <div class="w-full mt-4 space-y-2" *ngIf="files.length > 0">
@@ -62,7 +62,7 @@
         color="warn"
         type="button"
         (click)="removeFile(i)"
-        [attr.aria-label]="'Remover ' + file.name"
+        [attr.aria-label]="('fileUpload.remove' | translate) + ' ' + file.name"
         class="ml-2"
       >
         <mat-icon>close</mat-icon>

@@ -345,5 +345,20 @@
     "timeSummary": "Service Time Summary",
     "order": "Order",
     "totalService": "Total Service"
-  }
+  },
+  "notificationBell": {
+    "title": "Notifications",
+    "markAll": "Mark all as read",
+    "close": "Close",
+    "seeMore": "See more...",
+    "empty": "No notifications found.",
+    "actions": "Notification actions"
+  },
+  "fileUpload": {
+    "dragDrop": "Drag your files here or click to select",
+    "viewOnly": "Attachment view",
+    "acceptedTypes": "PDF, Word, Excel",
+    "remove": "Remove"
+  },
+  "documents": "Documents"
 }

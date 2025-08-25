@@ -62,7 +62,7 @@
         "supervisor": "Supervisor"
       }
     },
-      "firstAccess": {
+    "firstAccess": {
       "title": "Primeiro Acesso",
       "label": "Primeiro acesso",
       "required": "O primeiro acesso é obrigatório",
@@ -349,5 +349,20 @@
     "timeSummary": "Resumo de Tempo de Serviço",
     "order": "Ordem",
     "totalService": "Total do Serviço"
-  }
+  },
+  "notificationBell": {
+    "title": "Notificações",
+    "markAll": "Marcar todas como lidas",
+    "close": "Fechar",
+    "seeMore": "Ver mais...",
+    "empty": "Nenhuma notificação encontrada.",
+    "actions": "Ações da notificação"
+  },
+  "fileUpload": {
+    "dragDrop": "Arraste seus arquivos aqui ou clique para selecionar",
+    "viewOnly": "Visualização de anexos",
+    "acceptedTypes": "PDF, Word, Excel",
+    "remove": "Remover"
+  },
+  "documents": "Documentos"
 }

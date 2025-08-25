@@ -14,6 +14,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { interval, Subscription } from 'rxjs';
 import { NotificationService } from '../../core/services/notification.service';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-notification-bell',
@@ -24,6 +25,7 @@ import { NotificationService } from '../../core/services/notification.service';
     MatIconModule,
     MatProgressSpinnerModule,
     MatMenuModule,
+    TranslateModule
   ],
   templateUrl: './notification-bell.component.html',
   styleUrls: ['./notification-bell.component.scss'],

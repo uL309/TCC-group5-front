@@ -14,6 +14,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
+import { TranslateModule } from '@ngx-translate/core';
 import { UserRole } from 'src/app/core/models/user-role.enum';
 
 @Component({
@@ -32,6 +33,7 @@ import { UserRole } from 'src/app/core/models/user-role.enum';
     MatIconModule,
     MatCardModule,
     MatDividerModule,
+    TranslateModule
   ],
   providers: [
     {
