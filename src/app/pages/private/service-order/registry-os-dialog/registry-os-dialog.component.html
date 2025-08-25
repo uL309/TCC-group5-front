@@ -53,11 +53,20 @@
       </mat-form-field>
   }
 
+
     <!-- Description -->
     <mat-form-field appearance="outline" class="w-full stagger-input">
       <mat-label>{{ "orderList.description" | translate }}</mat-label>
       <textarea matInput formControlName="description" rows="3"></textarea>
     </mat-form-field>
+
+    <!-- File Upload (apenas ENGENHEIRO pode anexar, outros só visualizam) -->
+    <app-file-upload
+      [role]="role"
+      [disabled]="role !== UserRole.ENGENHEIRO"
+      [(ngModel)]="attachedFiles"
+      class="stagger-input"
+    ></app-file-upload>
 
     
     @if (id || role == UserRole.ADMIN) {
