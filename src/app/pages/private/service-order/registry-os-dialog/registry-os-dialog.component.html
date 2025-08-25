@@ -62,7 +62,6 @@
 
     <!-- File Upload (apenas ENGENHEIRO pode anexar, outros só visualizam) -->
     <app-file-upload
-      [role]="role"
       [disabled]="role !== UserRole.ENGENHEIRO"
       [(ngModel)]="attachedFiles"
       class="stagger-input"

@@ -44,7 +44,6 @@ import { UserRole } from 'src/app/core/models/user-role.enum';
 export class FileUploadComponent implements ControlValueAccessor {
   @Input() disabled = false;
   @Input() multiple = true;
-  @Input() role: string | null = null;
   @Output() filesChange = new EventEmitter<File[]>();
   files: File[] = [];
   isDragOver = false;
@@ -74,14 +73,14 @@ export class FileUploadComponent implements ControlValueAccessor {
   onFileDrop(event: DragEvent) {
     event.preventDefault();
     this.isDragOver = false;
-    if (this.disabled || !this.isEngineer()) return;
+    if (this.disabled) return;
     const droppedFiles = Array.from(event.dataTransfer?.files || []);
     this.addFiles(droppedFiles);
   }
 
   onFileSelect(event: Event) {
     const input = event.target as HTMLInputElement;
-    if (!input.files || this.disabled || !this.isEngineer()) return;
+    if (!input.files || this.disabled) return;
     this.addFiles(Array.from(input.files));
     input.value = '';
   }
@@ -96,13 +95,9 @@ export class FileUploadComponent implements ControlValueAccessor {
   }
 
   removeFile(index: number) {
-    if (this.disabled || !this.isEngineer()) return;
+    if (this.disabled) return;
     this.files.splice(index, 1);
     this.onChange(this.files);
     this.filesChange.emit(this.files);
-  }
-
-  isEngineer() {
-    return this.role === UserRole.ENGENHEIRO;
   }
 }

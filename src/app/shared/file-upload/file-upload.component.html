@@ -2,9 +2,9 @@
   <label
     class="w-full flex flex-col items-center justify-center border-2 border-dashed rounded-lg transition-colors duration-200 cursor-pointer py-8 bg-gray-50"
     [ngClass]="{
-      'border-blue-500 bg-blue-50': isDragOver && isEngineer() && !disabled,
-      'border-gray-300': !isDragOver || !isEngineer() || disabled,
-      'cursor-not-allowed opacity-60': disabled || !isEngineer()
+      'border-blue-500 bg-blue-50': isDragOver && !disabled,
+      'border-gray-300': !isDragOver || disabled,
+      'cursor-not-allowed opacity-60': disabled
     }"
     (dragover)="isDragOver = true; $event.preventDefault()"
     (dragleave)="isDragOver = false"
@@ -15,23 +15,23 @@
       [attr.multiple]="multiple ? '' : null"
       [accept]="allowedTypes.join(',')"
       class="hidden"
-      [disabled]="disabled || !isEngineer()"
+  [disabled]="disabled"
       (change)="onFileSelect($event)"
     />
     <mat-icon
       [ngClass]="{
-        'text-blue-500': isDragOver && isEngineer() && !disabled,
-        'text-gray-400': !isDragOver || !isEngineer() || disabled
+        'text-blue-500': isDragOver && !disabled,
+        'text-gray-400': !isDragOver || disabled
       }"
       style="font-size: 48px;"
     >folder</mat-icon>
     <span
       class="mt-2 text-gray-500"
       [ngClass]="{
-        'text-blue-600': isDragOver && isEngineer() && !disabled
+        'text-blue-600': isDragOver && !disabled
       }"
     >
-      {{ isEngineer() && !disabled ? 'Arraste seus arquivos aqui ou clique para selecionar' : 'Visualização de anexos' }}
+      {{ !disabled ? 'Arraste seus arquivos aqui ou clique para selecionar' : 'Visualização de anexos' }}
     </span>
     <span class="text-xs text-gray-400 mt-1">PDF, Word, Excel</span>
   </label>
@@ -46,7 +46,7 @@
         {{ file.name }}
       </span>
       <button
-        *ngIf="isEngineer() && !disabled"
+        *ngIf="!disabled"
         mat-icon-button
         color="warn"
         (click)="removeFile(i)"
