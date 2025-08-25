@@ -1,0 +1,72 @@
+<div class="w-full flex flex-col items-center">
+  <label
+    class="w-full flex flex-col items-center justify-center border-2 border-dashed rounded-lg transition-colors duration-200 cursor-pointer py-8"
+    [ngClass]="{
+      'border-blue-500 bg-[rgba(190,219,255,0.16)]': isDragOver && !disabled,
+      'border-gray-300': !isDragOver || disabled,
+      'cursor-not-allowed opacity-60': disabled
+    }"
+    (dragover)="isDragOver = true; $event.preventDefault()"
+    (dragleave)="isDragOver = false"
+    (drop)="onFileDrop($event)"
+  >
+    <input
+      type="file"
+      [attr.multiple]="multiple ? '' : null"
+      [accept]="allowedTypes.join(',')"
+      class="hidden"
+      [disabled]="disabled"
+      (change)="onFileSelect($event)"
+    />
+    <mat-icon
+      [ngClass]="{
+        'text-blue-500': isDragOver && !disabled,
+        'text-gray-400': !isDragOver || disabled
+      }"
+      style="font-size: 48px"
+      >folder</mat-icon
+    >
+    <span
+      class="mt-2 text-gray-500"
+      [ngClass]="{
+        'text-blue-600': isDragOver && !disabled
+      }"
+    >
+      {{
+        !disabled
+          ? ('fileUpload.dragDrop' | translate)
+          : ('fileUpload.viewOnly' | translate)
+      }}
+    </span>
+  <span class="text-xs text-gray-400 mt-1">{{ 'fileUpload.acceptedTypes' | translate }}</span>
+  </label>
+
+  <div class="w-full mt-4 space-y-2" *ngIf="files.length > 0">
+    <div
+      class="flex items-center justify-between rounded px-3 py-2"
+      *ngFor="let file of files; let i = index"
+    >
+      <span class="flex items-center" [title]="file.name">
+        <div class="flex items-center">
+          <mat-icon class="mr-1 text-gray-400" style="font-size: 18px"
+            >attach_file</mat-icon
+          >
+        </div>
+        <div class="m-0 p-0 truncate max-w-[220px]">
+          {{ file.name }}
+        </div>
+      </span>
+      <button
+        *ngIf="!disabled"
+        mat-icon-button
+        color="warn"
+        type="button"
+        (click)="removeFile(i)"
+        [attr.aria-label]="('fileUpload.remove' | translate) + ' ' + file.name"
+        class="ml-2"
+      >
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+  </div>
+</div>

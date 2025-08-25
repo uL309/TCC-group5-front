@@ -53,6 +53,8 @@ import {
   PieceData,
 } from './add-piece-dialog.component';
 import { NgxMaskDirective } from 'ngx-mask';
+import { FileUploadComponent } from 'src/app/shared/file-upload/file-upload.component';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-registry-os-dialog',
@@ -60,46 +62,43 @@ import { NgxMaskDirective } from 'ngx-mask';
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    MatDialogModule,
+    FormsModule,
     MatFormFieldModule,
     MatInputModule,
     MatSelectModule,
-    MatAutocompleteModule,
+    MatButtonModule,
+    MatIconModule,
+    MatCardModule,
+    MatDividerModule,
     MatDatepickerModule,
     MatNativeDateModule,
-    MatButtonModule,
-    MatDividerModule,
-    MatIconModule,
+    MatDialogModule,
+    MatAutocompleteModule,
     TranslateModule,
-    MatCardModule,
-    NgxMaskDirective
+    NgxMaskDirective,
+    FileUploadComponent,
   ],
   templateUrl: './registry-os-dialog.component.html',
   styleUrls: ['./registry-os-dialog.component.scss'],
-  providers: [{ provide: MAT_DATE_LOCALE, useValue: 'pt-BR' }],
   changeDetection: ChangeDetectionStrategy.OnPush,
   animations: [
     trigger('staggerInputs', [
       transition(':enter', [
-        query(
-          '.stagger-input',
-          [
-            style({ opacity: 0, transform: 'translateY(12px)' }),
-            stagger(
-              150,
-              animate(
-                '400ms ease-out',
-                style({ opacity: 1, transform: 'none' })
-              )
+        query('.stagger-input', [
+          style({ opacity: 0, transform: 'translateY(10px)' }),
+          stagger(40, [
+            animate(
+              '0.2s cubic-bezier(0.4,0,0.2,1)',
+              style({ opacity: 1, transform: 'none' })
             ),
-          ],
-          { optional: true }
-        ),
+          ]),
+        ]),
       ]),
     ]),
   ],
 })
 export class RegistryOsDialogComponent implements OnInit {
+  attachedFiles: File[] = [];
   translate = inject(TranslateService);
   private toast = inject(ToastrService);
   private fb = inject(FormBuilder);

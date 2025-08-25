@@ -355,5 +355,20 @@
     "timeSummary": "Resumen de Tiempo de Servicio",
     "order": "Orden",
     "totalService": "Total del Servicio"
-  }
+  },
+  "notificationBell": {
+    "title": "Notificaciones",
+    "markAll": "Marcar todas como leídas",
+    "close": "Cerrar",
+    "seeMore": "Ver más...",
+    "empty": "No se encontraron notificaciones.",
+    "actions": "Acciones de la notificación"
+  },
+  "fileUpload": {
+    "dragDrop": "Arrastra tus archivos aquí o haz clic para seleccionar",
+    "viewOnly": "Vista de adjuntos",
+    "acceptedTypes": "PDF, Word, Excel",
+    "remove": "Eliminar"
+  },
+  "documents": "Documentos"
 }
