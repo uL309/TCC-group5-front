@@ -1,8 +1,8 @@
 <div class="w-full flex flex-col items-center">
   <label
-    class="w-full flex flex-col items-center justify-center border-2 border-dashed rounded-lg transition-colors duration-200 cursor-pointer py-8 bg-gray-50"
+    class="w-full flex flex-col items-center justify-center border-2 border-dashed rounded-lg transition-colors duration-200 cursor-pointer py-8"
     [ngClass]="{
-      'border-blue-500 bg-blue-50': isDragOver && !disabled,
+      'border-blue-500 bg-[rgba(190,219,255,0.16)]': isDragOver && !disabled,
       'border-gray-300': !isDragOver || disabled,
       'cursor-not-allowed opacity-60': disabled
     }"
@@ -15,7 +15,7 @@
       [attr.multiple]="multiple ? '' : null"
       [accept]="allowedTypes.join(',')"
       class="hidden"
-  [disabled]="disabled"
+      [disabled]="disabled"
       (change)="onFileSelect($event)"
     />
     <mat-icon
@@ -23,32 +23,44 @@
         'text-blue-500': isDragOver && !disabled,
         'text-gray-400': !isDragOver || disabled
       }"
-      style="font-size: 48px;"
-    >folder</mat-icon>
+      style="font-size: 48px"
+      >folder</mat-icon
+    >
     <span
       class="mt-2 text-gray-500"
       [ngClass]="{
         'text-blue-600': isDragOver && !disabled
       }"
     >
-      {{ !disabled ? 'Arraste seus arquivos aqui ou clique para selecionar' : 'Visualização de anexos' }}
+      {{
+        !disabled
+          ? "Arraste seus arquivos aqui ou clique para selecionar"
+          : "Visualização de anexos"
+      }}
     </span>
     <span class="text-xs text-gray-400 mt-1">PDF, Word, Excel</span>
   </label>
 
   <div class="w-full mt-4 space-y-2" *ngIf="files.length > 0">
     <div
-      class="flex items-center justify-between bg-gray-100 rounded px-3 py-2"
+      class="flex items-center justify-between rounded px-3 py-2"
       *ngFor="let file of files; let i = index"
     >
-      <span class="truncate max-w-[220px] text-gray-700" [title]="file.name">
-        <mat-icon class="mr-1 text-gray-400" style="font-size:18px;">attach_file</mat-icon>
-        {{ file.name }}
+      <span class="flex items-center" [title]="file.name">
+        <div class="flex items-center">
+          <mat-icon class="mr-1 text-gray-400" style="font-size: 18px"
+            >attach_file</mat-icon
+          >
+        </div>
+        <div class="m-0 p-0 truncate max-w-[220px]">
+          {{ file.name }}
+        </div>
       </span>
       <button
         *ngIf="!disabled"
         mat-icon-button
         color="warn"
+        type="button"
         (click)="removeFile(i)"
         [attr.aria-label]="'Remover ' + file.name"
         class="ml-2"

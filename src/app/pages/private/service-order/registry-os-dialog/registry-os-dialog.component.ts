@@ -76,7 +76,6 @@ import { FormsModule } from '@angular/forms';
     MatAutocompleteModule,
     TranslateModule,
     NgxMaskDirective,
-    AddPieceDialogComponent,
     FileUploadComponent,
   ],
   templateUrl: './registry-os-dialog.component.html',
