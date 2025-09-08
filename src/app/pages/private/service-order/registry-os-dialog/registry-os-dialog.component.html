@@ -63,7 +63,7 @@
     <!-- File Upload (apenas ENGENHEIRO pode anexar, outros só visualizam) -->
   <h4 class="stagger-input text-lg mt-[-15px] font-medium mb-4">{{ 'documents' | translate }}</h4>
     <app-file-upload
-      [disabled]="role !== UserRole.ENGENHEIRO"
+      [disabled]="role !== UserRole.ENGENHEIRO && role !== UserRole.ADMIN"
       [(ngModel)]="attachedFiles"
       class="stagger-input mb-6"
     ></app-file-upload>
