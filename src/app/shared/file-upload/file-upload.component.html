@@ -44,29 +44,48 @@
   <div class="w-full mt-4 space-y-2" *ngIf="files.length > 0">
     <div
       class="flex items-center justify-between rounded px-3 py-2"
+      [ngClass]="{'border border-blue-100 bg-blue-50': isViewOnly(file)}"
       *ngFor="let file of files; let i = index"
     >
       <span class="flex items-center" [title]="file.name">
         <div class="flex items-center">
-          <mat-icon class="mr-1 text-gray-400" style="font-size: 18px"
-            >attach_file</mat-icon
+          <mat-icon class="mr-1" [ngClass]="{'text-blue-500': isViewOnly(file), 'text-gray-400': !isViewOnly(file)}" style="font-size: 18px"
+            >{{ isViewOnly(file) ? 'description' : 'attach_file' }}</mat-icon
           >
         </div>
-        <div class="m-0 p-0 truncate max-w-[220px]">
+        <div class="m-0 p-0 truncate max-w-[200px]" [ngClass]="{'text-blue-700 font-medium': isViewOnly(file)}">
           {{ file.name }}
         </div>
       </span>
-      <button
-        *ngIf="!disabled"
-        mat-icon-button
-        color="warn"
-        type="button"
-        (click)="removeFile(i)"
-        [attr.aria-label]="('fileUpload.remove' | translate) + ' ' + file.name"
-        class="ml-2"
-      >
-        <mat-icon>close</mat-icon>
-      </button>
+      <div class="flex items-center">
+        <!-- Botão de download (apenas para arquivos existentes/carregados do servidor) -->
+        <button
+          *ngIf="isViewOnly(file) && orderId"
+          mat-icon-button
+          color="primary"
+          type="button"
+          (click)="downloadFile(i)"
+          [attr.aria-label]="'fileUpload.download' | translate"
+          [matTooltip]="'fileUpload.download' | translate"
+          class="ml-2"
+        >
+          <mat-icon>download</mat-icon>
+        </button>
+        
+        <!-- Botão de remover (apenas para arquivos adicionados pelo usuário) -->
+        <button
+          *ngIf="!disabled && (!isViewOnly(file) || !orderId)"
+          mat-icon-button
+          color="warn"
+          type="button"
+          (click)="removeFile(i)"
+          [attr.aria-label]="('fileUpload.remove' | translate) + ' ' + file.name"
+          matTooltip="{{ 'fileUpload.remove' | translate }}"
+          class="ml-2"
+        >
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
     </div>
   </div>
 </div>

@@ -65,6 +65,9 @@
     <app-file-upload
       [disabled]="role !== UserRole.ENGENHEIRO && role !== UserRole.ADMIN"
       [(ngModel)]="attachedFiles"
+      [ngModelOptions]="{standalone: true}"
+      [orderId]="id ? id : undefined"
+      (downloadRequest)="handleFileDownload($event)"
       class="stagger-input mb-6"
     ></app-file-upload>
 
