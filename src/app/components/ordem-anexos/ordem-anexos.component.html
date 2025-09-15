@@ -1,0 +1,82 @@
+<mat-card class="mb-4">
+  <mat-card-header>
+    <mat-card-title>Anexos</mat-card-title>
+  </mat-card-header>
+  
+  <mat-card-content>
+    <div class="my-4">
+      <app-file-upload
+        [multiple]="false"
+        (filesChange)="onFileSelected($event)"
+        [disabled]="isUploading">
+      </app-file-upload>
+    </div>
+    
+    <!-- Barra de progresso do upload -->
+    @if (isUploading) {
+      <div class="mb-4">
+        <div class="flex justify-between mb-1">
+          <span class="text-sm">Upload em progresso...</span>
+          <span class="text-sm">{{ uploadProgress }}%</span>
+        </div>
+        <mat-progress-bar 
+          [value]="uploadProgress"
+          color="primary"
+          mode="determinate">
+        </mat-progress-bar>
+        <div class="flex justify-end mt-2">
+          <button 
+            mat-button 
+            color="warn" 
+            (click)="cancelarUpload()">
+            Cancelar
+          </button>
+        </div>
+      </div>
+    }
+    
+    <mat-divider class="my-4"></mat-divider>
+    
+    <!-- Lista de anexos -->
+    <h3 class="text-lg font-medium mb-3">Arquivos anexados</h3>
+    
+    @if (isLoading) {
+      <div class="flex justify-center my-4">
+        <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+      </div>
+    } @else if (anexos.length === 0) {
+      <p class="text-gray-500 italic text-center my-4">
+        Nenhum arquivo anexado à esta ordem de serviço.
+      </p>
+    } @else {
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        @for (anexo of anexos; track anexo.nome) {
+          <div class="border rounded-md p-3 flex items-center justify-between bg-gray-50">
+            <div class="flex items-center overflow-hidden">
+              <mat-icon class="mr-2" [matTooltip]="getFileIcon(anexo)">
+                {{ getFileIcon(anexo) }}
+              </mat-icon>
+              <span class="truncate" [matTooltip]="anexo.nome">{{ anexo.nome }}</span>
+            </div>
+            <div class="flex">
+              <button 
+                mat-icon-button 
+                color="primary" 
+                (click)="downloadAnexo(anexo)"
+                matTooltip="Baixar arquivo">
+                <mat-icon>download</mat-icon>
+              </button>
+              <button 
+                mat-icon-button 
+                color="warn" 
+                (click)="excluirAnexo(anexo)"
+                matTooltip="Excluir arquivo">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </mat-card-content>
+</mat-card>

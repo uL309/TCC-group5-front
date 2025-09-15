@@ -1,0 +1,46 @@
+<div class="file-uploader">
+  <div class="file-input-container">
+    <input 
+      type="file" 
+      class="file-input" 
+      [attr.accept]="acceptedFileTypes" 
+      [disabled]="isUploading"
+      (change)="onFileSelected($event)">
+    
+    <button 
+      mat-raised-button 
+      color="primary" 
+      type="button" 
+      [disabled]="isUploading"
+      class="select-file-btn">
+      <mat-icon>attach_file</mat-icon>
+      {{ buttonLabel }}
+    </button>
+    
+    <span class="file-type-hint">
+      Tamanho máximo: {{ maxFileSize }}MB
+    </span>
+  </div>
+  
+  <div class="upload-progress" *ngIf="isUploading">
+    <div class="progress-container">
+      <div class="progress-info">
+        <span>Enviando arquivo...</span>
+        <span>{{ progress }}%</span>
+      </div>
+      <mat-progress-bar 
+        mode="determinate" 
+        [value]="progress" 
+        color="primary">
+      </mat-progress-bar>
+    </div>
+    
+    <button 
+      mat-button 
+      color="warn" 
+      (click)="cancelUpload()" 
+      class="cancel-btn">
+      Cancelar
+    </button>
+  </div>
+</div>

@@ -322,7 +322,11 @@
   "loading": "Carregando...",
   "noEmployeeFound": "Nenhum funcionário encontrado",
   "success": {
-    "generic": "Operação feita com sucesso!"
+    "generic": "Operação feita com sucesso!",
+    "upload": "Arquivos enviados com sucesso!"
+  },
+  "warning": {
+    "partialUpload": "Alguns arquivos não puderam ser enviados. A operação foi concluída parcialmente."
   },
   "hello": "Olá, {{name}}",
   "register": "Cadastrar",
@@ -378,7 +382,8 @@
     "dragDrop": "Arraste seus arquivos aqui ou clique para selecionar",
     "viewOnly": "Visualização de anexos",
     "acceptedTypes": "PDF, Word, Excel",
-    "remove": "Remover"
+    "remove": "Remover",
+    "download": "Baixar arquivo"
   },
   "documents": "Documentos"
 }

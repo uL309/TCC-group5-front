@@ -159,6 +159,11 @@ export class RegistryOsDialogComponent implements OnInit {
     if (this.role === UserRole.AUDITOR) {
       this.form.disable();
     }
+    
+    // Se for uma ordem existente, carregar os anexos existentes
+    if (this.id) {
+      this.carregarAnexosExistentes(this.id);
+    }
 
     const requests: {
       engines: ReturnType<MotorService['listar']>;
@@ -171,6 +176,7 @@ export class RegistryOsDialogComponent implements OnInit {
 
     if (this.id) {
       requests.os = this.cabecalhoOrdemService.buscarPorId(this.id);
+      // A função carregarAnexosExistentes já foi chamada no ngOnInit
     }
 
     forkJoin(requests).subscribe({
@@ -307,9 +313,105 @@ export class RegistryOsDialogComponent implements OnInit {
     };
 
     serviceMethod.call(this.cabecalhoOrdemService, os).subscribe({
-      next: () => {
-        this.toast.success(this.translate.instant('success.generic'));
-        this.dialogRef.close(true);
+      next: (response) => {
+        try {
+          // Extrair o ID da ordem se estiver sendo criada
+          const orderId = this.id ?? this.extractOrderId(response);
+          console.log(`[ORDEM-SERVICE] ID da ordem: ${orderId}`);
+          
+          // Verificar se temos um ID válido
+          if (!orderId) {
+            console.warn('[ORDEM-SERVICE] Não foi possível obter um ID válido para a ordem');
+            this.toast.success(this.translate.instant('success.generic'));
+            this.dialogRef.close(true);
+            return;
+          }
+          
+          // Verificar se existem arquivos para fazer upload
+          if (!this.attachedFiles || this.attachedFiles.length === 0) {
+            console.log('[ORDEM-ANEXOS] Nenhum arquivo para upload. Operação concluída.');
+            this.toast.success(this.translate.instant('success.generic'));
+            this.dialogRef.close(true);
+            return;
+          }
+          
+          console.log(`[ORDEM-ANEXOS] Processando ${this.attachedFiles.length} anexos para OS #${orderId}`);
+          
+          // Verificar quais arquivos precisam ser enviados:
+          // - Arquivos carregados da API teriam tamanho 0, são apenas representações
+          // - Arquivos com a propriedade anexoName são anexos existentes e não precisam ser enviados
+          const arquivosParaUpload = this.attachedFiles.filter(file => {
+            const deveEnviar = file && file.size > 0 && !(file as any).anexoName;
+            if (!deveEnviar) {
+              console.log(`[ORDEM-ANEXOS] Ignorando arquivo: ${file?.name || 'indefinido'} (representação de anexo existente)`);
+            }
+            return deveEnviar;
+          });
+          
+          if (arquivosParaUpload.length === 0) {
+            console.log('[ORDEM-ANEXOS] Nenhum arquivo novo para upload. Operação concluída.');
+            this.toast.success(this.translate.instant('success.generic'));
+            this.dialogRef.close(true);
+            return;
+          }
+          
+          console.log(`[ORDEM-ANEXOS] Iniciando upload de ${arquivosParaUpload.length} novos anexos`);
+          
+          // Criar um array para armazenar todas as operações de upload
+          const uploadPromises: Promise<void>[] = [];
+          
+          // Para cada arquivo, criar uma promessa de upload
+          for (const file of arquivosParaUpload) {
+            if (!file) continue; // Pular undefined/null
+            
+            const uploadPromise = new Promise<void>((resolve, reject) => {
+              try {
+                console.log(`[ORDEM-ANEXOS] Enviando arquivo: ${file.name} (${file.size} bytes)`);
+                const uploadOperation = this.cabecalhoOrdemService.uploadAnexo(orderId, file);
+                
+                // Monitorar o progresso do upload
+                uploadOperation.progress$.subscribe({
+                  next: progress => console.log(`[ORDEM-ANEXOS] Progresso (${file.name}): ${progress}%`),
+                  error: err => console.warn(`[ORDEM-ANEXOS] Erro ao monitorar progresso (${file.name}):`, err)
+                });
+                
+                // Processar o resultado do upload
+                uploadOperation.response$.subscribe({
+                  next: (result) => {
+                    console.log(`[ORDEM-ANEXOS] Upload concluído: ${file.name}`, result);
+                    resolve();
+                  },
+                  error: (error) => {
+                    console.error(`[ORDEM-ANEXOS] Erro ao fazer upload do arquivo ${file.name}:`, error);
+                    reject(error);
+                  }
+                });
+              } catch (error) {
+                console.error(`[ORDEM-ANEXOS] Erro ao iniciar upload para ${file.name}:`, error);
+                reject(error);
+              }
+            });
+            
+            uploadPromises.push(uploadPromise);
+          }
+          
+          // Aguardar todos os uploads serem concluídos
+          Promise.all(uploadPromises)
+            .then(() => {
+              console.log('[ORDEM-ANEXOS] Todos os arquivos foram enviados com sucesso');
+              this.toast.success(this.translate.instant('success.generic'));
+              this.dialogRef.close(true);
+            })
+            .catch((error) => {
+              console.error('[ORDEM-ANEXOS] Ocorreram erros ao enviar alguns arquivos:', error);
+              this.toast.warning(this.translate.instant('warning.partialUpload'));
+              this.dialogRef.close(true);
+            });
+        } catch (error) {
+          console.error('[ORDEM-SERVICE] Erro ao processar a resposta ou enviar anexos:', error);
+          this.toast.success(this.translate.instant('success.generic')); // A ordem foi criada, então mostramos sucesso
+          this.dialogRef.close(true);
+        }
       },
       error: (err: { error: any }) => {
         const message = err?.error || this.translate.instant('error.unexpected');
@@ -327,5 +429,183 @@ export class RegistryOsDialogComponent implements OnInit {
 
   get isToDisable() {
     return !(this.role !== UserRole.AUDITOR); 
+  }
+  
+  /**
+   * Trata a solicitação de download de arquivo
+   * @param event Evento com orderId e fileName
+   */
+  /**
+   * Manipula a solicitação de download de arquivo
+   * @param event Evento de download com arquivo e índice
+   */
+  handleFileDownload(event: any): void {
+    console.log('[ORDEM-DOWNLOAD] Solicitação de download recebida:', event);
+    
+    if (!this.id) {
+      console.error('[ORDEM-DOWNLOAD] Não é possível baixar arquivo sem ID de ordem');
+      return;
+    }
+    
+    const file = event.file;
+    const fileName = file.name;
+    
+    // Verificar se temos o nome do anexo armazenado (quando é um anexo existente)
+    const nomeArquivo = (file as any).anexoName || fileName;
+    
+    try {
+      // Garantir que temos um ID válido
+      if (!this.id) {
+        throw new Error('ID da ordem de serviço não disponível');
+      }
+      
+      console.log(`[ORDEM-DOWNLOAD] Iniciando download direto: OS #${this.id}, anexo: ${nomeArquivo}`);
+      
+      // Usar o método de download direto que evita problemas de parsing JSON
+      this.cabecalhoOrdemService.downloadAnexoDireto(this.id, nomeArquivo, fileName);
+    } catch (downloadError) {
+      console.error('[ORDEM-DOWNLOAD] Erro no download direto:', downloadError);
+      
+      // Fallback para o método antigo caso o download direto falhe
+      console.log('[ORDEM-DOWNLOAD] Tentando método alternativo via URL...');
+      this.downloadViaUrl(nomeArquivo, fileName);
+    }
+  }
+  
+  /**
+   * Método alternativo de download via URL (usado como fallback)
+   */
+  private downloadViaUrl(nomeArquivo: string, fileName: string): void {
+    // Verificar novamente se o ID da ordem é válido
+    if (!this.id) {
+      console.error('[ORDEM-DOWNLOAD] Não é possível baixar arquivo sem ID de ordem');
+      this.toast.error(this.translate.instant('error.download'));
+      return;
+    }
+    
+    this.cabecalhoOrdemService.getAnexoUrl(this.id, nomeArquivo).subscribe({
+      next: (response) => {
+        if (response && response.fileUrl) {
+          console.log(`[ORDEM-DOWNLOAD] URL obtida para download: ${response.fileUrl}`);
+          this.cabecalhoOrdemService.downloadFile(response.fileUrl, fileName);
+        } else if (response && (response as any).downloadUrl) {
+          // Compatibilidade com diferentes formatos de resposta
+          console.log(`[ORDEM-DOWNLOAD] URL obtida (formato alternativo): ${(response as any).downloadUrl}`);
+          this.cabecalhoOrdemService.downloadFile((response as any).downloadUrl, fileName);
+        } else {
+          console.error('[ORDEM-DOWNLOAD] Resposta não contém URL válida:', response);
+          this.toast.error(this.translate.instant('error.download'));
+        }
+      },
+      error: (erro) => {
+        console.error('[ORDEM-DOWNLOAD] Erro ao obter URL para download:', erro);
+        this.toast.error(this.translate.instant('error.download'));
+      }
+    });
+  }
+  
+  /**
+   * Carrega os anexos existentes de uma ordem de serviço
+   * @param orderId ID da ordem de serviço
+   */
+  private carregarAnexosExistentes(orderId: number): void {
+    console.log(`[ORDEM-ANEXOS] Carregando anexos existentes para OS #${orderId}`);
+    
+    // Verificar se o usuário tem permissão para visualizar anexos
+    if (this.role === UserRole.ENGENHEIRO || this.role === UserRole.ADMIN || 
+        this.role === UserRole.SUPERVISOR || this.role === UserRole.AUDITOR) {
+      
+      this.cabecalhoOrdemService.listarAnexos(orderId).subscribe({
+        next: (anexos) => {
+          console.log(`[ORDEM-ANEXOS] ${anexos.length} anexos encontrados:`, anexos);
+          
+          if (anexos && anexos.length > 0) {
+            try {
+              // Processar os anexos recebidos (que agora são objetos com nome e url)
+              this.attachedFiles = anexos.map(anexo => {
+                // Verificar se nome é uma string válida
+                const nome = typeof anexo.nome === 'string' 
+                  ? anexo.nome 
+                  : String(anexo.nome || 'arquivo_sem_nome');
+                
+                // Determinar tipo com base na extensão
+                const extensao = (nome.split('.').pop() || '').toLowerCase();
+                let tipo = 'application/octet-stream';
+                
+                if (extensao === 'pdf') tipo = 'application/pdf';
+                else if (['doc', 'docx'].includes(extensao)) tipo = 'application/msword';
+                else if (['xls', 'xlsx'].includes(extensao)) tipo = 'application/vnd.ms-excel';
+                
+                // Criar arquivo vazio para representar o anexo existente
+                const file = new File([new Blob([''], { type: tipo })], nome, { type: tipo });
+                
+                // Armazenamos apenas o nome do arquivo, vamos obter a URL sob demanda
+                // para evitar problemas com acesso público ao storage
+                (file as any).anexoName = nome;
+                
+                return file;
+              });
+              
+              // Exibir informações para depuração
+              this.attachedFiles.forEach((file, index) => {
+                console.log(`[ORDEM-ANEXOS] Arquivo #${index}:`, file.name, `(${file.size} bytes)`);
+              });
+              
+              console.log(`[ORDEM-ANEXOS] ${this.attachedFiles.length} arquivos processados para exibição (incluindo anexos existentes)`);
+            } catch (erro) {
+              console.error('[ORDEM-ANEXOS] Erro ao processar anexos:', erro);
+              this.attachedFiles = [];
+            }
+          } else {
+            console.log('[ORDEM-ANEXOS] Nenhum anexo encontrado');
+            this.attachedFiles = [];
+          }
+        },
+        error: (erro) => {
+          console.error('[ORDEM-ANEXOS] Erro ao buscar anexos:', erro);
+          this.attachedFiles = [];
+        }
+      });
+    }
+  }
+  
+  /**
+   * Extrai o ID da ordem de serviço a partir da resposta do servidor
+   * @param response Resposta do servidor (texto)
+   * @returns ID da ordem de serviço ou undefined se não conseguir extrair
+   */
+  private extractOrderId(response: any): number | undefined {
+    if (!response) return undefined;
+    
+    try {
+      // Se a resposta já for um número, retornar diretamente
+      if (typeof response === 'number') return response;
+      
+      // Tentar converter para número se for string numérica
+      if (typeof response === 'string') {
+        const parsedId = parseInt(response, 10);
+        if (!isNaN(parsedId)) return parsedId;
+        
+        // Verificar se contém um ID na mensagem (ex: "Ordem #123 criada com sucesso")
+        const match = response.match(/(\d+)/);
+        if (match && match[1]) {
+          const extractedId = parseInt(match[1], 10);
+          if (!isNaN(extractedId)) return extractedId;
+        }
+      }
+      
+      // Se a resposta for um objeto, verificar se tem uma propriedade id
+      if (typeof response === 'object' && response !== null) {
+        if ('id' in response && typeof response.id === 'number') {
+          return response.id;
+        }
+      }
+      
+      console.warn('[ORDEM-SERVICE] Não foi possível extrair o ID da resposta:', response);
+      return undefined;
+    } catch (error) {
+      console.error('[ORDEM-SERVICE] Erro ao extrair ID da resposta:', error);
+      return undefined;
+    }
   }
 }
