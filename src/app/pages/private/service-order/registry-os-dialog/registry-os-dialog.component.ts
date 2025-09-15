@@ -18,13 +18,14 @@ import {
   FormArray,
   FormBuilder,
   FormGroup,
+  FormsModule,
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
-import { MAT_DATE_LOCALE, MatNativeDateModule } from '@angular/material/core';
+import { MatNativeDateModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import {
   MAT_DIALOG_DATA,
@@ -38,6 +39,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { NgxMaskDirective } from 'ngx-mask';
 import { ToastrService } from 'ngx-toastr';
 import { forkJoin } from 'rxjs';
 import { CabecalhoOrdemService } from 'src/app/core/services/cabecalho-ordem.service';
@@ -46,15 +48,13 @@ import { MotorService } from 'src/app/core/services/motor.service';
 import { CabecalhoOrdem } from 'src/app/interfaces/cabecalho-ordem';
 import { Cliente } from 'src/app/interfaces/cliente';
 import { Motor } from 'src/app/interfaces/motor';
+import { FileUploadComponent } from 'src/app/shared/file-upload/file-upload.component';
 import { UserRole } from '../../../../core/models/user-role.enum';
 import { AuthService } from '../../../../core/services/auth.service';
 import {
   AddPieceDialogComponent,
   PieceData,
 } from './add-piece-dialog.component';
-import { NgxMaskDirective } from 'ngx-mask';
-import { FileUploadComponent } from 'src/app/shared/file-upload/file-upload.component';
-import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-registry-os-dialog',
@@ -152,6 +152,8 @@ export class RegistryOsDialogComponent implements OnInit {
       description: [''],
       pieces: this.fb.array([]), // inicia com array vazio
       hours: [0, Validators.min(0)],
+      hours_estimate: [0, Validators.min(0)],
+      type: ['', Validators.required],
       valor_hora: [0, Validators.compose([Validators.min(0), Validators.pattern(/^\d+(\.\d{1,2})?$/)])],
     });
     if (this.role === UserRole.AUDITOR) {
@@ -300,6 +302,8 @@ export class RegistryOsDialogComponent implements OnInit {
         status: 0,
       })),
       tempo_usado: this.form.controls['hours'].value || 0,
+      tempo_estimado: this.form.controls['hours_estimate'].value || 0,
+      tipo: this.form.controls['type'].value,
     };
 
     serviceMethod.call(this.cabecalhoOrdemService, os).subscribe({

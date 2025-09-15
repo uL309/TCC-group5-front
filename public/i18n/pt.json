@@ -211,6 +211,11 @@
       "placeholder": "Digite a marca",
       "required": "A marca é obrigatória"
     },
+    "modelo": {
+      "label": "Modelo",
+      "placeholder": "Digite o modelo",
+      "required": "O modelo é obrigatório"
+    },
     "serie": {
       "label": "Número de Série",
       "placeholder": "Digite o número de série",
@@ -356,6 +361,8 @@
     "quantity": "Quantidade",
     "totalHours": "Total de Horas",
     "timeSummary": "Resumo de Tempo de Serviço",
+    "type": "Tipo",
+    "timeEstimated": "Tempo Estimado",
     "order": "Ordem",
     "totalService": "Total do Serviço"
   },

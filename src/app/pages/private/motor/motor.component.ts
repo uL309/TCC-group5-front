@@ -12,8 +12,8 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { MotorService } from 'src/app/core/services/motor.service';
 import { Motor } from 'src/app/interfaces/motor';
-import { RegistryMotorDialogComponent } from './registry-motor-dialog/registry-motor-dialog-component';
 import { DataSectionComponent } from 'src/app/shared/data-section/data-section.component';
+import { RegistryMotorDialogComponent } from './registry-motor-dialog/registry-motor-dialog-component';
 
 @Component({
   selector: 'app-motor',
@@ -37,6 +37,7 @@ export class MotorComponent implements OnInit {
   searchValue = '';
   displayedColumns: string[] = [
     'marca',
+    'modelo',
     'serie_motor',
     'data_cadastro',
     'horas_operacao',

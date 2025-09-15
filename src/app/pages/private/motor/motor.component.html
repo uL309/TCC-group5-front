@@ -44,7 +44,10 @@
     <th mat-header-cell *matHeaderCellDef>{{ "motor.marca.label" | translate }}</th>
     <td mat-cell *matCellDef="let element">{{ element.marca }}</td>
   </ng-container>
-
+<ng-container matColumnDef="modelo">
+    <th mat-header-cell *matHeaderCellDef>{{ "motor.modelo.label" | translate }}</th>
+    <td mat-cell *matCellDef="let element">{{ element.modelo }}</td>
+  </ng-container>
   <ng-container matColumnDef="serie_motor">
     <th mat-header-cell *matHeaderCellDef>{{ "motor.serie.label" | translate }}</th>
     <td mat-cell *matCellDef="let element">{{ element.serie_motor }}</td>

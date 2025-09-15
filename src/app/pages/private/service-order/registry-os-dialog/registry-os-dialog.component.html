@@ -54,6 +54,13 @@
     </mat-form-field>
     }
 
+    <mat-form-field appearance="outline" class="w-full stagger-input">
+      <mat-label>{{ "orderList.type" | translate }}</mat-label>
+      <mat-select formControlName="type" required>
+        <mat-option value="Manutenção A">Manutenção A</mat-option>
+        <mat-option value="Manutenção B">Manutenção B</mat-option>
+      </mat-select>
+    </mat-form-field>
     <!-- Description -->
     <mat-form-field appearance="outline" class="w-full stagger-input">
       <mat-label>{{ "orderList.description" | translate }}</mat-label>
@@ -75,6 +82,10 @@
       <input matInput type="number" formControlName="hours" />
     </mat-form-field>
 
+    <mat-form-field appearance="outline" class="w-full stagger-input">
+      <mat-label>{{ "orderList.timeEstimated" | translate }}</mat-label>
+      <input matInput type="number" formControlName="hours_estimate" />
+    </mat-form-field>
     <!-- Valor Hora -->
     <mat-form-field appearance="outline" class="w-full stagger-input">
       <mat-label>{{ "peca.value.label" | translate }} (R$)</mat-label>

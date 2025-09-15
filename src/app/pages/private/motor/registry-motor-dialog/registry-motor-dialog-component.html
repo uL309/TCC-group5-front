@@ -16,16 +16,38 @@
       >
         <mat-form-field class="w-full stagger-input" appearance="outline">
           <mat-label>{{ "motor.marca.label" | translate }}</mat-label>
-          <input data-cy="registry-motor-marca"
-            type="text"
-            matInput
-            formControlName="marca"
-            [placeholder]="'motor.marca.placeholder' | translate"
-          />
+           <mat-select formControlName="marca">
+            @for (marca of marcaMotor; track marca.marca) {
+            <mat-option [value]="marca.marca">{{
+              marca.marca
+            }}</mat-option>
+            }   
+          </mat-select>
           @if (registryForm.get('marca')?.hasError('required')) {
           <mat-error data-cy="registry-motor-marca-error">
             <mat-icon>error</mat-icon>
             {{ "motor.marca.required" | translate }}
+          </mat-error>
+          }
+        </mat-form-field>
+
+         <mat-form-field class="w-full stagger-input" appearance="outline">
+          <mat-label>{{ "motor.modelo.label" | translate }}</mat-label>
+           <mat-select formControlName="modelo">
+            @if(modeloMotor.length == 0) {
+            <mat-option disabled>{{
+              "peca.supplier.noSupplierFound" | translate
+            }}</mat-option>
+            } @else { @for (modelo of modeloMotor; track modelo.modelo) {
+            <mat-option [value]="modelo.modelo">{{
+              modelo.modelo
+            }}</mat-option>
+            } }
+          </mat-select>
+          @if (registryForm.get('modelo')?.hasError('required')) {
+          <mat-error data-cy="registry-motor-modelo-error">
+            <mat-icon>error</mat-icon>
+            {{ "motor.modelo.required" | translate }}
           </mat-error>
           }
         </mat-form-field>

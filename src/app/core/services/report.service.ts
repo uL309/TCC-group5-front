@@ -11,14 +11,22 @@ export class ReportService {
 
 
   downloadPdf() {
-    this.httpclient.get('http://localhost:8080/api/report/export', { responseType: 'blob' })
-  .subscribe(blob => {
-    const url = window.URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'relatorio-powerbi.pdf';
-    a.click();
-    window.URL.revokeObjectURL(url);
+  this.httpclient.get('http://localhost:8080/api/report/export', { responseType: 'blob', observe: 'response' })
+  .subscribe(response => {
+    if (response.status === 200) {
+      if (response.body) {
+        const url = window.URL.createObjectURL(response.body);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'relatorio-powerbi.pdf';
+        a.click();
+        window.URL.revokeObjectURL(url);
+      } else {
+        alert('Erro ao gerar PDF: resposta sem conteúdo');
+      }
+    } else {
+      alert('Erro ao gerar PDF');
+    }
   });
   }
 }

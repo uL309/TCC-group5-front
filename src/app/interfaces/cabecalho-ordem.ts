@@ -10,6 +10,8 @@ export interface CabecalhoOrdem {
   data_fechamento: Date;
   descricao:string;
   tempo_usado?: Number;
+  tempo_estimado: Number;
+  tipo: string;
   status: Number;
   supervisor: string;
   valor_hora: number;

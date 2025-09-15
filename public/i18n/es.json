@@ -210,6 +210,11 @@
       "placeholder": "Ingresa el nombre",
       "required": "El nombre es obligatorio"
     },
+    "marca": {
+      "label": "Marca",
+      "placeholder": "Ingresa la marca",
+      "required": "La marca es obligatoria"
+    },
     "serie": {
       "label": "Número de Serie",
       "placeholder": "Ingresa el número de serie",
@@ -354,7 +359,9 @@
     "totalHours": "Total de Horas",
     "timeSummary": "Resumen de Tiempo de Servicio",
     "order": "Orden",
-    "totalService": "Total del Servicio"
+    "totalService": "Total del Servicio",
+    "type": "Tipo",
+    "timeEstimated": "Tiempo Estimado"
   },
   "notificationBell": {
     "title": "Notificaciones",

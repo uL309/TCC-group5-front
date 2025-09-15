@@ -1,8 +1,8 @@
-import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Motor } from '../../interfaces/motor';
-import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -32,4 +32,5 @@ export class MotorService {
     const url = `${this.API}/gmotor?param=${id}`;
     return this.httpClient.get<Motor>(url);
   }
+
 }

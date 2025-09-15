@@ -211,6 +211,11 @@
       "placeholder": "Enter the brand",
       "required": "Brand is required"
     },
+    "modelo": {
+      "label": "Model",
+      "placeholder": "Enter the model",
+      "required": "Model is required"
+    },
     "serie": {
       "label": "Serial Number",
       "placeholder": "Enter the serial number",
@@ -353,7 +358,9 @@
     "totalHours": "Total Hours",
     "timeSummary": "Service Time Summary",
     "order": "Order",
-    "totalService": "Total Service"
+    "totalService": "Total Service",
+    "type": "Type",
+    "timeEstimated": "Estimated Time"
   },
   "notificationBell": {
     "title": "Notifications",

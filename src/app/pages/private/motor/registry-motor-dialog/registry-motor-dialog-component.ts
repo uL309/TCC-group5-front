@@ -16,6 +16,8 @@ import { Motor } from 'src/app/interfaces/motor';
 // Example: If the file is named default-manager-layout.component.tsx or is in a different folder, adjust accordingly
 import { animate, query, stagger, style, transition, trigger } from '@angular/animations';
 import { DefaultManagerLayoutComponent } from 'src/app/components/default-manager-layout/default-manager-layout.component';
+import { TipomotorService } from 'src/app/core/services/tipomotor.service';
+import { tipoMotor } from 'src/app/interfaces/tipo-motor';
 export interface DialogData {
   user: Motor;
 }
@@ -69,25 +71,67 @@ export class RegistryMotorDialogComponent implements OnInit {
   readonly data = inject<DialogData>(MAT_DIALOG_DATA);
   private dialogRef = inject(MatDialogRef<RegistryMotorDialogComponent>);
   private motorService = inject(MotorService);
+  private tipomotorService = inject(TipomotorService);
   private toastr = inject(ToastrService);
-
+  marcaMotor: tipoMotor[] = [];
+  modeloMotor: tipoMotor[] = [];
   user: Motor = this.data.user;
   isEditMode = !!this.user;
   translate = inject(TranslateService);
+
   ngOnInit(): void {
       this.registryForm = new FormGroup({
       id : new FormControl(''),
       marca: new FormControl('', [Validators.required]),
+      modelo: new FormControl('', [Validators.required]),
       serie_motor: new FormControl('', [Validators.required]),
       data_cadastro: new FormControl('', [Validators.required]),
       status: new FormControl(true),
       horas_operacao: new FormControl('', [Validators.required, Validators.min(1)]),
     });
-
+// Carrega a lista de tipos de motor ao entrar na tela
+  // Carrega a lista de tipos de motor ao entrar na tela
+  this.tipomotorService.listarTipoMotores().subscribe({
+    next: (lista) => {
+      // Remove marcas duplicadas e filtra undefined
+      const marcasUnicas = Array.from(new Set(lista.map(m => m.marca)))
+        .map(marca => lista.find(m => m.marca === marca))
+        .filter((m): m is tipoMotor => !!m); // <-- filtra undefined
+      this.marcaMotor = marcasUnicas;
+    },
+    error: () => {
+      this.toastr.error('Erro ao carregar tipos de motor');
+      this.marcaMotor = [];
+    }
+  });
     if (this.isEditMode) {
-      this.registryForm.patchValue(this.user);
-    } 
+      // Busca fornecedores e só faz patch do fornecedor após carregar
+      this.buscarModeloporMarca(this.user?.marca, () => {
+        this.registryForm.patchValue(this.user);
+      });
+    }
+    this.registryForm.get('marca')?.valueChanges.subscribe((marca) => {
+      this.registryForm.get('fornecedor')?.setValue('');
+      if (marca) {
+        this.buscarModeloporMarca(marca);
+      } else {
+        this.modeloMotor = [];
+      }
+    });
   }
+ buscarModeloporMarca(marca: string, afterLoad?: () => void) {
+    this.tipomotorService.buscarPorMarca(marca).subscribe({
+      next: (motores) => {
+        this.modeloMotor = motores;
+        if (afterLoad) afterLoad();
+      },
+      error: (err) => {
+        this.modeloMotor = [];
+        this.toastr.error('Erro ao buscar fornecedores');
+      },
+    });
+  }
+
 
 submit() {
   if (this.registryForm.invalid) {
