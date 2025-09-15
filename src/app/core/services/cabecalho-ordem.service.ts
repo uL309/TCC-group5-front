@@ -500,4 +500,76 @@ export class CabecalhoOrdemService {
     
     xhr.send();
   }
+  
+  /**
+   * Faz download do PDF da ordem de serviço
+   * @param cabecalhoId ID da ordem de serviço
+   */
+  downloadOrdemServicoPdf(cabecalhoId: number): void {
+    console.log(`[DOWNLOAD-PDF] Iniciando download do PDF da OS #${cabecalhoId}`);
+    
+    // URL do endpoint para download do PDF
+    const url = `${this.API}${this.PATH}/${cabecalhoId}/pdf`;
+    console.log(`[DOWNLOAD-PDF] URL: ${url}`);
+    
+    // Usar XMLHttpRequest para controle completo do download binário
+    const xhr = new XMLHttpRequest();
+    xhr.open('GET', url, true);
+    xhr.responseType = 'blob'; // Importante: especificar que a resposta é um blob
+    
+    // Adicionar o token de autenticação
+    const token = sessionStorage.getItem('auth-token');
+    if (token) {
+      xhr.setRequestHeader('Authorization', `Bearer ${token}`);
+    }
+    
+    // Adicionar cabeçalhos úteis para debug
+    xhr.setRequestHeader('Accept', 'application/pdf');
+    
+    // Habilitar credenciais para cookies, se necessário
+    xhr.withCredentials = true;
+    
+    xhr.onload = () => {
+      if (xhr.status === 200) {
+        console.log(`[DOWNLOAD-PDF] PDF recebido com sucesso para OS #${cabecalhoId}`);
+        const blob = new Blob([xhr.response], { type: 'application/pdf' });
+        
+        // Criar link para download
+        const blobUrl = window.URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = `ordem_servico_${cabecalhoId}.pdf`;
+        
+        // Iniciar download
+        document.body.appendChild(link);
+        link.click();
+        
+        // Limpar recursos
+        setTimeout(() => {
+          window.URL.revokeObjectURL(blobUrl);
+          document.body.removeChild(link);
+          console.log(`[DOWNLOAD-PDF] Download finalizado para OS #${cabecalhoId}`);
+        }, 200);
+      } else {
+        console.error(`[DOWNLOAD-PDF] Erro HTTP: ${xhr.status} ${xhr.statusText}`);
+        // Tentar extrair mais informações do erro
+        try {
+          const errorText = xhr.responseText;
+          if (errorText) {
+            console.error(`[DOWNLOAD-PDF] Detalhes do erro: ${errorText.substring(0, 200)}...`);
+          }
+        } catch (e) {
+          console.error('[DOWNLOAD-PDF] Não foi possível extrair detalhes do erro');
+        }
+        this.notificarErroDownload(`ordem_servico_${cabecalhoId}.pdf`);
+      }
+    };
+    
+    xhr.onerror = (event) => {
+      console.error(`[DOWNLOAD-PDF] Erro de rede no XHR:`, event);
+      this.notificarErroDownload(`ordem_servico_${cabecalhoId}.pdf`);
+    };
+    
+    xhr.send();
+  }
 }

@@ -353,6 +353,9 @@
     "update": "Atualizar",
     "cancel": "Cancelar",
     "save": "Salvar",
+    "downloadPdf": "Baixar PDF da OS",
+    "viewDetails": "Visualizar detalhes da OS",
+    "pdfDownloadStarted": "Download do PDF iniciado",
     "view": "Visualizar",
     "status": {
       "Pendente": "Pendente",

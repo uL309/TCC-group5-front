@@ -15,6 +15,7 @@ import { RegistryOsDialogComponent } from './registry-os-dialog/registry-os-dial
 import { MatDialog } from '@angular/material/dialog';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatMenuModule } from '@angular/material/menu';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { UserRole } from '../../../core/models/user-role.enum';
 import { AuthService } from '../../../core/services/auth.service';
 import { CabecalhoOrdemService } from 'src/app/core/services/cabecalho-ordem.service';
@@ -36,6 +37,7 @@ import { ToastrService } from 'ngx-toastr';
     MatDividerModule,
     MatButtonToggleModule,
     MatMenuModule,
+    MatTooltipModule,
   ],
   templateUrl: './os-list.component.html',
   styleUrls: ['./os-list.component.scss'],
@@ -163,5 +165,24 @@ export class OsListComponent implements OnInit {
           this.toast.error(message);
         },
       });
+  }
+  
+  /**
+   * Faz download do PDF da ordem de serviço
+   * @param os Ordem de serviço para download do PDF
+   */
+  downloadPdf(os: any): void {
+    if (!os || !os.id) {
+      this.toast.error(this.translate.instant('error.generic'));
+      return;
+    }
+    
+    try {
+      this.cabecalhoOrdemService.downloadOrdemServicoPdf(os.id);
+      this.toast.info(this.translate.instant('orderList.pdfDownloadStarted'));
+    } catch (error) {
+      console.error('Erro ao fazer download do PDF:', error);
+      this.toast.error(this.translate.instant('error.download'));
+    }
   }
 }

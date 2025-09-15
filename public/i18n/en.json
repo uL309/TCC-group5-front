@@ -346,6 +346,9 @@
     "cancel": "Cancel",
     "save": "Save",
     "view": "View",
+    "downloadPdf": "Download Service Order PDF",
+    "viewDetails": "View service order details",
+    "pdfDownloadStarted": "PDF download started",
     "status": {
       "Pendente": "Pending",
       "Andamento": "In Progress",

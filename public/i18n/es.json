@@ -347,6 +347,9 @@
     "cancel": "Cancelar",
     "save": "Guardar",
     "view": "Visualizar",
+    "downloadPdf": "Descargar PDF de la Orden de Servicio",
+    "viewDetails": "Ver detalles de la orden de servicio",
+    "pdfDownloadStarted": "Descarga del PDF iniciada",
     "status": {
       "Pendente": "Pendiente",
       "Andamento": "En Progreso",

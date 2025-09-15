@@ -161,7 +161,10 @@
                 <mat-icon>more_vert</mat-icon>
               </button>
             }
-            <button mat-icon-button (click)="openRegistryOsDialog(os)">
+            <button mat-icon-button (click)="downloadPdf(os)" matTooltip="{{ 'orderList.downloadPdf' | translate }}">
+              <mat-icon>picture_as_pdf</mat-icon>
+            </button>
+            <button mat-icon-button (click)="openRegistryOsDialog(os)" matTooltip="{{ 'orderList.viewDetails' | translate }}">
               <mat-icon>visibility</mat-icon>
             </button>
           </div>
