@@ -18,4 +18,6 @@ export interface CabecalhoOrdem {
   supervisor_nome?: string;
   status_descricao?: string;
   linhas?: LinhaOrdem[];
+  engenheiro_atuante?: string;
+  engenheiro_atuante_nome?: string;
 }

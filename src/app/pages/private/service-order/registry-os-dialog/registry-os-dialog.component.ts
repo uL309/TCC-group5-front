@@ -155,6 +155,7 @@ export class RegistryOsDialogComponent implements OnInit {
       hours_estimate: [0, Validators.min(0)],
       type: ['', Validators.required],
       valor_hora: [0, Validators.compose([Validators.min(0), Validators.pattern(/^\d+(\.\d{1,2})?$/)])],
+      engenheiro_atuante_nome: [{value: '', disabled: true}]
     });
     if (this.role === UserRole.AUDITOR) {
       this.form.disable();
@@ -216,6 +217,8 @@ export class RegistryOsDialogComponent implements OnInit {
             description: resultsWithOs.os.descricao,
             hours: resultsWithOs.os.tempo_usado || 0,
             valor_hora: resultsWithOs.os.valor_hora || 0,
+            engenheiro_atuante_nome: resultsWithOs.os.engenheiro_atuante_nome || '',
+            type: resultsWithOs.os.tipo,
           });
 
           this.form.setControl('pieces', piecesArray);

@@ -42,6 +42,13 @@
       <mat-datepicker #picker></mat-datepicker>
     </mat-form-field>
 
+     @if(role == UserRole.SUPERVISOR || role == UserRole.AUDITOR || role == UserRole.ADMIN) {
+    <mat-form-field appearance="outline" class="w-full stagger-input">
+      <mat-label>Engenheiro Atuante</mat-label>
+      <input matInput type="text" formControlName="engenheiro_atuante_nome" />
+    </mat-form-field>
+  }
+
     <!-- Status List -->
     @if (exibeStatus) {
     <mat-form-field appearance="outline" class="w-full stagger-input">
@@ -70,7 +77,7 @@
     <!-- File Upload (apenas ENGENHEIRO pode anexar, outros só visualizam) -->
   <h4 class="stagger-input text-lg mt-[-15px] font-medium mb-4">{{ 'documents' | translate }}</h4>
     <app-file-upload
-      [disabled]="role !== UserRole.ENGENHEIRO && role !== UserRole.ADMIN"
+      [disabled]="role !== UserRole.ENGENHEIRO && role !== UserRole.SUPERVISOR && role !== UserRole.ADMIN"
       [(ngModel)]="attachedFiles"
       [ngModelOptions]="{standalone: true}"
       [orderId]="id ? id : undefined"
