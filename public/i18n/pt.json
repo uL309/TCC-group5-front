@@ -199,7 +199,8 @@
       "placeholder": "Valor da peça",
       "required": "Valor é obrigatório",
       "min": "Valor deve ser positivo",
-      "pattern": "Valor deve ter no máximo 2 casas decimais"
+      "pattern": "Valor deve ter no máximo 2 casas decimais",
+      "hint": "Valor da hora de serviço para esta OS."
     }
   },
   "motor": {
@@ -333,6 +334,7 @@
   "update": "Atualizar",
 
   "orderList": {
+  "tabPartsServiceTime": "Peças e Tempo Serviço",
   "tabGeneral": "Geral",
   "tabHoursAttachments": "Horas e Anexos",
   "tabParts": "Peças",

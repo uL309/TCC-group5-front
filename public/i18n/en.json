@@ -198,7 +198,8 @@
       "placeholder": "Part value",
       "required": "Value is required",
       "min": "Value must be positive",
-      "pattern": "Value must have at most 2 decimal places"
+      "pattern": "Value must have at most 2 decimal places",
+      "hint": "Service hour value for this order."
     }
   },
   "motor": {
@@ -325,6 +326,7 @@
   "register": "Register",
   "update": "Update",
   "orderList": {
+  "tabPartsServiceTime": "Parts & Service Time",
   "tabGeneral": "General",
   "tabHoursAttachments": "Hours & Attachments",
   "tabParts": "Parts",

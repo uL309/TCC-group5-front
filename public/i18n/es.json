@@ -198,7 +198,8 @@
       "placeholder": "Valor de la pieza",
       "required": "El valor es obligatorio",
       "min": "El valor debe ser positivo",
-      "pattern": "El valor debe tener como máximo 2 decimales"
+      "pattern": "El valor debe tener como máximo 2 decimales",
+      "hint": "Valor de la hora de servicio para esta orden."
     }
   },
   "motor": {
@@ -326,6 +327,7 @@
   "register": "Registrar",
   "update": "Actualizar",
   "orderList": {
+  "tabPartsServiceTime": "Piezas y Tiempo de Servicio",
   "tabGeneral": "General",
   "tabHoursAttachments": "Horas y Adjuntos",
   "tabParts": "Piezas",
