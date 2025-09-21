@@ -88,82 +88,84 @@
         </div>
       </mat-tab>
       <!-- Aba 2: Peças e Tempo Serviço -->
-      <mat-tab label="{{ 'orderList.tabPartsServiceTime' | translate }}">
-        <div class="space-y-6 pt-2">
-          @if(!(role == UserRole.SUPERVISOR) && !isToDisable && !shouldHidePieceActions){
-            <p class="mb-2 text-xs" style="opacity:.7">{{ 'orderList.piecesSectionDescription' | translate }}</p>
-            <div class="mb-5 stagger-input">
-              <button mat-button color="primary" type="button" (click)="openAddPieceDialog()" aria-label="Adicionar peça">
-                <mat-icon>add</mat-icon> {{ "orderList.addPiece" | translate }}
-              </button>
+      <ng-container *ngIf="!(role == UserRole.SUPERVISOR && !id)">
+        <mat-tab label="{{ 'orderList.tabPartsServiceTime' | translate }}">
+          <div class="space-y-6 pt-2">
+            @if(!(role == UserRole.SUPERVISOR) && !isToDisable && !shouldHidePieceActions){
+              <p class="mb-2 text-xs" style="opacity:.7">{{ 'orderList.piecesSectionDescription' | translate }}</p>
+              <div class="mb-5 stagger-input">
+                <button mat-button color="primary" type="button" (click)="openAddPieceDialog()" aria-label="Adicionar peça">
+                  <mat-icon>add</mat-icon> {{ "orderList.addPiece" | translate }}
+                </button>
+              </div>
+            }
+            <div *ngIf="pieces.controls.length > 0" formArrayName="pieces">
+              <table class="w-full table-auto mt-2 stagger-input">
+                <thead>
+                  <tr>
+                    <th>{{ "orderList.piece" | translate }}</th>
+                    <th>{{ "orderList.quantity" | translate }}</th>
+                    <th>{{ "orderList.totalHours" | translate }}</th>
+                    <th *ngIf="!(role == UserRole.SUPERVISOR) && !isToDisable && !shouldHidePieceActions"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let grp of pieces.controls; let i = index" [formGroupName]="i">
+                    <td class="max-w-[150px] overflow-hidden text-ellipsis whitespace-nowrap"
+                      title="{{ grp.get('name')?.value }}">
+                      {{ grp.get("name")?.value }}
+                    </td>
+                    <td>{{ grp.get("quantity")?.value }}</td>
+                    <td>{{ grp.get("hours")?.value }}h</td>
+                    <td *ngIf="!(role == UserRole.SUPERVISOR) && !isToDisable && !shouldHidePieceActions" class="text-right">
+                      <div class="flex justify-end space-x-2">
+                        <button mat-icon-button color="accent" type="button" (click)="openAddPieceDialog(i)"
+                          aria-label="Editar peça">
+                          <mat-icon>edit</mat-icon>
+                        </button>
+                        <button mat-icon-button color="warn" type="button" (click)="removePiece(i)"
+                          aria-label="Remover peça">
+                          <mat-icon>delete</mat-icon>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
-          }
-          <div *ngIf="(pieces?.controls?.length || 0) > 0" formArrayName="pieces">
-            <table class="w-full table-auto mt-2 stagger-input">
-              <thead>
-                <tr>
-                  <th>{{ "orderList.piece" | translate }}</th>
-                  <th>{{ "orderList.quantity" | translate }}</th>
-                  <th>{{ "orderList.totalHours" | translate }}</th>
-                  <th *ngIf="!(role == UserRole.SUPERVISOR) && !isToDisable && !shouldHidePieceActions"></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr *ngFor="let grp of pieces.controls; let i = index" [formGroupName]="i">
-                  <td class="max-w-[150px] overflow-hidden text-ellipsis whitespace-nowrap"
-                    title="{{ grp.get('name')?.value }}">
-                    {{ grp.get("name")?.value }}
-                  </td>
-                  <td>{{ grp.get("quantity")?.value }}</td>
-                  <td>{{ grp.get("hours")?.value }}h</td>
-                  <td *ngIf="!(role == UserRole.SUPERVISOR) && !isToDisable && !shouldHidePieceActions" class="text-right">
-                    <div class="flex justify-end space-x-2">
-                      <button mat-icon-button color="accent" type="button" (click)="openAddPieceDialog(i)"
-                        aria-label="Editar peça">
-                        <mat-icon>edit</mat-icon>
-                      </button>
-                      <button mat-icon-button color="warn" type="button" (click)="removePiece(i)"
-                        aria-label="Remover peça">
-                        <mat-icon>delete</mat-icon>
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <!-- Campo de horas de serviço -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch mt-4">
-            <mat-form-field appearance="outline" class="w-full stagger-input">
-              <mat-label>{{ "orderList.hours" | translate }}</mat-label>
-              <input matInput type="number" formControlName="hours" />
-              <mat-hint>{{ 'orderList.hoursHint' | translate }}</mat-hint>
-            </mat-form-field>
-            <mat-form-field appearance="outline" class="w-full stagger-input">
-              <mat-label>{{ "peca.value.label" | translate }} (R$)</mat-label>
-              <input matInput formControlName="valor_hora" mask="separator.2" thousandSeparator="." decimalMarker="," />
-              <mat-hint>{{ 'peca.value.hint' | translate }}</mat-hint>
-              @if (form.get('valor_hora')?.hasError('required')) {
-              <mat-error>
-                <mat-icon>error</mat-icon>
-                {{ "peca.value.required" | translate }}
-              </mat-error>
-              } @else if (form.get('valor_hora')?.hasError('min')) {
-              <mat-error>
-                <mat-icon>error</mat-icon>
-                {{ "peca.value.min" | translate }}
-              </mat-error>
-              } @else if (form.get('valor_hora')?.hasError('pattern')) {
-              <mat-error>
-                <mat-icon>error</mat-icon>
-                {{ "peca.value.pattern" | translate }}
-              </mat-error>
-              }
-            </mat-form-field>
-          </div>
+            <!-- Campo de horas de serviço -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch mt-4">
+              <mat-form-field appearance="outline" class="w-full stagger-input">
+                <mat-label>{{ "orderList.hours" | translate }}</mat-label>
+                <input matInput type="number" formControlName="hours" />
+                <mat-hint>{{ 'orderList.hoursHint' | translate }}</mat-hint>
+              </mat-form-field>
+              <mat-form-field appearance="outline" class="w-full stagger-input">
+                <mat-label>{{ "peca.value.label" | translate }} (R$)</mat-label>
+                <input matInput formControlName="valor_hora" mask="separator.2" thousandSeparator="." decimalMarker="," />
+                <mat-hint>{{ 'peca.value.hint' | translate }}</mat-hint>
+                @if (form.get('valor_hora')?.hasError('required')) {
+                <mat-error>
+                  <mat-icon>error</mat-icon>
+                  {{ "peca.value.required" | translate }}
+                </mat-error>
+                } @else if (form.get('valor_hora')?.hasError('min')) {
+                <mat-error>
+                  <mat-icon>error</mat-icon>
+                  {{ "peca.value.min" | translate }}
+                </mat-error>
+                } @else if (form.get('valor_hora')?.hasError('pattern')) {
+                <mat-error>
+                  <mat-icon>error</mat-icon>
+                  {{ "peca.value.pattern" | translate }}
+                </mat-error>
+                }
+              </mat-form-field>
+            </div>
 
-        </div>
-      </mat-tab>
+          </div>
+        </mat-tab>
+      </ng-container>
       <!-- Aba 3: Anexos -->
       <mat-tab label="{{ 'orderList.tabAttachments' | translate }}">
         <div class="space-y-6 pt-2">
