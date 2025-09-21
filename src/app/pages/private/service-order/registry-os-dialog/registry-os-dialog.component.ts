@@ -23,6 +23,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { MatTabsModule } from '@angular/material/tabs';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatNativeDateModule } from '@angular/material/core';
@@ -78,6 +79,7 @@ import {
     TranslateModule,
     NgxMaskDirective,
   FileUploadComponent,
+  MatTabsModule,
   MatTooltipModule,
   ],
   templateUrl: './registry-os-dialog.component.html',
