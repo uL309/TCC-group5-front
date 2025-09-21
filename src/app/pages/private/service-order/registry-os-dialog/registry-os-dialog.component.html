@@ -81,7 +81,7 @@
               {{ "orderList.engineFlightHours" | translate }}
               <span class="text-xs ml-1">({{ 'orderList.engineFlightHoursHint' | translate }})</span>
             </mat-label>
-            <input matInput type="number" formControlName="hours_estimate" min="0"
+            <input matInput type="number" formControlName="horas_operacao" min="0"
               placeholder="{{ 'orderList.engineFlightHoursPlaceholder' | translate }}" class="font-semibold text-lg" />
             <mat-hint>{{ "orderList.timeEstimatedHint" | translate:{ tbo: form.get('hours_tbo')?.value } }}</mat-hint>
           </mat-form-field>
@@ -201,7 +201,7 @@
             <div class="mb-1"><b>{{ 'orderList.statusLabel' | translate }}:</b> {{ selectedStatus?.status_nome || '-' }}</div>
             <div class="mb-1"><b>{{ 'orderList.type' | translate }}:</b> {{ form.get('type')?.value }}</div>
             <div class="mb-1"><b>{{ 'orderList.engineTbo' | translate }}:</b> {{ form.get('hours_tbo')?.value }}h</div>
-            <div class="mb-1"><b>{{ 'orderList.engineFlightHours' | translate }}:</b> {{ form.get('hours_estimate')?.value }}h</div>
+            <div class="mb-1"><b>{{ 'orderList.engineFlightHours' | translate }}:</b> {{ form.get('horas_operacao')?.value }}h</div>
             <div class="mb-1"><b>{{ 'orderList.hours' | translate }}:</b> {{ form.get('hours')?.value }}h</div>
             <div class="mb-1"><b>{{ 'peca.value.label' | translate }}:</b> R$ {{ form.get('valor_hora')?.value }}</div>
             <div class="mb-1"><b>{{ 'orderList.pieces' | translate }}:</b> {{ (pieces?.controls?.length || 0) }}</div>
