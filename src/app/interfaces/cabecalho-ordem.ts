@@ -20,4 +20,5 @@ export interface CabecalhoOrdem {
   linhas?: LinhaOrdem[];
   engenheiro_atuante?: string;
   engenheiro_atuante_nome?: string;
+  horas_operacao_motor?: number;
 }

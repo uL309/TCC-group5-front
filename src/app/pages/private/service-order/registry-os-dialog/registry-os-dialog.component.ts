@@ -58,6 +58,7 @@ import {
   AddPieceDialogComponent,
   PieceData,
 } from './add-piece-dialog.component';
+import { ConfirmTboDialogComponent } from './confirm-tbo-dialog.component';
 
 @Component({
   selector: 'app-registry-os-dialog',
@@ -79,9 +80,9 @@ import {
     MatAutocompleteModule,
     TranslateModule,
     NgxMaskDirective,
-  FileUploadComponent,
-  MatTabsModule,
-  MatTooltipModule,
+    FileUploadComponent,
+    MatTabsModule,
+    MatTooltipModule,
   ],
   templateUrl: './registry-os-dialog.component.html',
   styleUrls: ['./registry-os-dialog.component.scss'],
@@ -171,7 +172,7 @@ export class RegistryOsDialogComponent implements OnInit {
       description: [''],
       pieces: this.fb.array([]), // inicia com array vazio
       hours: [0, Validators.min(0)],
-      hours_estimate: [0, Validators.min(0)],
+      horas_operacao: [0, Validators.min(0)],
       type: ['', Validators.required],
       valor_hora: [0, Validators.compose([Validators.min(0), Validators.pattern(/^\d+(\.\d{1,2})?$/)])],
       engenheiro_atuante_nome: [{ value: '', disabled: true }],
@@ -308,11 +309,32 @@ export class RegistryOsDialogComponent implements OnInit {
       return;
     }
 
+    // Verificação TBO
+    const horasOperacao = this.form.controls['horas_operacao'].value;
+    const tbo = this.form.controls['hours_tbo'].value;
+    if (horasOperacao > tbo) {
+      const mensagem = this.translate.instant('orderList.tboWarning', { horas: horasOperacao, tbo });
+      this.dialog.open(ConfirmTboDialogComponent, {
+        width: '400px',
+        data: { message: mensagem }
+      }).afterClosed().subscribe(result => {
+        if (result === true) {
+          this._submitOs();
+        }
+      });
+      return;
+    }
+    this._submitOs();
+  }
+
+  /**
+   * Realiza a submissão da OS (cadastrar ou atualizar), incluindo upload de anexos
+   */
+  private _submitOs() {
     const serviceMethod = this.id
       ? this.cabecalhoOrdemService.atualizar
       : this.cabecalhoOrdemService.cadastrar;
 
-    console.log(`this.form.controls['status'].value`, this.form.controls['status'].value)
     const os: CabecalhoOrdem = {
       id: this.id ?? undefined,
       status: this.form.controls['status'].value,
@@ -343,8 +365,9 @@ export class RegistryOsDialogComponent implements OnInit {
         status: 0,
       })),
       tempo_usado: this.form.controls['hours'].value || 0,
-      tempo_estimado: this.form.controls['hours_estimate'].value || 0,
+      tempo_estimado: this.form.controls['horas_operacao'].value || 0,
       tipo: this.form.controls['type'].value,
+      horas_operacao_motor: this.form.controls['horas_operacao'].value || 0,
     };
 
     serviceMethod.call(this.cabecalhoOrdemService, os).subscribe({
