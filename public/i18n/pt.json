@@ -364,6 +364,7 @@
     "date": "Data",
     "hours": "Horas Serviço",
     "pieces": "Peças",
+    "piecesHours": "Horas das Peças",
     "piece": "Peça",
     "statusLabel": "Status",
     "detail": "Detalhe",

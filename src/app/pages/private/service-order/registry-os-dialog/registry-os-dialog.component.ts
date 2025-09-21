@@ -1,3 +1,4 @@
+// Removido bloco duplicado de declaração de classe e getters fora do local correto
 import {
   animate,
   query,
@@ -102,6 +103,20 @@ import {
   ],
 })
 export class RegistryOsDialogComponent implements OnInit {
+  get selectedEngine() {
+    const id = this.form?.get('engine')?.value;
+    return this.engines.find(e => e.id === id) || null;
+  }
+
+  get selectedRequester() {
+    const cpf = this.form?.get('requester')?.value;
+    return this.customers.find(c => c.cpf === cpf) || null;
+  }
+
+  get selectedStatus() {
+    const id = this.form?.get('status')?.value;
+    return this.statuses.find(s => s.id === id) || null;
+  }
   attachedFiles: File[] = [];
   translate = inject(TranslateService);
   private toast = inject(ToastrService);
