@@ -356,6 +356,7 @@
     "downloadPdf": "Baixar PDF da OS",
     "viewDetails": "Visualizar detalhes da OS",
     "pdfDownloadStarted": "Download do PDF iniciado",
+    "completedOrderInfo": "Esta ordem de serviço está concluída. Não é possível adicionar novos documentos, apenas visualizar e baixar os existentes.",
     "view": "Visualizar",
     "status": {
       "Pendente": "Pendente",
