@@ -370,7 +370,7 @@
   "engineTboTooltip": "TBO (Tiempo Entre Revisiones) es el tiempo máximo recomendado de operación del motor antes de una revisión. Este campo es solo lectura.",
   "engineTboHint": "Tiempo máximo recomendado para revisión del motor.",
   "engineFlightHours": "Horas de Vuelo del Motor",
-  "engineFlightHoursHint": "Ingrese el tiempo de vuelo actual del motor.",
+  "engineFlightHoursHint": "Tiempo de vuelo actual del motor.",
   "engineFlightHoursPlaceholder": "Ej: 1200 (horas de vuelo)",
   "timeEstimatedHint": "El tiempo de vuelo debe ser menor o igual al TBO ({{tbo}}h)."
   },

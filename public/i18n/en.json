@@ -369,7 +369,7 @@
   "engineTboTooltip": "TBO (Time Between Overhaul) is the maximum recommended operating time before engine overhaul. This field is read-only.",
   "engineTboHint": "Maximum recommended time before engine overhaul.",
   "engineFlightHours": "Engine Flight Hours",
-  "engineFlightHoursHint": "Enter the current engine flight hours.",
+  "engineFlightHoursHint": "Current engine flight hours.",
   "engineFlightHoursPlaceholder": "Ex: 1200 (flight hours)",
   "timeEstimatedHint": "Flight hours must be less than or equal to TBO ({{tbo}}h)."
   },
