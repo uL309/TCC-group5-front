@@ -371,7 +371,8 @@
     "type": "Tipo",
     "timeEstimated": "Tempo Estimado",
     "order": "Ordem",
-    "totalService": "Total do Serviço"
+    "totalService": "Total do Serviço",
+    "activeEngineer": "Engenheiro Atuante"
   },
   "notificationBell": {
     "title": "Notificações",

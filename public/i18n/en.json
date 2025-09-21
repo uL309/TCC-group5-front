@@ -363,7 +363,8 @@
     "order": "Order",
     "totalService": "Total Service",
     "type": "Type",
-    "timeEstimated": "Estimated Time"
+    "timeEstimated": "Estimated Time",
+    "activeEngineer": "Active Engineer"
   },
   "notificationBell": {
     "title": "Notifications",

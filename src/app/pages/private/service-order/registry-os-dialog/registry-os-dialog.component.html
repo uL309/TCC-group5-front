@@ -44,7 +44,7 @@
 
      @if(role == UserRole.SUPERVISOR || role == UserRole.AUDITOR || role == UserRole.ADMIN) {
     <mat-form-field appearance="outline" class="w-full stagger-input">
-      <mat-label>Engenheiro Atuante</mat-label>
+      <mat-label>{{ "orderList.activeEngineer" | translate }}</mat-label>
       <input matInput type="text" formControlName="engenheiro_atuante_nome" />
     </mat-form-field>
   }
