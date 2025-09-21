@@ -180,10 +180,20 @@ export class RegistryOsDialogComponent implements OnInit {
     });
     this.form.get('engine')?.valueChanges.subscribe((engineId) => {
       const selectedEngine = this.engines.find(e => e.id === engineId);
-      if (selectedEngine && selectedEngine.tbo !== undefined) {
-        this.form.get('hours_tbo')?.setValue(selectedEngine.tbo);
+      if (selectedEngine) {
+        if (selectedEngine.tbo !== undefined) {
+          this.form.get('hours_tbo')?.setValue(selectedEngine.tbo);
+        } else {
+          this.form.get('hours_tbo')?.setValue(0);
+        }
+        if (selectedEngine.horas_operacao !== undefined) {
+          this.form.get('horas_operacao')?.setValue(selectedEngine.horas_operacao);
+        } else {
+          this.form.get('horas_operacao')?.setValue(0);
+        }
       } else {
         this.form.get('hours_tbo')?.setValue(0);
+        this.form.get('horas_operacao')?.setValue(0);
       }
     });
     if (this.role === UserRole.AUDITOR) {
