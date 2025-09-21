@@ -170,8 +170,21 @@
       <mat-tab label="{{ 'orderList.tabAttachments' | translate }}">
         <div class="space-y-6 pt-2">
           <p class="mb-2 text-xs" style="opacity:.7">{{ 'orderList.attachmentsDescription' | translate }}</p>
+
+          <!-- Mensagem quando ordem está concluída -->
+          @if (isOrdemConcluida) {
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
+              <div class="flex items-center">
+                <mat-icon class="text-blue-600 mr-2">info</mat-icon>
+                <p class="text-blue-800 text-sm">
+                  {{ 'orderList.completedOrderInfo' | translate }}
+                </p>
+              </div>
+            </div>
+          }
+
           <app-file-upload
-            [disabled]="role !== UserRole.ENGENHEIRO && role !== UserRole.SUPERVISOR && role !== UserRole.ADMIN"
+            [disabled]="(role !== UserRole.ENGENHEIRO && role !== UserRole.SUPERVISOR && role !== UserRole.ADMIN) || isOrdemConcluida"
             [(ngModel)]="attachedFiles" [ngModelOptions]="{standalone: true}" [orderId]="id ? id : undefined"
             (downloadRequest)="handleFileDownload($event)" class="stagger-input mb-6"></app-file-upload>
         </div>
