@@ -1,9 +1,9 @@
 <div class="p-6 registry-os-dialog h-full max-h-[80vh]" @staggerInputs>
   <h2 class="text-xl font-bold mb-4">
     {{
-      data.os
-        ? ("orderList.editTitle" | translate)
-        : ("orderList.createTitle" | translate)
+    data.os
+    ? ("orderList.editTitle" | translate)
+    : ("orderList.createTitle" | translate)
     }}
   </h2>
   <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-4">
@@ -14,7 +14,7 @@
         <mat-select formControlName="engine" required>
           <mat-option *ngFor="let eng of engines" [value]="eng.id">{{
             eng.serie_motor
-          }}</mat-option>
+            }}</mat-option>
         </mat-select>
       </mat-form-field>
 
@@ -23,7 +23,7 @@
         <mat-select formControlName="requester" required>
           <mat-option *ngFor="let cust of customers" [value]="cust.cpf">{{
             cust?.name
-          }}</mat-option>
+            }}</mat-option>
         </mat-select>
       </mat-form-field>
     </div>
@@ -31,23 +31,17 @@
     <!-- Date & Status -->
     <mat-form-field appearance="outline" class="w-full stagger-input">
       <mat-label>{{ "orderList.date" | translate }}</mat-label>
-      <input
-        data-cy="registry-date"
-        matInput
-        [matDatepicker]="picker"
-        formControlName="date"
-        required
-      />
+      <input data-cy="registry-date" matInput [matDatepicker]="picker" formControlName="date" required />
       <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
       <mat-datepicker #picker></mat-datepicker>
     </mat-form-field>
 
-     @if(role == UserRole.SUPERVISOR || role == UserRole.AUDITOR || role == UserRole.ADMIN) {
+    @if(role == UserRole.SUPERVISOR || role == UserRole.AUDITOR || role == UserRole.ADMIN) {
     <mat-form-field appearance="outline" class="w-full stagger-input">
       <mat-label>{{ "orderList.activeEngineer" | translate }}</mat-label>
       <input matInput type="text" formControlName="engenheiro_atuante_nome" />
     </mat-form-field>
-  }
+    }
 
     <!-- Status List -->
     @if (exibeStatus) {
@@ -56,7 +50,7 @@
       <mat-select formControlName="status" required>
         <mat-option *ngFor="let s of statuses" [value]="s.id">{{
           "orderList.status." + s.status_nome | translate
-        }}</mat-option>
+          }}</mat-option>
       </mat-select>
     </mat-form-field>
     }
@@ -75,15 +69,11 @@
     </mat-form-field>
 
     <!-- File Upload (apenas ENGENHEIRO pode anexar, outros só visualizam) -->
-  <h4 class="stagger-input text-lg mt-[-15px] font-medium mb-4">{{ 'documents' | translate }}</h4>
+    <h4 class="stagger-input text-lg mt-[-15px] font-medium mb-4">{{ 'documents' | translate }}</h4>
     <app-file-upload
       [disabled]="role !== UserRole.ENGENHEIRO && role !== UserRole.SUPERVISOR && role !== UserRole.ADMIN"
-      [(ngModel)]="attachedFiles"
-      [ngModelOptions]="{standalone: true}"
-      [orderId]="id ? id : undefined"
-      (downloadRequest)="handleFileDownload($event)"
-      class="stagger-input mb-6"
-    ></app-file-upload>
+      [(ngModel)]="attachedFiles" [ngModelOptions]="{standalone: true}" [orderId]="id ? id : undefined"
+      (downloadRequest)="handleFileDownload($event)" class="stagger-input mb-6"></app-file-upload>
 
     @if (id || role == UserRole.ADMIN) {
     <!-- Hours -->
@@ -92,20 +82,32 @@
       <input matInput type="number" formControlName="hours" />
     </mat-form-field>
 
-    <mat-form-field appearance="outline" class="w-full stagger-input">
-      <mat-label>{{ "orderList.timeEstimated" | translate }}</mat-label>
-      <input matInput type="number" formControlName="hours_estimate" />
-    </mat-form-field>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
+      <mat-form-field appearance="outline" class="w-full stagger-input" floatLabel="always">
+        <mat-label>
+          <span class="flex items-center">
+            {{ "orderList.engineTbo" | translate }}
+            <mat-icon matTooltip="{{ 'orderList.engineTboTooltip' | translate }}" class="ml-1 text-base text-gray-400">info</mat-icon>
+          </span>
+        </mat-label>
+        <div class="flex items-center gap-2">
+          <input matInput [value]="form.get('hours_tbo')?.value + 'h'" readonly tabindex="-1" class="bg-gray-50 cursor-not-allowed font-semibold text-lg" style="max-width: 120px;" />
+          <span class="text-xs text-gray-500">{{ 'orderList.engineTboHint' | translate }}</span>
+        </div>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="w-full stagger-input">
+        <mat-label>
+          {{ "orderList.engineFlightHours" | translate }}
+          <span class="text-xs text-gray-400 ml-1">({{ 'orderList.engineFlightHoursHint' | translate }})</span>
+        </mat-label>
+        <input matInput type="number" formControlName="hours_estimate" min="0" placeholder="{{ 'orderList.engineFlightHoursPlaceholder' | translate }}" />
+        <mat-hint>{{ "orderList.timeEstimatedHint" | translate:{ tbo: form.get('hours_tbo')?.value } }}</mat-hint>
+      </mat-form-field>
+    </div>
     <!-- Valor Hora -->
     <mat-form-field appearance="outline" class="w-full stagger-input">
       <mat-label>{{ "peca.value.label" | translate }} (R$)</mat-label>
-      <input
-        matInput
-        formControlName="valor_hora"
-        mask="separator.2"
-        thousandSeparator="."
-        decimalMarker=","
-      />
+      <input matInput formControlName="valor_hora" mask="separator.2" thousandSeparator="." decimalMarker="," />
       @if (form.get('valor_hora')?.hasError('required')) {
       <mat-error>
         <mat-icon>error</mat-icon>
@@ -128,12 +130,7 @@
     <div class="mt-[-15px] mb-5 stagger-input">
       @if(!(role == UserRole.SUPERVISOR) && !isToDisable &&
       !shouldHidePieceActions){
-      <button
-        mat-button
-        color="primary"
-        type="button"
-        (click)="openAddPieceDialog()"
-      >
+      <button mat-button color="primary" type="button" (click)="openAddPieceDialog()">
         <mat-icon>add</mat-icon> {{ "orderList.addPiece" | translate }}
       </button>
       }
@@ -147,14 +144,9 @@
             </tr>
           </thead>
           <tbody>
-            <tr
-              *ngFor="let grp of pieces.controls; let i = index"
-              [formGroupName]="i"
-            >
-              <td
-                class="max-w-[150px] overflow-hidden text-ellipsis whitespace-nowrap"
-                title="{{ grp.get('name')?.value }}"
-              >
+            <tr *ngFor="let grp of pieces.controls; let i = index" [formGroupName]="i">
+              <td class="max-w-[150px] overflow-hidden text-ellipsis whitespace-nowrap"
+                title="{{ grp.get('name')?.value }}">
                 {{ grp.get("name")?.value }}
               </td>
               <td>{{ grp.get("quantity")?.value }}</td>
@@ -163,20 +155,10 @@
               !shouldHidePieceActions){
               <td class="text-right">
                 <div class="flex justify-end space-x-2">
-                  <button
-                    mat-icon-button
-                    color="accent"
-                    type="button"
-                    (click)="openAddPieceDialog(i)"
-                  >
+                  <button mat-icon-button color="accent" type="button" (click)="openAddPieceDialog(i)">
                     <mat-icon>edit</mat-icon>
                   </button>
-                  <button
-                    mat-icon-button
-                    color="warn"
-                    type="button"
-                    (click)="removePiece(i)"
-                  >
+                  <button mat-icon-button color="warn" type="button" (click)="removePiece(i)">
                     <mat-icon>delete</mat-icon>
                   </button>
                 </div>
@@ -200,15 +182,13 @@
         <div class="flex flex-col">
           <span class="text-sm text-gray-500">{{
             "orderList.pieces" | translate
-          }}</span>
-          <span class="text-lg font-medium text-[#60a5fa]"
-            >{{ totalPieceHours }}h</span
-          >
+            }}</span>
+          <span class="text-lg font-medium text-[#60a5fa]">{{ totalPieceHours }}h</span>
         </div>
         <div class="flex flex-col">
           <span class="text-sm text-gray-500">{{
             "orderList.order" | translate
-          }}</span>
+            }}</span>
           <span class="text-lg font-medium text-[#60a5fa]">
             {{ form.get("hours")?.value }}h
           </span>
@@ -220,7 +200,7 @@
       <div class="flex justify-between items-center mt-2">
         <span class="text-sm font-medium">{{
           "orderList.totalService" | translate
-        }}</span>
+          }}</span>
         <span class="text-2xl font-bold text-[#4ade80]">
           {{ form.get("hours")?.value + totalPieceHours }}h
         </span>
@@ -233,12 +213,7 @@
       <button mat-button mat-dialog-close>
         {{ "orderList.cancel" | translate }}
       </button>
-      <button
-        *ngIf="!isToDisable"
-        mat-flat-button
-        color="primary"
-        [disabled]="form.invalid"
-      >
+      <button *ngIf="!isToDisable" mat-flat-button color="primary" [disabled]="form.invalid">
         {{ "orderList.save" | translate }}
       </button>
     </div>

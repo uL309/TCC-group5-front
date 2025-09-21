@@ -341,7 +341,7 @@
     "createTitle": "Nova OS",
     "description": "Descrição",
     "date": "Data",
-    "hours": "Horas",
+    "hours": "Horas Serviço",
     "pieces": "Peças",
     "piece": "Peça",
     "statusLabel": "Status",
@@ -372,7 +372,14 @@
     "timeEstimated": "Tempo Estimado",
     "order": "Ordem",
     "totalService": "Total do Serviço",
-    "activeEngineer": "Engenheiro Atuante"
+  "activeEngineer": "Engenheiro Atuante",
+  "engineTbo": "TBO do Motor",
+  "engineTboTooltip": "TBO (Time Between Overhaul) é o tempo máximo recomendado de operação do motor antes de revisão. Este campo é somente leitura.",
+  "engineTboHint": "Tempo máximo recomendado para revisão do motor.",
+  "engineFlightHours": "Horas de Voo do Motor",
+  "engineFlightHoursHint": "Informe o tempo de voo atual do motor.",
+  "engineFlightHoursPlaceholder": "Ex: 1200 (horas de voo)",
+  "timeEstimatedHint": "O tempo de voo deve ser menor ou igual ao TBO ({{tbo}}h)."
   },
   "notificationBell": {
     "title": "Notificações",

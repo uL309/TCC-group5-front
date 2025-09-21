@@ -6,4 +6,5 @@ export interface Motor {
   status: Boolean;
   serie_motor: string;
   horas_operacao: number;
+  tbo: number;
 }
