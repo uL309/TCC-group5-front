@@ -334,6 +334,8 @@
   "update": "Atualizar",
 
   "orderList": {
+  "hoursHint": "Informe o total de horas de serviço trabalhadas nesta OS.",
+  "tabAttachments": "Anexos",
   "tabPartsServiceTime": "Peças e Tempo Serviço",
   "tabGeneral": "Geral",
   "tabHoursAttachments": "Horas e Anexos",

@@ -326,6 +326,8 @@
   "register": "Register",
   "update": "Update",
   "orderList": {
+  "hoursHint": "Enter the total service hours worked on this order.",
+  "tabAttachments": "Attachments",
   "tabPartsServiceTime": "Parts & Service Time",
   "tabGeneral": "General",
   "tabHoursAttachments": "Hours & Attachments",
