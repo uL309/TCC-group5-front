@@ -80,9 +80,9 @@ import { ConfirmTboDialogComponent } from './confirm-tbo-dialog.component';
     MatAutocompleteModule,
     TranslateModule,
     NgxMaskDirective,
-  FileUploadComponent,
-  MatTabsModule,
-  MatTooltipModule,
+    FileUploadComponent,
+    MatTabsModule,
+    MatTooltipModule,
   ],
   templateUrl: './registry-os-dialog.component.html',
   styleUrls: ['./registry-os-dialog.component.scss'],
@@ -172,7 +172,7 @@ export class RegistryOsDialogComponent implements OnInit {
       description: [''],
       pieces: this.fb.array([]), // inicia com array vazio
       hours: [0, Validators.min(0)],
-  horas_operacao: [0, Validators.min(0)],
+      horas_operacao: [0, Validators.min(0)],
       type: ['', Validators.required],
       valor_hora: [0, Validators.compose([Validators.min(0), Validators.pattern(/^\d+(\.\d{1,2})?$/)])],
       engenheiro_atuante_nome: [{ value: '', disabled: true }],
@@ -367,6 +367,7 @@ export class RegistryOsDialogComponent implements OnInit {
       tempo_usado: this.form.controls['hours'].value || 0,
       tempo_estimado: this.form.controls['horas_operacao'].value || 0,
       tipo: this.form.controls['type'].value,
+      horas_operacao_motor: this.form.controls['horas_operacao'].value || 0,
     };
 
     serviceMethod.call(this.cabecalhoOrdemService, os).subscribe({
