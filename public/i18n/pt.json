@@ -199,7 +199,8 @@
       "placeholder": "Valor da peça",
       "required": "Valor é obrigatório",
       "min": "Valor deve ser positivo",
-      "pattern": "Valor deve ter no máximo 2 casas decimais"
+      "pattern": "Valor deve ter no máximo 2 casas decimais",
+      "hint": "Valor da hora de serviço para esta OS."
     }
   },
   "motor": {
@@ -333,6 +334,26 @@
   "update": "Atualizar",
 
   "orderList": {
+  "hoursHint": "Informe o total de horas de serviço trabalhadas nesta OS.",
+  "tabAttachments": "Anexos",
+  "tabPartsServiceTime": "Peças e Tempo Serviço",
+  "tabGeneral": "Geral",
+  "tabHoursAttachments": "Horas e Anexos",
+  "tabParts": "Peças",
+  "tabSummary": "Resumo",
+  "activeEngineerHint": "Nome do engenheiro responsável pela execução.",
+  "statusHint": "Selecione o status atual da ordem.",
+  "typeHint": "Tipo de serviço a ser realizado.",
+  "pageDescription": "Preencha os dados abaixo para registrar uma nova Ordem de Serviço. Certifique-se de informar corretamente o motor, cliente, peças utilizadas e horas trabalhadas.",
+  "engineClientSection": "Motor e Cliente",
+  "engineClientDescription": "Selecione o motor e o cliente relacionados a esta ordem.",
+  "statusSectionDescription": "Informe a data de abertura e o status atual da ordem de serviço.",
+  "descriptionSectionDescription": "Descreva o serviço a ser realizado ou já executado, incluindo detalhes relevantes.",
+  "attachmentsDescription": "Anexe documentos ou imagens relevantes à ordem de serviço.",
+  "engineSectionDescription": "Confira o TBO do motor e informe as horas de voo e de serviço realizadas.",
+  "piecesSectionDescription": "Adicione as peças utilizadas e as horas trabalhadas em cada uma.",
+  "summarySection": "Resumo da Ordem",
+  "summarySectionDescription": "Confira abaixo o resumo dos principais dados preenchidos antes de salvar a ordem.",
     "title": "Ordens de Serviço",
     "searchPlaceholder": "Buscar por código, descrição, motor...",
     "all": "Todos",
@@ -341,8 +362,9 @@
     "createTitle": "Nova OS",
     "description": "Descrição",
     "date": "Data",
-    "hours": "Horas",
+    "hours": "Horas Serviço",
     "pieces": "Peças",
+    "piecesHours": "Horas das Peças",
     "piece": "Peça",
     "statusLabel": "Status",
     "detail": "Detalhe",
@@ -373,7 +395,14 @@
     "timeEstimated": "Tempo Estimado",
     "order": "Ordem",
     "totalService": "Total do Serviço",
-    "activeEngineer": "Engenheiro Atuante"
+  "activeEngineer": "Engenheiro Atuante",
+  "engineTbo": "TBO do Motor",
+  "engineTboTooltip": "TBO (Time Between Overhaul) é o tempo máximo recomendado de operação do motor antes de revisão. Este campo é somente leitura.",
+  "engineTboHint": "Tempo máximo recomendado para revisão do motor.",
+  "engineFlightHours": "Horas de Voo do Motor",
+  "engineFlightHoursHint": "Tempo de voo atual do motor.",
+  "engineFlightHoursPlaceholder": "Ex: 1200 (horas de voo)",
+  "timeEstimatedHint": "O tempo de voo deve ser menor ou igual ao TBO ({{tbo}}h)."
   },
   "notificationBell": {
     "title": "Notificações",
