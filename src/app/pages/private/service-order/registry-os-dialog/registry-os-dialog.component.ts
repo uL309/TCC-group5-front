@@ -266,6 +266,10 @@ export class RegistryOsDialogComponent implements OnInit {
     return this.role === UserRole.ADMIN || (this.id !== null && this.role !== UserRole.ENGENHEIRO);
   }
 
+  get isOrdemConcluida(): boolean {
+    return this.form.get('status')?.value === 2;
+  }
+
   openAddPieceDialog(index?: number) {
     const initial: PieceData =
       index !== undefined ? this.pieces.at(index).value : {};

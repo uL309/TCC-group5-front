@@ -1,5 +1,6 @@
 <div class="w-full flex flex-col items-center">
   <label
+    *ngIf="!disabled"
     class="w-full flex flex-col items-center justify-center border-2 border-dashed rounded-lg transition-colors duration-200 cursor-pointer py-8"
     [ngClass]="{
       'border-blue-500 bg-[rgba(190,219,255,0.16)]': isDragOver && !disabled,
@@ -31,12 +32,9 @@
       [ngClass]="{
         'text-blue-600': isDragOver && !disabled
       }"
+        *ngIf="!disabled"
     >
-      {{
-        !disabled
-          ? ('fileUpload.dragDrop' | translate)
-          : ('fileUpload.viewOnly' | translate)
-      }}
+      {{ 'fileUpload.dragDrop' | translate }}
     </span>
   <span class="text-xs text-gray-400 mt-1">{{ 'fileUpload.acceptedTypes' | translate }}</span>
   </label>
