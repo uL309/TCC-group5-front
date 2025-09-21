@@ -90,48 +90,47 @@
       <!-- Aba 2: Peças e Tempo Serviço -->
       <mat-tab label="{{ 'orderList.tabPartsServiceTime' | translate }}">
         <div class="space-y-6 pt-2">
-          <p class="mb-2 text-xs" style="opacity:.7">{{ 'orderList.piecesSectionDescription' | translate }}</p>
-          <div class="mb-5 stagger-input">
-            @if(!(role == UserRole.SUPERVISOR) && !isToDisable && !shouldHidePieceActions){
-            <button mat-button color="primary" type="button" (click)="openAddPieceDialog()" aria-label="Adicionar peça">
-              <mat-icon>add</mat-icon> {{ "orderList.addPiece" | translate }}
-            </button>
-            }
-            <div *ngIf="(pieces?.controls?.length || 0) > 0" formArrayName="pieces">
-              <table class="w-full table-auto mt-2 stagger-input">
-                <thead>
-                  <tr>
-                    <th>{{ "orderList.piece" | translate }}</th>
-                    <th>{{ "orderList.quantity" | translate }}</th>
-                    <th>{{ "orderList.totalHours" | translate }}</th>
-                    <th *ngIf="!(role == UserRole.SUPERVISOR) && !isToDisable && !shouldHidePieceActions"></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr *ngFor="let grp of pieces.controls; let i = index" [formGroupName]="i">
-                    <td class="max-w-[150px] overflow-hidden text-ellipsis whitespace-nowrap"
-                      title="{{ grp.get('name')?.value }}">
-                      {{ grp.get("name")?.value }}
-                    </td>
-                    <td>{{ grp.get("quantity")?.value }}</td>
-                    <td>{{ grp.get("hours")?.value }}h</td>
-                    <td *ngIf="!(role == UserRole.SUPERVISOR) && !isToDisable && !shouldHidePieceActions"
-                      class="text-right">
-                      <div class="flex justify-end space-x-2">
-                        <button mat-icon-button color="accent" type="button" (click)="openAddPieceDialog(i)"
-                          aria-label="Editar peça">
-                          <mat-icon>edit</mat-icon>
-                        </button>
-                        <button mat-icon-button color="warn" type="button" (click)="removePiece(i)"
-                          aria-label="Remover peça">
-                          <mat-icon>delete</mat-icon>
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
+          @if(!(role == UserRole.SUPERVISOR) && !isToDisable && !shouldHidePieceActions){
+            <p class="mb-2 text-xs" style="opacity:.7">{{ 'orderList.piecesSectionDescription' | translate }}</p>
+            <div class="mb-5 stagger-input">
+              <button mat-button color="primary" type="button" (click)="openAddPieceDialog()" aria-label="Adicionar peça">
+                <mat-icon>add</mat-icon> {{ "orderList.addPiece" | translate }}
+              </button>
             </div>
+          }
+          <div *ngIf="(pieces?.controls?.length || 0) > 0" formArrayName="pieces">
+            <table class="w-full table-auto mt-2 stagger-input">
+              <thead>
+                <tr>
+                  <th>{{ "orderList.piece" | translate }}</th>
+                  <th>{{ "orderList.quantity" | translate }}</th>
+                  <th>{{ "orderList.totalHours" | translate }}</th>
+                  <th *ngIf="!(role == UserRole.SUPERVISOR) && !isToDisable && !shouldHidePieceActions"></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let grp of pieces.controls; let i = index" [formGroupName]="i">
+                  <td class="max-w-[150px] overflow-hidden text-ellipsis whitespace-nowrap"
+                    title="{{ grp.get('name')?.value }}">
+                    {{ grp.get("name")?.value }}
+                  </td>
+                  <td>{{ grp.get("quantity")?.value }}</td>
+                  <td>{{ grp.get("hours")?.value }}h</td>
+                  <td *ngIf="!(role == UserRole.SUPERVISOR) && !isToDisable && !shouldHidePieceActions" class="text-right">
+                    <div class="flex justify-end space-x-2">
+                      <button mat-icon-button color="accent" type="button" (click)="openAddPieceDialog(i)"
+                        aria-label="Editar peça">
+                        <mat-icon>edit</mat-icon>
+                      </button>
+                      <button mat-icon-button color="warn" type="button" (click)="removePiece(i)"
+                        aria-label="Remover peça">
+                        <mat-icon>delete</mat-icon>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
           <!-- Campo de horas de serviço -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch mt-4">
