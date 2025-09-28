@@ -194,7 +194,7 @@
         <div class="space-y-6 pt-2">
           <p class="mb-2 text-xs" style="opacity:.7">{{ 'orderList.summarySectionDescription' | translate }}</p>
           <!-- Resumo textual -->
-          <div class="bg-gray-50 border border-gray-200 rounded-md p-4 mb-4 text-sm">
+          <div class="border border-gray-200 rounded-md p-4 mb-4 text-sm">
             <div class="mb-1"><b>{{ 'orderList.engineLabel' | translate }}:</b> {{ selectedEngine?.serie_motor || '-' }}</div>
             <div class="mb-1"><b>{{ 'orderList.requester' | translate }}:</b> {{ selectedRequester?.name || '-' }}</div>
             <div class="mb-1"><b>{{ 'orderList.date' | translate }}:</b> {{ form.get('date')?.value | date:'dd/MM/yyyy' }}</div>
@@ -204,7 +204,7 @@
             <div class="mb-1"><b>{{ 'orderList.engineFlightHours' | translate }}:</b> {{ form.get('horas_operacao')?.value }}h</div>
             <div class="mb-1"><b>{{ 'orderList.hours' | translate }}:</b> {{ form.get('hours')?.value }}h</div>
             <div class="mb-1"><b>{{ 'peca.value.label' | translate }}:</b> R$ {{ form.get('valor_hora')?.value }}</div>
-            <div class="mb-1"><b>{{ 'orderList.pieces' | translate }}:</b> {{ (pieces?.controls?.length || 0) }}</div>
+            <div class="mb-1"><b>{{ 'orderList.pieces' | translate }}:</b> {{ (pieces.controls.length || 0) }}</div>
             <div class="mb-1"><b>{{ 'orderList.piecesHours' | translate }}:</b> {{ totalPieceHours }}h</div>
             <div class="mb-1"><b>{{ 'orderList.description' | translate }}:</b> {{ form.get('description')?.value }}</div>
           </div>
