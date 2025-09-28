@@ -88,6 +88,12 @@ export class OsListComponent implements OnInit {
       )
       .filter((os) => {
         if (!term) return true;
+        const formatDate = (date: any) => {
+          if (!date) return '';
+          const d = new Date(date);
+          const pad = (n: number) => n.toString().padStart(2, '0');
+          return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
+        };
         return [
           os?.id?.toString() || '',
           "#" + os?.id?.toString() || '',
@@ -96,6 +102,9 @@ export class OsListComponent implements OnInit {
           os.motor_nome || '',
           os.supervisor || '',
           os.cliente_nome || '',
+          os.engenheiro_atuante_nome || '',
+          formatDate(os.data_abertura),
+          formatDate(os.data_fechamento),
         ].some((field) => field.toLowerCase().includes(term));
       });
   });

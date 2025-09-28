@@ -108,13 +108,24 @@
               {{ os.motor_nome }}
             </p>
           </div>
+          @if(role == UserRole.SUPERVISOR || role == UserRole.AUDITOR || role == UserRole.ADMIN) {
+            <div class="flex justify-between mb-2">
+              <p class="mat-body-2">
+                <strong>{{ "orderList.engineerLabel" | translate }}:</strong>
+                {{ os.engenheiro_atuante_nome || '-' }}
+              </p>
+            </div>
+          }
            <div class="flex justify-between mb-2">
             <p class="mat-body-2">
               <strong>{{ "peca.value.label" | translate}}: </strong>R$ 
               {{ os.valor_hora | number:'1.2-2' }}
             </p>
           </div>
-          <p class="mat-body-2 mb-2">{{ os.descricao }}</p>
+          <p class="mat-body-2 mb-2">
+            <strong>{{ "orderList.description" | translate }}:</strong>
+            {{ os.descricao }}
+          </p>
           <mat-divider></mat-divider>
         </div>
         <div class="flex justify-between items-center mt-4">
