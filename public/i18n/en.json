@@ -355,6 +355,8 @@
     "hours": "Service Hours",
     "pieces": "Parts",
     "tboWarning": "The entered flight hours ({{horas}}h) exceed the engine's TBO ({{tbo}}h). The TBO (Time Between Overhaul) is the manufacturer's recommended limit for engine overhaul. Do you really want to proceed with saving this Service Order?",
+    "tboWarningAttachment": "Flight hours exceed engine TBO ({{horas}} > {{tbo}}). You must attach a document justifying the excess.",
+    "tboAttachmentRequired": "You must attach a document to proceed when TBO is exceeded.",
     "piecesHours": "Parts Hours",
     "piece": "Part",
     "statusLabel": "Status",

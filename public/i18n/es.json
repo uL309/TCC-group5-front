@@ -356,6 +356,8 @@
     "hours": "Horas de Servicio",
     "pieces": "Piezas",
     "tboWarning": "Las horas de vuelo informadas ({{horas}}h) superan el TBO del motor ({{tbo}}h). El TBO (Time Between Overhaul) es el límite recomendado por el fabricante para la revisión general del motor. ¿Desea realmente continuar con el registro de esta Orden de Servicio?",
+    "tboWarningAttachment": "Las horas de vuelo exceden el TBO del motor ({{horas}} > {{tbo}}). Es obligatorio adjuntar un documento justificando el excedente.",
+    "tboAttachmentRequired": "Es obligatorio adjuntar un documento para continuar cuando se excede el TBO.",
     "piecesHours": "Horas de las Piezas",
     "piece": "Pieza",
     "statusLabel": "Estado",

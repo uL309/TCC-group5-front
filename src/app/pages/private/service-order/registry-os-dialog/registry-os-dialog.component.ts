@@ -110,8 +110,7 @@ export class RegistryOsDialogComponent implements OnInit {
   }
 
   get selectedRequester() {
-    const cpf = this.form?.get('requester')?.value;
-    return this.customers.find(c => c.cpf === cpf) || null;
+    return this.engines.find(e => e.id === this.form.controls['engine'].value)?.cliente_nome || null;
   }
 
   get selectedStatus() {
@@ -138,7 +137,6 @@ export class RegistryOsDialogComponent implements OnInit {
 
   form!: FormGroup;
   engines: Motor[] = [];
-  customers: Cliente[] = [];
   statuses = [
     { id: 0, status_nome: 'Pendente' },
     { id: 1, status_nome: 'Andamento' },
@@ -198,11 +196,9 @@ export class RegistryOsDialogComponent implements OnInit {
 
     const requests: {
       engines: ReturnType<MotorService['listar']>;
-      customers: ReturnType<ClienteService['listar']>;
       os?: ReturnType<CabecalhoOrdemService['buscarPorId']>;
     } = {
       engines: this.motorService.listar(),
-      customers: this.clienteService.listar(),
     };
 
     if (this.id) {
@@ -213,7 +209,6 @@ export class RegistryOsDialogComponent implements OnInit {
     forkJoin(requests).subscribe({
       next: (results) => {
         this.engines = results.engines;
-        this.customers = results.customers;
 
         const resultsWithOs = results as typeof results & {
           os?: CabecalhoOrdem;
@@ -314,12 +309,17 @@ export class RegistryOsDialogComponent implements OnInit {
     const horasOperacao = this.form.controls['horas_operacao'].value;
     const tbo = this.form.controls['hours_tbo'].value;
     if (horasOperacao > tbo) {
-      const mensagem = this.translate.instant('orderList.tboWarning', { horas: horasOperacao, tbo });
+      const hasAttachments = this.attachedFiles && this.attachedFiles.length > 0;
+      const mensagem = this.translate.instant(hasAttachments ? 'orderList.tboWarning' : 'orderList.tboWarningAttachment', { horas: horasOperacao, tbo });
       this.dialog.open(ConfirmTboDialogComponent, {
         width: '400px',
         data: { message: mensagem }
       }).afterClosed().subscribe(result => {
         if (result === true) {
+          if (!hasAttachments) {
+            this.toast.error(this.translate.instant('orderList.tboAttachmentRequired'));
+            return;
+          }
           this._submitOs();
         }
       });
