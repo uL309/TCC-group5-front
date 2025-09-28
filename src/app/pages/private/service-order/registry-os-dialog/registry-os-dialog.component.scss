@@ -7,3 +7,28 @@
   }
   .border-t { border-top: 1px solid rgba(0,0,0,0.12); }
 }
+
+// Corrigir cores para tema escuro
+:host ::ng-deep {
+  // Mensagem de ordem concluída
+  .bg-blue-50 {
+    background-color: var(--mat-sys-primary-container) !important;
+  }
+
+  .border-blue-200 {
+    border-color: var(--mat-sys-primary-container-outline, var(--mat-sys-outline-variant)) !important;
+  }
+
+  .text-blue-600 {
+    color: var(--mat-sys-primary) !important;
+  }
+
+  .text-blue-800 {
+    color: var(--mat-sys-on-primary-container) !important;
+  }
+
+  // Garantir que outros textos sejam visíveis
+  .text-xs {
+    color: var(--mat-sys-on-surface-variant) !important;
+  }
+}

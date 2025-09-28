@@ -1,0 +1,216 @@
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { environment } from '../../../environments/environment';
+
+export interface DocumentoResponseDTO {
+  id: number;
+  tipo: TipoDocumento;
+  tipoDescricao: string;
+  nomeOriginal: string;
+  tamanhoArquivo: number;
+  tamanhoFormatado: string;
+  tipoConteudo: string;
+  versao: number;
+  ativo: boolean;
+  observacoes?: string;
+  usuarioUpload: string;
+  dataCriacao: string;
+  dataAtualizacao: string;
+}
+
+export enum TipoDocumento {
+  MANUAL_ORGANIZACAO_MANUTENCAO = 'MANUAL_ORGANIZACAO_MANUTENCAO',
+  MANUAL_CONTROLE_QUALIDADE = 'MANUAL_CONTROLE_QUALIDADE'
+}
+
+export interface DocumentosResponse {
+  documentos: DocumentoResponseDTO[];
+  total: number;
+  tipos: { [key: string]: DocumentoResponseDTO };
+}
+
+@Injectable({
+  providedIn: 'root',
+})
+export class DocumentoService {
+  private readonly API = environment.apiUrl;
+  private readonly PATH = '/api/documentos';
+
+  constructor(private httpClient: HttpClient) {}
+
+  /**
+   * Lista todos os documentos ativos
+   */
+  listarDocumentosAtivos(): Observable<DocumentosResponse> {
+    return this.httpClient.get<DocumentosResponse>(`${this.API}${this.PATH}`);
+  }
+
+  /**
+   * Busca documento específico por tipo
+   */
+  buscarDocumentoPorTipo(tipo: TipoDocumento): Observable<DocumentoResponseDTO> {
+    return this.httpClient.get<DocumentoResponseDTO>(`${this.API}${this.PATH}/${tipo}`);
+  }
+
+  /**
+   * Busca Manual da Organização de Manutenção (MOM)
+   */
+  buscarMOM(): Observable<DocumentoResponseDTO> {
+    return this.httpClient.get<DocumentoResponseDTO>(`${this.API}${this.PATH}/mom`);
+  }
+
+  /**
+   * Busca Manual de Controle da Qualidade (MCQ)
+   */
+  buscarMCQ(): Observable<DocumentoResponseDTO> {
+    return this.httpClient.get<DocumentoResponseDTO>(`${this.API}${this.PATH}/mcq`);
+  }
+
+  /**
+   * Upload do Manual da Organização de Manutenção (MOM)
+   */
+  uploadMOM(arquivo: File, observacoes?: string): Observable<DocumentoResponseDTO> {
+    const formData = new FormData();
+    formData.append('arquivo', arquivo);
+    if (observacoes) {
+      formData.append('observacoes', observacoes);
+    }
+
+    return this.httpClient.post<DocumentoResponseDTO>(`${this.API}${this.PATH}/mom`, formData);
+  }
+
+  /**
+   * Upload do Manual de Controle da Qualidade (MCQ)
+   */
+  uploadMCQ(arquivo: File, observacoes?: string): Observable<DocumentoResponseDTO> {
+    const formData = new FormData();
+    formData.append('arquivo', arquivo);
+    if (observacoes) {
+      formData.append('observacoes', observacoes);
+    }
+
+    return this.httpClient.post<DocumentoResponseDTO>(`${this.API}${this.PATH}/mcq`, formData);
+  }
+
+  /**
+   * Download de documento por tipo
+   */
+  downloadDocumento(tipo: TipoDocumento): void {
+    const url = `${this.API}${this.PATH}/${tipo}/download`;
+    this.downloadArquivo(url, `documento_${tipo.toLowerCase()}`);
+  }
+
+  /**
+   * Download do Manual da Organização de Manutenção (MOM)
+   */
+  downloadMOM(): void {
+    const url = `${this.API}${this.PATH}/mom/download`;
+    this.downloadArquivo(url, 'manual_organizacao_manutencao');
+  }
+
+  /**
+   * Download do Manual de Controle da Qualidade (MCQ)
+   */
+  downloadMCQ(): void {
+    const url = `${this.API}${this.PATH}/mcq/download`;
+    this.downloadArquivo(url, 'manual_controle_qualidade');
+  }
+
+  /**
+   * Histórico de versões de um documento
+   */
+  listarHistoricoDocumento(tipo: TipoDocumento): Observable<DocumentoResponseDTO[]> {
+    return this.httpClient.get<DocumentoResponseDTO[]>(`${this.API}${this.PATH}/${tipo}/historico`);
+  }
+
+  /**
+   * Histórico do Manual da Organização de Manutenção (MOM)
+   */
+  listarHistoricoMOM(): Observable<DocumentoResponseDTO[]> {
+    return this.httpClient.get<DocumentoResponseDTO[]>(`${this.API}${this.PATH}/mom/historico`);
+  }
+
+  /**
+   * Histórico do Manual de Controle da Qualidade (MCQ)
+   */
+  listarHistoricoMCQ(): Observable<DocumentoResponseDTO[]> {
+    return this.httpClient.get<DocumentoResponseDTO[]>(`${this.API}${this.PATH}/mcq/historico`);
+  }
+
+  /**
+   * Remove um documento (apenas admins)
+   */
+  removerDocumento(documentoId: number): Observable<any> {
+    return this.httpClient.delete(`${this.API}${this.PATH}/${documentoId}`);
+  }
+
+  /**
+   * Método auxiliar para download de arquivos
+   */
+  private downloadArquivo(url: string, nomeBase: string): void {
+    console.log(`[DOCUMENTO-DOWNLOAD] Iniciando download: ${nomeBase}`);
+    
+    const xhr = new XMLHttpRequest();
+    xhr.open('GET', url, true);
+    xhr.responseType = 'blob';
+    
+    // Adicionar token de autenticação
+    const token = sessionStorage.getItem('auth-token');
+    if (token) {
+      xhr.setRequestHeader('Authorization', `Bearer ${token}`);
+    }
+    
+    xhr.setRequestHeader('Accept', 'application/pdf, application/msword, application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+    xhr.withCredentials = true;
+    
+    xhr.onload = () => {
+      if (xhr.status === 200) {
+        const blob = new Blob([xhr.response]);
+        const contentDisposition = xhr.getResponseHeader('Content-Disposition');
+        
+        // Tentar extrair nome do arquivo do cabeçalho Content-Disposition
+        let fileName = `${nomeBase}.pdf`;
+        if (contentDisposition) {
+          const matches = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/.exec(contentDisposition);
+          if (matches != null && matches[1]) {
+            fileName = matches[1].replace(/['"]/g, '');
+          }
+        }
+        
+        // Criar link para download
+        const blobUrl = window.URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = fileName;
+        
+        document.body.appendChild(link);
+        link.click();
+        
+        setTimeout(() => {
+          window.URL.revokeObjectURL(blobUrl);
+          document.body.removeChild(link);
+          console.log(`[DOCUMENTO-DOWNLOAD] Download concluído: ${fileName}`);
+        }, 200);
+      } else {
+        console.error(`[DOCUMENTO-DOWNLOAD] Erro HTTP: ${xhr.status}`);
+        this.notificarErroDownload(nomeBase);
+      }
+    };
+    
+    xhr.onerror = () => {
+      console.error(`[DOCUMENTO-DOWNLOAD] Erro de rede`);
+      this.notificarErroDownload(nomeBase);
+    };
+    
+    xhr.send();
+  }
+
+  /**
+   * Notifica erro de download
+   */
+  private notificarErroDownload(fileName: string): void {
+    console.error(`[DOCUMENTO-DOWNLOAD] Falha ao baixar arquivo: ${fileName}`);
+    // Aqui você pode integrar com seu sistema de notificação
+  }
+}
