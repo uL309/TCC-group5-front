@@ -16,7 +16,9 @@ import { Motor } from 'src/app/interfaces/motor';
 // Example: If the file is named default-manager-layout.component.tsx or is in a different folder, adjust accordingly
 import { animate, query, stagger, style, transition, trigger } from '@angular/animations';
 import { DefaultManagerLayoutComponent } from 'src/app/components/default-manager-layout/default-manager-layout.component';
+import { ClienteService } from 'src/app/core/services/cliente.service';
 import { TipomotorService } from 'src/app/core/services/tipomotor.service';
+import { Cliente } from 'src/app/interfaces/cliente';
 import { tipoMotor } from 'src/app/interfaces/tipo-motor';
 export interface DialogData {
   user: Motor;
@@ -72,31 +74,33 @@ export class RegistryMotorDialogComponent implements OnInit {
   private dialogRef = inject(MatDialogRef<RegistryMotorDialogComponent>);
   private motorService = inject(MotorService);
   private tipomotorService = inject(TipomotorService);
+  private clienteService = inject(ClienteService);
   private toastr = inject(ToastrService);
   marcaMotor: tipoMotor[] = [];
   modeloMotor: tipoMotor[] = [];
+  clientes : Cliente[] = [];
   user: Motor = this.data.user;
   isEditMode = !!this.user;
   translate = inject(TranslateService);
 
   ngOnInit(): void {
-      this.registryForm = new FormGroup({
-      id : new FormControl(''),
-      marca: new FormControl('', [Validators.required]),
-      modelo: new FormControl('', [Validators.required]),
-      serie_motor: new FormControl('', [Validators.required]),
-      data_cadastro: new FormControl('', [Validators.required]),
-      status: new FormControl(true),
-      horas_operacao: new FormControl('', [Validators.required, Validators.min(1)]),
-    });
-// Carrega a lista de tipos de motor ao entrar na tela
-  // Carrega a lista de tipos de motor ao entrar na tela
+  this.registryForm = new FormGroup({
+    id : new FormControl(''),
+    marca: new FormControl('', [Validators.required]),
+    modelo: new FormControl('', [Validators.required]),
+    serie_motor: new FormControl('', [Validators.required]),
+    data_cadastro: new FormControl('', [Validators.required]),
+    status: new FormControl(true),
+    cliente_cpf: new FormControl('', [Validators.required]),
+    horas_operacao: new FormControl('', [Validators.required, Validators.min(1)]),
+  });
+
+  // Carrega tipos de motor
   this.tipomotorService.listarTipoMotores().subscribe({
     next: (lista) => {
-      // Remove marcas duplicadas e filtra undefined
       const marcasUnicas = Array.from(new Set(lista.map(m => m.marca)))
         .map(marca => lista.find(m => m.marca === marca))
-        .filter((m): m is tipoMotor => !!m); // <-- filtra undefined
+        .filter((m): m is tipoMotor => !!m);
       this.marcaMotor = marcasUnicas;
     },
     error: () => {
@@ -104,21 +108,25 @@ export class RegistryMotorDialogComponent implements OnInit {
       this.marcaMotor = [];
     }
   });
-    if (this.isEditMode) {
-      // Busca fornecedores e só faz patch do fornecedor após carregar
-      this.buscarModeloporMarca(this.user?.marca, () => {
-        this.registryForm.patchValue(this.user);
-      });
-    }
-    this.registryForm.get('marca')?.valueChanges.subscribe((marca) => {
-      this.registryForm.get('fornecedor')?.setValue('');
-      if (marca) {
-        this.buscarModeloporMarca(marca);
-      } else {
-        this.modeloMotor = [];
-      }
+
+  // Carrega clientes ao entrar na tela
+  this.buscarClientes();
+
+  if (this.isEditMode) {
+    this.buscarModeloporMarca(this.user?.marca, () => {
+      this.registryForm.patchValue(this.user);
     });
   }
+
+  this.registryForm.get('marca')?.valueChanges.subscribe((marca) => {
+    this.registryForm.get('fornecedor')?.setValue('');
+    if (marca) {
+      this.buscarModeloporMarca(marca);
+    } else {
+      this.modeloMotor = [];
+    }
+  });
+}
  buscarModeloporMarca(marca: string, afterLoad?: () => void) {
     this.tipomotorService.buscarPorMarca(marca).subscribe({
       next: (motores) => {
@@ -132,6 +140,16 @@ export class RegistryMotorDialogComponent implements OnInit {
     });
   }
 
+  buscarClientes(){
+    return this.clienteService.listar().subscribe({
+      next: (clientes) => {
+        this.clientes = clientes;
+      },
+      error: (err) => {
+        this.toastr.error('Erro ao buscar clientes');
+      },
+    });
+  }
 
 submit() {
   if (this.registryForm.invalid) {

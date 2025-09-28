@@ -24,7 +24,6 @@ import {
   Validators,
 } from '@angular/forms';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
-import { MatTabsModule } from '@angular/material/tabs';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatNativeDateModule } from '@angular/material/core';
@@ -39,8 +38,9 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatSelectModule } from '@angular/material/select';
+import { MatTabsModule } from '@angular/material/tabs';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { NgxMaskDirective } from 'ngx-mask';
 import { ToastrService } from 'ngx-toastr';
@@ -49,7 +49,6 @@ import { CabecalhoOrdemService } from 'src/app/core/services/cabecalho-ordem.ser
 import { ClienteService } from 'src/app/core/services/cliente.service';
 import { MotorService } from 'src/app/core/services/motor.service';
 import { CabecalhoOrdem } from 'src/app/interfaces/cabecalho-ordem';
-import { Cliente } from 'src/app/interfaces/cliente';
 import { Motor } from 'src/app/interfaces/motor';
 import { FileUploadComponent } from 'src/app/shared/file-upload/file-upload.component';
 import { UserRole } from '../../../../core/models/user-role.enum';

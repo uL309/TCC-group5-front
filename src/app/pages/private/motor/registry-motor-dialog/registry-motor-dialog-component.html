@@ -67,7 +67,28 @@
           </mat-error>
           }
         </mat-form-field>
-
+<mat-form-field class="w-full stagger-input" appearance="outline">
+          <mat-label data-cy="registry-supplier">{{
+            "peca.supplier.label" | translate
+          }}</mat-label>
+          <mat-select formControlName="cliente_cpf">
+            @if(clientes.length == 0) {
+            <mat-option disabled>{{
+              "peca.supplier.noSupplierFound" | translate
+            }}</mat-option>
+            } @else { @for (cliente of clientes; track cliente.id) {
+            <mat-option [value]="cliente.cpf">{{
+              cliente.name
+            }}</mat-option>
+            } }
+          </mat-select>
+          @if (registryForm.get('cliente')?.hasError('required')) {
+          <mat-error>
+            <mat-icon>error</mat-icon>
+            {{ "motor.marca.required" | translate }}
+          </mat-error>
+          }
+        </mat-form-field>
         <mat-form-field class="w-full stagger-input" appearance="outline">
           <mat-label>{{ "motor.dataCadastro.label" | translate }}</mat-label>
           <input data-cy="registry-motor-data"
