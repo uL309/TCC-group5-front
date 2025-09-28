@@ -104,6 +104,7 @@ import { ConfirmTboDialogComponent } from './confirm-tbo-dialog.component';
   ],
 })
 export class RegistryOsDialogComponent implements OnInit {
+  activeTabIndex = 0;
   get selectedEngine() {
     const id = this.form?.get('engine')?.value;
     return this.engines.find(e => e.id === id) || null;
@@ -311,12 +312,21 @@ export class RegistryOsDialogComponent implements OnInit {
     if (horasOperacao > tbo) {
       const hasAttachments = this.attachedFiles && this.attachedFiles.length > 0;
       const mensagem = this.translate.instant(hasAttachments ? 'orderList.tboWarning' : 'orderList.tboWarningAttachment', { horas: horasOperacao, tbo });
-      this.dialog.open(ConfirmTboDialogComponent, {
+      const ref = this.dialog.open(ConfirmTboDialogComponent, {
         width: '400px',
-        data: { message: mensagem }
-      }).afterClosed().subscribe(result => {
+        data: {
+          message: mensagem,
+          highlight: !hasAttachments,
+        }
+      });
+      ref.afterClosed().subscribe(result => {
         if (result === true) {
           if (!hasAttachments) {
+            this.activeTabIndex = 2; // index da aba de anexos
+            this.cdr.detectChanges();
+            setTimeout(() => {
+              this.cdr.detectChanges();
+            }, 0);
             this.toast.error(this.translate.instant('orderList.tboAttachmentRequired'));
             return;
           }

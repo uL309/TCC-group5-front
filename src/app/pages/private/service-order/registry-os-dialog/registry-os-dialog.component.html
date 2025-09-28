@@ -6,7 +6,7 @@
     {{ 'orderList.pageDescription' | translate }}
   </p>
   <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-0">
-    <mat-tab-group>
+  <mat-tab-group [(selectedIndex)]="activeTabIndex">
       <!-- Aba 1: Geral -->
       <mat-tab label="{{ 'orderList.tabGeneral' | translate }}">
         <div class="space-y-6 pt-2">

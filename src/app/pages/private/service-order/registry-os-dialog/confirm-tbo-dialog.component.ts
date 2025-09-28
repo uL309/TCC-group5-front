@@ -23,7 +23,10 @@ standalone: true,
     ],
   template: `
     <div style="padding: 24px; max-width: 400px;">
-      <h2 mat-dialog-title class="text-lg font-bold mb-2"><mat-icon color="warn" class="mr-2 pt-1">warning</mat-icon> Atenção</h2>
+      <h2 mat-dialog-title class="text-lg font-bold mb-2 flex items-center" [style.color]="data.highlight ? '#facc15' : ''">
+        <mat-icon [style.color]="data.highlight ? '#facc15' : ''" class="mr-2 pt-1">warning</mat-icon>
+        Atenção
+      </h2>
       <div class="mb-4 text-sm">
         {{ data.message }}
       </div>
@@ -37,8 +40,8 @@ standalone: true,
 export class ConfirmTboDialogComponent {
   constructor(
     public dialogRef: MatDialogRef<ConfirmTboDialogComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: { message: string }
-  ) {}
+    @Inject(MAT_DIALOG_DATA) public data: { message: string; highlight?: boolean; disableProceed?: boolean }
+  ) {}  
 
   onConfirm() {
     this.dialogRef.close(true);
