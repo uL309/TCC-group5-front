@@ -154,13 +154,7 @@ export class RegistryOsDialogComponent implements OnInit {
         },
         Validators.required,
       ],
-      requester: [
-        {
-          value: '',
-          disabled: this.role === UserRole.ENGENHEIRO,
-        },
-        Validators.required,
-      ],
+  requester: [{ value: '', disabled: true }],
       date: [
         {
           value: new Date(),
@@ -181,19 +175,16 @@ export class RegistryOsDialogComponent implements OnInit {
     this.form.get('engine')?.valueChanges.subscribe((engineId) => {
       const selectedEngine = this.engines.find(e => e.id === engineId);
       if (selectedEngine) {
-        if (selectedEngine.tbo !== undefined) {
-          this.form.get('hours_tbo')?.setValue(selectedEngine.tbo);
-        } else {
-          this.form.get('hours_tbo')?.setValue(0);
-        }
-        if (selectedEngine.horas_operacao !== undefined) {
-          this.form.get('horas_operacao')?.setValue(selectedEngine.horas_operacao);
-        } else {
-          this.form.get('horas_operacao')?.setValue(0);
-        }
+        // Atualiza TBO
+        this.form.get('hours_tbo')?.setValue(selectedEngine.tbo ?? 0);
+        // Atualiza horas de operação
+        this.form.get('horas_operacao')?.setValue(selectedEngine.horas_operacao ?? 0);
+        // Atualiza cliente
+        this.form.get('requester')?.setValue(selectedEngine.cliente_nome ?? '');
       } else {
         this.form.get('hours_tbo')?.setValue(0);
         this.form.get('horas_operacao')?.setValue(0);
+        this.form.get('requester')?.setValue('');
       }
     });
     if (this.role === UserRole.AUDITOR) {
@@ -250,7 +241,7 @@ export class RegistryOsDialogComponent implements OnInit {
 
           this.form.patchValue({
             engine: parseInt(resultsWithOs.os.motor),
-            requester: resultsWithOs.os.cliente,
+            requester: resultsWithOs.os.cliente_nome ?? '',
             date: new Date(resultsWithOs.os.data_abertura),
             status: resultsWithOs.os.status,
             description: resultsWithOs.os.descricao,
@@ -345,6 +336,8 @@ export class RegistryOsDialogComponent implements OnInit {
       ? this.cabecalhoOrdemService.atualizar
       : this.cabecalhoOrdemService.cadastrar;
 
+    const selectedEngine = this.engines.find(e => e.id === this.form.controls['engine'].value);
+    const clienteCpf = selectedEngine?.cliente_cpf ?? '';
     const os: CabecalhoOrdem = {
       id: this.id ?? undefined,
       status: this.form.controls['status'].value,
@@ -356,7 +349,7 @@ export class RegistryOsDialogComponent implements OnInit {
           ? new Date()
           : this.originalData?.data_fechamento ?? new Date(),
       motor: this.form.controls['engine'].value?.toString(),
-      cliente: this.form.controls['requester'].value,
+      cliente: clienteCpf,
       descricao: this.form.controls['description'].value,
       supervisor: !this.id
         ? this.auth.userId()?.toString() ?? ''

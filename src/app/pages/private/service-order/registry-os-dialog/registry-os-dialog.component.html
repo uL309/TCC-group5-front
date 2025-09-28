@@ -20,9 +20,7 @@
             </mat-form-field>
             <mat-form-field appearance="outline" class="w-full stagger-input">
               <mat-label>{{ "orderList.requester" | translate }}</mat-label>
-              <mat-select formControlName="requester" required>
-                <mat-option *ngFor="let cust of customers" [value]="cust.cpf">{{ cust?.name }}</mat-option>
-              </mat-select>
+              <input matInput formControlName="requester" />
             </mat-form-field>
           </div>
           <p class="mb-2 text-xs" style="opacity:.7">{{ 'orderList.statusSectionDescription' | translate }}</p>

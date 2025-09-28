@@ -7,4 +7,6 @@ export interface Motor {
   serie_motor: string;
   horas_operacao: number;
   tbo: number;
+  cliente_nome: string;
+  cliente_cpf: string;
 }
