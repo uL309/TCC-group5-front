@@ -74,6 +74,10 @@ mat-form-field .mat-mdc-form-field-flex { padding: 0.4rem 0.75rem }
 
 @media (max-width: 767px) {
   .login-right { display: none }
+  /* Ensure left column occupies full width on small screens even after .is-loaded */
+  main.is-loaded .login-left,
+  main:not(.is-loaded) .login-left { width: 100% }
+  main.is-loaded .login-right { width: 0 !important; opacity: 0 !important }
 }
 
 /* Staggered inputs inside projected content - define here so projection is styled */
