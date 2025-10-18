@@ -2,6 +2,7 @@ import { Component, EventEmitter, inject, Input, Output, signal, OnInit, OnDestr
 import { AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
+import { TranslateModule } from '@ngx-translate/core';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatButtonModule } from '@angular/material/button';
 import { ThemeService } from '../../core/services/theme.service';
@@ -9,7 +10,7 @@ import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 
 @Component({
   selector: 'app-default-login-layout',
-  imports: [CommonModule, MatButtonModule, MatDividerModule, MatIconModule, MatProgressSpinnerModule],
+  imports: [CommonModule, MatButtonModule, MatDividerModule, MatIconModule, MatProgressSpinnerModule, TranslateModule],
   templateUrl: './default-login-layout.component.html',
   styleUrl: './default-login-layout.component.scss',
 })
@@ -23,23 +24,10 @@ export class DefaultLoginLayoutComponent {
   @Input() readonly loading = signal(false);
   @Output('submit') onSubmit = new EventEmitter();
 
-  // Simple carousel state
   slides = [
-    {
-      image: '/assets/img/airplane-track.png',
-      title: 'A new way to experience real estate',
-      subtitle: 'in the infinite virtual space.',
-    },
-    {
-      image: '/assets/img/airplane-slide-1.png',
-      title: 'Rastreie. Audite. Garanta conformidade',
-      subtitle: 'Cada motor, peça e registro sob controle',
-    },
-    {
-      image: '/assets/img/airplane-slide-2.png',
-      title: 'Gestão técnica simplificada',
-      subtitle: 'Auditorias e rastreio integrados ao fluxo de manutenção',
-    },
+  { image: '/assets/img/airplane-track.png' },
+  { image: '/assets/img/airplane-slide-1.png' },
+  { image: '/assets/img/airplane-slide-2.png' },
   ];
 
   currentSlide = signal(0);

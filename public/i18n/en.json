@@ -1,6 +1,7 @@
 {
   "login": {
-    "title": "Login into your account",
+    "title": "Welcome back!",
+    "subtitle": "Please log in to continue.",
     "button": "Login Now",
     "user": {
       "label": "Username",
@@ -30,7 +31,21 @@
     "invalid": {
       "credentials": "Invalid email or password"
     },
-    "success": "Login successful!"
+    "success": "Login successful!",
+    "slides": {
+      "slide1": {
+        "title": "A new way to experience real estate",
+        "subtitle": "in the infinite virtual space."
+      },
+      "slide2": {
+        "title": "Track. Audit. Ensure compliance",
+        "subtitle": "Every engine, part and record under control"
+      },
+      "slide3": {
+        "title": "Simplified technical management",
+        "subtitle": "Audits and traceability integrated into maintenance flow"
+      }
+    }
   },
   "registry": {
     "title": "{{type}} registry",

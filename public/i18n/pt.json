@@ -31,7 +31,21 @@
     "invalid": {
       "credentials": "E-mail ou senha incorretos"
     },
-    "success": "Login feito com sucesso!"
+    "success": "Login feito com sucesso!",
+    "slides": {
+      "slide1": {
+        "title": "Uma nova forma de vivenciar o mercado imobiliário",
+        "subtitle": "no espaço virtual infinito."
+      },
+      "slide2": {
+        "title": "Rastreie. Audite. Garanta conformidade",
+        "subtitle": "Cada motor, peça e registro sob controle"
+      },
+      "slide3": {
+        "title": "Gestão técnica simplificada",
+        "subtitle": "Auditorias e rastreio integrados ao fluxo de manutenção"
+      }
+    }
   },
   "registry": {
     "title": "Cadastro do {{type}}",

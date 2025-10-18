@@ -48,10 +48,10 @@
   <section class="login-right hidden md:flex md:w-1/2 items-center justify-center p-6" role="region" aria-label="Promotional banner">
     <div class="banner-wrap relative w-full max-w-3xl h-[520px] rounded-2xl overflow-hidden">
       <div class="banner-slide absolute inset-0 transition-opacity duration-800" *ngFor="let s of slides; let i = index" [style.opacity]="currentSlide() === i ? 1 : 0">
-        <img class="object-cover w-full h-full" [src]="s.image" [alt]="s.title" />
+        <img class="object-cover w-full h-full" [src]="s.image"  />
         <div class="banner-overlay absolute inset-0 flex flex-col justify-center items-start p-10 bg-gradient-to-r from-black/40 to-transparent text-white">
-          <h3 class="text-3xl font-semibold mb-2">{{ s.title }}</h3>
-          <p class="text-lg opacity-90">{{ s.subtitle }}</p>
+          <h3 class="text-3xl font-semibold mb-2">{{ ('login.slides.slide' + (i + 1) + '.title') | translate }}</h3>
+          <p class="text-lg opacity-90">{{ ('login.slides.slide' + (i + 1) + '.subtitle') | translate }}</p>
         </div>
       </div>
       <div class="banner-dots absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2">
