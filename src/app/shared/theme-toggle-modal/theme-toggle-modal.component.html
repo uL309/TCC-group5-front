@@ -1,0 +1,11 @@
+<div class="modal-backdrop">
+  <div class="animation-wrap">
+    <div class="sky minimal">
+      <div class="icon sun" [class.hidden]="themeService.isDarkMode()"></div>
+      <div class="icon moon" [class.hidden]="!themeService.isDarkMode()"></div>
+    </div>
+    <div class="message text-center text-white mt-4">
+      <p>{{ themeService.isDarkMode() ? ('theme.toggle.toLight' | translate) : ('theme.toggle.toDark' | translate) }}</p>
+    </div>
+  </div>
+</div>

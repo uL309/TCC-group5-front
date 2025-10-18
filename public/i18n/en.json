@@ -306,7 +306,9 @@
     "menu": "Open language menu"
   },
   "theme": {
-    "toggle": "Toggle light/dark mode"
+    "toggle": "Toggle light/dark mode",
+    "toDark": "Switching to dark mode...",
+    "toLight": "Switching to light mode..."
   },
   "error": {
     "unexpected": "Unexpected error! Please try again later"

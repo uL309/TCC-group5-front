@@ -307,7 +307,9 @@
     "menu": "Abrir menú de idiomas"
   },
   "theme": {
-    "toggle": "Alternar entre modo claro/oscuro"
+    "toggle": "Alternar entre modo claro/oscuro",
+    "toDark": "Cambiando a modo oscuro...",
+    "toLight": "Cambiando a modo claro..."
   },
   "error": {
     "unexpected": "¡Error inesperado! Inténtalo de nuevo más tarde"

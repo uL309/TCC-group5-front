@@ -311,6 +311,8 @@
   },
   "theme": {
     "toggle": "Alternar entre modo claro/escuro"
+  ,"toDark": "Alternando para modo escuro...",
+  "toLight": "Alternando para modo claro..."
   },
   "error": {
     "unexpected": "Erro inesperado! Tente novamente mais tarde"
