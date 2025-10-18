@@ -2,7 +2,18 @@
 @use "./styles/_theme-colors.scss" as theme-colors;
 @use "sass:map";
 @use "ngx-toastr/toastr";
+@include mat.core();
+
 @import "tailwindcss";
+
+$my-typography: (
+  brand-family: 'Inter, Roboto, Helvetica Neue, Arial, sans-serif',
+  plain-family: 'Inter, Roboto, Helvetica Neue, Arial, sans-serif',
+  // pesos (ajuste conforme sua família)
+  bold-weight: 700,
+  medium-weight: 600,
+  regular-weight: 400,
+);
 
 $neutral: theme-colors.$neutral-palette;
 $primary: theme-colors.$primary-palette;
@@ -23,38 +34,31 @@ body.dark {
 }
 
 html {
-  @include mat.theme(
-    (
-      color: (
-        primary: theme-colors.$primary-palette,
+  @include mat.theme((color: (primary: theme-colors.$primary-palette,
         tertiary: theme-colors.$tertiary-palette,
       ),
-      typography: Roboto,
+      typography: $my-typography,
       density: 0,
-    )
-  );
+    ));
 }
 
 html,
 body {
   height: 100%;
 }
+
 body {
   margin: 0;
   background-color: $light-bg;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
+  font-family: 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 .dark {
-  @include mat.theme(
-    (
-      color: (
-        theme-type: dark,
+  @include mat.theme((color: (theme-type: dark,
         primary: theme-colors.$primary-palette,
         tertiary: theme-colors.$tertiary-palette,
       ),
-    )
-  );
+    ));
 }
 
 body.dark {
@@ -77,9 +81,11 @@ mat-error mat-icon {
 mat-sidenav[style] {
   visibility: visible !important;
 }
+
 .mat-drawer {
   transform: none !important;
 }
+
 table {
   width: 100%;
   background: transparent !important;
