@@ -22,14 +22,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
-import {
-  trigger,
-  transition,
-  style,
-  animate,
-  query,
-  stagger,
-} from '@angular/animations';
+// animations handled via CSS in the layout component; removed Angular animation imports
 
 import { MatDialog } from '@angular/material/dialog';
 import { ForgotPasswordDialogComponent } from './forgot-password-dialog/forgot-password-dialog.component';
@@ -56,28 +49,21 @@ interface LoginForm {
   styleUrl: './login.component.scss',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  animations: [
-    trigger('staggerInputs', [
-      transition(':enter', [
-        query(
-          '.stagger-input',
-          [
-            style({ opacity: 0, transform: 'translateY(12px)' }),
-            stagger(
-              150,
-              animate(
-                '400ms ease-out',
-                style({ opacity: 1, transform: 'none' })
-              )
-            ),
-          ],
-          { optional: true }
-        ),
-      ]),
-    ]),
-  ],
+  // animations handled via CSS in layout component
 })
 export class LoginComponent {
+  ngOnInit() {
+    // Prefetch common translation keys used on this page to reduce perceived text loading delay
+    this.translate.get([
+      'login.title',
+      'login.button',
+      'registry.email.label',
+      'registry.email.placeholder',
+      'login.password.label',
+      'login.password.placeholder',
+      'forgotPassword.title',
+    ]).subscribe(() => {});
+  }
   private dialog = inject(MatDialog);
   private loginService = inject(LoginService);
   private translate = inject(TranslateService);

@@ -10,6 +10,91 @@
 }
 
 .animate-fade-in {
-  animation: fade-in 0.6s ease-out forwards;
+  /* slightly slower fade-in for smoother appearance */
+  animation: fade-in 0.9s ease-out forwards;
   opacity: 0;
 }
+
+/* Left/right layout */
+.login-left {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-right {
+  background: linear-gradient(90deg, rgb(4 35 165), rgb(8 44 199));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Divider grow animation: initial state hides the right column; when .is-loaded is set on <main>
+  the right column expands to take half the width (desktop). */
+main { transition: none; }
+.login-left, .login-right { transition: width 700ms cubic-bezier(.2,.9,.3,1), opacity 400ms ease-in-out }
+
+/* initial: right collapsed */
+main:not(.is-loaded) .login-right { width: 0; padding: 0; overflow: hidden; opacity: 0 }
+main:not(.is-loaded) .login-left { width: 100% }
+
+/* loaded: restore widths */
+main.is-loaded .login-right { width: 50%; opacity: 1 }
+main.is-loaded .login-left { width: 50% }
+
+.banner-wrap {
+  box-shadow: 0 10px 30px rgba(2,6,23,0.35);
+  background: var(--bg-detail);
+}
+
+.banner-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.banner-slide img { width:100%; height:100%; object-fit:cover }
+
+.banner-overlay { pointer-events: none }
+
+.banner-dots button {
+  width: 10px; height: 10px; border-radius: 999px; background: rgba(255,255,255,0.4); border: none; cursor: pointer;
+}
+.banner-dots button.active { background: white; transform: scale(1.1) }
+
+/* Slide-in for form area and staggered inputs */
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-22px) }
+  to { opacity: 1; transform: translateX(0) }
+}
+.animate-slide-in { animation: slide-in-left 0.8s cubic-bezier(.2,.9,.3,1) forwards }
+
+/* Smaller input icons spacing */
+mat-form-field .mat-mdc-form-field-flex { padding: 0.4rem 0.75rem }
+
+@media (max-width: 767px) {
+  .login-right { display: none }
+}
+
+/* Staggered inputs inside projected content - define here so projection is styled */
+.stagger-input { opacity: 0 }
+/* slower, smoother stagger for inputs */
+.animate-slide-in .stagger-input { animation: fade-in 0.65s ease-out forwards }
+
+/* Apply incremental delays for children inside .stagger-list to create top->bottom reveal */
+.stagger-list > *:nth-child(1) .stagger-input,
+.stagger-list > *:nth-child(1).stagger-input { animation-delay: 0.05s }
+.stagger-list > *:nth-child(2) .stagger-input,
+.stagger-list > *:nth-child(2).stagger-input { animation-delay: 0.25s }
+.stagger-list > *:nth-child(3) .stagger-input,
+.stagger-list > *:nth-child(3).stagger-input { animation-delay: 0.45s }
+.stagger-list > *:nth-child(4) .stagger-input,
+.stagger-list > *:nth-child(4).stagger-input { animation-delay: 0.65s }
+.stagger-list > *:nth-child(5) .stagger-input,
+.stagger-list > *:nth-child(5).stagger-input { animation-delay: 0.85s }
+.stagger-list > *:nth-child(6) .stagger-input,
+.stagger-list > *:nth-child(6).stagger-input { animation-delay: 1.05s }
+
+/* Keep the form area hidden until contentVisible toggles the class */
+.form-area { visibility: hidden }
+.form-area.animate-slide-in { visibility: visible }

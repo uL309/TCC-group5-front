@@ -1,6 +1,7 @@
 {
   "login": {
-    "title": "Acesse sua conta",
+    "title": "Bem-vindo de volta!",
+    "subtitle": "Por favor, faça login para continuar.",
     "button": "Entrar agora",
     "user": {
       "label": "Usuário",

@@ -1,8 +1,8 @@
 <app-default-login-layout
   title="{{ 'login.title' | translate }}"
+  subtitle="{{ 'login.subtitle' | translate }}"
   primaryBtnText="{{ 'login.button' | translate }}"
   (submit)="submit()"
-  @staggerInputs
 >
   <form
     [formGroup]="loginForm"
@@ -11,6 +11,7 @@
   >
     <mat-form-field class="w-full stagger-input" appearance="outline">
       <mat-label>{{ "registry.email.label" | translate }}</mat-label>
+      <mat-icon matPrefix>mail</mat-icon>
       <input
         matInput
         formControlName="user"
@@ -35,6 +36,7 @@
 
     <mat-form-field class="w-full stagger-input mb-2" appearance="outline">
       <mat-label>{{ "login.password.label" | translate }}</mat-label>
+      <mat-icon matPrefix>lock</mat-icon>
       <input
         matInput
         formControlName="password"
@@ -70,7 +72,7 @@
       }
     </mat-form-field>
 
-    <div class="w-full flex flex-col items-end -mt-6 mb-4 stagger-input">
+    <div class="w-full flex flex-col items-start -mt-6 mb-4 stagger-input">
       <a
         class="underline cursor-pointer mat-primary text-primary"
         id="forget-password"
