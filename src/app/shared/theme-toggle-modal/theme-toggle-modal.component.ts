@@ -16,14 +16,38 @@ export class ThemeToggleModalComponent {
   private dialogRef = inject(MatDialogRef) as MatDialogRef<ThemeToggleModalComponent>;
   // expose to template
   themeService = inject(ThemeService) as ThemeService;
+  midPause = false;
+  started = false;
+  done = false;
+  // capture the intended target so the caption remains stable during animation
+  isToDark = false;
 
   ngOnInit(): void {
-    // Use a timed fallback to toggle theme after the visual transition finishes.
-    const duration = 750; // ms - should match CSS transition length
+    // Decide which way we're switching now and keep that stable for the caption
+    this.isToDark = !this.themeService.isDarkMode();
+
+    // Sequence:
+    // 1) play entrance -> scale into mid state
+    // 2) set midPause = true so CSS applies 'paused' visual in center
+    // 3) after short hold, toggle theme and close the dialog
+    const total = 1000; // total ms for full visual flow
+    const startToMid = 420;
+    const midHold = 220;
+    const midToDone = total - (startToMid + midHold);
+
+    // start the animation
+    this.started = true;
+
+    // reach midpoint and pause
+    setTimeout(() => (this.midPause = true), startToMid);
+
+    // at midpoint toggle theme and finish the animation
     setTimeout(() => {
       this.themeService.toggleTheme();
-      // small delay so user sees the applied theme briefly
-      setTimeout(() => this.dialogRef.close(), 300);
-    }, duration);
+      this.midPause = false;
+      this.done = true;
+      // close after the finishing transition completes
+      setTimeout(() => this.dialogRef.close(), midToDone + 80);
+    }, startToMid + midHold);
   }
 }
