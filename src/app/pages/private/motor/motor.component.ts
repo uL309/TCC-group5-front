@@ -34,11 +34,11 @@ import { PageTemplateComponent } from 'src/app/shared/page-template/page-templat
     MatMenuModule,
     MatTableModule,
     TranslateModule,
-  DataSectionComponent,
-  SummaryCardComponent,
-  MatPaginatorModule,
-  FilterPanelComponent,
-  PageTemplateComponent
+    DataSectionComponent,
+    SummaryCardComponent,
+    MatPaginatorModule,
+    FilterPanelComponent,
+    PageTemplateComponent
   ],
 })
 export class MotorComponent implements OnInit, AfterViewInit {
@@ -66,14 +66,14 @@ export class MotorComponent implements OnInit, AfterViewInit {
   @ViewChild('toolbarRight') toolbarRightRef: ElementRef | null = null;
   onToolbarReady(el: HTMLElement) { this.toolbarRightRef = { nativeElement: el } as ElementRef; }
 
-  pageSizeOptions = [5,10,20,50];
+  pageSizeOptions = [5, 10, 20, 50];
   filterVisible = false;
   panelReady = false;
   displayedColumnsMaster = [...this.displayedColumns];
   selectedColumns = new Set(this.displayedColumns);
   dateFrom?: Date | null = null;
   dateTo?: Date | null = null;
-  statusFilter: 'all'|'active'|'inactive' = 'all';
+  statusFilter: 'all' | 'active' | 'inactive' = 'all';
 
   private dialog = inject(MatDialog);
   private translate = inject(TranslateService);
@@ -158,18 +158,18 @@ export class MotorComponent implements OnInit, AfterViewInit {
   listar() {
     this.motorService.listar().subscribe({
       next: (motores) => {
-  this.allData = motores;
-  this.dataSource.data = motores.sort((a, b) => {
+        this.allData = motores;
+        this.dataSource.data = motores.sort((a, b) => {
           const dateA = new Date(a.data_cadastro).getTime();
           const dateB = new Date(b.data_cadastro).getTime();
           return dateB - dateA;
         });
-  // compute summary values for template
-  const data = this.dataSource.data || [];
-  this.totalCount = data.length;
-  this.activeCount = data.filter(d => !!d.status).length;
-  this.inactiveCount = this.totalCount - this.activeCount;
-  this.totalHours = data.reduce((s, e) => s + Number(e.horas_operacao || 0), 0);
+        // compute summary values for template
+        const data = this.dataSource.data || [];
+        this.totalCount = data.length;
+        this.activeCount = data.filter(d => !!d.status).length;
+        this.inactiveCount = this.totalCount - this.activeCount;
+        this.totalHours = data.reduce((s, e) => s + Number(e.horas_operacao || 0), 0);
         // apply stagger after data loads
         setTimeout(() => this.applyStagger(), 80);
       },
@@ -196,22 +196,24 @@ export class MotorComponent implements OnInit, AfterViewInit {
   refresh() { this.listar(); }
 
   exportCsv() {
-  const data = (this.dataSource.data && this.dataSource.data.length) ? this.dataSource.data : this.allData || [];
-  if (!data.length) return;
-    const headers = ['marca','modelo','serie_motor','data_cadastro','horas_operacao','status'];
+    const data = (this.dataSource.data && this.dataSource.data.length) ? this.dataSource.data : this.allData || [];
+    if (!data.length) return;
+    const headers = ['marca', 'modelo', 'serie_motor', 'data_cadastro', 'horas_operacao', 'status'];
     const rows = data.map(d => headers.map(h => {
       const v = (d as any)[h];
       return v instanceof Date ? v.toISOString() : (v ?? '');
     }));
-    const csv = [headers.join(','), ...rows.map(r => r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(','))].join('\n');
+    const csv = [headers.join(','), ...rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(','))].join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href = url; a.download = `motores-export-${new Date().toISOString().slice(0,10)}.csv`; a.click(); URL.revokeObjectURL(url);
+    const a = document.createElement('a'); a.href = url; a.download = `motores-export-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); URL.revokeObjectURL(url);
   }
 
   toggleFilter() {
   this.filterVisible = !this.filterVisible;
-  this.panelReady = false;
+  console.log('[Motor] toggleFilter ->', this.filterVisible);
+  // show immediately so CSS doesn't keep it hidden; position will correct shortly
+  this.panelReady = true;
   setTimeout(() => this.positionFilterPanel(), 0);
   setTimeout(() => this.positionFilterPanel(), 60);
   }

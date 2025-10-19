@@ -64,3 +64,13 @@
         color: rgba(255, 255, 255, 0.9) !important;
     }
 }
+
+/* Fallback styling for projected floating panels (filter) */
+.page-template .filter-panel {
+    position: fixed !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(0,0,0,0.08) !important;
+    box-shadow: 0 10px 30px rgba(2,6,23,0.08) !important;
+    border-radius: 10px !important;
+    z-index: 940 !important;
+}

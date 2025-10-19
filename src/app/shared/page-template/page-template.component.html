@@ -14,7 +14,7 @@
     <div class="toolbar-right" #toolbarRight>
       <button mat-stroked-button class="toolbar-action" *ngIf="showFilter" (click)="onFilterClick($event)"><mat-icon>filter_list</mat-icon> {{ 'common_action.filter' | translate }}</button>
       <button mat-stroked-button class="toolbar-action" (click)="export.emit()"><mat-icon>file_upload</mat-icon> {{ 'common_action.export' | translate }}</button>
-      <button mat-stroked-button class="toolbar-action" (click)="refresh.emit()"><mat-icon>refresh</mat-icon></button>
+      <button mat-stroked-button class="toolbar-action" (click)="refresh.emit()"><mat-icon class="!m-0">refresh</mat-icon></button>
       <button mat-flat-button color="primary" class="primary-strong" (click)="createNew.emit()"><mat-icon>add</mat-icon> {{ 'common_button.new' | translate }}</button>
     </div>
   </div>
