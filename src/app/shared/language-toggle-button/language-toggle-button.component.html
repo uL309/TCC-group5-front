@@ -1,16 +1,14 @@
 <div class="relative">
   <button
+    class="lang-button"
     mat-mini-fab
     color="accent"
     [matMenuTriggerFor]="langMenu"
     [attr.aria-label]="'language.menu' | translate"
     aria-haspopup="true"
   >
-    <img
-      [src]="'/assets/svg/flags/' + currentLang() + '.svg'"
-      width="24"
-      [alt]="'language.menu' | translate"
-    />
+    <!-- Elegant outlined language icon (Material Symbols Outlined) -->
+    <mat-icon class="lang-icon" aria-hidden="true">language</mat-icon>
   </button>
 
   <mat-menu #langMenu="matMenu" role="menu">
