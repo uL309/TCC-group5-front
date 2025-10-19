@@ -335,6 +335,37 @@
       "subtitle": "Estamos desarrollando esta parte del sitio."
     }
   },
+  "common": {
+    "summary": {
+      "total": "Total",
+      "active": "Activos",
+      "inactive": "Inactivos",
+      "totalValue": "Valor Total"
+    }
+  },
+  "common_action": {
+    "export": "Exportar",
+    "refresh": "Actualizar",
+    "filter": "Filtrar"
+  },
+  "filter": {
+    "columns": "Columnas",
+    "status": "Estado",
+    "all": "Todos",
+    "apply": "Aplicar",
+    "reset": "Restablecer"
+  },
+  "common_filter": {
+    "columns": "Columnas",
+    "all": "Todos",
+    "apply": "Aplicar",
+    "reset": "Restablecer"
+  },
+  "common_button": {
+    "new": "Nuevo",
+    "create": "Crear",
+    "update": "Actualizar"
+  },
   "loading": "Cargando...",
   "noEmployeeFound": "No se encontró ningún empleado",
   "success": {

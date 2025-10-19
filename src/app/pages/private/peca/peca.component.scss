@@ -1,0 +1,184 @@
+/* status chips: flat, no border, subtle background tint */
+.chip-active,
+.chip-inactive {
+    border: none !important;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 999px;
+    color: #fff;
+}
+
+.chip-active {
+    background: #16a34a;
+}
+
+.chip-inactive {
+    background: #f97316;
+}
+
+/* table tweaks for better spacing */
+table[mat-table] {
+    width: 100%;
+}
+
+th.mat-header-cell {
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.7);
+}
+
+td.mat-cell {
+    padding: 12px 16px;
+}
+
+/* toolbar layout */
+.peca-toolbar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.peca-toolbar .mat-form-field {
+    margin-right: 8px;
+}
+
+/* make stroked buttons look subtle and inline */
+.mat-stroked-button {
+    border-radius: 9999px;
+}
+
+.simple-btn {
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px;
+}
+
+/* header layout */
+.page-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.page-header-row .primary-strong {
+    height: 40px;
+}
+
+/* search pill */
+.peca-toolbar-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.search-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid rgb(0 0 0 / 12%);
+    padding: 8px 12px;
+    border-radius: 999px;
+    min-width: 320px;
+}
+
+.search-pill .search-icon {
+    color: rgba(0, 0, 0, 0.45);
+}
+
+.search-pill input {
+    border: none;
+    outline: none;
+    width: 320px;
+}
+
+.toolbar-right {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.toolbar-action {
+    border-radius: 999px;
+}
+
+
+::ng-deep body.dark {
+    .search-pill .search-icon {
+        color: rgba(255, 255, 255, 0.9) !important;
+    }
+
+    .search-pill {
+        background: rgba(255, 255, 255, 0.02);
+        border-color: rgba(255, 255, 255, 0.06);
+    }
+
+    .search-pill input {
+        color: rgba(255, 255, 255, 0.9) !important;
+    }
+}
+
+/* Ensure contrast in light mode for chips and search input */
+.search-pill input {
+    color: #0f172a;
+}
+
+.chip-active {
+    color: #fff !important;
+}
+
+.chip-inactive {
+    color: #fff !important;
+}
+
+/* primary strong color override for light mode */
+.primary-strong {
+    background: #0b5ed7;
+    border: none;
+    color: #fff;
+}
+
+/* responsive adjustments */
+@media (max-width: 767px) {
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .peca-toolbar {
+        flex-wrap: wrap;
+    }
+}
+
+/* floating filter panel styling */
+.filter-panel {
+        background: var(--card-bg, #fff);
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 8px;
+}
+
+.filter-panel.floating {
+        min-width: 280px;
+        max-width: 420px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        padding: 1rem;
+}
+
+.filter-panel.floating { opacity: 0; transform: translateY(-6px); transition: opacity .18s ease, transform .18s ease; }
+.filter-panel.floating.ready { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 600px) {
+    .filter-panel.floating {
+        left: 8px !important;
+        right: 8px !important;
+        top: auto !important;
+        bottom: 8px !important;
+        width: calc(100% - 16px) !important;
+        max-width: none !important;
+        position: fixed !important;
+    }
+}

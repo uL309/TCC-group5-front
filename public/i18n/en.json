@@ -334,6 +334,37 @@
       "subtitle": "We are developing this part of the site."
     }
   },
+  "common": {
+    "summary": {
+      "total": "Total",
+      "active": "Active",
+      "inactive": "Inactive",
+      "totalValue": "Total Value"
+    }
+  },
+  "common_action": {
+    "export": "Export",
+    "refresh": "Refresh",
+    "filter": "Filter"
+  },
+  "filter": {
+    "columns": "Columns",
+    "status": "Status",
+    "all": "All",
+    "apply": "Apply",
+    "reset": "Reset"
+  },
+  "common_filter": {
+    "columns": "Columns",
+    "all": "All",
+    "apply": "Apply",
+    "reset": "Reset"
+  },
+  "common_button": {
+    "new": "New",
+    "create": "Create",
+    "update": "Update"
+  },
   "loading": "Loading...",
   "noEmployeeFound": "No employee found",
   "success": {
