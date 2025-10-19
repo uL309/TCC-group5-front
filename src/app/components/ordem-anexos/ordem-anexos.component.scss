@@ -7,6 +7,45 @@
   transition: background-color 0.2s;
   
   &:hover {
-    background-color: rgba(0, 0, 0, 0.04);
+    background-color: var(--mat-sys-surface-container-hover, rgba(0, 0, 0, 0.04));
+  }
+}
+
+// Corrigir cores para tema escuro
+:host ::ng-deep {
+  // Texto de "nenhum arquivo anexado"
+  .text-gray-500 {
+    color: var(--mat-sys-on-surface-variant) !important;
+  }
+
+  // Textos pequenos (mensagens de upload, progresso)
+  .text-sm {
+    color: var(--mat-sys-on-surface) !important;
+  }
+
+  // Títulos e cabeçalhos
+  .text-lg {
+    color: var(--mat-sys-on-surface) !important;
+  }
+
+  // Background dos cartões de arquivo
+  .bg-gray-50 {
+    background-color: var(--mat-sys-surface-variant) !important;
+    border-color: var(--mat-sys-outline-variant) !important;
+  }
+
+  // Bordas dos cartões
+  .border {
+    border-color: var(--mat-sys-outline-variant) !important;
+  }
+
+  // Garantir que o texto dos nomes dos arquivos seja visível
+  .truncate {
+    color: var(--mat-sys-on-surface) !important;
+  }
+
+  // Melhorar hover dos cartões de arquivo
+  .bg-gray-50:hover {
+    background-color: var(--mat-sys-surface-container-high) !important;
   }
 }

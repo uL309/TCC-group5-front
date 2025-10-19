@@ -1,3 +1,66 @@
 :host {
   display: block;
 }
+
+// Corrigir cores para tema escuro
+:host ::ng-deep {
+  // Área de drag & drop
+  .border-gray-300 {
+    border-color: var(--mat-sys-outline-variant) !important;
+  }
+
+  .border-blue-500 {
+    border-color: var(--mat-sys-primary) !important;
+  }
+
+  // Background da área de drag & drop quando hover
+  .bg-\[rgba\(190\2c 219\2c 255\2c 0\.16\)\] {
+    background-color: var(--mat-sys-primary-container) !important;
+  }
+
+  // Cores dos textos
+  .text-gray-500 {
+    color: var(--mat-sys-on-surface-variant) !important;
+  }
+
+  .text-gray-400 {
+    color: var(--mat-sys-outline) !important;
+  }
+
+  .text-blue-600 {
+    color: var(--mat-sys-primary) !important;
+  }
+
+  .text-blue-500 {
+    color: var(--mat-sys-primary) !important;
+  }
+
+  .text-blue-700 {
+    color: var(--mat-sys-primary) !important;
+  }
+
+  // Background dos arquivos listados
+  .bg-blue-50 {
+    background-color: var(--mat-sys-primary-container) !important;
+  }
+
+  .border-blue-100 {
+    border-color: var(--mat-sys-primary-container) !important;
+  }
+
+  // Garantir que textos sejam visíveis no tema escuro
+  label span {
+    color: var(--mat-sys-on-surface-variant) !important;
+  }
+
+  // Ícones do Material
+  mat-icon {
+    &.text-gray-400 {
+      color: var(--mat-sys-outline) !important;
+    }
+    
+    &.text-blue-500 {
+      color: var(--mat-sys-primary) !important;
+    }
+  }
+}

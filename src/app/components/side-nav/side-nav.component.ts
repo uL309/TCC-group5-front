@@ -77,6 +77,13 @@ interface NavItem {
       allowedRoles: [UserRole.AUDITOR, UserRole.ADMIN],
     },
     {
+      label: 'documents.title',
+      icon: 'folder_special',
+      link: '/private/documents',
+      isConfig: false,
+      allowedRoles: [UserRole.ADMIN, UserRole.SUPERVISOR, UserRole.ENGENHEIRO, UserRole.AUDITOR],
+    },
+    {
       label: 'Logs do Sistema',
       icon: 'receipt_long',
       link: '/private/logs',
