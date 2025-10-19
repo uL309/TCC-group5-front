@@ -81,23 +81,22 @@ mat-form-field .mat-mdc-form-field-flex { padding: 0.4rem 0.75rem }
 }
 
 /* Staggered inputs inside projected content - define here so projection is styled */
-.stagger-input { opacity: 0 }
-/* slower, smoother stagger for inputs */
-.animate-slide-in .stagger-input { animation: fade-in 0.65s ease-out forwards }
+.stagger-list > * { opacity: 0 }
 
-/* Apply incremental delays for children inside .stagger-list to create top->bottom reveal */
-.stagger-list > *:nth-child(1) .stagger-input,
-.stagger-list > *:nth-child(1).stagger-input { animation-delay: 0.05s }
-.stagger-list > *:nth-child(2) .stagger-input,
-.stagger-list > *:nth-child(2).stagger-input { animation-delay: 0.25s }
-.stagger-list > *:nth-child(3) .stagger-input,
-.stagger-list > *:nth-child(3).stagger-input { animation-delay: 0.45s }
-.stagger-list > *:nth-child(4) .stagger-input,
-.stagger-list > *:nth-child(4).stagger-input { animation-delay: 0.65s }
-.stagger-list > *:nth-child(5) .stagger-input,
-.stagger-list > *:nth-child(5).stagger-input { animation-delay: 0.85s }
-.stagger-list > *:nth-child(6) .stagger-input,
-.stagger-list > *:nth-child(6).stagger-input { animation-delay: 1.05s }
+/* Animate direct children of the list so each item appears strictly after the previous one. */
+.animate-slide-in .stagger-list > * {
+  animation: fade-in 0.45s ease-out forwards;
+}
+
+/* cumulative delays: each child starts after the previous animation finishes (0.45s) + 0.05s gap */
+.stagger-list > *:nth-child(1) { animation-delay: 0s }
+.stagger-list > *:nth-child(2) { animation-delay: 0.5s }
+.stagger-list > *:nth-child(3) { animation-delay: 1.0s }
+.stagger-list > *:nth-child(4) { animation-delay: 1.5s }
+.stagger-list > *:nth-child(5) { animation-delay: 2.0s }
+.stagger-list > *:nth-child(6) { animation-delay: 2.5s }
+.stagger-list > *:nth-child(7) { animation-delay: 3.0s }
+.stagger-list > *:nth-child(8) { animation-delay: 3.5s }
 
 /* Keep the form area hidden until contentVisible toggles the class */
 .form-area { visibility: hidden }

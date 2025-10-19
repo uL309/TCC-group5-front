@@ -306,6 +306,7 @@
   "language": {
     "menu": "Abrir menú de idiomas",
     "switching": "Cambiando idioma..."
+  , "confirm": "Confirmar idioma"
   },
   "theme": {
     "toggle": "Alternar entre modo claro/oscuro",

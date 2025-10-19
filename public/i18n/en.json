@@ -305,6 +305,7 @@
   "language": {
     "menu": "Open language menu",
     "switching": "Switching language..."
+  , "confirm": "Confirm language"
   },
   "theme": {
     "toggle": "Toggle light/dark mode",
