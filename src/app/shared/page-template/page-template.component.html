@@ -9,15 +9,18 @@
   <div class="header-controls">
     <div class="search-pill">
       <mat-icon class="search-icon">search</mat-icon>
-      <input matInput [placeholder]="(searchPlaceholderKey || 'search') | translate" [(ngModel)]="searchValue" (ngModelChange)="onSearchInput($event)" />
+      <input matInput [placeholder]="(searchPlaceholderKey ? (searchPlaceholderKey | translate) : 'pesquise')" [(ngModel)]="searchValue" (ngModelChange)="onSearchInput($event)" />
     </div>
     <div class="toolbar-right" #toolbarRight>
-      <button mat-stroked-button class="toolbar-action" *ngIf="showFilter" (click)="toggleFilter.emit()"><mat-icon>filter_list</mat-icon> {{ 'common_action.filter' | translate }}</button>
+      <button mat-stroked-button class="toolbar-action" *ngIf="showFilter" (click)="onFilterClick($event)"><mat-icon>filter_list</mat-icon> {{ 'common_action.filter' | translate }}</button>
       <button mat-stroked-button class="toolbar-action" (click)="export.emit()"><mat-icon>file_upload</mat-icon> {{ 'common_action.export' | translate }}</button>
       <button mat-stroked-button class="toolbar-action" (click)="refresh.emit()"><mat-icon>refresh</mat-icon></button>
       <button mat-flat-button color="primary" class="primary-strong" (click)="createNew.emit()"><mat-icon>add</mat-icon> {{ 'common_button.new' | translate }}</button>
     </div>
   </div>
+
+  <!-- allow pages to project floating elements (filter panels, popovers) here -->
+  <ng-content select=".floating, .filter-panel, .floating-panel"></ng-content>
 
   <ng-content select="app-data-section"></ng-content>
 </div>

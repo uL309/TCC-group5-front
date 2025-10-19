@@ -115,16 +115,16 @@ export class PecaComponent implements OnInit, AfterViewInit {
   ngOnInit(): void {
     this.listar();
 
-    // prepare translated column labels for the filter panel
+    // provide translation keys for the filter-panel to translate
     this.columnLabels = {
-      nome: this.translate.instant('peca.name.label'),
-      num_serie: this.translate.instant('peca.numSerie.label'),
-      categoria: this.translate.instant('peca.categoria.label'),
-      fornecedor: this.translate.instant('peca.supplier.label'),
-      data_aquisicao: this.translate.instant('peca.dataAquisicao.label'),
-      valor: this.translate.instant('peca.value.label'),
-      status: this.translate.instant('peca.status.label'),
-      acoes: this.translate.instant('user.action') || 'Ações'
+      nome: 'peca.name.label',
+      num_serie: 'peca.numSerie.label',
+      categoria: 'peca.categoria.label',
+      fornecedor: 'peca.supplier.label',
+      data_aquisicao: 'peca.dataAquisicao.label',
+      valor: 'peca.value.label',
+      status: 'peca.status.label',
+      acoes: 'user.action'
     };
 
     this.dataSource.filterPredicate = (data: Peca, filter: string) => {
@@ -262,9 +262,12 @@ export class PecaComponent implements OnInit, AfterViewInit {
 
   toggleFilter() {
   this.filterVisible = !this.filterVisible;
-  this.panelReady = false;
-  // position after showing
+  console.log('[Peca] toggleFilter ->', this.filterVisible);
+  // show the panel immediately (so CSS doesn't keep it invisible) and then
+  // run the positioning logic which will update its position and keep it ready.
+  this.panelReady = true;
   setTimeout(() => this.positionFilterPanel(), 0);
+  setTimeout(() => this.positionFilterPanel(), 80);
   }
 
   @HostListener('window:resize')
@@ -277,30 +280,54 @@ export class PecaComponent implements OnInit, AfterViewInit {
       if (!this.filterVisible) return;
       const panelEl = this.filterPanelRef?.nativeElement as HTMLElement | undefined;
       const anchorEl = this.toolbarRightRef?.nativeElement as HTMLElement | undefined;
-      if (!panelEl || !anchorEl) return;
+      // if either not ready, retry a few times
+      if (!panelEl || !anchorEl) {
+        // try again up to 5 times
+        let attempts = 0;
+        const tryAgain = () => {
+          attempts += 1;
+          const p = this.filterPanelRef?.nativeElement as HTMLElement | undefined;
+          const a = this.toolbarRightRef?.nativeElement as HTMLElement | undefined;
+          if (p && a) {
+            this.positionFilterPanel();
+            return;
+          }
+          if (attempts < 5) setTimeout(tryAgain, 120);
+        };
+        setTimeout(tryAgain, 80);
+        return;
+      }
 
       const anchorRect = anchorEl.getBoundingClientRect();
       const panelRect = panelEl.getBoundingClientRect();
 
-      // preferred: place below the anchor, aligned to its right edge
-      let left = anchorRect.right - panelRect.width;
-      let top = anchorRect.bottom + 8;
-
-      // constrain to viewport with padding
+      // preferred: place below the anchor, aligned to its left edge when possible
       const vw = window.innerWidth;
       const vh = window.innerHeight;
+      let left = anchorRect.left;
+      // if the anchor is narrow or would push the panel off-screen on the right,
+      // try aligning the right edge to the anchor's right instead
+      if (left + panelRect.width > vw - 8) {
+        left = Math.max(8, anchorRect.right - panelRect.width);
+      }
+      // fallback clamp
       if (left + panelRect.width > vw - 8) left = vw - panelRect.width - 8;
       if (left < 8) left = 8;
+
+      let top = anchorRect.bottom + 8;
       if (top + panelRect.height > vh - 8) top = anchorRect.top - panelRect.height - 8;
       if (top < 8) top = 8;
 
       panelEl.style.position = 'fixed';
       panelEl.style.left = `${left}px`;
       panelEl.style.top = `${top}px`;
+      // force a solid background to avoid appearing transparent under dark themes or CSS variables
+  panelEl.style.backgroundColor = '#ffffff';
   // keep panel below Angular CDK overlays (default ~1000) so datepicker/menu popups are visible
-  panelEl.style.zIndex = '900';
-  // mark ready so CSS can show it
-  this.panelReady = true;
+  panelEl.style.zIndex = '920';
+  console.log('[Peca] positioned filter panel at', left, top, 'panelSize=', panelRect.width, panelRect.height);
+      // mark ready so CSS can show it
+      this.panelReady = true;
     } catch (e) {
       // ignore positioning errors
     }

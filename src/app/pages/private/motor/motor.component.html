@@ -1,7 +1,7 @@
 <app-page-template
   [title]="('motor.title' | translate)"
   [searchValue]="searchValue"
-  [searchPlaceholderKey]="'motor.search.placeholder'"
+  [searchPlaceholderKey]="'motor.search.label'"
   (searchChange)="searchValue = $event; applyFilter()"
   (toggleFilter)="toggleFilter()"
   (export)="exportCsv()"

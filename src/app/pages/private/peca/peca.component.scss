@@ -158,35 +158,6 @@ td.mat-cell {
     }
 }
 
-/* floating filter panel styling */
-.filter-panel {
-        background: var(--card-bg, #fff);
-        border: 1px solid rgba(0, 0, 0, 0.08);
-        border-radius: 8px;
-}
-
-.filter-panel.floating {
-        min-width: 280px;
-        max-width: 420px;
-        box-shadow: 0 8px 24px rgba(0,0,0,0.12);
-        padding: 1rem;
-}
-
-.filter-panel.floating { opacity: 0; transform: translateY(-6px); transition: opacity .18s ease, transform .18s ease; }
-.filter-panel.floating.ready { opacity: 1; transform: translateY(0); }
-
-@media (max-width: 600px) {
-    .filter-panel.floating {
-        left: 8px !important;
-        right: 8px !important;
-        top: auto !important;
-        bottom: 8px !important;
-        width: calc(100% - 16px) !important;
-        max-width: none !important;
-        position: fixed !important;
-    }
-}
-
 /* staggered entrance for page elements */
 .stagger-item {
     opacity: 0;

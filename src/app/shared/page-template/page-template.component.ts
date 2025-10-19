@@ -35,4 +35,15 @@ export class PageTemplateComponent {
       if (this.toolbarRightRef && this.toolbarRightRef.nativeElement) this.toolbarReady.emit(this.toolbarRightRef.nativeElement as HTMLElement);
     } catch (e) {}
   }
+
+  // handle filter button clicks: stop event bubbling so parent document click handlers
+  // don't immediately close the floating panel. Emit toggle after micro delay so
+  // the panel DOM can be created before any parent click logic runs.
+  onFilterClick(event: Event) {
+    try {
+      event.stopPropagation();
+    } catch (e) {}
+    // micro delay ensures parent toggles see the new DOM state when positioning
+    setTimeout(() => this.toggleFilter.emit(), 40);
+  }
 }

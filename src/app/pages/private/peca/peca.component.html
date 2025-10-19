@@ -2,7 +2,7 @@
 <app-page-template
   [title]="('peca.title' | translate)"
   [searchValue]="searchValue"
-  [searchPlaceholderKey]="'peca.search.placeholder'"
+  [searchPlaceholderKey]="'peca.search.label'"
   (searchChange)="searchValue = $event; applyAdvancedFilter()"
   (toggleFilter)="toggleFilter()"
   (export)="exportCsv()"

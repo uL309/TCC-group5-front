@@ -100,13 +100,13 @@ export class MotorComponent implements OnInit, AfterViewInit {
     };
     // prepare translated column labels
     this.columnLabels = {
-      marca: this.translate.instant('motor.brand.label'),
-      modelo: this.translate.instant('motor.model.label'),
-      serie_motor: this.translate.instant('motor.serie.label'),
-      data_cadastro: this.translate.instant('motor.dataCadastro.label'),
-      horas_operacao: this.translate.instant('motor.horasOperacao.label'),
-      status: this.translate.instant('motor.status.label'),
-      acoes: this.translate.instant('user.action') || 'Ações'
+      marca: 'motor.brand.label',
+      modelo: 'motor.model.label',
+      serie_motor: 'motor.serie.label',
+      data_cadastro: 'motor.dataCadastro.label',
+      horas_operacao: 'motor.horasOperacao.label',
+      status: 'motor.status.label',
+      acoes: 'user.action'
     };
   }
 
@@ -210,9 +210,10 @@ export class MotorComponent implements OnInit, AfterViewInit {
   }
 
   toggleFilter() {
-    this.filterVisible = !this.filterVisible;
-    this.panelReady = false;
-    setTimeout(() => this.positionFilterPanel(), 0);
+  this.filterVisible = !this.filterVisible;
+  this.panelReady = false;
+  setTimeout(() => this.positionFilterPanel(), 0);
+  setTimeout(() => this.positionFilterPanel(), 60);
   }
 
   onFilterApply(model: FilterModel) {
@@ -252,20 +253,38 @@ export class MotorComponent implements OnInit, AfterViewInit {
       if (!this.filterVisible) return;
       const panelEl = this.filterPanelRef?.nativeElement as HTMLElement | undefined;
       const anchorEl = this.toolbarRightRef?.nativeElement as HTMLElement | undefined;
-      if (!panelEl || !anchorEl) return;
+      // if either not ready, retry a few times
+      if (!panelEl || !anchorEl) {
+        let attempts = 0;
+        const tryAgain = () => {
+          attempts += 1;
+          const p = this.filterPanelRef?.nativeElement as HTMLElement | undefined;
+          const a = this.toolbarRightRef?.nativeElement as HTMLElement | undefined;
+          if (p && a) { this.positionFilterPanel(); return; }
+          if (attempts < 5) setTimeout(tryAgain, 120);
+        };
+        setTimeout(tryAgain, 80);
+        return;
+      }
       const anchorRect = anchorEl.getBoundingClientRect();
       const panelRect = panelEl.getBoundingClientRect();
-      let left = anchorRect.right - panelRect.width;
-      let top = anchorRect.bottom + 8;
       const vw = window.innerWidth;
       const vh = window.innerHeight;
+      let left = anchorRect.left;
+      if (left + panelRect.width > vw - 8) {
+        left = Math.max(8, anchorRect.right - panelRect.width);
+      }
       if (left + panelRect.width > vw - 8) left = vw - panelRect.width - 8;
       if (left < 8) left = 8;
+
+      let top = anchorRect.bottom + 8;
       if (top + panelRect.height > vh - 8) top = anchorRect.top - panelRect.height - 8;
       if (top < 8) top = 8;
+
       panelEl.style.position = 'fixed';
       panelEl.style.left = `${left}px`;
       panelEl.style.top = `${top}px`;
+      panelEl.style.backgroundColor = '#ffffff';
       panelEl.style.zIndex = '900';
       this.panelReady = true;
     } catch (e) {
