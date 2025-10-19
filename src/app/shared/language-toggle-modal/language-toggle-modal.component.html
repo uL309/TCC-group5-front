@@ -1,0 +1,18 @@
+<div class="modal-backdrop">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <div class="animation-wrap">
+      <div class="sky minimal" [class.start]="started" [class.mid]="midPause" [class.done]="done">
+        <div class="letter-pill" role="img" [attr.aria-label]="ariaLabel">
+          <div class="pill-wrap">
+            <span class="pill from">{{ sourceCode.toUpperCase() }}</span>
+            <span class="pill to">{{ targetCode.toUpperCase() }}</span>
+          </div>
+
+          <div class="caption">
+            <p class="caption-text" *ngIf="isSwitching">{{ 'language.switching' | translate }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

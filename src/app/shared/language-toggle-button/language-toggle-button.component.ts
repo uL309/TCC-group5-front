@@ -4,6 +4,9 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
 import { TranslateModule } from '@ngx-translate/core';
+import { MatDialog } from '@angular/material/dialog';
+import { MatDialogModule } from '@angular/material/dialog';
+import { LanguageToggleModalComponent } from '../language-toggle-modal/language-toggle-modal.component';
 import { CommonModule } from '@angular/common';
 import { DateAdapter, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MatDatepickerIntl } from '@angular/material/datepicker';
@@ -11,7 +14,7 @@ import { MatDatepickerIntl } from '@angular/material/datepicker';
   selector: 'app-language-toggle-button',
   templateUrl: './language-toggle-button.component.html',
   styleUrl: './language-toggle-button.component.scss',
-  imports: [CommonModule, MatIconModule, MatButtonModule, MatMenuModule, TranslateModule],
+  imports: [CommonModule, MatIconModule, MatButtonModule, MatMenuModule, TranslateModule, MatDialogModule],
   standalone: true,
 })
 export class LanguageToggleButtonComponent {
@@ -27,9 +30,12 @@ export class LanguageToggleButtonComponent {
     { code: 'es', label: 'Español', icon: 'es.svg' },
   ];
 
-  changeLanguage(lang: string) {
-    this.langService.switchLang(lang);
+  private dialog = inject(MatDialog);
 
+  changeLanguage(lang: string) {
+    // open the modal which will perform the animated switch
+    const selected = this.languages.find((l) => l.code === lang);
+    this.dialog.open(LanguageToggleModalComponent, { data: { code: lang, label: selected?.label } });
     this.showMenu = false;
   }
 }

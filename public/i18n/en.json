@@ -303,7 +303,8 @@
     "button": "Change"
   },
   "language": {
-    "menu": "Open language menu"
+    "menu": "Open language menu",
+    "switching": "Switching language..."
   },
   "theme": {
     "toggle": "Toggle light/dark mode",

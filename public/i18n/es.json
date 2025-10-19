@@ -304,7 +304,8 @@
     "button": "Cambiar"
   },
   "language": {
-    "menu": "Abrir menú de idiomas"
+    "menu": "Abrir menú de idiomas",
+    "switching": "Cambiando idioma..."
   },
   "theme": {
     "toggle": "Alternar entre modo claro/oscuro",
