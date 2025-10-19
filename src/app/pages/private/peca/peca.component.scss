@@ -1,0 +1,252 @@
+/* table tweaks for better spacing */
+table[mat-table] {
+    width: 100%;
+}
+
+th.mat-header-cell {
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.7);
+}
+
+td.mat-cell {
+    padding: 12px 16px;
+}
+
+/* toolbar layout */
+.peca-toolbar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.peca-toolbar .mat-form-field {
+    margin-right: 8px;
+}
+
+/* make stroked buttons look subtle and inline */
+.mat-stroked-button {
+    border-radius: 9999px;
+}
+
+.simple-btn {
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px;
+}
+
+/* header layout */
+.page-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.page-header-row .primary-strong {
+    height: 40px;
+}
+
+/* search pill */
+.peca-toolbar-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    /* allow toolbar children to wrap to next line when space is constrained */
+    flex-wrap: wrap;
+}
+
+.search-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid rgb(0 0 0 / 12%);
+    padding: 8px 12px;
+    border-radius: 999px;
+    /* allow the search pill to shrink when space is limited and grow to use available space */
+    flex: 1 1 320px;
+    min-width: 0;
+}
+
+.search-pill .search-icon {
+    color: rgba(0, 0, 0, 0.45);
+}
+
+.search-pill input {
+    border: none;
+    outline: none;
+    width: 100%;
+    min-width: 0;
+}
+
+.toolbar-right {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    /* keep buttons grouped and allow them to wrap when moved to next line */
+    flex: 0 0 auto;
+}
+
+.toolbar-action {
+    border-radius: 999px;
+    transition: transform 120ms ease, box-shadow 120ms ease, background-color 160ms ease;
+}
+
+.toolbar-action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(2, 6, 23, 0.08);
+}
+
+.toolbar-action:active {
+    transform: translateY(0);
+}
+
+
+
+
+/* Ensure contrast in light mode for chips and search input */
+.search-pill input {
+    color: #0f172a;
+}
+
+/* primary strong color override for light mode */
+.primary-strong {
+    background: #0b5ed7;
+    border: none;
+    color: #fff;
+    transition: transform 140ms ease, box-shadow 140ms ease, background-color 160ms ease;
+}
+
+.primary-strong:hover {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 8px 24px rgba(11, 94, 215, 0.12);
+}
+
+.simple-btn {
+    transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+
+.simple-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* responsive adjustments */
+@media (max-width: 767px) {
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .peca-toolbar {
+        flex-wrap: wrap;
+    }
+
+    /* when viewport is narrow, make toolbar actions occupy a full row below the search */
+    .search-pill {
+        flex-basis: 100%;
+    }
+
+    .toolbar-right {
+        width: 100%;
+        margin-top: 8px;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}
+
+/* staggered entrance for page elements */
+.stagger-item {
+    opacity: 0;
+    /* start slightly above, animate downwards for a top-to-bottom feel */
+    transform: translateY(-12px);
+    /* longer, softer transition for smoother motion */
+    transition: opacity 420ms cubic-bezier(.16, .84, .3, 1), transform 420ms cubic-bezier(.16, .84, .3, 1);
+}
+
+.stagger-item.stagger-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stagger-item {
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+    }
+}
+
+/* toolbar & search pill */
+.motor-toolbar-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.search-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid rgb(0 0 0 / 12%);
+    padding: 8px 12px;
+    border-radius: 999px;
+    flex: 1 1 320px;
+    min-width: 0;
+}
+
+.search-pill input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+}
+
+.toolbar-right {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.toolbar-action {
+    border-radius: 999px;
+    transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.toolbar-action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(2, 6, 23, 0.08);
+}
+
+/* stagger items */
+.stagger-item {
+    opacity: 0;
+    transform: translateY(-12px);
+    transition: opacity 420ms cubic-bezier(.16, .84, .3, 1), transform 420ms cubic-bezier(.16, .84, .3, 1);
+}
+
+.stagger-item.stagger-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 767px) {
+    .search-pill {
+        flex-basis: 100%;
+    }
+
+    .toolbar-right {
+        width: 100%;
+        margin-top: 8px;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: flex-start;
+    }
+}

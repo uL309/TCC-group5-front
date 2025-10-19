@@ -1,0 +1,110 @@
+.summary-card {
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    background: #ffffff;
+    /* light mode background: white card */
+    border-radius: 10px;
+    padding: 8px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 56px;
+}
+
+/* micro-animations */
+.summary-card {
+    /* entry animation (starts hidden until host gets .ready) */
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 220ms ease, transform 220ms ease, box-shadow 180ms ease;
+}
+/* Host receives the `ready` class via HostBinding; target the inner element from the host */
+:host(.ready) .summary-card {
+    opacity: 1;
+    transform: translateY(0);
+}
+.summary-card:hover {
+    box-shadow: 0 10px 30px rgba(16,24,40,0.08);
+    transform: translateY(-4px);
+}
+
+.summary-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.summary-row .label {
+    color: #374151;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* gray-700 */
+.value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+/* gray-900 */
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.dot-purple {
+    background: #7c3aed;
+}
+
+.dot-orange {
+    background: #f97316;
+}
+
+.dot-green {
+    background: #16a34a;
+}
+
+.dot-red {
+    background: #ef4444;
+}
+
+/* simple outlined button for toolbar */
+.simple-btn {
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px;
+}
+
+::ng-deep body.dark {
+    .summary-card {
+        border-color: rgba(255, 255, 255, 0.08);
+        background: transparent;
+
+        .summary-row .label {
+            color: rgba(255, 255, 255, 0.85) !important;
+        }
+
+        .value {
+            color: rgba(255, 255, 255, 0.95) !important;
+        }
+    }
+}
+
+/* subtle elevation */
+.summary-card {
+    box-shadow: 0 1px 4px rgba(16, 24, 40, 0.04);
+}
+
+/* primary strong button used for Add */
+.primary-strong {
+    background: #111827;
+    /* nearly black */
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 10px;
+}

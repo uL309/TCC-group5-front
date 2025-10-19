@@ -26,7 +26,7 @@
 @font-face {
   font-family: 'Material Symbols Outlined';
   src: url('/assets/fonts/MaterialSymbolsOutlined.woff2') format('woff2'),
-       url('/assets/fonts/MaterialSymbolsOutlined.woff') format('woff');
+    url('/assets/fonts/MaterialSymbolsOutlined.woff') format('woff');
   font-weight: 100 700;
   font-style: normal;
   font-display: swap;
@@ -35,7 +35,7 @@
 @font-face {
   font-family: 'Material Icons';
   src: url('/assets/fonts/MaterialIcons-Regular.woff2') format('woff2'),
-       url('/assets/fonts/MaterialIcons-Regular.woff') format('woff');
+    url('/assets/fonts/MaterialIcons-Regular.woff') format('woff');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -63,6 +63,10 @@ $dark-text: map.get($neutral, 87); // #d8d9e6
   --bg-color: #{map.get($neutral, 100)};
 }
 
+body.dark {
+  --bg-detail: #011128;
+  --bg-color: #{map.get($neutral, 6)};
+}
 body.dark {
   --bg-detail: #011128;
   --bg-color: #{map.get($neutral, 6)};
@@ -126,8 +130,37 @@ table {
   background: transparent !important;
 }
 
+
+
+
+/* Footer visual overrides: remove any gray navigation background and keep footer transparent */
+.footer--component---1WcTR,
+.app-footer,
+footer,
+.site-footer {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.mat-mdc-paginator {
+  background: transparent !important;
+}
+
+.mat-row,
+tr.mat-row {
+  background-color: rgba(255, 255, 255, 0.02) !important;
+}
+
+.mat-row:hover,
+tr.mat-row:hover {
+  background-color: rgba(255, 255, 255, 0.04) !important;
+}
+
 /* Prefer outlined material symbols globally; include the package class as first choice */
-.material-symbols-outlined, .mat-icon, .material-icons {
+.material-symbols-outlined,
+.mat-icon,
+.material-icons {
   font-family: 'Material Symbols Outlined' !important;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -140,13 +173,16 @@ table {
 .icon-filled {
   font-family: 'Material Icons' !important;
 }
+
 /* Ensure the mat-form-field container carries the visual elevation so the shadow
    follows the rounded container shape (avoids a rectangular shadow artifact). */
 .mat-mdc-form-field {
   border-radius: 8px;
-  background-clip: padding-box; /* keep shadow clipped to rounded corners */
+  background-clip: padding-box;
+  /* keep shadow clipped to rounded corners */
   overflow: visible;
-  position: relative; /* container for pseudo-element shadow */
+  position: relative;
+  /* container for pseudo-element shadow */
 }
 
 /* Color prefix/suffix icons when field is focused */
@@ -163,7 +199,7 @@ table {
 @media (prefers-reduced-motion: no-preference) {
   .mat-mdc-form-field {
     will-change: transform;
-    transition: transform 180ms cubic-bezier(.2,.9,.3,1);
+    transition: transform 180ms cubic-bezier(.2, .9, .3, 1);
     backface-visibility: hidden;
     transform: translateZ(0);
   }
@@ -178,6 +214,7 @@ table {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .mat-mdc-form-field,
   .mat-mdc-form-field:hover,
   .mat-mdc-form-field:focus-within {
@@ -185,4 +222,55 @@ table {
     transform: none !important;
     box-shadow: none !important;
   }
+}
+
+.chip-active,
+.chip-inactive {
+  border: none !important;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 4px 12px !important;
+  border-radius: 999px !important;
+  text-align: center;
+}
+
+.chip-active {
+  background-color: #D5F5E3 !important;
+  color: #2ECC71 !important;
+}
+
+.chip-inactive {
+  background-color: #FADBD8 !important;
+  color: #E74C3C !important;
+}
+
+
+
+/* floating filter panel styling */
+.filter-panel {
+        background: var(--card-bg, #fff);
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 8px;
+}
+
+.filter-panel.floating {
+        min-width: 280px;
+        max-width: 420px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        padding: 1rem;
+}
+
+.filter-panel.floating { opacity: 0; transform: translateY(-6px); transition: opacity .18s ease, transform .18s ease; }
+.filter-panel.floating.ready { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 600px) {
+    .filter-panel.floating {
+        left: 8px !important;
+        right: 8px !important;
+        top: auto !important;
+        bottom: 8px !important;
+        width: calc(100% - 16px) !important;
+        max-width: none !important;
+        position: fixed !important;
+    }
 }

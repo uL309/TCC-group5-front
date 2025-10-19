@@ -1,0 +1,32 @@
+<div class="filter-panel-root">
+  <div class="mb-2"><strong>{{ 'filter.columns' | translate }}</strong></div>
+  <div class="grid grid-cols-2 gap-2">
+    <div *ngFor="let c of columns">
+      <mat-checkbox [checked]="localSelected.has(c)" (change)="toggleColumn(c)">
+        {{ ((columnLabels && columnLabels[c]) ? columnLabels[c] : c) | translate }}
+      </mat-checkbox>
+    </div>
+  </div>
+  <hr class="my-3" />
+  <div class="mt-2"><strong>{{ 'filter.status' | translate }}</strong></div>
+  <div class="flex gap-2 mt-1">
+    <button mat-button [color]="localStatus==='all'?'primary':''" (click)="localStatus='all'">{{ 'filter.all' | translate }}</button>
+    <button mat-button [color]="localStatus==='active'?'primary':''" (click)="localStatus='active'">{{ 'user.status.active' | translate }}</button>
+    <button mat-button [color]="localStatus==='inactive'?'primary':''" (click)="localStatus='inactive'">{{ 'user.status.inactive' | translate }}</button>
+  </div>
+  <div class="mt-3"><strong>{{ 'filter.dateRange' | translate }}</strong></div>
+  <mat-form-field appearance="fill" class="mt-2" style="width:100%;">
+    <mat-date-range-input [rangePicker]="picker">
+      <input matStartDate matInput placeholder="{{ 'filter.dateFrom' | translate }}" [(ngModel)]="localFrom" />
+      <input matEndDate matInput placeholder="{{ 'filter.dateTo' | translate }}" [(ngModel)]="localTo" />
+    </mat-date-range-input>
+    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+  </mat-form-field>
+  <mat-date-range-picker #picker></mat-date-range-picker>
+  <div class="mt-3 flex gap-2">
+    <!-- Emit apply and let parent decide when to close to avoid racing with overlay interactions -->
+    <button mat-flat-button color="primary" (click)="doApply()">{{ 'filter.apply' | translate }}</button>
+    <button mat-button (click)="doReset()">{{ 'filter.reset' | translate }}</button>
+    <button mat-icon-button (click)="doClose()"><mat-icon>close</mat-icon></button>
+  </div>
+</div>
