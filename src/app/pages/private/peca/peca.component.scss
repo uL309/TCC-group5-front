@@ -56,6 +56,8 @@ td.mat-cell {
     justify-content: space-between;
     align-items: center;
     gap: 12px;
+    /* allow toolbar children to wrap to next line when space is constrained */
+    flex-wrap: wrap;
 }
 
 .search-pill {
@@ -66,7 +68,9 @@ td.mat-cell {
     border: 1px solid rgb(0 0 0 / 12%);
     padding: 8px 12px;
     border-radius: 999px;
-    min-width: 320px;
+    /* allow the search pill to shrink when space is limited and grow to use available space */
+    flex: 1 1 320px;
+    min-width: 0;
 }
 
 .search-pill .search-icon {
@@ -76,13 +80,16 @@ td.mat-cell {
 .search-pill input {
     border: none;
     outline: none;
-    width: 320px;
+    width: 100%;
+    min-width: 0;
 }
 
 .toolbar-right {
     display: flex;
     gap: 8px;
     align-items: center;
+    /* keep buttons grouped and allow them to wrap when moved to next line */
+    flex: 0 0 auto;
 }
 
 .toolbar-action {
@@ -125,6 +132,19 @@ td.mat-cell {
 
     .peca-toolbar {
         flex-wrap: wrap;
+    }
+
+    /* when viewport is narrow, make toolbar actions occupy a full row below the search */
+    .search-pill {
+        flex-basis: 100%;
+    }
+
+    .toolbar-right {
+        width: 100%;
+        margin-top: 8px;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 8px;
     }
 }
 
