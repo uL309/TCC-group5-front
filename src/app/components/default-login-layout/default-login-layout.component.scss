@@ -53,9 +53,19 @@ main.is-loaded .login-left { width: 50% }
   opacity: 0;
 }
 
-.banner-slide img { width:100%; height:100%; object-fit:cover }
+.banner-slide img { width:100%; height:100%; object-fit:cover; transform-origin: center; transition: transform 8s cubic-bezier(.2,.9,.3,1); }
 
-.banner-overlay { pointer-events: none }
+/* Elegant micro-interaction: slow zoom of the background image + subtle overlay fade on hover */
+.banner-overlay { pointer-events: none; transition: opacity 320ms linear, transform 420ms cubic-bezier(.2,.9,.3,1); opacity: 0.6; }
+
+/* Apply hover when the user hovers the banner-wrap (desktop) */
+.banner-wrap:hover .banner-slide img { transform: scale(1.04); }
+.banner-wrap:hover .banner-overlay { opacity: 0.95; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .banner-slide img { transition: none !important; transform: none !important; }
+  .banner-overlay { transition: none !important; }
+}
 
 .banner-dots button {
   width: 10px; height: 10px; border-radius: 999px; background: rgba(255,255,255,0.4); border: none; cursor: pointer;
