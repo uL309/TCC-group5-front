@@ -11,3 +11,51 @@
         background-color: var(--bg-color);
 	}
 }
+
+/* Slide-in label + subtle icon lift (expanded state focus) */
+nav a {
+	position: relative;
+	overflow: hidden;
+	transition: background-color 180ms linear, color 160ms linear;
+	border-radius: 9999px;
+	display: flex; align-items: center;
+}
+
+/* icon lift */
+nav a mat-icon {
+	transition: transform 180ms cubic-bezier(.2,.9,.3,1), color 160ms linear;
+}
+
+/* label slide: initially slightly inset when collapsed/hidden */
+nav a span {
+	display: inline-block;
+	transform: translateX(-8px);
+	opacity: 0.95;
+	transition: transform 200ms cubic-bezier(.2,.9,.3,1), opacity 160ms linear;
+}
+
+/* on hover/focus, slide label in and move icon slightly horizontally (keeps vertical alignment) */
+nav a:hover span,
+nav a:focus-within span { transform: translateX(0); opacity: 1; }
+
+nav a mat-icon {
+	display: inline-flex;
+	align-self: center;
+	transition: transform 180ms cubic-bezier(.2,.9,.3,1);
+}
+
+/* when collapsed (icons-only), nudge icon slightly up on hover */
+.collapsed nav a:hover mat-icon,
+.collapsed nav a:focus-within mat-icon {
+	transform: translateY(-3px) scale(1.02);
+}
+
+/* when expanded, nudge icon to the right (original behavior) */
+nav:not(.collapsed) a:hover mat-icon,
+nav:not(.collapsed) a:focus-within mat-icon {
+	transform: translateX(6px) scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	nav a, nav a mat-icon, nav a span { transition: none !important; transform: none !important; }
+}
