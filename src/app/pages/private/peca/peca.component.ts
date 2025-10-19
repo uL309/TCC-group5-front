@@ -31,6 +31,7 @@ import { PecaService } from '../../../core/services/peca.service';
 import { Peca } from '../../../interfaces/peca';
 import { RegistryPecaDialogComponent } from './registry-peca-dialog/registry-peca-dialog.component';
 import { DataSectionComponent } from 'src/app/shared/data-section/data-section.component';
+import { PageTemplateComponent } from 'src/app/shared/page-template/page-template.component';
 // import { PecaService } from 'src/app/core/services/peca.service';
 // import { RegistryPecaDialogComponent } from 'src/app/pages/private/peca/registry-peca-dialog/registry-peca-dialog.component';
 
@@ -60,6 +61,8 @@ import { DataSectionComponent } from 'src/app/shared/data-section/data-section.c
   DataSectionComponent,
   SummaryCardComponent,
   FilterPanelComponent
+  ,
+  PageTemplateComponent
   ],
 })
 export class PecaComponent implements OnInit, AfterViewInit {
@@ -88,6 +91,7 @@ export class PecaComponent implements OnInit, AfterViewInit {
   @ViewChild('filterPanel') filterPanelRef: ElementRef | null = null;
   @ViewChild('toolbarRow') toolbarRowRef: ElementRef | null = null;
   @ViewChild('toolbarRight') toolbarRightRef: ElementRef | null = null;
+  onToolbarReady(el: HTMLElement) { this.toolbarRightRef = { nativeElement: el } as ElementRef; }
 
   // summaries
   totalCount = 0;
@@ -323,8 +327,8 @@ export class PecaComponent implements OnInit, AfterViewInit {
   }
 
   exportCsv() {
-    const data = this.dataSource.data || [];
-    if (!data.length) return;
+  const data = (this.dataSource.data && this.dataSource.data.length) ? this.dataSource.data : this.allData || [];
+  if (!data.length) return;
     const headers = ['nome','num_serie','categoria','fornecedor_nome','data_aquisicao','valor','status'];
     const rows = data.map(d => headers.map(h => {
       const v = (d as any)[h];

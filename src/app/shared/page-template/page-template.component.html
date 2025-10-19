@@ -1,0 +1,23 @@
+<div class="page-template">
+  <div class="page-header-row">
+    <div class="page-title"><h2 class="text-lg font-semibold">{{ title }}</h2></div>
+  </div>
+
+  <ng-content select=".summary-grid"></ng-content>
+
+  <!-- search and toolbar sit below the cards -->
+  <div class="header-controls">
+    <div class="search-pill">
+      <mat-icon class="search-icon">search</mat-icon>
+      <input matInput [placeholder]="(searchPlaceholderKey || 'search') | translate" [(ngModel)]="searchValue" (ngModelChange)="onSearchInput($event)" />
+    </div>
+    <div class="toolbar-right" #toolbarRight>
+      <button mat-stroked-button class="toolbar-action" *ngIf="showFilter" (click)="toggleFilter.emit()"><mat-icon>filter_list</mat-icon> {{ 'common_action.filter' | translate }}</button>
+      <button mat-stroked-button class="toolbar-action" (click)="export.emit()"><mat-icon>file_upload</mat-icon> {{ 'common_action.export' | translate }}</button>
+      <button mat-stroked-button class="toolbar-action" (click)="refresh.emit()"><mat-icon>refresh</mat-icon></button>
+      <button mat-flat-button color="primary" class="primary-strong" (click)="createNew.emit()"><mat-icon>add</mat-icon> {{ 'common_button.new' | translate }}</button>
+    </div>
+  </div>
+
+  <ng-content select="app-data-section"></ng-content>
+</div>

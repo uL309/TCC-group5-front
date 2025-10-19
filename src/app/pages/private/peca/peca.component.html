@@ -1,66 +1,40 @@
 
-<div class="flex items-center justify-between mb-4 page-header-row">
-  <div class="page-title">
-    <h2 class="text-lg font-semibold">{{ 'peca.title' | translate }}</h2>
-  </div>
-</div>
-<!-- Summary cards and toolbar -->
-<div class="grid grid-cols-1 md:grid-cols-4 gap-4 my-6 summary-grid">
-  <app-summary-card class="stagger-item" label="{{ 'common.summary.total' | translate }}" [value]="totalCount"
-    color="purple"></app-summary-card>
-  <app-summary-card class="stagger-item" label="{{ 'common.summary.active' | translate }}" [value]="activeCount"
-    color="green"></app-summary-card>
-  <app-summary-card class="stagger-item" label="{{ 'common.summary.inactive' | translate }}" [value]="inactiveCount"
-    color="orange"></app-summary-card>
-  <app-summary-card class="stagger-item" label="{{ 'common.summary.totalValue' | translate }}"
-    [value]="'R$ ' + (totalValue | number:'1.2-2')" color="red"></app-summary-card>
-</div>
+<app-page-template
+  [title]="('peca.title' | translate)"
+  [searchValue]="searchValue"
+  [searchPlaceholderKey]="'peca.search.placeholder'"
+  (searchChange)="searchValue = $event; applyAdvancedFilter()"
+  (toggleFilter)="toggleFilter()"
+  (export)="exportCsv()"
+  (refresh)="refresh()"
+  (createNew)="openEditPecaDialog()"
+  (toolbarReady)="onToolbarReady($event)"
+>
 
-<div class="peca-toolbar-row mb-4 stagger-item" #toolbarRow>
-  <div class="toolbar-left">
-    <div class="search-pill">
-      <mat-icon class="search-icon">search</mat-icon>
-      <input matInput placeholder="{{ 'peca.search.label' | translate }}" [(ngModel)]="searchValue"
-        (keyup.enter)="applyAdvancedFilter()" />
-    </div>
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-4 my-6 summary-grid">
+    <app-summary-card class="stagger-item" label="{{ 'common.summary.total' | translate }}" [value]="totalCount" color="purple"></app-summary-card>
+    <app-summary-card class="stagger-item" label="{{ 'common.summary.active' | translate }}" [value]="activeCount" color="green"></app-summary-card>
+    <app-summary-card class="stagger-item" label="{{ 'common.summary.inactive' | translate }}" [value]="inactiveCount" color="orange"></app-summary-card>
+    <app-summary-card class="stagger-item" label="{{ 'common.summary.totalValue' | translate }}" [value]="'R$ ' + (totalValue | number:'1.2-2')" color="red"></app-summary-card>
   </div>
-  <div class="toolbar-right" #toolbarRight>
-    <button mat-stroked-button class="toolbar-action" (click)="toggleFilter()">
-      <mat-icon>filter_list</mat-icon>
-      {{ 'common_action.filter' | translate }}
-    </button>
-    <button mat-stroked-button class="toolbar-action" (click)="exportCsv()">
-      <mat-icon>file_upload</mat-icon>
-      {{ 'common_action.export' | translate }}
-    </button>
-    <button mat-stroked-button class="toolbar-action" (click)="refresh()">
-      <mat-icon class="!mx-0">refresh</mat-icon>
-    </button>
-    <!-- moved Add button next to refresh as requested -->
-    <button mat-flat-button color="primary" class="primary-strong" (click)="openEditPecaDialog()">
-      <mat-icon>add</mat-icon>
-      {{ 'common_button.new' | translate }}
-    </button>
+
+  <!-- floating filter panel: wrapper is positioned by parent, inner component is reusable -->
+  <div *ngIf="filterVisible" class="filter-panel floating p-4" [class.ready]="panelReady" role="dialog" aria-label="Advanced filters" #filterPanel>
+    <app-filter-panel
+      [columns]="displayedColumnsMaster"
+      [columnLabels]="columnLabels"
+      [selectedColumns]="selectedColumnsArray"
+      [statusFilter]="statusFilter"
+      [dateFrom]="dateFrom ? (dateFrom | date:'yyyy-MM-dd') : null"
+      [dateTo]="dateTo ? (dateTo | date:'yyyy-MM-dd') : null"
+      [searchValue]="searchValue"
+      (apply)="onFilterApply($event)"
+      (close)="filterVisible=false">
+    </app-filter-panel>
   </div>
-</div>
 
-<!-- floating filter panel: wrapper is positioned by parent, inner component is reusable -->
-<div *ngIf="filterVisible" class="filter-panel floating p-4" [class.ready]="panelReady" role="dialog" aria-label="Advanced filters" #filterPanel>
-  <app-filter-panel
-    [columns]="displayedColumnsMaster"
-  [columnLabels]="columnLabels"
-    [selectedColumns]="selectedColumnsArray"
-    [statusFilter]="statusFilter"
-    [dateFrom]="dateFrom ? (dateFrom | date:'yyyy-MM-dd') : null"
-    [dateTo]="dateTo ? (dateTo | date:'yyyy-MM-dd') : null"
-    [searchValue]="searchValue"
-    (apply)="onFilterApply($event)"
-    (close)="filterVisible=false">
-  </app-filter-panel>
-</div>
-
-<app-data-section class="stagger-item">
-  <table mat-table [dataSource]="dataSource" class="w-full">
+  <app-data-section class="stagger-item">
+    <table mat-table [dataSource]="dataSource" class="w-full">
     <ng-container matColumnDef="nome">
       <th mat-header-cell *matHeaderCellDef>{{ "peca.name.label" | translate }}</th>
       <td mat-cell *matCellDef="let element">{{ element.nome }}</td>
