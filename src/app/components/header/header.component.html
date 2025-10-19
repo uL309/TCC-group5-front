@@ -2,7 +2,7 @@
   <div class="flex-1 flex items-center gap-2 sm:justify-start justify-end">
     <img
       *ngIf="!(sideNavExpanded && isScreenVerySmall)"
-      class="h-[32px] w-auto transition-opacity duration-300 ease-in-out hidden sm:block"
+      class="h-[32px] w-auto transition-opacity duration-300 ease-in-out hidden sm:block logo-img"
       [src]="
         themeService.isDarkMode()
           ? '/assets/img/logo_dark_horizontal.webp'
