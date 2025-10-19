@@ -303,8 +303,14 @@ export class PecaComponent implements OnInit, AfterViewInit {
 
     this.pecaService.atualizar(updatedPecas).subscribe({
       next: () => {
-        peca.status = updatedPecas.status;
-        this.toast.success(this.translate.instant('user.statusUpdated'));
+  // update the in-memory row
+  peca.status = updatedPecas.status;
+  // also update the authoritative allData array if present
+  const idx = this.allData.findIndex(a => a.id === peca.id);
+  if (idx > -1) this.allData[idx].status = updatedPecas.status;
+  // re-apply filters so the table and summary cards refresh
+  this.applyAdvancedFilter();
+  this.toast.success(this.translate.instant('user.statusUpdated'));
       },
       error: (err) => console.error('Erro ao atualizar status', err),
     });

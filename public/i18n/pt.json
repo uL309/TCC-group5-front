@@ -95,7 +95,7 @@
   },
   "user": {
     "buttonregistry": "Novo Cadastro",
-    "buttonpassword": "Mudar informações",
+    "buttonpassword": "Editar",
     "name": "Nome",
     "email": "Email",
     "password": "Senha",
@@ -110,8 +110,8 @@
       "title": "Status",
       "active": "Ativo",
       "inactive": "Inativo",
-      "buttonActive": "Mudar para Ativo",
-      "buttonInactive": "Mudar para Inativo"
+      "buttonActive": "Ativar",
+      "buttonInactive": "Desativar"
     },
     "search": {
       "label": "Pesquisar",
@@ -123,7 +123,7 @@
   },
   "client": {
     "title": "Cliente",
-    "buttonupdate": "Mudar informações",
+  "buttonupdate": "Editar",
     "buttonregistry": "Novo Cliente",
     "button": "Cadastrar",
     "name": {
@@ -162,7 +162,7 @@
   },
   "peca": {
     "title": "Peça",
-    "buttonupdate": "Mudar informações",
+  "buttonupdate": "Editar",
     "buttonregistry": "Nova Peça",
     "button": "Cadastrar",
     "name": {
@@ -184,8 +184,8 @@
       "label": "Status",
       "active": "Ativo",
       "inactive": "Inativo",
-      "buttonActive": "Mudar para Ativo",
-      "buttonInactive": "Mudar para Inativo"
+  "buttonActive": "Ativar",
+  "buttonInactive": "Desativar"
     },
     "idEngenheiro": {
       "label": "ID do Engenheiro"
@@ -219,7 +219,7 @@
   },
   "motor": {
     "title": "Motor",
-    "buttonupdate": "Mudar informações",
+  "buttonupdate": "Editar",
     "buttonregistry": "Novo Motor",
     "marca": {
       "label": "Marca",
@@ -245,8 +245,8 @@
       "label": "Status",
       "active": "Ativo",
       "inactive": "Inativo",
-      "buttonActive": "Mudar para Ativo",
-      "buttonInactive": "Mudar para Inativo"
+  "buttonActive": "Ativar",
+  "buttonInactive": "Desativar"
     },
     "horasOperacao": {
       "label": "Horas de Operação",
@@ -264,7 +264,7 @@
   },
   "supplier": {
     "title": "Fornecedor",
-    "buttonupdate": "Mudar informações",
+  "buttonupdate": "Editar",
     "buttonregistry": "Novo Fornecedor",
     "button": "Cadastrar",
     "name": {

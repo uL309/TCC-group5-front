@@ -112,7 +112,7 @@
             <mat-icon>edit</mat-icon>
           </button>
           <button mat-icon-button (click)="atualizarStatus(element)"
-            matTooltip="{{ (element.status? ('user.status.inactive' | translate) : ('user.status.active' | translate)) }}">
+            matTooltip="{{ (element.status? ('user.status.buttonInactive' | translate) : ('user.status.buttonActive' | translate)) }}">
             <mat-icon>{{ element.status ? 'toggle_off' : 'toggle_on' }}</mat-icon>
           </button>
         </ng-container>
@@ -143,8 +143,7 @@
       <button mat-menu-item (click)="atualizarStatus(data.element)"
         matTooltip="{{ (data.element.status? ('user.status.inactive' | translate) : ('user.status.active' | translate)) }}">
         <mat-icon>{{ data.element.status ? 'toggle_on' : 'toggle_off' }}</mat-icon>
-        <span>{{ 'user.changeTo' | translate : { status: ((data.element.status==true? 'user.status.inactive' :
-          'user.status.active') | translate) } }}</span>
+        <span>{{ data.element.status ? ('user.status.buttonInactive' | translate) : ('user.status.buttonActive' | translate) }}</span>
       </button>
     </ng-template>
   </mat-menu>

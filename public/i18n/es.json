@@ -95,7 +95,7 @@
   },
   "user": {
     "buttonregistry": "Nuevo Registro",
-    "buttonpassword": "Cambiar información",
+    "buttonpassword": "Editar",
     "name": "Nombre",
     "email": "Email",
     "password": "Contraseña",
@@ -110,8 +110,8 @@
       "title": "Estado",
       "active": "Activo",
       "inactive": "Inactivo",
-      "buttonActive": "Cambiar a Activo",
-      "buttonInactive": "Cambiar a Inactivo"
+      "buttonActive": "Activar",
+      "buttonInactive": "Desactivar"
     },
     "search": {
       "label": "Buscar",
@@ -123,7 +123,7 @@
   },
   "client": {
     "title": "Clientes",
-    "buttonupdate": "Cambiar información",
+  "buttonupdate": "Editar",
     "buttonregistry": "Nuevo Cliente",
     "name": {
       "label": "Nombre",
@@ -161,7 +161,7 @@
   },
   "peca": {
     "title": "Pieza",
-    "buttonupdate": "Cambiar información",
+  "buttonupdate": "Editar",
     "buttonregistry": "Nueva Pieza",
     "button": "Registrar",
     "name": {
@@ -183,8 +183,8 @@
       "label": "Estado",
       "active": "Activo",
       "inactive": "Inactivo",
-      "buttonActive": "Cambiar a Activo",
-      "buttonInactive": "Cambiar a Inactivo"
+  "buttonActive": "Activar",
+  "buttonInactive": "Desactivar"
     },
     "idEngenheiro": {
       "label": "ID del Ingeniero"
@@ -218,7 +218,7 @@
   },
   "motor": {
     "title": "Motor",
-    "buttonupdate": "Cambiar información",
+  "buttonupdate": "Editar",
     "buttonregistry": "Nuevo Motor",
     "name": {
       "label": "Nombre",
@@ -244,8 +244,8 @@
       "label": "Estado",
       "active": "Activo",
       "inactive": "Inactivo",
-      "buttonActive": "Cambiar a Activo",
-      "buttonInactive": "Cambiar a Inactivo"
+  "buttonActive": "Activar",
+  "buttonInactive": "Desactivar"
     },
     "horasOperacao": {
       "label": "Horas de Operación",
@@ -263,7 +263,7 @@
   },
   "supplier": {
     "title": "Proveedores",
-    "buttonupdate": "Cambiar información",
+  "buttonupdate": "Editar",
     "buttonregistry": "Nuevo Proveedor",
     "name": {
       "label": "Nombre",

@@ -95,7 +95,7 @@
   },
   "user": {
     "buttonregistry": "New Registry",
-    "buttonpassword": "Change information",
+    "buttonpassword": "Edit",
     "name": "Name",
     "email": "Email",
     "password": "Password",
@@ -110,8 +110,8 @@
       "title": "Status",
       "active": "Active",
       "inactive": "Inactive",
-      "buttonActive": "Change to Active",
-      "buttonInactive": "Change to Inactive"
+      "buttonActive": "Activate",
+      "buttonInactive": "Deactivate"
     },
     "search": {
       "label": "Search",
@@ -123,7 +123,7 @@
   },
   "client": {
     "title": "Client",
-    "buttonupdate": "Change information",
+  "buttonupdate": "Edit",
     "buttonregistry": "New Client",
     "name": {
       "label": "Name",
@@ -161,7 +161,7 @@
   },
   "peca": {
     "title": "Aircraft part",
-    "buttonupdate": "Change information",
+  "buttonupdate": "Edit",
     "buttonregistry": "New Part",
     "button": "Register",
     "name": {
@@ -183,8 +183,8 @@
       "label": "Status",
       "active": "Active",
       "inactive": "Inactive",
-      "buttonActive": "Change to Active",
-      "buttonInactive": "Change to Inactive"
+  "buttonActive": "Activate",
+  "buttonInactive": "Deactivate"
     },
     "idEngenheiro": {
       "label": "Engineer ID"
@@ -219,7 +219,7 @@
   "motor": {
     "title": "Engine",
     "changeTo": "Change to {{status}}",
-    "buttonupdate": "Change information",
+  "buttonupdate": "Edit",
     "buttonregistry": "New Engine",
     "marca": {
       "label": "Brand",
@@ -245,8 +245,8 @@
       "label": "Status",
       "active": "Active",
       "inactive": "Inactive",
-      "buttonActive": "Change to Active",
-      "buttonInactive": "Change to Inactive"
+  "buttonActive": "Activate",
+  "buttonInactive": "Deactivate"
     },
     "horasOperacao": {
       "label": "Operating Hours",
@@ -263,7 +263,7 @@
   },
   "supplier": {
     "title": "Supplier",
-    "buttonupdate": "Change information",
+  "buttonupdate": "Edit",
     "buttonregistry": "New Supplier",
     "name": {
       "label": "Name",

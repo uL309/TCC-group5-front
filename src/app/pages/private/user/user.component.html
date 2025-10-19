@@ -96,17 +96,7 @@
           </span>
         </button>
         <button mat-menu-item (click)="atualizarStatus(element)">
-          <span>{{
-            "user.changeTo"
-              | translate
-                : {
-                    status:
-                      ((element.Status_Engenheiro == true
-                        ? "user.status.inactive"
-                        : "user.status.active"
-                      ) | translate)
-                  }
-          }}</span>
+          <span>{{ element.Status_Engenheiro ? ('user.status.buttonInactive' | translate) : ('user.status.buttonActive' | translate) }}</span>
         </button>
       </mat-menu>
     </td>
