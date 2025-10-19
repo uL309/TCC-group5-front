@@ -140,3 +140,34 @@ table {
 .icon-filled {
   font-family: 'Material Icons' !important;
 }
+
+/* Ensure mat-form-field micro interactions globally (hover/focus animations and prefix icon color) */
+.mat-mdc-form-field-flex {
+  transition: box-shadow 180ms cubic-bezier(.2,.9,.3,1);
+  border-radius: 8px;
+}
+
+.mat-mdc-form-field-flex:hover,
+.mat-mdc-form-field-flex:focus-within,
+.mat-mdc-form-field-flex.mat-focused {
+  box-shadow: 0 10px 26px rgba(2,6,23,0.06);
+}
+
+/* Color prefix/suffix icons when field is focused */
+.mat-mdc-form-field-flex:focus-within .mat-mdc-form-field-prefix mat-icon,
+.mat-mdc-form-field-flex.mat-focused .mat-mdc-form-field-prefix mat-icon,
+.mat-mdc-form-field-flex:focus-within .mat-mdc-form-field-suffix mat-icon,
+.mat-mdc-form-field-flex.mat-focused .mat-mdc-form-field-suffix mat-icon {
+  color: var(--mat-sys-primary) !important;
+  transition: color 160ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mat-mdc-form-field-flex,
+  .mat-mdc-form-field-flex:hover,
+  .mat-mdc-form-field-flex:focus-within {
+    transition: none !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}

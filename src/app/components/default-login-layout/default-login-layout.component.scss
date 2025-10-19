@@ -157,3 +157,29 @@ mat-form-field .mat-mdc-form-field-flex { padding: 0.4rem 0.75rem }
   }
   .primary-action::after { display:none }
 }
+
+/* Logo micro-interaction */
+.logo-wrap img {
+  transition: transform 260ms cubic-bezier(.2,.9,.3,1), filter 260ms ease;
+  transform-origin: center;
+}
+.logo-wrap:hover img,
+.logo-wrap:focus-within img {
+  transform: translateY(-6px) scale(1.04);
+  filter: drop-shadow(0 8px 18px rgba(2,6,23,0.08));
+}
+
+/* Input micro-interaction: subtle lift and soft highlight on hover/focus */
+.stagger-list > * {
+  transition: /* keep space for future micro-interactions */ box-shadow 180ms cubic-bezier(.2,.9,.3,1);
+}
+
+/* form-field hover/focus and prefix icon color are handled globally in styles.scss */
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-wrap img,
+  .stagger-list > * {
+    transition: none !important;
+    transform: none !important;
+  }
+}
