@@ -2,9 +2,44 @@
 @use "./styles/_theme-colors.scss" as theme-colors;
 @use "sass:map";
 @use "ngx-toastr/toastr";
+@use "tailwindcss";
 @include mat.core();
 
-@import "tailwindcss";
+
+/* Import Material Symbols CSS from node_modules (provides @font-face for the package) */
+@import 'material-symbols/index.css';
+
+/*
+  Local fonts setup (optional):
+  Place the downloaded font files under `public/assets/fonts/` with these names:
+    - MaterialSymbolsOutlined.woff2  (or .woff)
+    - MaterialIcons-Regular.woff2    (or .woff)
+
+  The @font-face rules below will prefer the local files. If they are absent,
+  the project still has the Google Fonts <link> in index.html as a fallback.
+
+  How to obtain the files:
+  - Use the Google Fonts website or a helper (e.g. google-webfonts-helper) to
+    download the WOFF/WOFF2 files for "Material Symbols Outlined" and
+    "Material Icons" and save them to the path above.
+*/
+@font-face {
+  font-family: 'Material Symbols Outlined';
+  src: url('/assets/fonts/MaterialSymbolsOutlined.woff2') format('woff2'),
+       url('/assets/fonts/MaterialSymbolsOutlined.woff') format('woff');
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Material Icons';
+  src: url('/assets/fonts/MaterialIcons-Regular.woff2') format('woff2'),
+       url('/assets/fonts/MaterialIcons-Regular.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
 
 $my-typography: (
   brand-family: 'Inter, Roboto, Helvetica Neue, Arial, sans-serif',
@@ -89,4 +124,19 @@ mat-sidenav[style] {
 table {
   width: 100%;
   background: transparent !important;
+}
+
+/* Prefer outlined material symbols globally; include the package class as first choice */
+.material-symbols-outlined, .mat-icon, .material-icons {
+  font-family: 'Material Symbols Outlined' !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -moz-osx-font-smoothing: grayscale;
+  font-variation-settings: 'wght' 400, 'FILL' 0, 'GRAD' 0;
+  line-height: 1;
+}
+
+
+.icon-filled {
+  font-family: 'Material Icons' !important;
 }
