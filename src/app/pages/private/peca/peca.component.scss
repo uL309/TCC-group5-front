@@ -1,21 +1,3 @@
-/* status chips: flat, no border, subtle background tint */
-.chip-active,
-.chip-inactive {
-    border: none !important;
-    font-weight: 600;
-    padding: 6px 10px;
-    border-radius: 999px;
-    color: #fff;
-}
-
-.chip-active {
-    background: #16a34a;
-}
-
-.chip-inactive {
-    background: #f97316;
-}
-
 /* table tweaks for better spacing */
 table[mat-table] {
     width: 100%;
@@ -126,14 +108,6 @@ td.mat-cell {
 /* Ensure contrast in light mode for chips and search input */
 .search-pill input {
     color: #0f172a;
-}
-
-.chip-active {
-    color: #fff !important;
-}
-
-.chip-inactive {
-    color: #fff !important;
 }
 
 /* primary strong color override for light mode */

@@ -26,7 +26,7 @@
 @font-face {
   font-family: 'Material Symbols Outlined';
   src: url('/assets/fonts/MaterialSymbolsOutlined.woff2') format('woff2'),
-       url('/assets/fonts/MaterialSymbolsOutlined.woff') format('woff');
+    url('/assets/fonts/MaterialSymbolsOutlined.woff') format('woff');
   font-weight: 100 700;
   font-style: normal;
   font-display: swap;
@@ -35,7 +35,7 @@
 @font-face {
   font-family: 'Material Icons';
   src: url('/assets/fonts/MaterialIcons-Regular.woff2') format('woff2'),
-       url('/assets/fonts/MaterialIcons-Regular.woff') format('woff');
+    url('/assets/fonts/MaterialIcons-Regular.woff') format('woff');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -127,7 +127,9 @@ table {
 }
 
 /* Prefer outlined material symbols globally; include the package class as first choice */
-.material-symbols-outlined, .mat-icon, .material-icons {
+.material-symbols-outlined,
+.mat-icon,
+.material-icons {
   font-family: 'Material Symbols Outlined' !important;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -140,13 +142,16 @@ table {
 .icon-filled {
   font-family: 'Material Icons' !important;
 }
+
 /* Ensure the mat-form-field container carries the visual elevation so the shadow
    follows the rounded container shape (avoids a rectangular shadow artifact). */
 .mat-mdc-form-field {
   border-radius: 8px;
-  background-clip: padding-box; /* keep shadow clipped to rounded corners */
+  background-clip: padding-box;
+  /* keep shadow clipped to rounded corners */
   overflow: visible;
-  position: relative; /* container for pseudo-element shadow */
+  position: relative;
+  /* container for pseudo-element shadow */
 }
 
 /* Color prefix/suffix icons when field is focused */
@@ -163,7 +168,7 @@ table {
 @media (prefers-reduced-motion: no-preference) {
   .mat-mdc-form-field {
     will-change: transform;
-    transition: transform 180ms cubic-bezier(.2,.9,.3,1);
+    transition: transform 180ms cubic-bezier(.2, .9, .3, 1);
     backface-visibility: hidden;
     transform: translateZ(0);
   }
@@ -178,6 +183,7 @@ table {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .mat-mdc-form-field,
   .mat-mdc-form-field:hover,
   .mat-mdc-form-field:focus-within {
@@ -185,4 +191,24 @@ table {
     transform: none !important;
     box-shadow: none !important;
   }
+}
+
+.chip-active,
+.chip-inactive {
+  border: none !important;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 4px 12px !important;
+  border-radius: 999px !important;
+  text-align: center;
+}
+
+.chip-active {
+  background-color: #D5F5E3 !important;
+  color: #2ECC71 !important;
+}
+
+.chip-inactive {
+  background-color: #FADBD8 !important;
+  color: #E74C3C !important;
 }

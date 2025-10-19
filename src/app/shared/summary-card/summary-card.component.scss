@@ -54,25 +54,6 @@
     background: #ef4444;
 }
 
-/* summary-row kept above */
-/* status chips: solid colored, no border */
-.chip-active,
-.chip-inactive {
-    border: none !important;
-    font-weight: 600;
-    padding: 6px 10px;
-    border-radius: 999px;
-    color: #fff;
-}
-
-.chip-active {
-    background: #16a34a;
-}
-
-.chip-inactive {
-    background: #f97316;
-}
-
 /* simple outlined button for toolbar */
 .simple-btn {
     height: 36px;
@@ -93,14 +74,6 @@
 
         .value {
             color: rgba(255, 255, 255, 0.95) !important;
-        }
-
-        .chip-active {
-            background: #16a34a;
-        }
-
-        .chip-inactive {
-            background: #f97316;
         }
     }
 }
