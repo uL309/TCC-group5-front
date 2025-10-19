@@ -352,6 +352,9 @@
     "columns": "Columnas",
     "status": "Estado",
     "all": "Todos",
+  "dateRange": "Rango de fechas",
+  "dateFrom": "Desde",
+  "dateTo": "Hasta",
     "apply": "Aplicar",
     "reset": "Restablecer"
   },

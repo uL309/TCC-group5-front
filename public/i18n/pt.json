@@ -355,6 +355,9 @@
     "columns": "Colunas",
     "status": "Status",
     "all": "Todos",
+  "dateRange": "Intervalo de datas",
+  "dateFrom": "De",
+  "dateTo": "Até",
     "apply": "Aplicar",
     "reset": "Limpar"
   },

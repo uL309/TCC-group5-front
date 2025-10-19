@@ -351,6 +351,9 @@
     "columns": "Columns",
     "status": "Status",
     "all": "All",
+  "dateRange": "Date range",
+  "dateFrom": "From",
+  "dateTo": "To",
     "apply": "Apply",
     "reset": "Reset"
   },

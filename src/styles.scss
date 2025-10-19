@@ -67,6 +67,10 @@ body.dark {
   --bg-detail: #011128;
   --bg-color: #{map.get($neutral, 6)};
 }
+body.dark {
+  --bg-detail: #011128;
+  --bg-color: #{map.get($neutral, 6)};
+}
 
 html {
   @include mat.theme((color: (primary: theme-colors.$primary-palette,
@@ -124,6 +128,33 @@ mat-sidenav[style] {
 table {
   width: 100%;
   background: transparent !important;
+}
+
+
+
+
+/* Footer visual overrides: remove any gray navigation background and keep footer transparent */
+.footer--component---1WcTR,
+.app-footer,
+footer,
+.site-footer {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.mat-mdc-paginator {
+  background: transparent !important;
+}
+
+.mat-row,
+tr.mat-row {
+  background-color: rgba(255, 255, 255, 0.02) !important;
+}
+
+.mat-row:hover,
+tr.mat-row:hover {
+  background-color: rgba(255, 255, 255, 0.04) !important;
 }
 
 /* Prefer outlined material symbols globally; include the package class as first choice */

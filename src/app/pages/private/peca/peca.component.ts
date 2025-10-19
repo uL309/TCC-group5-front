@@ -104,11 +104,24 @@ export class PecaComponent implements OnInit, AfterViewInit {
   dateFrom?: Date | null = null;
   dateTo?: Date | null = null;
   statusFilter: 'all'|'active'|'inactive' = 'all';
+  columnLabels: { [key: string]: string } = {};
 
   constructor(private fb: FormBuilder) {}
 
   ngOnInit(): void {
     this.listar();
+
+    // prepare translated column labels for the filter panel
+    this.columnLabels = {
+      nome: this.translate.instant('peca.name.label'),
+      num_serie: this.translate.instant('peca.numSerie.label'),
+      categoria: this.translate.instant('peca.categoria.label'),
+      fornecedor: this.translate.instant('peca.supplier.label'),
+      data_aquisicao: this.translate.instant('peca.dataAquisicao.label'),
+      valor: this.translate.instant('peca.value.label'),
+      status: this.translate.instant('peca.status.label'),
+      acoes: this.translate.instant('user.action') || 'Ações'
+    };
 
     this.dataSource.filterPredicate = (data: Peca, filter: string) => {
       const ft = filter.trim().toLowerCase();
@@ -260,7 +273,8 @@ export class PecaComponent implements OnInit, AfterViewInit {
       panelEl.style.position = 'fixed';
       panelEl.style.left = `${left}px`;
       panelEl.style.top = `${top}px`;
-      panelEl.style.zIndex = '2000';
+  // keep panel below Angular CDK overlays (default ~1000) so datepicker/menu popups are visible
+  panelEl.style.zIndex = '900';
   // mark ready so CSS can show it
   this.panelReady = true;
     } catch (e) {
@@ -273,7 +287,17 @@ export class PecaComponent implements OnInit, AfterViewInit {
     if (!this.filterVisible) return;
     const panel = this.filterPanelRef?.nativeElement;
     const toolbar = this.toolbarRightRef?.nativeElement;
-    if (panel && toolbar && !panel.contains(event.target) && !toolbar.contains(event.target)) {
+    const target = event.target as HTMLElement | null;
+
+    // If the click happened inside any overlay (datepicker, menu, tooltip, etc.),
+    // ignore it so user interactions with those widgets don't close the panel.
+    if (target) {
+      // cover common CDK/Material overlay container/pane classes and datepicker content
+      const isInOverlay = !!target.closest('.cdk-overlay-container, .cdk-overlay-pane, .mat-datepicker-content, .mat-calendar, .mat-menu-panel');
+      if (isInOverlay) return;
+    }
+
+    if (panel && toolbar && !panel.contains(target) && !toolbar.contains(target)) {
       this.filterVisible = false;
     }
   }

@@ -5,6 +5,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { TranslateModule } from '@ngx-translate/core';
@@ -20,13 +21,14 @@ export interface FilterModel {
 @Component({
   selector: 'app-filter-panel',
   standalone: true,
-  imports: [CommonModule, FormsModule, MatButtonModule, MatCheckboxModule, MatIconModule, MatDatepickerModule, MatFormFieldModule, MatInputModule, TranslateModule],
+  imports: [CommonModule, FormsModule, MatButtonModule, MatCheckboxModule, MatIconModule, MatDatepickerModule, MatNativeDateModule, MatFormFieldModule, MatInputModule, TranslateModule],
   templateUrl: './filter-panel.component.html',
   styleUrls: ['./filter-panel.component.scss'],
 })
 export class FilterPanelComponent implements OnInit {
   @Input() columns: string[] = [];
   @Input() selectedColumns: string[] = [];
+  @Input() columnLabels?: { [key: string]: string } | null = null;
   @Input() statusFilter: 'all' | 'active' | 'inactive' = 'all';
   @Input() dateFrom?: string | null = null;
   @Input() dateTo?: string | null = null;
@@ -56,11 +58,21 @@ export class FilterPanelComponent implements OnInit {
   }
 
   doApply() {
+    const fmt = (d: any) => {
+      if (!d) return null;
+      const dt = (d instanceof Date) ? d : new Date(d);
+      if (isNaN(dt.getTime())) return null;
+      const yyyy = dt.getFullYear();
+      const mm = String(dt.getMonth() + 1).padStart(2, '0');
+      const dd = String(dt.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    };
+
     this.apply.emit({
       selectedColumns: Array.from(this.localSelected),
       statusFilter: this.localStatus,
-      dateFrom: this.localFrom ?? null,
-      dateTo: this.localTo ?? null,
+      dateFrom: fmt(this.localFrom),
+      dateTo: fmt(this.localTo),
       searchValue: this.localSearch || '',
     });
   }

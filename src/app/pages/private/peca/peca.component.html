@@ -48,6 +48,7 @@
 <div *ngIf="filterVisible" class="filter-panel floating p-4" [class.ready]="panelReady" role="dialog" aria-label="Advanced filters" #filterPanel>
   <app-filter-panel
     [columns]="displayedColumnsMaster"
+  [columnLabels]="columnLabels"
     [selectedColumns]="selectedColumnsArray"
     [statusFilter]="statusFilter"
     [dateFrom]="dateFrom ? (dateFrom | date:'yyyy-MM-dd') : null"
