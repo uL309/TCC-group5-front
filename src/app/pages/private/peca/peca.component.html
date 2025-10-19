@@ -82,7 +82,7 @@
             </button>
             <button mat-icon-button (click)="atualizarStatus(element)"
               matTooltip="{{ (element.status? ('user.status.buttonInactive' | translate) : ('user.status.buttonActive' | translate)) }}">
-              <mat-icon>{{ element.status ? 'toggle_off' : 'toggle_on' }}</mat-icon>
+              <mat-icon>{{ element.status ? 'toggle_on' : 'toggle_off' }}</mat-icon>
             </button>
           </ng-container>
           <ng-template #manyActions>

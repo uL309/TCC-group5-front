@@ -82,7 +82,7 @@
                   <span>{{ "motor.buttonupdate" | translate }}</span>
                 </button>
                 <button mat-menu-item (click)="atualizarStatus(element)">
-                  <mat-icon>{{ element.status ? 'toggle_on' : 'toggle_off' }}</mat-icon>
+                  <mat-icon>{{ element.status ? 'toggle_off' : 'toggle_on' }}</mat-icon>
                   <span>{{ element.status ? ('motor.status.buttonInactive' | translate) : ('motor.status.buttonActive' | translate) }}</span>
                 </button>
               </mat-menu>
