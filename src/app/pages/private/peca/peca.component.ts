@@ -147,6 +147,8 @@ export class PecaComponent implements OnInit, AfterViewInit {
   if (this.paginator) this.dataSource.paginator = this.paginator;
   // position filter panel if visible after view init
   setTimeout(() => this.positionFilterPanel(), 0);
+  // apply stagger after view init
+  setTimeout(() => this.applyStagger(), 60);
   }
   listar() {
     this.pecaService.listar().subscribe({
@@ -170,6 +172,24 @@ export class PecaComponent implements OnInit, AfterViewInit {
       error: (err) => console.error(err),
     });
   }
+
+      applyStagger() {
+        try {
+          const prefersReduced = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (prefersReduced) return;
+          const items = Array.from(document.querySelectorAll('.stagger-item')) as HTMLElement[];
+          let delay = 0;
+          const step = 110; // ms between items for gentler sequencing
+          const initial = 80; // small initial delay so layout paints first
+          delay = initial;
+          items.forEach((el) => {
+            setTimeout(() => el.classList.add('stagger-in'), delay);
+            delay += step;
+          });
+        } catch (e) {
+          // ignore
+        }
+      }
 
   toggleColumn(column: string) {
     if (this.selectedColumns.has(column)) this.selectedColumns.delete(column);

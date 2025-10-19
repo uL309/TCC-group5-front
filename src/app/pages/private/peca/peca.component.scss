@@ -94,7 +94,18 @@ td.mat-cell {
 
 .toolbar-action {
     border-radius: 999px;
+    transition: transform 120ms ease, box-shadow 120ms ease, background-color 160ms ease;
 }
+
+.toolbar-action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(2,6,23,0.08);
+}
+
+.toolbar-action:active {
+    transform: translateY(0);
+}
+
 
 
 ::ng-deep body.dark {
@@ -122,6 +133,19 @@ td.mat-cell {
     background: #0b5ed7;
     border: none;
     color: #fff;
+    transition: transform 140ms ease, box-shadow 140ms ease, background-color 160ms ease;
+}
+
+.primary-strong:hover {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 8px 24px rgba(11,94,215,0.12);
+}
+
+.simple-btn {
+    transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+.simple-btn:hover {
+    transform: translateY(-2px);
 }
 
 /* responsive adjustments */
@@ -175,4 +199,21 @@ td.mat-cell {
         max-width: none !important;
         position: fixed !important;
     }
+}
+
+/* staggered entrance for page elements */
+.stagger-item {
+    opacity: 0;
+    /* start slightly above, animate downwards for a top-to-bottom feel */
+    transform: translateY(-12px);
+    /* longer, softer transition for smoother motion */
+    transition: opacity 420ms cubic-bezier(.16,.84,.3,1), transform 420ms cubic-bezier(.16,.84,.3,1);
+}
+.stagger-item.stagger-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stagger-item { transition: none !important; transform: none !important; opacity: 1 !important; }
 }

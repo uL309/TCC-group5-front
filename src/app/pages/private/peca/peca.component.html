@@ -6,17 +6,17 @@
 </div>
 <!-- Summary cards and toolbar -->
 <div class="grid grid-cols-1 md:grid-cols-4 gap-4 my-6 summary-grid">
-  <app-summary-card label="{{ 'common.summary.total' | translate }}" [value]="totalCount"
+  <app-summary-card class="stagger-item" label="{{ 'common.summary.total' | translate }}" [value]="totalCount"
     color="purple"></app-summary-card>
-  <app-summary-card label="{{ 'common.summary.active' | translate }}" [value]="activeCount"
+  <app-summary-card class="stagger-item" label="{{ 'common.summary.active' | translate }}" [value]="activeCount"
     color="green"></app-summary-card>
-  <app-summary-card label="{{ 'common.summary.inactive' | translate }}" [value]="inactiveCount"
+  <app-summary-card class="stagger-item" label="{{ 'common.summary.inactive' | translate }}" [value]="inactiveCount"
     color="orange"></app-summary-card>
-  <app-summary-card label="{{ 'common.summary.totalValue' | translate }}"
+  <app-summary-card class="stagger-item" label="{{ 'common.summary.totalValue' | translate }}"
     [value]="'R$ ' + (totalValue | number:'1.2-2')" color="red"></app-summary-card>
 </div>
 
-<div class="peca-toolbar-row mb-4" #toolbarRow>
+<div class="peca-toolbar-row mb-4 stagger-item" #toolbarRow>
   <div class="toolbar-left">
     <div class="search-pill">
       <mat-icon class="search-icon">search</mat-icon>
@@ -59,7 +59,7 @@
   </app-filter-panel>
 </div>
 
-<app-data-section>
+<app-data-section class="stagger-item">
   <table mat-table [dataSource]="dataSource" class="w-full">
     <ng-container matColumnDef="nome">
       <th mat-header-cell *matHeaderCellDef>{{ "peca.name.label" | translate }}</th>
