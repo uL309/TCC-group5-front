@@ -10,15 +10,17 @@ export class BusyService {
   constructor(private spinnerService: NgxSpinnerService) {}
 
   busy() {
-    console.log('loadin...');
+    // Only show spinner when the first request starts. This avoids
+    // repeatedly calling show() for concurrent requests and reduces flicker.
     this.busyRequestCount++;
-    this.spinnerService;
-    this.spinnerService.show(undefined, {
-      type: 'ball-beat',
-      bdColor: 'rgba(0, 0, 0, 0.8)',
-      color: '#fff',
-      size: 'default',
-    });
+    if (this.busyRequestCount === 1) {
+      this.spinnerService.show(undefined, {
+        type: 'ball-beat',
+        bdColor: 'rgba(0, 0, 0, 0.8)',
+        color: '#fff',
+        size: 'default',
+      });
+    }
   }
 
   idle() {

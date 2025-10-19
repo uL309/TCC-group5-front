@@ -1,6 +1,7 @@
 {
   "login": {
-    "title": "Acesse sua conta",
+    "title": "Bem-vindo de volta!",
+    "subtitle": "Por favor, faça login para continuar.",
     "button": "Entrar agora",
     "user": {
       "label": "Usuário",
@@ -30,7 +31,21 @@
     "invalid": {
       "credentials": "E-mail ou senha incorretos"
     },
-    "success": "Login feito com sucesso!"
+    "success": "Login feito com sucesso!",
+    "slides": {
+      "slide1": {
+        "title": "Transparência operacional",
+        "subtitle": "Da manutenção à auditoria final"
+      },
+      "slide2": {
+        "title": "Rastreie. Audite. Garanta conformidade",
+        "subtitle": "Cada motor, peça e registro sob controle"
+      },
+      "slide3": {
+        "title": "Gestão técnica simplificada",
+        "subtitle": "Auditorias e rastreio integrados ao fluxo de manutenção"
+      }
+    }
   },
   "registry": {
     "title": "Cadastro do {{type}}",
@@ -292,10 +307,14 @@
     "button": "Mudar"
   },
   "language": {
-    "menu": "Abrir menu de idiomas"
+    "menu": "Abrir menu de idiomas",
+    "switching": "Trocando idioma..."
+  , "confirm": "Confirmar idioma"
   },
   "theme": {
     "toggle": "Alternar entre modo claro/escuro"
+  ,"toDark": "Alternando para modo escuro...",
+  "toLight": "Alternando para modo claro..."
   },
   "error": {
     "unexpected": "Erro inesperado! Tente novamente mais tarde"

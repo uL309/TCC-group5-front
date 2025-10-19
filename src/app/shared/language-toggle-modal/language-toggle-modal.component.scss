@@ -1,0 +1,405 @@
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.28);
+    z-index: 2000
+}
+
+.modal-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    max-width: 88vw;
+    width: 300px;
+    padding: 18px;
+    border-radius: 14px
+}
+
+.animation-wrap {
+    width: 180px;
+    height: 180px;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #64b5f6, #1565c0);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18)
+}
+
+/* ensure absolutely positioned caption is relative to the animation card */
+.animation-wrap { position: relative }
+
+.icon-sparkle {
+    width: 92px;
+    height: 92px;
+    display: flex;
+    align-items: center;
+    justify-content: center
+}
+
+.icon-sparkle svg {
+    width: 92px;
+    height: 92px
+}
+
+.spark-main,
+.spark-small {
+    transform-origin: center;
+    transition: transform 360ms ease, opacity 360ms ease
+}
+
+.minimal.start .spark-main {
+    transform: scale(0.92) rotate(-6deg)
+}
+
+.minimal.mid .spark-main {
+    transform: scale(1.18) rotate(2deg);
+    filter: drop-shadow(0 10px 18px rgba(100, 181, 246, 0.18))
+}
+
+.minimal.done .spark-main {
+    transform: scale(1.02) rotate(0deg)
+}
+
+.minimal.mid .spark-small {
+    transform: translateY(-6px) scale(1.08);
+    opacity: 1
+}
+
+.minimal.start .spark-small {
+    opacity: 0.7
+}
+
+.minimal.done .spark-small {
+    opacity: 0.9;
+    transform: translateY(0)
+}
+
+
+
+.caption {
+  position: absolute;
+  bottom: 16px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center
+}
+
+.caption-text {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.98);
+  text-align: center;
+  line-height: 1.15;
+  pointer-events: none
+}
+
+/* Globe rotate styles */
+.globe-morph {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    position: relative
+}
+
+.globe-wrap {
+    width: 140px;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 700px
+}
+
+.globe-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 420ms cubic-bezier(.22, .9, .25, 1), opacity 320ms ease
+}
+
+.globe-overlay {
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.02);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 340ms ease, transform 420ms cubic-bezier(.2, .8, .25, 1)
+}
+
+.minimal.start .globe-img {
+    transform: scale(0.985);
+    opacity: 1
+}
+
+.minimal.mid .globe-img {
+    transform: scale(1.06);
+    opacity: 0.92
+}
+
+.minimal.mid .globe-overlay {
+    opacity: 0.18;
+    transform: scale(1.02)
+}
+
+.minimal.done .globe-img {
+    transform: scale(1);
+    opacity: 1
+}
+
+/* soften stroke/contrast while rotating */
+.minimal.mid .globe circle,
+.minimal.mid .globe .conts {
+    opacity: 0.95
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .globe {
+        transition: none !important
+    }
+
+    .minimal.start .globe,
+    .minimal.mid .globe,
+    .minimal.done .globe {
+        transform: none !important
+    }
+}
+
+/* Letter morph styles */
+.letter-morph {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    position: relative
+}
+
+.initials {
+    position: relative;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center
+}
+
+.initial {
+    font-weight: 700;
+    font-size: 44px;
+    color: #fff;
+    line-height: 1;
+    width: 72px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px
+}
+
+.initial.from {
+    background: rgba(255, 255, 255, 0.14)
+}
+
+.initial.to {
+    background: rgba(255, 255, 255, 0.06);
+    position: absolute;
+    left: 0;
+    opacity: 0;
+    transform: translateY(8px) scale(0.9);
+    transition: transform 360ms cubic-bezier(.2, .9, .2, 1), opacity 360ms ease
+}
+
+.minimal.start .initial.from {
+    transform: translateY(0) scale(1);
+    opacity: 1
+}
+
+.minimal.mid .initial.from {
+    transform: translateY(-18px) scale(0.86);
+    opacity: 0.18
+}
+
+.minimal.mid .initial.to {
+    opacity: 1;
+    transform: translateY(0) scale(1.08)
+}
+
+.minimal.done .initial.to {
+    transform: translateY(0) scale(1);
+    opacity: 1
+}
+
+/* Waving flags */
+.flag-morph {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    position: relative
+}
+
+.flags {
+    position: relative;
+    width: 110px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center
+}
+
+.flag {
+    width: 86px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 6px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+    transition: transform 360ms cubic-bezier(.22, .9, .3, 1), opacity 300ms ease
+}
+
+.flag.from {
+    transform: translateX(0) scale(1);
+    opacity: 1
+}
+
+.flag.to {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    transform: translateX(0) scale(0.98)
+}
+
+.minimal.start .flag.from {
+    transform: scale(0.985)
+}
+
+.minimal.mid .flag.from {
+    transform: translateX(-14px) rotate(-3deg) scale(0.985);
+    opacity: 0.92
+}
+
+.minimal.mid .flag.to {
+    opacity: 1;
+    transform: translateX(14px) rotate(3deg) scale(1.02)
+}
+
+.minimal.done .flag.from {
+    transform: translateX(-100px) scale(0.88);
+    opacity: 0
+}
+
+.minimal.done .flag.to {
+    transform: translateX(0) scale(1.04);
+    opacity: 1
+}
+
+/* small wave keyframes with reduced amplitude */
+@keyframes wave {
+    0% {
+        transform: skewX(0deg)
+    }
+
+    50% {
+        transform: skewX(-3deg)
+    }
+
+    100% {
+        transform: skewX(0deg)
+    }
+}
+
+.minimal.mid .flag {
+    animation: wave 420ms ease-in-out 1 both
+}
+
+/* Letter pill variant (subtle) */
+.pill-wrap {
+    width: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    position: relative
+}
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-weight: 700;
+    font-size: 20px
+}
+
+.pill.to {
+    position: absolute;
+    opacity: 0;
+    transform: scale(0.92);
+    transition: transform 300ms cubic-bezier(.2, .9, .2, 1), opacity 300ms ease
+}
+
+.pill.from {
+    opacity: 1;
+    transform: scale(1);
+    transition: transform 300ms cubic-bezier(.2, .9, .2, 1), opacity 300ms ease
+}
+
+.minimal.start .pill.from {
+    transform: scale(0.98)
+}
+
+.minimal.mid .pill.from {
+    transform: translateY(-10px) scale(0.92);
+    opacity: 0.18
+}
+
+.minimal.mid .pill.to {
+    transform: translateY(0) scale(1.04);
+    opacity: 1
+}
+
+.minimal.done .pill.to {
+    transform: scale(1);
+    opacity: 1
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pill,
+    .pill.to,
+    .pill.from {
+        transition: none !important;
+        transform: none !important
+    }
+}
+
+/* hide from pill when done to avoid overlap */
+.minimal.done .pill.from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.9)
+}
+
+.status-text {
+    margin: 4px 0 0 0;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.95)
+}
+ 

@@ -1,0 +1,21 @@
+<div class="modal-backdrop">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <div class="animation-wrap">
+      <!-- Sparkle icon animation: subtle scale + pulse; toggles at midpoint -->
+      <div class="sky minimal" [class.start]="started" [class.mid]="midPause" [class.done]="done">
+        <div class="icon-sparkle" role="img" aria-label="Theme transform">
+          <!-- simple sparkle SVG (keeps project dependency-free) -->
+          <svg width="92" height="92" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+            <path class="spark-main" d="M12 2l1.8 4.2L18 8l-4.2 1.8L12 14l-1.8-4.2L6 8l4.2-1.8L12 2z" fill="#FFD54F" />
+            <path class="spark-small" d="M20 6l0.8 1.9L22.8 9 21 9.7 20 11 19 9.7 17.2 9 19.2 7.9 20 6z" fill="#FFF59D" opacity="0.95" />
+          </svg>
+        </div>
+
+        <!-- caption inside the rounded animation card -->
+        <div class="caption">
+          <p class="caption-text">{{ isToDark ? ('theme.toDark' | translate) : ('theme.toLight' | translate) }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

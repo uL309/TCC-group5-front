@@ -2,7 +2,53 @@
 @use "./styles/_theme-colors.scss" as theme-colors;
 @use "sass:map";
 @use "ngx-toastr/toastr";
-@import "tailwindcss";
+@use "tailwindcss";
+@include mat.core();
+
+
+/* Import Material Symbols CSS from node_modules (provides @font-face for the package) */
+@import 'material-symbols/index.css';
+
+/*
+  Local fonts setup (optional):
+  Place the downloaded font files under `public/assets/fonts/` with these names:
+    - MaterialSymbolsOutlined.woff2  (or .woff)
+    - MaterialIcons-Regular.woff2    (or .woff)
+
+  The @font-face rules below will prefer the local files. If they are absent,
+  the project still has the Google Fonts <link> in index.html as a fallback.
+
+  How to obtain the files:
+  - Use the Google Fonts website or a helper (e.g. google-webfonts-helper) to
+    download the WOFF/WOFF2 files for "Material Symbols Outlined" and
+    "Material Icons" and save them to the path above.
+*/
+@font-face {
+  font-family: 'Material Symbols Outlined';
+  src: url('/assets/fonts/MaterialSymbolsOutlined.woff2') format('woff2'),
+       url('/assets/fonts/MaterialSymbolsOutlined.woff') format('woff');
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Material Icons';
+  src: url('/assets/fonts/MaterialIcons-Regular.woff2') format('woff2'),
+       url('/assets/fonts/MaterialIcons-Regular.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+$my-typography: (
+  brand-family: 'Inter, Roboto, Helvetica Neue, Arial, sans-serif',
+  plain-family: 'Inter, Roboto, Helvetica Neue, Arial, sans-serif',
+  // pesos (ajuste conforme sua família)
+  bold-weight: 700,
+  medium-weight: 600,
+  regular-weight: 400,
+);
 
 $neutral: theme-colors.$neutral-palette;
 $primary: theme-colors.$primary-palette;
@@ -23,38 +69,31 @@ body.dark {
 }
 
 html {
-  @include mat.theme(
-    (
-      color: (
-        primary: theme-colors.$primary-palette,
+  @include mat.theme((color: (primary: theme-colors.$primary-palette,
         tertiary: theme-colors.$tertiary-palette,
       ),
-      typography: Roboto,
+      typography: $my-typography,
       density: 0,
-    )
-  );
+    ));
 }
 
 html,
 body {
   height: 100%;
 }
+
 body {
   margin: 0;
   background-color: $light-bg;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
+  font-family: 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 .dark {
-  @include mat.theme(
-    (
-      color: (
-        theme-type: dark,
+  @include mat.theme((color: (theme-type: dark,
         primary: theme-colors.$primary-palette,
         tertiary: theme-colors.$tertiary-palette,
       ),
-    )
-  );
+    ));
 }
 
 body.dark {
@@ -77,10 +116,73 @@ mat-error mat-icon {
 mat-sidenav[style] {
   visibility: visible !important;
 }
+
 .mat-drawer {
   transform: none !important;
 }
+
 table {
   width: 100%;
   background: transparent !important;
+}
+
+/* Prefer outlined material symbols globally; include the package class as first choice */
+.material-symbols-outlined, .mat-icon, .material-icons {
+  font-family: 'Material Symbols Outlined' !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -moz-osx-font-smoothing: grayscale;
+  font-variation-settings: 'wght' 400, 'FILL' 0, 'GRAD' 0;
+  line-height: 1;
+}
+
+
+.icon-filled {
+  font-family: 'Material Icons' !important;
+}
+/* Ensure the mat-form-field container carries the visual elevation so the shadow
+   follows the rounded container shape (avoids a rectangular shadow artifact). */
+.mat-mdc-form-field {
+  border-radius: 8px;
+  background-clip: padding-box; /* keep shadow clipped to rounded corners */
+  overflow: visible;
+  position: relative; /* container for pseudo-element shadow */
+}
+
+/* Color prefix/suffix icons when field is focused */
+.mat-mdc-form-field-flex:focus-within .mat-mdc-form-field-prefix mat-icon,
+.mat-mdc-form-field-flex.mat-focused .mat-mdc-form-field-prefix mat-icon,
+.mat-mdc-form-field-flex:focus-within .mat-mdc-form-field-suffix mat-icon,
+.mat-mdc-form-field-flex.mat-focused .mat-mdc-form-field-suffix mat-icon {
+  color: var(--mat-sys-primary) !important;
+  transition: color 160ms linear;
+}
+
+/* Slight global elevation for form fields on hover/focus. Apply at the mat-form-field
+   level so the internal flex/input isn't transformed (prevents content shrink). */
+@media (prefers-reduced-motion: no-preference) {
+  .mat-mdc-form-field {
+    will-change: transform;
+    transition: transform 180ms cubic-bezier(.2,.9,.3,1);
+    backface-visibility: hidden;
+    transform: translateZ(0);
+  }
+
+  /* Slightly smaller translate to reduce subpixel blur during movement */
+  .mat-mdc-form-field:hover,
+  .mat-mdc-form-field:focus-within {
+    transform: translateY(-2px) translateZ(0);
+  }
+
+  /* shadow removed (no ::after) */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mat-mdc-form-field,
+  .mat-mdc-form-field:hover,
+  .mat-mdc-form-field:focus-within {
+    transition: none !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
 }

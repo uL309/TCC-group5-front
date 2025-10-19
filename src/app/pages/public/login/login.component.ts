@@ -6,6 +6,7 @@ import {
   model,
   signal,
 } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { DefaultLoginLayoutComponent } from '../../../components/default-login-layout/default-login-layout.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import {
@@ -22,14 +23,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
-import {
-  trigger,
-  transition,
-  style,
-  animate,
-  query,
-  stagger,
-} from '@angular/animations';
+// animations handled via CSS in the layout component; removed Angular animation imports
 
 import { MatDialog } from '@angular/material/dialog';
 import { ForgotPasswordDialogComponent } from './forgot-password-dialog/forgot-password-dialog.component';
@@ -44,6 +38,8 @@ interface LoginForm {
   selector: 'app-login',
   imports: [
     DefaultLoginLayoutComponent,
+  // needed for ngClass in template
+  CommonModule,
     TranslateModule,
     FormsModule,
     MatFormFieldModule,
@@ -56,28 +52,21 @@ interface LoginForm {
   styleUrl: './login.component.scss',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  animations: [
-    trigger('staggerInputs', [
-      transition(':enter', [
-        query(
-          '.stagger-input',
-          [
-            style({ opacity: 0, transform: 'translateY(12px)' }),
-            stagger(
-              150,
-              animate(
-                '400ms ease-out',
-                style({ opacity: 1, transform: 'none' })
-              )
-            ),
-          ],
-          { optional: true }
-        ),
-      ]),
-    ]),
-  ],
+  // animations handled via CSS in layout component
 })
 export class LoginComponent {
+  ngOnInit() {
+    // Prefetch common translation keys used on this page to reduce perceived text loading delay
+    this.translate.get([
+      'login.title',
+      'login.button',
+      'registry.email.label',
+      'registry.email.placeholder',
+      'login.password.label',
+      'login.password.placeholder',
+      'forgotPassword.title',
+    ]).subscribe(() => {});
+  }
   private dialog = inject(MatDialog);
   private loginService = inject(LoginService);
   private translate = inject(TranslateService);
@@ -174,5 +163,12 @@ export class LoginComponent {
     this.passwordControl.markAsTouched();
     this.userControl.setErrors(null);
     this.passwordControl.setErrors(null);
+  }
+
+  // used by template to adjust spacing for the 'forgot password' link
+  hasFormErrors(): boolean {
+    const userErr = this.userControl.invalid && (this.userControl.touched || this.userControl.dirty);
+    const passErr = this.passwordControl.invalid && (this.passwordControl.touched || this.passwordControl.dirty);
+    return !!(userErr || passErr);
   }
 }

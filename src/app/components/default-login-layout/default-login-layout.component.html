@@ -1,63 +1,62 @@
-<main class="flex flex-col md:flex-row justify-center items-center h-screen">
+<main class="min-h-screen flex flex-col md:flex-row" [class.is-loaded]="loaded()">
+  <!-- Left: Login form -->
   <section
-    class="w-full flex flex-col items-center justify-center px-4 sm:px-[min(7.77778%,112px)] py-8 animate-fade-in delay-[100ms]"
+    class="login-left w-full md:w-1/2 flex items-center justify-center px-6 py-12"
+    role="region"
+    aria-label="Login form"
   >
-    <div
-      class="p-4 w-full max-w-[260px] flex justify-center items-center mx-auto animate-fade-in delay-[200ms]"
-    >
-      <img
-        class="h-[120px] w-auto transition-opacity duration-300 ease-in-out"
-        [src]="
-          themeService.isDarkMode()
-            ? '/assets/img/logo_dark.webp'
-            : '/assets/img/logo_light.webp'
-        "
-        alt="Logo AirTrack"
-      />
-    </div>
-    <h2
-      class="mt-6 mb-5 text-xl font-bold text-center animate-fade-in delay-[300ms]"
-    >
-      {{ title }}
-    </h2>
-    <ng-content></ng-content>
-    <div
-    
-      class="flex flex-col items-center justify-center w-full gap-6 animate-fade-in delay-[400ms]"
-    >
-      <button
-        class="stagger-input w-full flex items-center justify-center"
-        mat-flat-button
-        (click)="submit()"
-        [disabled]="loading()"
-        
-      >
-        @if (loading()) {
-        <mat-progress-spinner
-          mode="indeterminate"
-          diameter="20"
-          color="primary"
-          class="absolute"
-        ></mat-progress-spinner>
-        } @else {
-        <span data-cy="login-button">{{ primaryBtnText }}</span>
-        }
-      </button>
+    <div class="max-w-md w-full">
+      <div class="logo-wrap mb-6">
+        <img
+          class="h-[84px] mx-auto"
+          [src]="
+            themeService.isDarkMode()
+              ? '/assets/img/logo_dark.webp'
+              : '/assets/img/logo_light.webp'
+          "
+          alt="Logo AirTrack"
+        />
+      </div>
+
+      <h2 class="text-2xl font-bold text-center mat-subheading-2">{{ title }}</h2>
+      <p class="text-center text-gray-600 mb-6">{{ subtitle }}</p>
+
+      <div class="form-area" [class.animate-slide-in]="contentVisible()">
+        <div class="stagger-list">
+          <ng-content></ng-content>
+
+          <div class="mt-6 stagger-input">
+            <button
+              class="w-full mat-elevated-button primary-action"
+              mat-flat-button
+              (click)="submit()"
+              [disabled]="loading()"
+            >
+              <ng-container *ngIf="loading()">
+                <mat-progress-spinner mode="indeterminate" diameter="20" color="primary">
+                </mat-progress-spinner>
+              </ng-container>
+              <span *ngIf="!loading()">{{ primaryBtnText }}</span>
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section
-    class="w-full md:h-full sm:h-[400px] relative md:flex hidden items-center justify-center gap-2 px-4 animate-fade-in delay-[500ms]"
-  >
-    <img
-      class="w-full max-w-[600px] h-[400px] rounded-[20px] object-cover object-center relative z-[1] transition-opacity duration-300 ease-in-out"
-      src="/assets/img/airplane-track.png"
-      alt="airplane"
-    />
-    <img
-      class="absolute top-1/2 -translate-y-1/2 right-0 w-full max-w-[460px] h-full max-h-[1080px] bg-[var(--bg-detail)]"
-      src="/assets/svg/blue-effect.svg"
-      alt="details"
-    />
+  <!-- Right: Rotating banner (hidden on small screens) -->
+  <section class="login-right hidden md:flex md:w-1/2 items-center justify-center p-6" role="region" aria-label="Promotional banner">
+    <div class="banner-wrap relative w-full max-w-3xl h-[520px] rounded-2xl overflow-hidden">
+      <div class="banner-slide absolute inset-0 transition-opacity duration-800" *ngFor="let s of slides; let i = index" [style.opacity]="currentSlide() === i ? 1 : 0">
+        <img class="object-cover w-full h-full" [src]="s.image"  />
+        <div class="banner-overlay absolute inset-0 flex flex-col justify-center items-start p-10 bg-gradient-to-r from-black/40 to-transparent text-white">
+          <h3 class="text-3xl font-semibold mb-2">{{ ('login.slides.slide' + (i + 1) + '.title') | translate }}</h3>
+          <p class="text-lg opacity-90">{{ ('login.slides.slide' + (i + 1) + '.subtitle') | translate }}</p>
+        </div>
+      </div>
+      <div class="banner-dots absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2">
+        <button *ngFor="let s of slides; let i = index" (click)="currentSlide.set(i)" [class.active]="currentSlide() === i" ></button>
+      </div>
+    </div>
   </section>
 </main>

@@ -1,0 +1,14 @@
+/* Align icons and reduce field padding for compact look */
+mat-form-field {
+	width: 100%;
+}
+
+mat-form-field .mat-mdc-form-field-prefix { margin-right: 8px }
+
+.primary-action { height: 44px; }
+
+.logo-wrap img { max-height: 84px }
+
+/* stagger handled by parent layout component */
+
+/* Light/dark variations rely on existing variables */

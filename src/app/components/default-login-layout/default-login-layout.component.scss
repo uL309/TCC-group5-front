@@ -10,6 +10,186 @@
 }
 
 .animate-fade-in {
-  animation: fade-in 0.6s ease-out forwards;
+  /* slightly slower fade-in for smoother appearance */
+  animation: fade-in 0.9s ease-out forwards;
   opacity: 0;
+}
+
+/* Left/right layout */
+.login-left {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-right {
+  background: linear-gradient(90deg, rgb(4, 35, 165), rgb(28, 119, 255));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Divider grow animation: initial state hides the right column; when .is-loaded is set on <main>
+  the right column expands to take half the width (desktop). */
+main { transition: none; }
+.login-left, .login-right { transition: width 700ms cubic-bezier(.2,.9,.3,1), opacity 400ms ease-in-out }
+
+/* initial: right collapsed */
+main:not(.is-loaded) .login-right { width: 0; padding: 0; overflow: hidden; opacity: 0 }
+main:not(.is-loaded) .login-left { width: 100% }
+
+/* loaded: restore widths */
+main.is-loaded .login-right { width: 50%; opacity: 1 }
+main.is-loaded .login-left { width: 50% }
+
+.banner-wrap {
+  box-shadow: 0 10px 30px rgba(2,6,23,0.35);
+  background: var(--bg-detail);
+}
+
+.banner-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.banner-slide img { width:100%; height:100%; object-fit:cover; transform-origin: center; transition: transform 8s cubic-bezier(.2,.9,.3,1); }
+
+/* Elegant micro-interaction: slow zoom of the background image + subtle overlay fade on hover */
+.banner-overlay { pointer-events: none; transition: opacity 320ms linear, transform 420ms cubic-bezier(.2,.9,.3,1); opacity: 0.6; }
+
+/* Apply hover when the user hovers the banner-wrap (desktop) */
+.banner-wrap:hover .banner-slide img { transform: scale(1.04); }
+.banner-wrap:hover .banner-overlay { opacity: 0.95; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .banner-slide img { transition: none !important; transform: none !important; }
+  .banner-overlay { transition: none !important; }
+}
+
+.banner-dots button {
+  width: 10px; height: 10px; border-radius: 999px; background: rgba(255,255,255,0.4); border: none; cursor: pointer;
+}
+.banner-dots button.active { background: white; transform: scale(1.1) }
+
+/* Slide-in for form area and staggered inputs */
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-22px) }
+  to { opacity: 1; transform: translateX(0) }
+}
+.animate-slide-in { animation: slide-in-left 0.8s cubic-bezier(.2,.9,.3,1) forwards }
+
+/* Smaller input icons spacing */
+mat-form-field .mat-mdc-form-field-flex { padding: 0.4rem 0.75rem }
+
+@media (max-width: 767px) {
+  .login-right { display: none }
+  /* Ensure left column occupies full width on small screens even after .is-loaded */
+  main.is-loaded .login-left,
+  main:not(.is-loaded) .login-left { width: 100% }
+  main.is-loaded .login-right { width: 0 !important; opacity: 0 !important }
+}
+
+/* Staggered inputs inside projected content - define here so projection is styled */
+.stagger-list > * { opacity: 0 }
+
+/* Animate direct children of the list so each item appears strictly after the previous one. */
+.animate-slide-in .stagger-list > * {
+  animation: fade-in 0.45s ease-out forwards;
+}
+
+/* cumulative delays: each child starts after the previous animation finishes (0.45s) + 0.05s gap */
+.stagger-list > *:nth-child(1) { animation-delay: 0s }
+.stagger-list > *:nth-child(2) { animation-delay: 0.5s }
+.stagger-list > *:nth-child(3) { animation-delay: 1.0s }
+.stagger-list > *:nth-child(4) { animation-delay: 1.5s }
+.stagger-list > *:nth-child(5) { animation-delay: 2.0s }
+.stagger-list > *:nth-child(6) { animation-delay: 2.5s }
+.stagger-list > *:nth-child(7) { animation-delay: 3.0s }
+.stagger-list > *:nth-child(8) { animation-delay: 3.5s }
+
+/* Keep the form area hidden until contentVisible toggles the class */
+.form-area { visibility: hidden }
+.form-area.animate-slide-in { visibility: visible }
+
+/* Elegant micro-interaction for confirmation buttons (login/primary actions) */
+.primary-action {
+  position: relative;
+  overflow: hidden; /* contain sheen */
+  transition: transform 180ms cubic-bezier(.2,.9,.3,1),
+              box-shadow 180ms cubic-bezier(.2,.9,.3,1),
+              background-color 180ms linear;
+  will-change: transform;
+}
+
+.primary-action:hover,
+.primary-action:focus-visible {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 10px 20px rgba(2,6,23,0.12), 0 2px 6px rgba(2,6,23,0.06);
+}
+
+.primary-action:active {
+  transform: translateY(0) scale(0.995);
+  box-shadow: 0 6px 12px rgba(2,6,23,0.10);
+}
+
+/* subtle sheen sweep on hover */
+.primary-action::after {
+  content: '';
+  position: absolute;
+  left: -60%;
+  top: 0;
+  height: 100%;
+  width: 60%;
+  background: linear-gradient(120deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.18) 50%, rgba(255,255,255,0.06) 100%);
+  transform: skewX(-18deg) translateX(0);
+  opacity: 0;
+  transition: transform 520ms cubic-bezier(.2,.9,.3,1), opacity 260ms linear;
+  pointer-events: none;
+}
+
+.primary-action:hover::after {
+  transform: skewX(-18deg) translateX(220%);
+  opacity: 1;
+}
+
+/* Accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .primary-action,
+  .primary-action:hover,
+  .primary-action:active,
+  .primary-action:focus-visible,
+  .primary-action::after {
+    transition: none !important;
+    transform: none !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+  }
+  .primary-action::after { display:none }
+}
+
+/* Logo micro-interaction */
+.logo-wrap img {
+  transition: transform 260ms cubic-bezier(.2,.9,.3,1), filter 260ms ease;
+  transform-origin: center;
+}
+.logo-wrap:hover img,
+.logo-wrap:focus-within img {
+  transform: translateY(-6px) scale(1.04);
+  filter: drop-shadow(0 8px 18px rgba(2,6,23,0.08));
+}
+
+/* Input micro-interaction: subtle lift and soft highlight on hover/focus */
+.stagger-list > * {
+  transition: /* keep space for future micro-interactions */ box-shadow 180ms cubic-bezier(.2,.9,.3,1);
+}
+
+/* form-field hover/focus and prefix icon color are handled globally in styles.scss */
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-wrap img,
+  .stagger-list > * {
+    transition: none !important;
+    transform: none !important;
+  }
 }

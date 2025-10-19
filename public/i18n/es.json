@@ -1,6 +1,7 @@
 {
   "login": {
-    "title": "Inicia sesión en tu cuenta",
+    "title": "¡Bienvenido de nuevo!",
+    "subtitle": "Por favor, inicia sesión para continuar.",
     "button": "Inicia sesión ahora",
     "user": {
       "label": "Usuario",
@@ -30,7 +31,21 @@
     "invalid": {
       "credentials": "E-mail o contraseña incorrectos"
     },
-    "success": "¡Inicio de sesión exitoso!"
+    "success": "¡Inicio de sesión exitoso!",
+    "slides": {
+      "slide1": {
+        "title": "Transparencia operativa",
+        "subtitle": "Desde el mantenimiento hasta la auditoría final"
+      },
+      "slide2": {
+        "title": "Rastrea. Audita. Asegura el cumplimiento",
+        "subtitle": "Cada motor, pieza y registro bajo control"
+      },
+      "slide3": {
+        "title": "Gestión técnica simplificada",
+        "subtitle": "Auditorías y trazabilidad integradas al flujo de mantenimiento"
+      }
+    }
   },
   "registry": {
     "title": "Registro de {{type}}",
@@ -289,10 +304,14 @@
     "button": "Cambiar"
   },
   "language": {
-    "menu": "Abrir menú de idiomas"
+    "menu": "Abrir menú de idiomas",
+    "switching": "Cambiando idioma..."
+  , "confirm": "Confirmar idioma"
   },
   "theme": {
-    "toggle": "Alternar entre modo claro/oscuro"
+    "toggle": "Alternar entre modo claro/oscuro",
+    "toDark": "Cambiando a modo oscuro...",
+    "toLight": "Cambiando a modo claro..."
   },
   "error": {
     "unexpected": "¡Error inesperado! Inténtalo de nuevo más tarde"

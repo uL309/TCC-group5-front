@@ -1,6 +1,7 @@
 {
   "login": {
-    "title": "Login into your account",
+    "title": "Welcome back!",
+    "subtitle": "Please log in to continue.",
     "button": "Login Now",
     "user": {
       "label": "Username",
@@ -30,7 +31,21 @@
     "invalid": {
       "credentials": "Invalid email or password"
     },
-    "success": "Login successful!"
+    "success": "Login successful!",
+    "slides": {
+      "slide1": {
+        "title": "Operational transparency",
+        "subtitle": "From maintenance to final audit"
+      },
+      "slide2": {
+        "title": "Track. Audit. Ensure compliance",
+        "subtitle": "Every engine, part and record under control"
+      },
+      "slide3": {
+        "title": "Simplified technical management",
+        "subtitle": "Audits and traceability integrated into maintenance flow"
+      }
+    }
   },
   "registry": {
     "title": "{{type}} registry",
@@ -288,10 +303,14 @@
     "button": "Change"
   },
   "language": {
-    "menu": "Open language menu"
+    "menu": "Open language menu",
+    "switching": "Switching language..."
+  , "confirm": "Confirm language"
   },
   "theme": {
-    "toggle": "Toggle light/dark mode"
+    "toggle": "Toggle light/dark mode",
+    "toDark": "Switching to dark mode...",
+    "toLight": "Switching to light mode..."
   },
   "error": {
     "unexpected": "Unexpected error! Please try again later"
