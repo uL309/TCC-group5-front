@@ -9,6 +9,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { MotorService } from 'src/app/core/services/motor.service';
@@ -37,8 +38,9 @@ import { PageTemplateComponent } from 'src/app/shared/page-template/page-templat
     DataSectionComponent,
     SummaryCardComponent,
     MatPaginatorModule,
-    FilterPanelComponent,
-    PageTemplateComponent
+  FilterPanelComponent,
+  PageTemplateComponent,
+  MatTooltipModule
   ],
 })
 export class MotorComponent implements OnInit, AfterViewInit {
@@ -113,6 +115,8 @@ export class MotorComponent implements OnInit, AfterViewInit {
   get selectedColumnsArray() {
     return Array.from(this.selectedColumns);
   }
+  // for parity with peca: how many inline actions to show
+  getRowActionCount(_row: Motor) { return 2; }
   ngAfterViewInit(): void {
     if (this.paginator) this.dataSource.paginator = this.paginator;
     setTimeout(() => this.positionFilterPanel(), 0);
@@ -145,8 +149,13 @@ export class MotorComponent implements OnInit, AfterViewInit {
 
     this.motorService.atualizar(updatedMotor).subscribe({
       next: () => {
-        motor.status = updatedMotor.status;
-        this.toast.success(this.translate.instant('motor.statusUpdated'));
+  // update the in-memory row and authoritative allData so UI reflects change immediately
+  motor.status = updatedMotor.status;
+  const idx = this.allData.findIndex(a => (a as any).id === (motor as any).id);
+  if (idx > -1) this.allData[idx].status = updatedMotor.status;
+  // re-apply filters so the table and summary cards refresh
+  this.applyAdvancedFilter();
+  this.toast.success(this.translate.instant('motor.statusUpdated'));
       },
       error: (err) => {
         this.toast.error(this.translate.instant('motor.statusUpdateError'));
@@ -230,7 +239,8 @@ export class MotorComponent implements OnInit, AfterViewInit {
   }
 
   applyAdvancedFilter() {
-    let filtered = [...(this.dataSource.data || [])];
+    // always start from the authoritative full dataset to avoid cumulative filtering
+    let filtered = [...(this.allData || [])];
     if (this.statusFilter === 'active') filtered = filtered.filter(d => d.status === true);
     if (this.statusFilter === 'inactive') filtered = filtered.filter(d => d.status === false);
     if (this.dateFrom) filtered = filtered.filter(d => new Date(d.data_cadastro) >= this.dateFrom!);

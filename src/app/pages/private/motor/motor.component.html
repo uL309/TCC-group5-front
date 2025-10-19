@@ -61,23 +61,32 @@
       </ng-container>
 
       <ng-container matColumnDef="acoes">
-        <th mat-header-cell *matHeaderCellDef>Ações</th>
-        <td mat-cell *matCellDef="let element">
-          <button mat-icon-button [matMenuTriggerFor]="menu">
-            <mat-icon>more_vert</mat-icon>
-          </button>
-          <mat-menu #menu="matMenu">
-            <button mat-menu-item (click)="openEditMotorDialog(element)">
-              <span>
-                {{ "motor.buttonupdate" | translate }}
-              </span>
-            </button>
-            <button mat-menu-item (click)="atualizarStatus(element)">
-              <span>{{ element.status ? ('motor.status.buttonInactive' | translate) : ('motor.status.buttonActive' |
-                translate) }}</span>
-            </button>
-          </mat-menu>
-        </td>
+            <th mat-header-cell *matHeaderCellDef>Ações</th>
+            <td mat-cell *matCellDef="let element">
+              <ng-container *ngIf="getRowActionCount(element) <= 2; else manyActions">
+                <button mat-icon-button (click)="openEditMotorDialog(element)" matTooltip="{{ 'supplier.buttonupdate' | translate }}">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button mat-icon-button (click)="atualizarStatus(element)" matTooltip="{{ element.status ? ('user.status.buttonInactive' | translate) : ('user.status.buttonActive' | translate) }}">
+                  <mat-icon>{{ element.status ? 'toggle_off' : 'toggle_on' }}</mat-icon>
+                </button>
+              </ng-container>
+              <ng-template #manyActions>
+                <button mat-icon-button [matMenuTriggerFor]="menu">
+                  <mat-icon>more_vert</mat-icon>
+                </button>
+              </ng-template>
+              <mat-menu #menu="matMenu">
+                <button mat-menu-item (click)="openEditMotorDialog(element)">
+                  <mat-icon>edit</mat-icon>
+                  <span>{{ "motor.buttonupdate" | translate }}</span>
+                </button>
+                <button mat-menu-item (click)="atualizarStatus(element)">
+                  <mat-icon>{{ element.status ? 'toggle_on' : 'toggle_off' }}</mat-icon>
+                  <span>{{ element.status ? ('motor.status.buttonInactive' | translate) : ('motor.status.buttonActive' | translate) }}</span>
+                </button>
+              </mat-menu>
+            </td>
       </ng-container>
 
       <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
@@ -87,4 +96,5 @@
           {{ "motor.noMotorFound" | translate }}
         </td>
       </tr>
-    </table>
+  </table>
+  <mat-paginator [pageSizeOptions]="pageSizeOptions" showFirstLastButtons></mat-paginator>

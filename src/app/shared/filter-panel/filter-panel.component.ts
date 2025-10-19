@@ -83,6 +83,8 @@ export class FilterPanelComponent implements OnInit {
     this.localFrom = null;
     this.localTo = null;
     this.localSearch = '';
+  // notify parent immediately that filters were cleared
+  this.doApply();
   }
 
   doClose() {
