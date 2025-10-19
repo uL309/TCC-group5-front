@@ -49,6 +49,7 @@ export class MotorComponent implements OnInit, AfterViewInit {
     'marca',
     'modelo',
     'serie_motor',
+    'cliente',
     'data_cadastro',
     'horas_operacao',
     'status',
