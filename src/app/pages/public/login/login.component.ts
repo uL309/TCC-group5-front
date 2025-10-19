@@ -6,6 +6,7 @@ import {
   model,
   signal,
 } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { DefaultLoginLayoutComponent } from '../../../components/default-login-layout/default-login-layout.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import {
@@ -37,6 +38,8 @@ interface LoginForm {
   selector: 'app-login',
   imports: [
     DefaultLoginLayoutComponent,
+  // needed for ngClass in template
+  CommonModule,
     TranslateModule,
     FormsModule,
     MatFormFieldModule,
@@ -160,5 +163,12 @@ export class LoginComponent {
     this.passwordControl.markAsTouched();
     this.userControl.setErrors(null);
     this.passwordControl.setErrors(null);
+  }
+
+  // used by template to adjust spacing for the 'forgot password' link
+  hasFormErrors(): boolean {
+    const userErr = this.userControl.invalid && (this.userControl.touched || this.userControl.dirty);
+    const passErr = this.passwordControl.invalid && (this.passwordControl.touched || this.passwordControl.dirty);
+    return !!(userErr || passErr);
   }
 }

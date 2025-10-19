@@ -72,7 +72,7 @@
       }
     </mat-form-field>
 
-    <div class="w-full flex flex-col items-start -mt-6 mb-4 stagger-input">
+  <div [ngClass]="{'w-full flex flex-col items-start mb-4 stagger-input': true, 'mb-6': hasFormErrors(), '-mt-6': !hasFormErrors()}" >
       <a
         class="underline cursor-pointer mat-primary text-primary"
         id="forget-password"
