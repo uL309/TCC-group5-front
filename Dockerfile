@@ -31,7 +31,10 @@ COPY --from=build /app/dist/air-track/browser /usr/share/nginx/html
 
 # Copy entrypoint script for runtime environment injection
 COPY entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
+
+# Fix line endings (Windows CRLF to Linux LF) and set permissions
+RUN dos2unix /entrypoint.sh 2>/dev/null || sed -i 's/\r$//' /entrypoint.sh && \
+    chmod +x /entrypoint.sh
 
 # Create non-root user
 RUN addgroup -g 101 -S nginx && \
