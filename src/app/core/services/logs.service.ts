@@ -1,7 +1,16 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { LogEntry, LogType } from '../../interfaces/log-entry';
+import { 
+  LogEntry, 
+  LogType, 
+  UserLogEntry, 
+  ClienteLogEntry, 
+  FornecedorLogEntry, 
+  MotorLogEntry, 
+  PecasLogEntry, 
+  OrdemServicoLogEntry 
+} from '../../interfaces/log-entry';
 import { environment } from '../../../environments/environment';
 
 @Injectable({
@@ -68,7 +77,10 @@ export class LogsService {
 
     // Choose the endpoint based on log type
     const endpoint = this.getEndpointForLogType(logType);
-    return this.httpClient.get<any>(`${this.API}/${endpoint}`, { params });
+    const fullUrl = `${this.API}/${endpoint}`;
+    console.log('Making API call to:', fullUrl);
+    console.log('With params:', params.toString());
+    return this.httpClient.get<any>(fullUrl, { params });
   }
   
   /**
@@ -139,7 +151,7 @@ export class LogsService {
       case LogType.PECAS:
         return 'pecas';
       case LogType.ORDEM_SERVICO:
-        return 'ordens';
+        return 'ordens-servico';
       default:
         throw new Error(`Unknown log type: ${logType}`);
     }
@@ -151,7 +163,7 @@ export class LogsService {
   private getEntityIdParamName(logType: LogType): string {
     switch (logType) {
       case LogType.USER:
-        return 'userId';
+        return 'targetUserId';
       case LogType.CLIENTE:
         return 'clienteId';
       case LogType.FORNECEDOR:

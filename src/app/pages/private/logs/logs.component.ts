@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, AfterViewInit, inject } from '@angular/core';
+import { Component, OnInit, ViewChild, AfterViewInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatTableModule, MatTableDataSource } from '@angular/material/table';
 import { MatPaginatorModule, MatPaginator } from '@angular/material/paginator';
@@ -16,7 +16,16 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FormControl, FormGroup } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { LogsService } from '../../../core/services/logs.service';
-import { LogEntry, LogType } from '../../../interfaces/log-entry';
+import { 
+  LogEntry, 
+  LogType, 
+  UserLogEntry, 
+  ClienteLogEntry, 
+  FornecedorLogEntry, 
+  MotorLogEntry, 
+  PecasLogEntry, 
+  OrdemServicoLogEntry 
+} from '../../../interfaces/log-entry';
 import { debounceTime } from 'rxjs/operators';
 import { saveAs } from 'file-saver';
 import { ToastrService } from 'ngx-toastr';
@@ -48,10 +57,11 @@ import { ToastrService } from 'ngx-toastr';
 export class LogsComponent implements OnInit, AfterViewInit {
   private logsService = inject(LogsService);
   private toast = inject(ToastrService);
+  private cdr = inject(ChangeDetectorRef);
   
   // Default to showing targetUserId column for USER logs
-  displayedColumns: string[] = ['timestamp', 'operationType', 'username', 'targetUserId', 'details'];
-  dataSource = new MatTableDataSource<LogEntry>([]);
+  displayedColumns: string[] = ['timestamp', 'operationType', 'controllerMethod', 'username', 'targetUserId'];
+  dataSource = new MatTableDataSource<LogEntry | UserLogEntry | ClienteLogEntry | FornecedorLogEntry | MotorLogEntry | PecasLogEntry | OrdemServicoLogEntry>([]);
   isLoading = false;
   totalElements = 0;
   pageSize = 50;
@@ -138,6 +148,8 @@ export class LogsComponent implements OnInit, AfterViewInit {
       sortDir || 'DESC'
     ).subscribe({
       next: (response) => {
+        console.log('Logs received from API:', response);
+        console.log('Sample log entry:', response.content[0]);
         this.dataSource.data = response.content;
         this.totalElements = response.totalElements;
         this.isLoading = false;
@@ -157,24 +169,27 @@ export class LogsComponent implements OnInit, AfterViewInit {
     // Update the entity ID column title based on log type
     switch (logType) {
       case LogType.USER:
-        this.displayedColumns = ['timestamp', 'operationType', 'username', 'targetUserId', 'details'];
+        this.displayedColumns = ['timestamp', 'operationType', 'controllerMethod', 'username', 'targetUserId'];
         break;
       case LogType.CLIENTE:
-        this.displayedColumns = ['timestamp', 'operationType', 'username', 'clienteId', 'details'];
+        this.displayedColumns = ['timestamp', 'operationType', 'controllerMethod', 'username', 'clienteId'];
         break;
       case LogType.FORNECEDOR:
-        this.displayedColumns = ['timestamp', 'operationType', 'username', 'fornecedorId', 'details'];
+        this.displayedColumns = ['timestamp', 'operationType', 'controllerMethod', 'username', 'fornecedorId'];
         break;
       case LogType.MOTOR:
-        this.displayedColumns = ['timestamp', 'operationType', 'username', 'motorId', 'details'];
+        this.displayedColumns = ['timestamp', 'operationType', 'controllerMethod', 'username', 'motorId'];
         break;
       case LogType.PECAS:
-        this.displayedColumns = ['timestamp', 'operationType', 'username', 'pecaId', 'details'];
+        this.displayedColumns = ['timestamp', 'operationType', 'controllerMethod', 'username', 'pecaId'];
         break;
       case LogType.ORDEM_SERVICO:
-        this.displayedColumns = ['timestamp', 'operationType', 'username', 'ordemId', 'details'];
+        this.displayedColumns = ['timestamp', 'operationType', 'controllerMethod', 'username', 'ordemId'];
         break;
     }
+    
+    // Force change detection to update the table columns
+    this.cdr.detectChanges();
   }
   
   resetFilters(): void {
@@ -262,7 +277,9 @@ export class LogsComponent implements OnInit, AfterViewInit {
     // Update displayed columns based on the new log type
     const logType = this.filterForm.get('logType')?.value as LogType;
     if (logType) {
+      console.log('Changing log type to:', logType);
       this.updateEntityIdColumn(logType);
+      console.log('Updated columns to:', this.displayedColumns);
     }
     
     this.loadLogs();

@@ -102,6 +102,12 @@
           <td mat-cell *matCellDef="let log"> {{ log.operationType }} </td>
         </ng-container>
         
+        <!-- Controller Method Column -->
+        <ng-container matColumnDef="controllerMethod">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header> Método </th>
+          <td mat-cell *matCellDef="let log"> {{ log.controllerMethod }} </td>
+        </ng-container>
+        
         <!-- Username Column -->
         <ng-container matColumnDef="username">
           <th mat-header-cell *matHeaderCellDef mat-sort-header> Usuário </th>
@@ -148,14 +154,6 @@
         <ng-container matColumnDef="entityId">
           <th mat-header-cell *matHeaderCellDef mat-sort-header> ID da Entidade </th>
           <td mat-cell *matCellDef="let log"> {{ log.entityId }} </td>
-        </ng-container>
-        
-        <!-- Details Column -->
-        <ng-container matColumnDef="details">
-          <th mat-header-cell *matHeaderCellDef> Detalhes </th>
-          <td mat-cell *matCellDef="let log" class="max-w-[400px] truncate" [matTooltip]="log.details"> 
-            {{ log.details }} 
-          </td>
         </ng-container>
         
         <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
