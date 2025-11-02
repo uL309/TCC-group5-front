@@ -100,11 +100,11 @@ export class UserComponent implements OnInit, AfterViewInit {
     this.listar();
 
     this.columnLabels = {
-      nome: 'user.name',
-      email: 'user.email',
+      nome: 'registry.name.label',
+      email: 'registry.email.label',
       role: 'user.roles.title',
-      cpf: 'user.CPF',
-      primeiro_acesso: 'user.firstAccess',
+      cpf: 'registry.CPF.label',
+      primeiro_acesso: 'registry.firstAccess.label',
       status: 'user.status.title',
       acoes: 'user.action',
     };

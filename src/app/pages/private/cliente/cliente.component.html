@@ -1,4 +1,4 @@
-<app-page-template title="client.title" [searchValue]="searchValue" searchPlaceholderKey="client.search.placeholder"
+<app-page-template [title]="('client.title' | translate)" [searchValue]="searchValue" searchPlaceholderKey="client.search.placeholder"
   (searchChange)="searchValue=$event; applyFilter()" (toolbarReady)="onToolbarReady($event)"
   (toggleFilter)="toggleFilter()" (export)="exportCsv()" (createNew)="openEditUserDialog()">
 
@@ -51,7 +51,7 @@
       </ng-container>
 
       <ng-container matColumnDef="acoes">
-        <th mat-header-cell *matHeaderCellDef>Ações</th>
+        <th mat-header-cell *matHeaderCellDef>{{ "user.action" | translate }}</th>
         <td mat-cell *matCellDef="let element">
           <ng-container *ngIf="getRowActionCount(element) <= 2; else manyActions">
             <button mat-icon-button (click)="openEditUserDialog(element)"

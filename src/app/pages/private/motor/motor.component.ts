@@ -103,8 +103,8 @@ export class MotorComponent implements OnInit, AfterViewInit {
     };
     // prepare translated column labels
     this.columnLabels = {
-      marca: 'motor.brand.label',
-      modelo: 'motor.model.label',
+      marca: 'motor.marca.label',
+      modelo: 'motor.modelo.label',
       serie_motor: 'motor.serie.label',
       data_cadastro: 'motor.dataCadastro.label',
       horas_operacao: 'motor.horasOperacao.label',
