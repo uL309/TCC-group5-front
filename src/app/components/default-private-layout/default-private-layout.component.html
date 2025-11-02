@@ -4,7 +4,9 @@
 
   <!-- Content -->
   <div class="flex-1 p-6 pt-4 overflow-auto w-full h-full">
-    <app-header [sideNavExpanded]="sideNavExpanded" />
+    <div class="relative z-10">
+      <app-header [sideNavExpanded]="sideNavExpanded" />
+    </div>
     <div class="mt-4 h-[calc(100%-82px)]">
       <router-outlet />
     </div>

@@ -1,7 +1,13 @@
 :host {
   display: inline-block;
   position: relative;
+  z-index: 1;
 }
 .material-icons {
   vertical-align: middle;
+}
+
+// Garantir que o dropdown fique acima de todo conteúdo
+:host ::ng-deep .mat-mdc-card {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
 }

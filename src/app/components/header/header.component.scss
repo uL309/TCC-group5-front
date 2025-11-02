@@ -1,3 +1,10 @@
+/* Garantir overflow visível para o dropdown de notificações */
+header {
+  position: relative;
+  z-index: 100;
+  overflow: visible !important;
+}
+
 /* Header micro-interactions: tiny lift for logo and notification bell */
 .logo-img,
 app-notification-bell {
