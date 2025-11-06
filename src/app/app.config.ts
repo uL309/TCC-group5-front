@@ -6,6 +6,8 @@ import {
   withInterceptors,
 } from '@angular/common/http';
 import ptBr from '@angular/common/locales/pt';
+import enUS from '@angular/common/locales/en';
+import esES from '@angular/common/locales/es';
 import {
   ApplicationConfig,
   importProvidersFrom,
@@ -22,15 +24,36 @@ import { routes } from './app.routes';
 import { authInterceptor } from './core/interceptors/auth.interceptor';
 import {
   MAT_DATE_LOCALE,
-  provideNativeDateAdapter,
+  DateAdapter,
+  MAT_DATE_FORMATS,
+  NativeDateAdapter,
 } from '@angular/material/core';
+import { CustomDateAdapter } from './core/services/custom-date-adapter.service';
 import { loadingInterceptor } from './core/interceptors/loading.interceptor';
+
+// Formatos de data para o Material Datepicker (formato nativo)
+// O CustomDateAdapter sobrescreve o método format() para usar o formato correto conforme o idioma
+// Usamos 'input' para que o adapter use o método format() customizado
+export const MY_DATE_FORMATS = {
+  parse: {
+    dateInput: 'input',
+  },
+  display: {
+    dateInput: 'input', // O CustomDateAdapter.format() será chamado com este valor
+    monthYearLabel: 'MMM YYYY',
+    dateA11yLabel: 'full',
+    monthYearA11yLabel: 'MMMM YYYY',
+  },
+};
 
 const httpLoaderFactory: (http: HttpClient) => TranslateHttpLoader = (
   http: HttpClient
 ) => new TranslateHttpLoader(http, './i18n/', '.json');
 
-registerLocaleData(ptBr);
+// Registrar todos os locales necessários
+registerLocaleData(ptBr, 'pt-BR');
+registerLocaleData(enUS, 'en-US');
+registerLocaleData(esES, 'es-ES');
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -39,7 +62,8 @@ export const appConfig: ApplicationConfig = {
     provideAnimations(),
     provideToastr(),
     provideNgxMask(),
-    provideNativeDateAdapter(),
+    { provide: DateAdapter, useClass: CustomDateAdapter },
+    { provide: MAT_DATE_FORMATS, useValue: MY_DATE_FORMATS },
     provideHttpClient(
       withFetch(),
       withInterceptors([authInterceptor, loadingInterceptor])

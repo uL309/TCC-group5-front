@@ -20,6 +20,7 @@ import { UserRole } from '../../../core/models/user-role.enum';
 import { AuthService } from '../../../core/services/auth.service';
 import { CabecalhoOrdemService } from 'src/app/core/services/cabecalho-ordem.service';
 import { ToastrService } from 'ngx-toastr';
+import { DateFormatterService } from '../../../core/services/date-formatter.service';
 
 @Component({
   selector: 'app-os-list',
@@ -62,6 +63,7 @@ export class OsListComponent implements OnInit {
   readonly osList = signal<CabecalhoOrdem[]>([]);
   readonly today = signal<Date>(new Date());
   private auth = inject(AuthService);
+  private dateFormatter = inject(DateFormatterService);
   public UserRole = UserRole;
   readonly role: UserRole = this.auth.role();
 
@@ -89,10 +91,7 @@ export class OsListComponent implements OnInit {
       .filter((os) => {
         if (!term) return true;
         const formatDate = (date: any) => {
-          if (!date) return '';
-          const d = new Date(date);
-          const pad = (n: number) => n.toString().padStart(2, '0');
-          return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
+          return this.dateFormatter.formatDate(date);
         };
         return [
           os?.id?.toString() || '',
@@ -193,5 +192,17 @@ export class OsListComponent implements OnInit {
       console.error('Erro ao fazer download do PDF:', error);
       this.toast.error(this.translate.instant('error.download'));
     }
+  }
+
+  formatDate(date: Date | string | null | undefined): string {
+    return this.dateFormatter.formatDate(date);
+  }
+
+  formatLongDate(date: Date | string | null | undefined): string {
+    return this.dateFormatter.formatDate(date, {
+      day: '2-digit',
+      month: 'long',
+      year: 'numeric'
+    });
   }
 }

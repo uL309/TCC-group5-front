@@ -32,6 +32,7 @@ import { Peca } from '../../../interfaces/peca';
 import { RegistryPecaDialogComponent } from './registry-peca-dialog/registry-peca-dialog.component';
 import { DataSectionComponent } from 'src/app/shared/data-section/data-section.component';
 import { PageTemplateComponent } from 'src/app/shared/page-template/page-template.component';
+import { DateFormatterService } from '../../../core/services/date-formatter.service';
 // import { PecaService } from 'src/app/core/services/peca.service';
 // import { RegistryPecaDialogComponent } from 'src/app/pages/private/peca/registry-peca-dialog/registry-peca-dialog.component';
 
@@ -71,6 +72,7 @@ export class PecaComponent implements OnInit, AfterViewInit {
   private pecaService = inject(PecaService);
   private router = inject(Router);
   private toast = inject(ToastrService);
+  private dateFormatter = inject(DateFormatterService);
 
   displayedColumns = [
     'nome',
@@ -383,5 +385,9 @@ export class PecaComponent implements OnInit, AfterViewInit {
         this.listar();
       }
     });
+  }
+
+  formatDate(date: Date | string | null | undefined): string {
+    return this.dateFormatter.formatDate(date);
   }
 }

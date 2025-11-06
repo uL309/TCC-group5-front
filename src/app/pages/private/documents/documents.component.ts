@@ -16,6 +16,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { UserRole } from '../../../core/models/user-role.enum';
 import { AuthService } from '../../../core/services/auth.service';
+import { DateFormatterService } from '../../../core/services/date-formatter.service';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
 import { Observable } from 'rxjs';
@@ -91,7 +92,8 @@ export class DocumentsComponent implements OnInit {
     private toast: ToastrService,
     private translate: TranslateService,
     private fb: FormBuilder,
-    private http: HttpClient
+    private http: HttpClient,
+    private dateFormatter: DateFormatterService
   ) {
     // Inicializar formulários
     this.momForm = this.fb.group({
@@ -446,19 +448,7 @@ export class DocumentsComponent implements OnInit {
         dataLimpa = data.substring(0, 23);
       }
       
-      const date = new Date(dataLimpa);
-      if (isNaN(date.getTime())) {
-        console.error('Data inválida:', data);
-        return '';
-      }
-      
-      return date.toLocaleString('pt-BR', {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit'
-      });
+      return this.dateFormatter.formatDateTime(dataLimpa);
     } catch (error) {
       console.error('Erro ao formatar data:', error, 'Data original:', data);
       return '';

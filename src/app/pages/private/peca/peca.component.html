@@ -52,7 +52,7 @@
       <ng-container matColumnDef="data_aquisicao">
         <th mat-header-cell *matHeaderCellDef>{{ "peca.dataAquisicao.label" | translate }}</th>
         <td mat-cell *matCellDef="let element">
-          {{ element.data_aquisicao | date:'dd/MM/yyyy' }}
+          {{ formatDate(element.data_aquisicao) }}
         </td>
       </ng-container>
 

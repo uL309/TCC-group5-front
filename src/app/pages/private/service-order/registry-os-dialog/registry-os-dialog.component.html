@@ -195,7 +195,7 @@
           <div class="border border-gray-200 rounded-md p-4 mb-4 text-sm">
             <div class="mb-1"><b>{{ 'orderList.engineLabel' | translate }}:</b> {{ selectedEngine?.serie_motor || '-' }}</div>
             <div class="mb-1"><b>{{ 'orderList.requester' | translate }}:</b> {{ selectedRequester || '-' }}</div>
-            <div class="mb-1"><b>{{ 'orderList.date' | translate }}:</b> {{ form.get('date')?.value | date:'dd/MM/yyyy' }}</div>
+            <div class="mb-1"><b>{{ 'orderList.date' | translate }}:</b> {{ formatDate(form.get('date')?.value) }}</div>
             <div class="mb-1"><b>{{ 'orderList.statusLabel' | translate }}:</b> {{ selectedStatus?.status_nome || '-' }}</div>
             <div class="mb-1"><b>{{ 'orderList.type' | translate }}:</b> {{ form.get('type')?.value }}</div>
             <div class="mb-1"><b>{{ 'orderList.engineTbo' | translate }}:</b> {{ form.get('hours_tbo')?.value }}h</div>

@@ -19,6 +19,7 @@ import { RegistryMotorDialogComponent } from './registry-motor-dialog/registry-m
 import { SummaryCardComponent } from 'src/app/shared/summary-card/summary-card.component';
 import { FilterPanelComponent, FilterModel } from 'src/app/shared/filter-panel/filter-panel.component';
 import { PageTemplateComponent } from 'src/app/shared/page-template/page-template.component';
+import { DateFormatterService } from '../../../core/services/date-formatter.service';
 
 @Component({
   selector: 'app-motor',
@@ -82,6 +83,7 @@ export class MotorComponent implements OnInit, AfterViewInit {
   private translate = inject(TranslateService);
   private motorService = inject(MotorService);
   private toast = inject(ToastrService);
+  private dateFormatter = inject(DateFormatterService);
 
   ngOnInit(): void {
     this.listar();
@@ -318,5 +320,9 @@ export class MotorComponent implements OnInit, AfterViewInit {
     if (panel && toolbar && !panel.contains(target) && !toolbar.contains(target)) {
       this.filterVisible = false;
     }
+  }
+
+  formatDate(date: Date | string | null | undefined): string {
+    return this.dateFormatter.formatDate(date);
   }
 }

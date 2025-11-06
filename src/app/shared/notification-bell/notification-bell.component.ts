@@ -15,6 +15,7 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { interval, Subscription } from 'rxjs';
 import { NotificationService } from '../../core/services/notification.service';
 import { TranslateModule } from '@ngx-translate/core';
+import { DateFormatterService } from '../../core/services/date-formatter.service';
 
 @Component({
   selector: 'app-notification-bell',
@@ -47,7 +48,8 @@ export class NotificationBellComponent implements OnInit, OnDestroy {
   constructor(
     private notificationService: NotificationService,
     private sanitizer: DomSanitizer,
-    private el: ElementRef
+    private el: ElementRef,
+    private dateFormatter: DateFormatterService
   ) {}
 
   get isMobile(): boolean {
@@ -128,6 +130,10 @@ export class NotificationBellComponent implements OnInit, OnDestroy {
 
   getNotificationBody(body: string): SafeHtml {
     return this.sanitizer.bypassSecurityTrustHtml(body);
+  }
+
+  formatDateTime(date: Date | string | null | undefined): string {
+    return this.dateFormatter.formatDateTime(date);
   }
 
   @HostListener('document:click', ['$event'])
