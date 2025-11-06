@@ -53,7 +53,7 @@
               <div class="flex-1 min-w-0 text-left">
                 <div class="font-semibol text-sm mb-0.5">{{ n.title }}</div>
                 <div class="text-xs mb-1" [innerHTML]="getNotificationBody(n.body)"></div>
-                <div class="text-[11px] text-gray-500 mt-1">{{ n.createdAt | date:'dd/MM/yyyy HH:mm' }}</div>
+                <div class="text-[11px] text-gray-500 mt-1">{{ formatDateTime(n.createdAt) }}</div>
               </div>
               <div class="flex flex-col items-end gap-2">
                 <button *ngIf="n.status === 'ACTIVE'" class="cursor-pointer" mat-icon-button aria-label="Ações da notificação">

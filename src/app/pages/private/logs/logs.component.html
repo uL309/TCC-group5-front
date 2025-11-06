@@ -163,9 +163,9 @@
         <tr class="mat-row" *matNoDataRow>
           <td class="mat-cell text-center py-4" [attr.colspan]="displayedColumns.length">
             @if (filterForm.value.username || filterForm.value.entityId || filterForm.value.operationType || filterForm.value.startDate || filterForm.value.endDate) {
-              Nenhum resultado encontrado para os filtros aplicados
+              {{ 'logs.noResultFound' | translate }}
             } @else {
-              Não há registros de logs disponíveis
+              {{ 'logs.noLogsAvailable' | translate }}
             }
           </td>
         </tr>
@@ -178,7 +178,7 @@
       [pageSizeOptions]="pageSizeOptions"
       [pageIndex]="pageIndex"
       showFirstLastButtons
-      aria-label="Selecione a página de logs"
+      [attr.aria-label]="'logs.selectPage' | translate"
     ></mat-paginator>
   </div>
 }

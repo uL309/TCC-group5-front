@@ -16,6 +16,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FormControl, FormGroup } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { LogsService } from '../../../core/services/logs.service';
+import { DateFormatterService } from '../../../core/services/date-formatter.service';
 import { 
   LogEntry, 
   LogType, 
@@ -58,6 +59,7 @@ export class LogsComponent implements OnInit, AfterViewInit {
   private logsService = inject(LogsService);
   private toast = inject(ToastrService);
   private cdr = inject(ChangeDetectorRef);
+  private dateFormatter = inject(DateFormatterService);
   
   // Default to showing targetUserId column for USER logs
   displayedColumns: string[] = ['timestamp', 'operationType', 'controllerMethod', 'username', 'targetUserId'];
@@ -245,9 +247,7 @@ export class LogsComponent implements OnInit, AfterViewInit {
   }
   
   formatTimestamp(timestamp: string | Date | undefined): string {
-    if (!timestamp) return '';
-    const date = new Date(timestamp);
-    return `${date.toLocaleDateString()} ${date.toLocaleTimeString()}`;
+    return this.dateFormatter.formatDateTime(timestamp);
   }
   
   getEntityIdLabel(): string {

@@ -77,7 +77,7 @@
         </mat-form-field>
 
         <mat-form-field class="w-full stagger-input" appearance="outline">
-          <mat-label>{{ "peca.value.label" | translate }} (R$)</mat-label>
+          <mat-label>{{ "peca.value.label" | translate }} ({{ getCurrencySymbol() }})</mat-label>
           <input
             matInput
             formControlName="valor"
@@ -110,17 +110,17 @@
           }}</mat-label>
           <mat-select formControlName="categoria">
             <mat-option data-cy="registry-category-hoses" value="Mangueiras"
-              >Mangueiras</mat-option
+              >{{ "peca.categoria.hoses" | translate }}</mat-option
             >
             <mat-option
               data-cy="registry-category-turbine-parts"
               value="Partes de turbina"
-              >Partes de turbina</mat-option
+              >{{ "peca.categoria.turbineParts" | translate }}</mat-option
             >
             <mat-option
               data-cy="registry-category-periodicals"
               value="Periódicos"
-              >Periódicos</mat-option
+              >{{ "peca.categoria.periodicals" | translate }}</mat-option
             >
           </mat-select>
           @if (pecaForm.get('categoria')?.hasError('required')) {
@@ -138,7 +138,7 @@
           <mat-select formControlName="fornecedor">
             @if(fornecedores.length == 0) {
             <mat-option disabled>{{
-              "peca.supplier.noSupplierFound" | translate
+              "supplier.noSupplierFound" | translate
             }}</mat-option>
             } @else { @for (fornecedor of fornecedores; track fornecedor.cnpj) {
             <mat-option [value]="fornecedor.cnpj">{{

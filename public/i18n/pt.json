@@ -123,7 +123,7 @@
   },
   "client": {
     "title": "Cliente",
-  "buttonupdate": "Editar",
+    "buttonupdate": "Editar",
     "buttonregistry": "Novo Cliente",
     "button": "Cadastrar",
     "name": {
@@ -162,7 +162,7 @@
   },
   "peca": {
     "title": "Peça",
-  "buttonupdate": "Editar",
+    "buttonupdate": "Editar",
     "buttonregistry": "Nova Peça",
     "button": "Cadastrar",
     "name": {
@@ -184,8 +184,8 @@
       "label": "Status",
       "active": "Ativo",
       "inactive": "Inativo",
-  "buttonActive": "Ativar",
-  "buttonInactive": "Desativar"
+      "buttonActive": "Ativar",
+      "buttonInactive": "Desativar"
     },
     "idEngenheiro": {
       "label": "ID do Engenheiro"
@@ -193,13 +193,16 @@
     "categoria": {
       "label": "Categoria",
       "placeholder": "Selecione a categoria",
-      "required": "A categoria é obrigatória"
+      "required": "A categoria é obrigatória",
+      "hoses": "Mangueiras",
+      "turbineParts": "Partes de turbina",
+      "periodicals": "Periódicos"
     },
     "supplier": {
       "label": "Fornecedor",
       "placeholder": "Selecione o fornecedor",
       "required": "O fornecedor é obrigatório",
-      "noSupplierFound": "Nenhum fornecedor encontrado"
+      "errorLoading": "Erro ao buscar fornecedores"
     },
     "search": {
       "label": "Pesquisar",
@@ -219,7 +222,7 @@
   },
   "motor": {
     "title": "Motor",
-  "buttonupdate": "Editar",
+    "buttonupdate": "Editar",
     "buttonregistry": "Novo Motor",
     "marca": {
       "label": "Marca",
@@ -245,8 +248,8 @@
       "label": "Status",
       "active": "Ativo",
       "inactive": "Inativo",
-  "buttonActive": "Ativar",
-  "buttonInactive": "Desativar"
+      "buttonActive": "Ativar",
+      "buttonInactive": "Desativar"
     },
     "horasOperacao": {
       "label": "Horas de Operação",
@@ -264,7 +267,7 @@
   },
   "supplier": {
     "title": "Fornecedor",
-  "buttonupdate": "Editar",
+    "buttonupdate": "Editar",
     "buttonregistry": "Novo Fornecedor",
     "button": "Cadastrar",
     "name": {
@@ -299,7 +302,7 @@
     },
     "ChangeTo": "Alterar para {{status}}",
     "success": "Fornecedor cadastrado com sucesso!",
-    "noEmployeeFound": "Nenhum fornecedor encontrado",
+    "noSupplierFound": "Nenhum fornecedor encontrado",
     "cnpjAlreadyExists": "Já existe um fornecedor cadastrado com este CNPJ."
   },
   "ChangePassword": {
@@ -308,16 +311,19 @@
   },
   "language": {
     "menu": "Abrir menu de idiomas",
-    "switching": "Trocando idioma..."
-  , "confirm": "Confirmar idioma"
+    "switching": "Trocando idioma...",
+    "confirm": "Confirmar idioma"
   },
   "theme": {
-    "toggle": "Alternar entre modo claro/escuro"
-  ,"toDark": "Alternando para modo escuro...",
-  "toLight": "Alternando para modo claro..."
+    "toggle": "Alternar entre modo claro/escuro",
+    "toDark": "Alternando para modo escuro...",
+    "toLight": "Alternando para modo claro..."
   },
   "error": {
-    "unexpected": "Erro inesperado! Tente novamente mais tarde"
+    "unexpected": "Erro inesperado! Tente novamente mais tarde",
+    "download": "Erro ao baixar arquivo",
+    "loadingSuppliers": "Erro ao buscar fornecedores",
+    "loadingClients": "Erro ao buscar clientes"
   },
   "forgotPassword": {
     "title": "Esqueceu sua senha?",
@@ -355,9 +361,9 @@
     "columns": "Colunas",
     "status": "Status",
     "all": "Todos",
-  "dateRange": "Intervalo de datas",
-  "dateFrom": "De",
-  "dateTo": "Até",
+    "dateRange": "Intervalo de datas",
+    "dateFrom": "De",
+    "dateTo": "Até",
     "apply": "Aplicar",
     "reset": "Limpar"
   },
@@ -377,6 +383,10 @@
   "success": {
     "generic": "Operação feita com sucesso!",
     "upload": "Arquivos enviados com sucesso!"
+  },
+  "maintenance": {
+    "typeA": "Manutenção A",
+    "typeB": "Manutenção B"
   },
   "warning": {
     "partialUpload": "Alguns arquivos não puderam ser enviados. A operação foi concluída parcialmente."
@@ -507,5 +517,10 @@
     "errorLoadingMOM": "Erro ao carregar MOM",
     "errorLoadingMCQ": "Erro ao carregar MCQ",
     "errorLoadingHistory": "Erro ao carregar histórico"
+  },
+  "logs": {
+    "noResultFound": "Nenhum resultado encontrado para os filtros aplicados",
+    "noLogsAvailable": "Não há registros de logs disponíveis",
+    "selectPage": "Selecione a página de logs"
   }
 }

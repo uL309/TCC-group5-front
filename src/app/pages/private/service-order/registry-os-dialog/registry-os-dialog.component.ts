@@ -48,6 +48,8 @@ import { forkJoin } from 'rxjs';
 import { CabecalhoOrdemService } from 'src/app/core/services/cabecalho-ordem.service';
 import { ClienteService } from 'src/app/core/services/cliente.service';
 import { MotorService } from 'src/app/core/services/motor.service';
+import { DateFormatterService } from '../../../../core/services/date-formatter.service';
+import { CurrencyFormatterService } from '../../../../core/services/currency-formatter.service';
 import { CabecalhoOrdem } from 'src/app/interfaces/cabecalho-ordem';
 import { Motor } from 'src/app/interfaces/motor';
 import { FileUploadComponent } from 'src/app/shared/file-upload/file-upload.component';
@@ -129,6 +131,8 @@ export class RegistryOsDialogComponent implements OnInit {
   protected id = this.data.os?.id || null;
   private auth = inject(AuthService);
   private dialog = inject(MatDialog);
+  private dateFormatter = inject(DateFormatterService);
+  private currencyFormatter = inject(CurrencyFormatterService);
   public UserRole = UserRole;
   readonly role: UserRole = this.auth.role();
   public cdr = inject(ChangeDetectorRef);
@@ -677,5 +681,17 @@ export class RegistryOsDialogComponent implements OnInit {
       console.error('[ORDEM-SERVICE] Erro ao extrair ID da resposta:', error);
       return undefined;
     }
+  }
+
+  formatDate(date: Date | string | null | undefined): string {
+    return this.dateFormatter.formatDate(date);
+  }
+
+  formatCurrency(value: number | string | null | undefined): string {
+    return this.currencyFormatter.formatCurrency(value);
+  }
+
+  getCurrencySymbol(): string {
+    return this.currencyFormatter.getSymbol();
   }
 }

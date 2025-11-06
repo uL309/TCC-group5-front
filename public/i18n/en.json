@@ -192,13 +192,16 @@
     "categoria": {
       "label": "Category",
       "placeholder": "Select the category",
-      "required": "Category is required"
+      "required": "Category is required",
+      "hoses": "Hoses",
+      "turbineParts": "Turbine Parts",
+      "periodicals": "Periodicals"
     },
     "supplier": {
       "label": "Supplier",
       "placeholder": "Select the supplier",
       "required": "Supplier is required",
-      "NosupplierFound": "No supplier found"
+      "errorLoading": "Error loading suppliers"
     },
     "search": {
       "label": "Search",
@@ -296,6 +299,7 @@
       "required": "The Category is required"
     },
     "success": " Supplier created successfully!",
+    "noSupplierFound": "No supplier found",
     "cnpjAlreadyExists": "There is already a supplier registered with this CNPJ."
   },
   "ChangePassword": {
@@ -313,7 +317,10 @@
     "toLight": "Switching to light mode..."
   },
   "error": {
-    "unexpected": "Unexpected error! Please try again later"
+    "unexpected": "Unexpected error! Please try again later",
+    "download": "Error downloading file",
+    "loadingSuppliers": "Error loading suppliers",
+    "loadingClients": "Error loading clients"
   },
   "forgotPassword": {
     "title": "Forgot your password?",
@@ -371,7 +378,15 @@
   "loading": "Loading...",
   "noEmployeeFound": "No employee found",
   "success": {
-    "generic": "Everything went fine!"
+    "generic": "Everything went fine!",
+    "upload": "Files uploaded successfully!"
+  },
+  "warning": {
+    "partialUpload": "Some files could not be uploaded. The operation was completed partially."
+  },
+  "maintenance": {
+    "typeA": "Maintenance A",
+    "typeB": "Maintenance B"
   },
   "hello": "Hello, {{name}}",
   "register": "Register",
@@ -498,5 +513,10 @@
     "errorLoadingMOM": "Error loading MOM",
     "errorLoadingMCQ": "Error loading MCQ",
     "errorLoadingHistory": "Error loading history"
+  },
+  "logs": {
+    "noResultFound": "No results found for the applied filters",
+    "noLogsAvailable": "No log records available",
+    "selectPage": "Select logs page"
   }
 }

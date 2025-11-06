@@ -51,8 +51,8 @@
           <mat-form-field appearance="outline" class="w-full stagger-input">
             <mat-label>{{ "orderList.type" | translate }}</mat-label>
             <mat-select formControlName="type" required>
-              <mat-option value="Manutenção A">Manutenção A</mat-option>
-              <mat-option value="Manutenção B">Manutenção B</mat-option>
+              <mat-option value="Manutenção A">{{ "maintenance.typeA" | translate }}</mat-option>
+              <mat-option value="Manutenção B">{{ "maintenance.typeB" | translate }}</mat-option>
             </mat-select>
             <mat-hint>{{ 'orderList.typeHint' | translate }}</mat-hint>
           </mat-form-field>
@@ -92,7 +92,7 @@
             @if(!(role == UserRole.SUPERVISOR) && !isToDisable && !shouldHidePieceActions){
               <p class="mb-2 text-xs" style="opacity:.7">{{ 'orderList.piecesSectionDescription' | translate }}</p>
               <div class="mb-5 stagger-input">
-                <button mat-button color="primary" type="button" (click)="openAddPieceDialog()" aria-label="Adicionar peça">
+                <button mat-button color="primary" type="button" (click)="openAddPieceDialog()" [attr.aria-label]="'orderList.addPiece' | translate">
                   <mat-icon>add</mat-icon> {{ "orderList.addPiece" | translate }}
                 </button>
               </div>
@@ -139,7 +139,7 @@
                 <mat-hint>{{ 'orderList.hoursHint' | translate }}</mat-hint>
               </mat-form-field>
               <mat-form-field appearance="outline" class="w-full stagger-input">
-                <mat-label>{{ "peca.value.label" | translate }} (R$)</mat-label>
+                <mat-label>{{ "peca.value.label" | translate }} ({{ getCurrencySymbol() }})</mat-label>
                 <input matInput formControlName="valor_hora" mask="separator.2" thousandSeparator="." decimalMarker="," />
                 <mat-hint>{{ 'peca.value.hint' | translate }}</mat-hint>
                 @if (form.get('valor_hora')?.hasError('required')) {
@@ -195,13 +195,13 @@
           <div class="border border-gray-200 rounded-md p-4 mb-4 text-sm">
             <div class="mb-1"><b>{{ 'orderList.engineLabel' | translate }}:</b> {{ selectedEngine?.serie_motor || '-' }}</div>
             <div class="mb-1"><b>{{ 'orderList.requester' | translate }}:</b> {{ selectedRequester || '-' }}</div>
-            <div class="mb-1"><b>{{ 'orderList.date' | translate }}:</b> {{ form.get('date')?.value | date:'dd/MM/yyyy' }}</div>
+            <div class="mb-1"><b>{{ 'orderList.date' | translate }}:</b> {{ formatDate(form.get('date')?.value) }}</div>
             <div class="mb-1"><b>{{ 'orderList.statusLabel' | translate }}:</b> {{ selectedStatus?.status_nome || '-' }}</div>
             <div class="mb-1"><b>{{ 'orderList.type' | translate }}:</b> {{ form.get('type')?.value }}</div>
             <div class="mb-1"><b>{{ 'orderList.engineTbo' | translate }}:</b> {{ form.get('hours_tbo')?.value }}h</div>
             <div class="mb-1"><b>{{ 'orderList.engineFlightHours' | translate }}:</b> {{ form.get('horas_operacao')?.value }}h</div>
             <div class="mb-1"><b>{{ 'orderList.hours' | translate }}:</b> {{ form.get('hours')?.value }}h</div>
-            <div class="mb-1"><b>{{ 'peca.value.label' | translate }}:</b> R$ {{ form.get('valor_hora')?.value }}</div>
+            <div class="mb-1"><b>{{ 'peca.value.label' | translate }}:</b> {{ formatCurrency(form.get('valor_hora')?.value) }}</div>
             <div class="mb-1"><b>{{ 'orderList.pieces' | translate }}:</b> {{ (pieces.controls.length || 0) }}</div>
             <div class="mb-1"><b>{{ 'orderList.piecesHours' | translate }}:</b> {{ totalPieceHours }}h</div>
             <div class="mb-1"><b>{{ 'orderList.description' | translate }}:</b> {{ form.get('description')?.value }}</div>

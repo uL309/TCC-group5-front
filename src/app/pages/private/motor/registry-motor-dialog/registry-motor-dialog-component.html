@@ -36,7 +36,7 @@
            <mat-select formControlName="modelo">
             @if(modeloMotor.length == 0) {
             <mat-option disabled>{{
-              "peca.supplier.noSupplierFound" | translate
+              "supplier.noSupplierFound" | translate
             }}</mat-option>
             } @else { @for (modelo of modeloMotor; track modelo.modelo) {
             <mat-option [value]="modelo.modelo">{{
@@ -74,7 +74,7 @@
           <mat-select formControlName="cliente_cpf">
             @if(clientes.length == 0) {
             <mat-option disabled>{{
-              "peca.supplier.noSupplierFound" | translate
+              "supplier.noSupplierFound" | translate
             }}</mat-option>
             } @else { @for (cliente of clientes; track cliente.id) {
             <mat-option [value]="cliente.cpf">{{
