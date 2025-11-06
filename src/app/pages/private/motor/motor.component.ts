@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, inject, ViewChild, ElementRef, HostListener, AfterViewInit } from '@angular/core';
+import { Component, OnInit, inject, ViewChild, AfterViewInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
@@ -17,9 +17,10 @@ import { Motor } from 'src/app/interfaces/motor';
 import { DataSectionComponent } from 'src/app/shared/data-section/data-section.component';
 import { RegistryMotorDialogComponent } from './registry-motor-dialog/registry-motor-dialog-component';
 import { SummaryCardComponent } from 'src/app/shared/summary-card/summary-card.component';
-import { FilterPanelComponent, FilterModel } from 'src/app/shared/filter-panel/filter-panel.component';
+import { FilterModel } from 'src/app/shared/filter-panel/filter-panel.component';
 import { PageTemplateComponent } from 'src/app/shared/page-template/page-template.component';
 import { DateFormatterService } from '../../../core/services/date-formatter.service';
+import { FilterDialogComponent, FilterDialogData } from 'src/app/shared/filter-dialog/filter-dialog.component';
 
 @Component({
   selector: 'app-motor',
@@ -39,7 +40,6 @@ import { DateFormatterService } from '../../../core/services/date-formatter.serv
     DataSectionComponent,
     SummaryCardComponent,
     MatPaginatorModule,
-  FilterPanelComponent,
   PageTemplateComponent,
   MatTooltipModule
   ],
@@ -66,13 +66,8 @@ export class MotorComponent implements OnInit, AfterViewInit {
   columnLabels: { [key: string]: string } = {};
 
   @ViewChild(MatPaginator) paginator: MatPaginator | null = null;
-  @ViewChild('filterPanel') filterPanelRef: ElementRef | null = null;
-  @ViewChild('toolbarRight') toolbarRightRef: ElementRef | null = null;
-  onToolbarReady(el: HTMLElement) { this.toolbarRightRef = { nativeElement: el } as ElementRef; }
 
   pageSizeOptions = [5, 10, 20, 50];
-  filterVisible = false;
-  panelReady = false;
   displayedColumnsMaster = [...this.displayedColumns];
   selectedColumns = new Set(this.displayedColumns);
   dateFrom?: Date | null = null;
@@ -122,7 +117,6 @@ export class MotorComponent implements OnInit, AfterViewInit {
   getRowActionCount(_row: Motor) { return 2; }
   ngAfterViewInit(): void {
     if (this.paginator) this.dataSource.paginator = this.paginator;
-    setTimeout(() => this.positionFilterPanel(), 0);
     setTimeout(() => this.applyStagger(), 120);
   }
 
@@ -222,23 +216,61 @@ export class MotorComponent implements OnInit, AfterViewInit {
   }
 
   toggleFilter() {
-  this.filterVisible = !this.filterVisible;
-  console.log('[Motor] toggleFilter ->', this.filterVisible);
-  // show immediately so CSS doesn't keep it hidden; position will correct shortly
-  this.panelReady = true;
-  setTimeout(() => this.positionFilterPanel(), 0);
-  setTimeout(() => this.positionFilterPanel(), 60);
+    // Formata datas para yyyy-MM-dd
+    const formatDateForDialog = (date: Date | null | undefined): string | null => {
+      if (!date) return null;
+      const d = new Date(date);
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    };
+
+    const dialogData: FilterDialogData = {
+      columns: this.displayedColumnsMaster,
+      columnLabels: this.columnLabels,
+      selectedColumns: this.selectedColumnsArray,
+      statusFilter: this.statusFilter,
+      dateFrom: formatDateForDialog(this.dateFrom),
+      dateTo: formatDateForDialog(this.dateTo),
+      searchValue: this.searchValue
+    };
+
+    const dialogRef = this.dialog.open(FilterDialogComponent, {
+      width: '600px',
+      maxWidth: '90vw',
+      data: dialogData
+    });
+
+    dialogRef.afterClosed().subscribe((result: FilterModel | null) => {
+      if (result) {
+        this.onFilterApply(result);
+      }
+    });
   }
 
   onFilterApply(model: FilterModel) {
     this.selectedColumns = new Set(model.selectedColumns || this.displayedColumnsMaster);
     this.displayedColumns = this.displayedColumnsMaster.filter(c => this.selectedColumns.has(c));
     this.statusFilter = model.statusFilter || 'all';
-    this.dateFrom = model.dateFrom ? new Date(model.dateFrom) : null;
-    this.dateTo = model.dateTo ? new Date(model.dateTo) : null;
+    
+    // Parse datas localmente para evitar problemas de timezone
+    const parseDateLocal = (dateStr: string | null | undefined): Date | null => {
+      if (!dateStr) return null;
+      const parts = dateStr.split('-');
+      if (parts.length === 3) {
+        const year = parseInt(parts[0], 10);
+        const month = parseInt(parts[1], 10) - 1; // month é 0-indexed
+        const day = parseInt(parts[2], 10);
+        return new Date(year, month, day);
+      }
+      return new Date(dateStr);
+    };
+    
+    this.dateFrom = parseDateLocal(model.dateFrom);
+    this.dateTo = parseDateLocal(model.dateTo);
     this.searchValue = model.searchValue || '';
     this.applyAdvancedFilter();
-    this.filterVisible = false;
   }
 
   applyAdvancedFilter() {
@@ -246,8 +278,29 @@ export class MotorComponent implements OnInit, AfterViewInit {
     let filtered = [...(this.allData || [])];
     if (this.statusFilter === 'active') filtered = filtered.filter(d => d.status === true);
     if (this.statusFilter === 'inactive') filtered = filtered.filter(d => d.status === false);
-    if (this.dateFrom) filtered = filtered.filter(d => new Date(d.data_cadastro) >= this.dateFrom!);
-    if (this.dateTo) filtered = filtered.filter(d => new Date(d.data_cadastro) <= this.dateTo!);
+    
+    // Normaliza datas para comparar apenas a data (sem hora/minuto/segundo)
+    const normalizeDate = (date: Date): Date => {
+      const d = new Date(date);
+      d.setHours(0, 0, 0, 0);
+      return d;
+    };
+    
+    if (this.dateFrom) {
+      const fromDate = normalizeDate(this.dateFrom);
+      filtered = filtered.filter(d => {
+        const recordDate = normalizeDate(new Date(d.data_cadastro));
+        return recordDate >= fromDate;
+      });
+    }
+    
+    if (this.dateTo) {
+      const toDate = normalizeDate(this.dateTo);
+      filtered = filtered.filter(d => {
+        const recordDate = normalizeDate(new Date(d.data_cadastro));
+        return recordDate <= toDate;
+      });
+    }
     if (this.searchValue && this.searchValue.trim()) {
       const ft = this.searchValue.trim().toLowerCase();
       filtered = filtered.filter(item => this.displayedColumns.some(col => {
@@ -263,64 +316,6 @@ export class MotorComponent implements OnInit, AfterViewInit {
     setTimeout(() => { if (this.paginator) this.dataSource.paginator = this.paginator; }, 0);
   }
 
-  positionFilterPanel() {
-    try {
-      if (!this.filterVisible) return;
-      const panelEl = this.filterPanelRef?.nativeElement as HTMLElement | undefined;
-      const anchorEl = this.toolbarRightRef?.nativeElement as HTMLElement | undefined;
-      // if either not ready, retry a few times
-      if (!panelEl || !anchorEl) {
-        let attempts = 0;
-        const tryAgain = () => {
-          attempts += 1;
-          const p = this.filterPanelRef?.nativeElement as HTMLElement | undefined;
-          const a = this.toolbarRightRef?.nativeElement as HTMLElement | undefined;
-          if (p && a) { this.positionFilterPanel(); return; }
-          if (attempts < 5) setTimeout(tryAgain, 120);
-        };
-        setTimeout(tryAgain, 80);
-        return;
-      }
-      const anchorRect = anchorEl.getBoundingClientRect();
-      const panelRect = panelEl.getBoundingClientRect();
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      let left = anchorRect.left;
-      if (left + panelRect.width > vw - 8) {
-        left = Math.max(8, anchorRect.right - panelRect.width);
-      }
-      if (left + panelRect.width > vw - 8) left = vw - panelRect.width - 8;
-      if (left < 8) left = 8;
-
-      let top = anchorRect.bottom + 8;
-      if (top + panelRect.height > vh - 8) top = anchorRect.top - panelRect.height - 8;
-      if (top < 8) top = 8;
-
-      panelEl.style.position = 'fixed';
-      panelEl.style.left = `${left}px`;
-      panelEl.style.top = `${top}px`;
-      panelEl.style.backgroundColor = '#ffffff';
-      panelEl.style.zIndex = '900';
-      this.panelReady = true;
-    } catch (e) {
-      // ignore
-    }
-  }
-
-  @HostListener('document:click', ['$event'])
-  handleDocumentClick(event: Event) {
-    if (!this.filterVisible) return;
-    const panel = this.filterPanelRef?.nativeElement;
-    const toolbar = this.toolbarRightRef?.nativeElement;
-    const target = event.target as HTMLElement | null;
-    if (target) {
-      const isInOverlay = !!target.closest('.cdk-overlay-container, .cdk-overlay-pane, .mat-datepicker-content, .mat-calendar, .mat-menu-panel');
-      if (isInOverlay) return;
-    }
-    if (panel && toolbar && !panel.contains(target) && !toolbar.contains(target)) {
-      this.filterVisible = false;
-    }
-  }
 
   formatDate(date: Date | string | null | undefined): string {
     return this.dateFormatter.formatDate(date);

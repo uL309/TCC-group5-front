@@ -10,9 +10,44 @@
   <hr class="my-3" />
   <div class="mt-2"><strong>{{ 'filter.status' | translate }}</strong></div>
   <div class="flex gap-2 mt-1">
-    <button mat-button [color]="localStatus==='all'?'primary':''" (click)="localStatus='all'">{{ 'filter.all' | translate }}</button>
-    <button mat-button [color]="localStatus==='active'?'primary':''" (click)="localStatus='active'">{{ 'user.status.active' | translate }}</button>
-    <button mat-button [color]="localStatus==='inactive'?'primary':''" (click)="localStatus='inactive'">{{ 'user.status.inactive' | translate }}</button>
+    <button 
+      *ngIf="localStatus === 'all'; else allButton"
+      mat-flat-button
+      color="primary"
+      (click)="localStatus='all'">
+      {{ 'filter.all' | translate }}
+    </button>
+    <ng-template #allButton>
+      <button mat-button (click)="localStatus='all'">
+        {{ 'filter.all' | translate }}
+      </button>
+    </ng-template>
+    
+    <button 
+      *ngIf="localStatus === 'active'; else activeButton"
+      mat-flat-button
+      color="primary"
+      (click)="localStatus='active'">
+      {{ 'user.status.active' | translate }}
+    </button>
+    <ng-template #activeButton>
+      <button mat-button (click)="localStatus='active'">
+        {{ 'user.status.active' | translate }}
+      </button>
+    </ng-template>
+    
+    <button 
+      *ngIf="localStatus === 'inactive'; else inactiveButton"
+      mat-flat-button
+      color="primary"
+      (click)="localStatus='inactive'">
+      {{ 'user.status.inactive' | translate }}
+    </button>
+    <ng-template #inactiveButton>
+      <button mat-button (click)="localStatus='inactive'">
+        {{ 'user.status.inactive' | translate }}
+      </button>
+    </ng-template>
   </div>
   <div class="mt-3"><strong>{{ 'filter.dateRange' | translate }}</strong></div>
   <mat-form-field appearance="fill" class="mt-2" style="width:100%;">

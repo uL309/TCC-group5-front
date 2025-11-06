@@ -254,23 +254,20 @@ tr.mat-row:hover {
 }
 
 .filter-panel.floating {
-        min-width: 280px;
+        position: absolute;
+        right: 0;
+        top: 100%;
+        margin-top: 12px;
+        min-width: 320px;
         max-width: 420px;
         box-shadow: 0 8px 24px rgba(0,0,0,0.12);
-        padding: 1rem;
+        z-index: 1000;
 }
 
-.filter-panel.floating { opacity: 0; transform: translateY(-6px); transition: opacity .18s ease, transform .18s ease; }
-.filter-panel.floating.ready { opacity: 1; transform: translateY(0); }
-
-@media (max-width: 600px) {
+/* Tema escuro */
+::ng-deep body.dark {
     .filter-panel.floating {
-        left: 8px !important;
-        right: 8px !important;
-        top: auto !important;
-        bottom: 8px !important;
-        width: calc(100% - 16px) !important;
-        max-width: none !important;
-        position: fixed !important;
+        background: var(--bg-color) !important;
+        border-color: #606060 !important;
     }
 }
