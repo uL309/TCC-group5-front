@@ -5,8 +5,9 @@ import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatListModule } from '@angular/material/list';
-import { MatSelectModule } from '@angular/material/select';
-import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatButtonModule } from '@angular/material/button';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatDividerModule } from '@angular/material/divider';
 import { Router, RouterModule } from '@angular/router';
 import { UserRole } from '../../core/models/user-role.enum';
 import { AuthService } from '../../core/services/auth.service';
@@ -22,8 +23,10 @@ import { ToastrService } from 'ngx-toastr';
     CommonModule,
     MatIconModule,
     MatTooltipModule,
-    MatSelectModule,
-    MatFormFieldModule,
+    MatButtonModule,
+    MatMenuModule,
+    MatDividerModule,
+    MatListModule,
     TranslateModule,
     RouterModule,
     NotificationBellComponent

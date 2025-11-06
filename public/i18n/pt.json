@@ -526,7 +526,7 @@
   "roleSwitch": {
     "label": "Visualizar como",
     "tooltip": "Selecione uma role para visualizar a interface como se fosse essa role",
-    "backToAdmin": "Voltar para ADMIN",
+    "backToAdmin": "Voltar para Admin",
     "overriding": "modo visualização",
     "success": "Role alterada com sucesso",
     "error": "Erro ao alterar role"

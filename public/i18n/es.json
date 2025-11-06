@@ -523,7 +523,7 @@
   "roleSwitch": {
     "label": "Ver como",
     "tooltip": "Selecciona un rol para ver la interfaz como si fueras ese rol",
-    "backToAdmin": "Volver a ADMIN",
+    "backToAdmin": "Volver a Admin",
     "overriding": "modo visualización",
     "success": "Rol cambiado con éxito",
     "error": "Error al cambiar rol"

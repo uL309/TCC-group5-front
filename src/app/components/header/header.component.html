@@ -11,34 +11,55 @@
       alt="Logo AirTrack"
     />
   </div>
-  <div class="flex flex-row items-center ml-2 mr-0 sm:mr-[100px] w-full sm:w-auto text-left sm:text-right gap-3">
-    <!-- Role Selector (apenas para ADMIN) -->
-    @if (isAdmin()) {
-      <mat-form-field appearance="outline" class="role-selector">
-        <mat-label>{{ 'roleSwitch.label' | translate }}</mat-label>
-        <mat-select 
-          [value]="isUsingRoleOverride() ? role() : null"
-          (selectionChange)="onRoleChange($event.value)"
-          [matTooltip]="'roleSwitch.tooltip' | translate">
-          <mat-option [value]="null">
-            {{ 'roleSwitch.backToAdmin' | translate }}
-          </mat-option>
-          @for (r of availableRoles; track r) {
-            <mat-option [value]="r">
-              {{ `roles.${r}` | translate }}
-            </mat-option>
-          }
-        </mat-select>
-      </mat-form-field>
-    }
-    <div class="flex flex-col justify-center">
-      <h4 class="text-lg font-bold mb-0 text-[var(--mat-sys-primary)] truncate">{{ 'hello' | translate:{ name: username } }}</h4>
-      <p class="text-sm text-gray-500 truncate">
-        {{ `roles.${role()}` | translate }}
-        @if (isUsingRoleOverride()) {
-          <span class="text-xs text-orange-500"> ({{ 'roleSwitch.overriding' | translate }})</span>
+  <div class="flex flex-row items-center ml-2 mr-0 sm:mr-[100px] w-full sm:w-auto gap-3">
+    <div class="flex flex-col justify-end items-end">
+      <h4 class="text-lg font-bold mb-0 text-[var(--mat-sys-primary)] truncate text-right">{{ 'hello' | translate:{ name: username } }}</h4>
+      <div class="flex items-center gap-2 justify-end">
+        <!-- Role Switch Button (apenas para ADMIN) -->
+        @if (isAdmin()) {
+          <button 
+            [matMenuTriggerFor]="roleMenu"
+            class="role-switch-btn"
+            [matTooltip]="'roleSwitch.tooltip' | translate"
+            [class.role-override-active]="isUsingRoleOverride()">
+            <svg 
+              class="role-switch-icon" 
+              [class.role-override-active]="isUsingRoleOverride()"
+              width="16" 
+              height="16" 
+              viewBox="0 0 24 24" 
+              fill="none" 
+              xmlns="http://www.w3.org/2000/svg">
+              <!-- Swap Horiz Icon -->
+              <path 
+                d="M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z" 
+                fill="currentColor"/>
+            </svg>
+          </button>
+          <mat-menu #roleMenu="matMenu" class="role-switch-menu">
+            @if (isUsingRoleOverride()) {
+              <button mat-menu-item (click)="onRoleChange(null)">
+                <span>{{ 'roleSwitch.backToAdmin' | translate }}</span>
+              </button>
+              <mat-divider></mat-divider>
+            }
+            @for (r of availableRoles; track r) {
+              <button mat-menu-item (click)="onRoleChange(r)" [class.active]="isUsingRoleOverride() && role() === r">
+                @if (isUsingRoleOverride() && role() === r) {
+                  <mat-icon class="check-icon">check</mat-icon>
+                }
+                <span>{{ `roles.${r}` | translate }}</span>
+              </button>
+            }
+          </mat-menu>
         }
-      </p>
+        <p class="text-sm text-gray-500 truncate flex items-center text-right">
+          {{ `roles.${role()}` | translate }}
+          @if (isUsingRoleOverride()) {
+            <span class="role-override-text ml-1">({{ 'roleSwitch.overriding' | translate }})</span>
+          }
+        </p>
+      </div>
     </div>
     <app-notification-bell></app-notification-bell>
   </div>
