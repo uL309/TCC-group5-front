@@ -1,18 +1,6 @@
 <app-page-template [title]="('peca.title' | translate)" [searchValue]="searchValue"
   [searchPlaceholderKey]="'peca.search.label'" (searchChange)="searchValue = $event; applyAdvancedFilter()"
-  (toggleFilter)="toggleFilter()" (export)="exportCsv()" (refresh)="refresh()" (createNew)="openEditPecaDialog()"
-  (toolbarReady)="onToolbarReady($event)">
-
-    <!-- floating filter panel: wrapper is positioned by parent, inner component is reusable -->
-  <div *ngIf="filterVisible" class="filter-panel floating p-4" [class.ready]="panelReady" role="dialog"
-    aria-label="Advanced filters" #filterPanel>
-    <app-filter-panel [columns]="displayedColumnsMaster" [columnLabels]="columnLabels"
-      [selectedColumns]="selectedColumnsArray" [statusFilter]="statusFilter"
-      [dateFrom]="dateFrom ? (dateFrom | date:'yyyy-MM-dd') : null"
-      [dateTo]="dateTo ? (dateTo | date:'yyyy-MM-dd') : null" [searchValue]="searchValue"
-      (apply)="onFilterApply($event)" (close)="filterVisible=false">
-    </app-filter-panel>
-  </div>
+  (toggleFilter)="toggleFilter()" (export)="exportCsv()" (refresh)="refresh()" (createNew)="openEditPecaDialog()">
 
   <div class="grid grid-cols-1 md:grid-cols-4 gap-4 my-6 summary-grid">
     <app-summary-card class="stagger-item" label="{{ 'common.summary.total' | translate }}" [value]="totalCount"

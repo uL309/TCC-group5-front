@@ -1,5 +1,5 @@
 // src/app/pages/private/admin/user.component.ts
-import { Component, inject, OnInit, AfterViewInit, ViewChild, ElementRef, HostListener } from '@angular/core';
+import { Component, inject, OnInit, AfterViewInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -23,7 +23,8 @@ import { RegistryUserDialogComponent } from './registry-user-dialog/registry-use
 import { NgxMaskPipe } from 'ngx-mask';
 import { DataSectionComponent } from 'src/app/shared/data-section/data-section.component';
 import { SummaryCardComponent } from 'src/app/shared/summary-card/summary-card.component';
-import { FilterPanelComponent, FilterModel } from 'src/app/shared/filter-panel/filter-panel.component';
+import { FilterModel } from 'src/app/shared/filter-panel/filter-panel.component';
+import { FilterDialogComponent, FilterDialogData } from 'src/app/shared/filter-dialog/filter-dialog.component';
 import { PageTemplateComponent } from 'src/app/shared/page-template/page-template.component';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatTooltipModule } from '@angular/material/tooltip';
@@ -47,7 +48,6 @@ import { MatChipsModule } from '@angular/material/chips';
     DataSectionComponent,
     SummaryCardComponent,
     MatPaginatorModule,
-    FilterPanelComponent,
     PageTemplateComponent,
     MatTooltipModule,
     MatCardModule,
@@ -82,16 +82,10 @@ export class UserComponent implements OnInit, AfterViewInit {
   pageSizeOptions = [5, 10, 20, 50];
 
   // filter UI state
-  filterVisible = false;
-  panelReady = false;
   statusFilter: 'all' | 'active' | 'inactive' = 'all';
   columnLabels: { [key: string]: string } = {};
 
   @ViewChild(MatPaginator) paginator: MatPaginator | null = null;
-  @ViewChild('filterPanel') filterPanelRef: ElementRef | null = null;
-  @ViewChild('toolbarRight') toolbarRightRef: ElementRef | null = null;
-
-  onToolbarReady(el: HTMLElement) { this.toolbarRightRef = { nativeElement: el } as ElementRef; }
 
   ngOnInit(): void {
     this.roleType = this.route.snapshot.data['roleType'];
@@ -125,7 +119,6 @@ export class UserComponent implements OnInit, AfterViewInit {
 
   ngAfterViewInit(): void {
     if (this.paginator) this.dataSource.paginator = this.paginator;
-    setTimeout(() => this.positionFilterPanel(), 0);
     setTimeout(() => this.applyStagger(), 120);
   }
 
@@ -147,22 +140,28 @@ export class UserComponent implements OnInit, AfterViewInit {
 
   get selectedColumnsArray() { return Array.from(this.selectedColumns); }
 
-  toggleFilter() { this.filterVisible = !this.filterVisible; this.panelReady = true; setTimeout(()=> this.positionFilterPanel(), 0); setTimeout(()=> this.positionFilterPanel(), 80); }
+  toggleFilter() {
+    const dialogData: FilterDialogData = {
+      columns: this.displayedColumnsMaster,
+      columnLabels: this.columnLabels,
+      selectedColumns: this.selectedColumnsArray,
+      statusFilter: this.statusFilter,
+      dateFrom: null,
+      dateTo: null,
+      searchValue: this.searchValue
+    };
 
-  positionFilterPanel() {
-    try {
-      if (!this.filterVisible) return;
-      const panelEl = this.filterPanelRef?.nativeElement as HTMLElement | undefined;
-      const anchorEl = this.toolbarRightRef?.nativeElement as HTMLElement | undefined;
-      if (!panelEl || !anchorEl) {
-        let attempts = 0; const tryAgain = () => { attempts += 1; const p = this.filterPanelRef?.nativeElement as HTMLElement | undefined; const a = this.toolbarRightRef?.nativeElement as HTMLElement | undefined; if (p && a) { this.positionFilterPanel(); return; } if (attempts < 5) setTimeout(tryAgain, 120); };
-        setTimeout(tryAgain, 80); return;
+    const dialogRef = this.dialog.open(FilterDialogComponent, {
+      width: '600px',
+      maxWidth: '90vw',
+      data: dialogData
+    });
+
+    dialogRef.afterClosed().subscribe((result: FilterModel | null) => {
+      if (result) {
+        this.onFilterApply(result);
       }
-      const anchorRect = anchorEl.getBoundingClientRect(); const panelRect = panelEl.getBoundingClientRect(); const vw = window.innerWidth; const vh = window.innerHeight;
-      let left = anchorRect.left; if (left + panelRect.width > vw - 8) left = Math.max(8, anchorRect.right - panelRect.width); if (left + panelRect.width > vw - 8) left = vw - panelRect.width - 8; if (left < 8) left = 8;
-      let top = anchorRect.bottom + 8; if (top + panelRect.height > vh - 8) top = anchorRect.top - panelRect.height - 8; if (top < 8) top = 8;
-      panelEl.style.position = 'fixed'; panelEl.style.left = `${left}px`; panelEl.style.top = `${top}px`; panelEl.style.backgroundColor = '#ffffff'; panelEl.style.zIndex = '920'; this.panelReady = true;
-    } catch (e) {}
+    });
   }
 
   onFilterApply(model: FilterModel) {
@@ -171,7 +170,6 @@ export class UserComponent implements OnInit, AfterViewInit {
     this.statusFilter = model.statusFilter || 'all';
     this.searchValue = model.searchValue || '';
     this.applyAdvancedFilter();
-    this.filterVisible = false;
   }
 
   applyAdvancedFilter() {
@@ -190,8 +188,17 @@ export class UserComponent implements OnInit, AfterViewInit {
 
   getRowActionCount(_row: Usuario) { return 2; }
 
-  @HostListener('document:click', ['$event'])
-  handleDocumentClick(event: Event) { if (!this.filterVisible) return; const panel = this.filterPanelRef?.nativeElement; const toolbar = this.toolbarRightRef?.nativeElement; const target = event.target as HTMLElement | null; if (target) { const isInOverlay = !!target.closest('.cdk-overlay-container, .cdk-overlay-pane, .mat-datepicker-content, .mat-calendar, .mat-menu-panel'); if (isInOverlay) return; } if (panel && toolbar && !panel.contains(target) && !toolbar.contains(target)) this.filterVisible = false; }
-
-  openEditUserDialog(user?: Usuario): void { const dialogRef = this.dialog.open(RegistryUserDialogComponent, { width: '100%', maxWidth: '600px', autoFocus: false, data: { user, roletype: this.roleType }, }); dialogRef.afterClosed().subscribe((result) => { if (result) { this.listar(); } }); }
+  openEditUserDialog(user?: Usuario): void { 
+    const dialogRef = this.dialog.open(RegistryUserDialogComponent, { 
+      width: '100%', 
+      maxWidth: '600px', 
+      autoFocus: false, 
+      data: { user, roletype: this.roleType }, 
+    }); 
+    dialogRef.afterClosed().subscribe((result) => { 
+      if (result) { 
+        this.listar(); 
+      } 
+    }); 
+  }
 }
