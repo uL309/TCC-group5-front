@@ -77,7 +77,7 @@
         </mat-form-field>
 
         <mat-form-field class="w-full stagger-input" appearance="outline">
-          <mat-label>{{ "peca.value.label" | translate }} (R$)</mat-label>
+          <mat-label>{{ "peca.value.label" | translate }} ({{ getCurrencySymbol() }})</mat-label>
           <input
             matInput
             formControlName="valor"

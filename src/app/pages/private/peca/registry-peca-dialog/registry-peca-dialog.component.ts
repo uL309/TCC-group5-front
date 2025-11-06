@@ -45,6 +45,7 @@ import { Fornecedor } from '../../../../interfaces/fornecedor';
 import { Peca } from '../../../../interfaces/peca';
 import { LanguageService } from 'src/app/core/services/language.service';
 import { NgxMaskDirective } from 'ngx-mask';
+import { CurrencyFormatterService } from '../../../../core/services/currency-formatter.service';
 
 export interface DialogData {
   user: Peca;
@@ -107,6 +108,7 @@ export class RegistryPecaDialogComponent implements OnInit {
   hide = signal(true);
   readonly dialogRef = inject(MatDialogRef<RegistryPecaDialogComponent>);
   private auth = inject(AuthService);
+  private currencyFormatter = inject(CurrencyFormatterService);
   user: Peca = this.data.user;
   isEditMode = !!this.user;
   fornecedores: Fornecedor[] = [];
@@ -194,5 +196,9 @@ export class RegistryPecaDialogComponent implements OnInit {
   clickEvent(event: MouseEvent) {
     this.hide.set(!this.hide());
     event.stopPropagation();
+  }
+
+  getCurrencySymbol(): string {
+    return this.currencyFormatter.getSymbol();
   }
 }

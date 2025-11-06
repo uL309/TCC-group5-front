@@ -21,6 +21,7 @@ import { AuthService } from '../../../core/services/auth.service';
 import { CabecalhoOrdemService } from 'src/app/core/services/cabecalho-ordem.service';
 import { ToastrService } from 'ngx-toastr';
 import { DateFormatterService } from '../../../core/services/date-formatter.service';
+import { CurrencyFormatterService } from '../../../core/services/currency-formatter.service';
 
 @Component({
   selector: 'app-os-list',
@@ -64,6 +65,7 @@ export class OsListComponent implements OnInit {
   readonly today = signal<Date>(new Date());
   private auth = inject(AuthService);
   private dateFormatter = inject(DateFormatterService);
+  private currencyFormatter = inject(CurrencyFormatterService);
   public UserRole = UserRole;
   readonly role: UserRole = this.auth.role();
 
@@ -204,5 +206,13 @@ export class OsListComponent implements OnInit {
       month: 'long',
       year: 'numeric'
     });
+  }
+
+  formatCurrency(value: number | string | null | undefined): string {
+    return this.currencyFormatter.formatCurrency(value);
+  }
+
+  getCurrencySymbol(): string {
+    return this.currencyFormatter.getSymbol();
   }
 }
