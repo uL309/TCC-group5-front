@@ -5,16 +5,29 @@ import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatListModule } from '@angular/material/list';
+import { MatSelectModule } from '@angular/material/select';
+import { MatFormFieldModule } from '@angular/material/form-field';
 import { Router, RouterModule } from '@angular/router';
 import { UserRole } from '../../core/models/user-role.enum';
 import { AuthService } from '../../core/services/auth.service';
-import { TranslateModule } from '@ngx-translate/core';
+import { LoginService } from '../../core/services/login.service';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ThemeService } from '../../core/services/theme.service';
 import { NotificationBellComponent } from '../../shared/notification-bell/notification-bell.component';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-header',
-  imports: [CommonModule, MatIconModule, MatTooltipModule, TranslateModule, RouterModule, NotificationBellComponent],
+  imports: [
+    CommonModule,
+    MatIconModule,
+    MatTooltipModule,
+    MatSelectModule,
+    MatFormFieldModule,
+    TranslateModule,
+    RouterModule,
+    NotificationBellComponent
+  ],
   standalone: true,
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
@@ -25,10 +38,24 @@ export class HeaderComponent {
 
   private auth = inject(AuthService);
   private router = inject(Router);
+  private loginService = inject(LoginService);
+  private toast = inject(ToastrService);
+  private translate = inject(TranslateService);
   themeService = inject(ThemeService);
 
   role = this.auth.role;
+  isAdmin = this.auth.isAdmin;
+  isUsingRoleOverride = this.auth.isUsingRoleOverride;
   username: string = sessionStorage.getItem('username') || 'Usuário';
+  
+  // Roles disponíveis para seleção (excluindo ADMIN)
+  availableRoles: UserRole[] = [
+    UserRole.ENGENHEIRO,
+    UserRole.AUDITOR,
+    UserRole.SUPERVISOR
+  ];
+  
+  UserRole = UserRole;
 
   @HostListener('window:resize')
   onResize() {
@@ -38,5 +65,27 @@ export class HeaderComponent {
   logout() {
     this.auth.clear();
     this.router.navigate(['/login']);
+  }
+
+  onRoleChange(targetRole: UserRole | null) {
+    if (!this.auth.isAdmin()) {
+      return;
+    }
+
+    const roleToSend = targetRole || null;
+    
+    this.loginService.switchRole(roleToSend?.toString() || null).subscribe({
+      next: () => {
+        // Token já foi atualizado no interceptor
+        this.auth.setRoleOverride(targetRole);
+        this.toast.success(this.translate.instant('roleSwitch.success'));
+        // Recarrega a página para aplicar as mudanças de permissão
+        window.location.reload();
+      },
+      error: (err) => {
+        console.error('Erro ao trocar role:', err);
+        this.toast.error(this.translate.instant('roleSwitch.error'));
+      }
+    });
   }
 }

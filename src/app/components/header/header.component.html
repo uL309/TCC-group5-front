@@ -12,10 +12,32 @@
     />
   </div>
   <div class="flex flex-row items-center ml-2 mr-0 sm:mr-[100px] w-full sm:w-auto text-left sm:text-right gap-3">
+    <!-- Role Selector (apenas para ADMIN) -->
+    @if (isAdmin()) {
+      <mat-form-field appearance="outline" class="role-selector">
+        <mat-label>{{ 'roleSwitch.label' | translate }}</mat-label>
+        <mat-select 
+          [value]="isUsingRoleOverride() ? role() : null"
+          (selectionChange)="onRoleChange($event.value)"
+          [matTooltip]="'roleSwitch.tooltip' | translate">
+          <mat-option [value]="null">
+            {{ 'roleSwitch.backToAdmin' | translate }}
+          </mat-option>
+          @for (r of availableRoles; track r) {
+            <mat-option [value]="r">
+              {{ `roles.${r}` | translate }}
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    }
     <div class="flex flex-col justify-center">
       <h4 class="text-lg font-bold mb-0 text-[var(--mat-sys-primary)] truncate">{{ 'hello' | translate:{ name: username } }}</h4>
       <p class="text-sm text-gray-500 truncate">
         {{ `roles.${role()}` | translate }}
+        @if (isUsingRoleOverride()) {
+          <span class="text-xs text-orange-500"> ({{ 'roleSwitch.overriding' | translate }})</span>
+        }
       </p>
     </div>
     <app-notification-bell></app-notification-bell>
