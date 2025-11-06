@@ -108,9 +108,9 @@
         <mat-form-field class="w-full stagger-input mb-2" appearance="outline">
             <mat-label data-cy="registry-category">{{ "supplier.category.label" | translate}}</mat-label>
             <mat-select formControlName="categoria">
-            <mat-option data-cy="registry-category-hoses" value="Mangueiras">Mangueiras</mat-option>
-            <mat-option data-cy="registry-category-turbine-parts" value="Partes de turbina">Partes de turbina</mat-option>
-            <mat-option data-cy="registry-category-periodicals" value="Periódicos">Periódicos</mat-option>
+            <mat-option data-cy="registry-category-hoses" value="Mangueiras">{{ "peca.categoria.hoses" | translate }}</mat-option>
+            <mat-option data-cy="registry-category-turbine-parts" value="Partes de turbina">{{ "peca.categoria.turbineParts" | translate }}</mat-option>
+            <mat-option data-cy="registry-category-periodicals" value="Periódicos">{{ "peca.categoria.periodicals" | translate }}</mat-option>
             </mat-select>
             @if (registryForm.get('categoria')?.hasError('required')) {
           <mat-error

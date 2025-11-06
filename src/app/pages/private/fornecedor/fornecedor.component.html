@@ -78,7 +78,7 @@
       <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
       <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
       <tr class="mat-row" *matNoDataRow>
-        <td class="mat-cell" colspan="7">{{ 'supplier.noEmployeeFound' | translate }}</td>
+        <td class="mat-cell" colspan="7">{{ 'supplier.noSupplierFound' | translate }}</td>
       </tr>
     </table>
     <mat-paginator [pageSizeOptions]="pageSizeOptions" showFirstLastButtons></mat-paginator>

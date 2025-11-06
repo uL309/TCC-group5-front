@@ -166,7 +166,7 @@ export class RegistryPecaDialogComponent implements OnInit {
       },
       error: (err) => {
         this.fornecedores = [];
-        this.toast.error('Erro ao buscar fornecedores');
+        this.toast.error(this.translate.instant('error.loadingSuppliers'));
       },
     });
   }

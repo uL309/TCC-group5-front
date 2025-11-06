@@ -135,7 +135,7 @@ export class RegistryMotorDialogComponent implements OnInit {
       },
       error: (err) => {
         this.modeloMotor = [];
-        this.toastr.error('Erro ao buscar fornecedores');
+        this.toastr.error(this.translate.instant('error.loadingSuppliers'));
       },
     });
   }
@@ -146,7 +146,7 @@ export class RegistryMotorDialogComponent implements OnInit {
         this.clientes = clientes;
       },
       error: (err) => {
-        this.toastr.error('Erro ao buscar clientes');
+        this.toastr.error(this.translate.instant('error.loadingClients'));
       },
     });
   }

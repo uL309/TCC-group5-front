@@ -192,13 +192,16 @@
     "categoria": {
       "label": "Categoría",
       "placeholder": "Selecciona la categoría",
-      "required": "La categoría es obligatoria"
+      "required": "La categoría es obligatoria",
+      "hoses": "Mangueras",
+      "turbineParts": "Partes de turbina",
+      "periodicals": "Periódicos"
     },
     "supplier": {
       "label": "Proveedor",
       "placeholder": "Selecciona el proveedor",
       "required": "El proveedor es obligatorio",
-      "noSupplierFound": "No se encontró ningún proveedor"
+      "errorLoading": "Error al cargar proveedores"
     },
     "search": {
       "label": "Buscar",
@@ -297,6 +300,7 @@
     },
     "ChangeTo": "Cambiar a {{status}}",
     "success": "Proveedor creado con éxito!",
+    "noSupplierFound": "No se encontró ningún proveedor",
     "cnpjAlreadyExists": "Ya existe un proveedor registrado con este CNPJ."
   },
   "ChangePassword": {
@@ -314,7 +318,10 @@
     "toLight": "Cambiando a modo claro..."
   },
   "error": {
-    "unexpected": "¡Error inesperado! Inténtalo de nuevo más tarde"
+    "unexpected": "¡Error inesperado! Inténtalo de nuevo más tarde",
+    "download": "Error al descargar archivo",
+    "loadingSuppliers": "Error al cargar proveedores",
+    "loadingClients": "Error al cargar clientes"
   },
   "forgotPassword": {
     "title": "¿Olvidaste tu contraseña?",
@@ -372,7 +379,15 @@
   "loading": "Cargando...",
   "noEmployeeFound": "No se encontró ningún empleado",
   "success": {
-    "generic": "Todo salió bien!"
+    "generic": "Todo salió bien!",
+    "upload": "Archivos subidos exitosamente!"
+  },
+  "warning": {
+    "partialUpload": "Algunos archivos no pudieron ser subidos. La operación se completó parcialmente."
+  },
+  "maintenance": {
+    "typeA": "Mantenimiento A",
+    "typeB": "Mantenimiento B"
   },
   "hello": "Hola, {{name}}",
   "register": "Registrar",
@@ -499,5 +514,10 @@
     "errorLoadingMOM": "Error al cargar MOM",
     "errorLoadingMCQ": "Error al cargar MCQ",
     "errorLoadingHistory": "Error al cargar historial"
+  },
+  "logs": {
+    "noResultFound": "No se encontraron resultados para los filtros aplicados",
+    "noLogsAvailable": "No hay registros de logs disponibles",
+    "selectPage": "Seleccionar página de logs"
   }
 }
