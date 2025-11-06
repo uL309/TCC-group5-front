@@ -518,5 +518,13 @@
     "noResultFound": "No results found for the applied filters",
     "noLogsAvailable": "No log records available",
     "selectPage": "Select logs page"
+  },
+  "roleSwitch": {
+    "label": "View as",
+    "tooltip": "Select a role to view the interface as if you were that role",
+    "backToAdmin": "Back to Admin",
+    "overriding": "view mode",
+    "success": "Role changed successfully",
+    "error": "Error changing role"
   }
 }

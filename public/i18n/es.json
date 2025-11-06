@@ -519,5 +519,13 @@
     "noResultFound": "No se encontraron resultados para los filtros aplicados",
     "noLogsAvailable": "No hay registros de logs disponibles",
     "selectPage": "Seleccionar página de logs"
+  },
+  "roleSwitch": {
+    "label": "Ver como",
+    "tooltip": "Selecciona un rol para ver la interfaz como si fueras ese rol",
+    "backToAdmin": "Volver a Admin",
+    "overriding": "modo visualización",
+    "success": "Rol cambiado con éxito",
+    "error": "Error al cambiar rol"
   }
 }

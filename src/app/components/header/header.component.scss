@@ -24,4 +24,93 @@ app-notification-bell:focus-within {
 	app-notification-bell { transition: none !important; transform: none !important; }
 }
 
-/* Ensure the logo in template uses .logo-img class */
+/* Role Switch Button */
+.role-switch-btn {
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 180ms ease;
+  flex-shrink: 0;
+  margin-left: 0;
+  
+  .role-switch-icon {
+    width: 16px;
+    height: 16px;
+    color: var(--mat-sys-primary);
+    transition: color 180ms ease, opacity 180ms ease;
+    display: block;
+  }
+  
+  &:hover {
+    opacity: 0.7;
+    
+    .role-switch-icon {
+      color: var(--mat-sys-inverse-primary);
+    }
+  }
+  
+  &:active {
+    opacity: 0.5;
+  }
+  
+  &.role-override-active {
+    .role-switch-icon {
+      color: var(--mat-sys-primary);
+    }
+    
+    &:hover {
+      .role-switch-icon {
+        opacity: 0.8;
+      }
+    }
+  }
+}
+
+/* Role Override Text */
+.role-override-text {
+  font-size: 0.75rem;
+  color: var(--mat-sys-primary);
+  font-weight: 500;
+}
+
+/* Role Switch Menu */
+::ng-deep .role-switch-menu {
+  min-width: 200px;
+  
+  .mat-mdc-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    
+    .check-icon {
+      color: var(--mat-sys-primary);
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+      line-height: 18px;
+      flex-shrink: 0;
+      order: -1; // Coloca o check antes do texto
+    }
+    
+    span {
+      flex: 1;
+    }
+    
+    &.active {
+      background-color: rgba(0, 0, 0, 0.08);
+      font-weight: 500;
+    }
+    
+    &:hover:not(.active) {
+      background-color: rgba(0, 0, 0, 0.04);
+    }
+  }
+  
+  .mat-mdc-divider {
+    margin: 8px 0;
+  }
+}

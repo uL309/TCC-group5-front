@@ -39,4 +39,15 @@ export class LoginService {
       }
     );
   }
+
+  switchRole(targetRole: string | null) {
+    const params = targetRole ? { targetRole } : undefined;
+    return this.httpClient
+      .post<LoginResponse>(`${this.API}/switch-role`, null, params ? { params } : {})
+      .pipe(
+        tap((res: any) => {
+          this.auth.setToken(res.token);
+        })
+      );
+  }
 }
