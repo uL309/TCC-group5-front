@@ -56,6 +56,7 @@ export class HomeEngenheiroComponent implements OnInit, AfterViewInit {
   unreadCount = signal<number>(0);
   stats = signal<EngenheiroStats | null>(null);
   loading = signal<boolean>(true);
+  refreshing = signal<boolean>(false);
 
   ngOnInit() {
     this.loadData();
@@ -92,8 +93,19 @@ export class HomeEngenheiroComponent implements OnInit, AfterViewInit {
     }
   }
 
-  loadData() {
-    this.loading.set(true);
+  loadData(showLoading: boolean = true) {
+    if (showLoading) {
+      this.loading.set(true);
+    }
+    
+    let tasksLoaded = false;
+    let statsLoaded = false;
+    
+    const checkComplete = () => {
+      if (tasksLoaded && statsLoaded && showLoading) {
+        this.loading.set(false);
+      }
+    };
     
     // Carregar OS do engenheiro e estatísticas em paralelo
     this.ordemService.listarPorEngenheiro().subscribe({
@@ -101,20 +113,28 @@ export class HomeEngenheiroComponent implements OnInit, AfterViewInit {
         // Filtrar apenas OS em andamento para "Minhas Tarefas"
         const emAndamento = ordens.filter(os => os.status_descricao === 'Andamento');
         this.myTasks.set(emAndamento.slice(0, 3));
-        this.loading.set(false);
+        tasksLoaded = true;
+        checkComplete();
       },
       error: (err: unknown) => {
         console.error('Erro ao carregar OS:', err);
-        this.loading.set(false);
+        tasksLoaded = true;
+        if (showLoading) {
+          this.loading.set(false);
+        }
       }
     });
 
     this.ordemService.getEstatisticasEngenheiro().subscribe({
       next: (stats: EngenheiroStats) => {
         this.stats.set(stats);
+        statsLoaded = true;
+        checkComplete();
       },
       error: (err: unknown) => {
         console.error('Erro ao carregar estatísticas:', err);
+        statsLoaded = true;
+        checkComplete();
       }
     });
   }
@@ -188,6 +208,24 @@ export class HomeEngenheiroComponent implements OnInit, AfterViewInit {
     this.router.navigate(['/private/peca'], {
       queryParams: { openModal: 'create' }
     });
+  }
+
+  refreshData() {
+    if (this.refreshing()) {
+      return; // Evitar múltiplos cliques
+    }
+
+    this.refreshing.set(true);
+    
+    // Recarregar dados sem mostrar o loading geral
+    this.loadData(false);
+    this.loadNotifications();
+    
+    // Resetar o estado de refreshing após um delay
+    // para garantir que a animação seja visível e os dados sejam carregados
+    setTimeout(() => {
+      this.refreshing.set(false);
+    }, 800);
   }
 }
 

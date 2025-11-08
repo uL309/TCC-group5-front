@@ -11,6 +11,10 @@
           <span class="icon">insights</span>
           <span>{{ 'home.engenheiro.viewDashboard' | translate }}</span>
         </a>
+        <button class="refresh-btn" (click)="refreshData()" [class.refreshing]="refreshing()" [disabled]="refreshing()">
+          <span class="icon" [class.spinning]="refreshing()">refresh</span>
+          <span>{{ 'common_action.refresh' | translate }}</span>
+        </button>
         <button class="download-btn" (click)="downloadPdf()">
           <span class="icon">download</span>
           <span>{{ 'home.downloadReport' | translate }}</span>
