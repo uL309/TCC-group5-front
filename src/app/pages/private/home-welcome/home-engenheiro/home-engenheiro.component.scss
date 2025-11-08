@@ -100,96 +100,6 @@ $dark-text: map.get($neutral, 87);
     margin: 4px 0 0 0;
   }
 
-  .powerbi-link {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 20px;
-    color: map.get($neutral, 60);
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    border-radius: 8px;
-    transition: all 0.2s;
-    border: 1px solid transparent;
-
-    &:hover {
-      color: $primary-color;
-      background: rgba(0, 105, 255, 0.05);
-      border-color: rgba(0, 105, 255, 0.2);
-    }
-
-    .icon {
-      font-size: 20px;
-    }
-  }
-
-  .refresh-btn {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 20px;
-    background: transparent;
-    color: map.get($neutral, 60);
-    border: 1px solid map.get($neutral, 90);
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.2s;
-
-    &:hover:not(:disabled) {
-      color: $primary-color;
-      background: rgba(0, 105, 255, 0.05);
-      border-color: rgba(0, 105, 255, 0.2);
-    }
-
-    &:disabled {
-      cursor: not-allowed;
-      opacity: 0.7;
-    }
-
-    &.refreshing {
-      color: $primary-color;
-      border-color: rgba(0, 105, 255, 0.3);
-    }
-
-    .icon {
-      font-size: 20px;
-      transition: transform 0.3s ease;
-
-      &.spinning {
-        animation: spin 0.8s linear infinite;
-      }
-    }
-  }
-
-  .download-btn {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 24px;
-    background: $primary-color;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.2s;
-    box-shadow: 0 2px 8px rgba(0, 105, 255, 0.2);
-
-    &:hover {
-      background: #0052cc;
-      box-shadow: 0 4px 12px rgba(0, 105, 255, 0.3);
-      transform: translateY(-1px);
-    }
-
-    .icon {
-      font-size: 20px;
-    }
-  }
 }
 
 // Loading
@@ -235,61 +145,6 @@ $dark-text: map.get($neutral, 87);
   margin-bottom: 8px;
 }
 
-.metric-card {
-  background: $light-bg;
-  border-radius: 16px;
-  padding: 24px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  border: 1px solid map.get($neutral, 90);
-  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-              box-shadow 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-              border-color 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  cursor: default;
-  will-change: transform, box-shadow;
-
-  &:hover {
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12) !important;
-    transform: translateY(-4px) scale(1.01) !important;
-    border-color: map.get($neutral, 80) !important;
-  }
-
-  .metric-icon {
-    width: 56px;
-    height: 56px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-
-    .icon {
-      font-size: 28px;
-    }
-  }
-
-  .metric-content {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .metric-value {
-    font-size: 32px;
-    font-weight: 700;
-    color: map.get($neutral, 10);
-    line-height: 1.2;
-    margin-bottom: 4px;
-  }
-
-  .metric-label {
-    font-size: 13px;
-    color: map.get($neutral, 60);
-    font-weight: 500;
-  }
-}
-
 // Cards
 .card {
   background: $light-bg;
@@ -317,18 +172,22 @@ $dark-text: map.get($neutral, 87);
     color: map.get($neutral, 10);
 
     .icon {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
       font-size: 22px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-feature-settings: 'liga';
+      font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       color: $primary-color;
-    }
-
-    .badge {
-      background: #ff3b3b;
-      color: white;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 12px;
-      margin-left: auto;
     }
   }
 
@@ -352,196 +211,6 @@ $dark-text: map.get($neutral, 87);
 
   @media (max-width: 768px) {
     grid-template-columns: 1fr;
-  }
-}
-
-// Tasks
-.tasks-card {
-  grid-column: span 2;
-
-  @media (max-width: 1024px) {
-    grid-column: span 1;
-  }
-}
-
-.tasks-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.task-item {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 16px;
-  border-radius: 12px;
-  background: map.get($neutral, 98);
-  border: 1px solid map.get($neutral, 90);
-  text-decoration: none;
-  color: inherit;
-  transition: all 0.2s;
-  cursor: pointer;
-
-  &:hover {
-    background: map.get($neutral, 96);
-    border-color: $primary-color;
-    transform: translateX(4px);
-  }
-
-  .task-content {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .task-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 8px;
-  }
-
-  .task-id {
-    font-size: 15px;
-    font-weight: 600;
-    color: map.get($neutral, 10);
-  }
-
-  .task-status {
-    font-size: 12px;
-    font-weight: 500;
-    padding: 4px 10px;
-    border-radius: 12px;
-    text-transform: capitalize;
-
-    &.status-pendente {
-      background: rgba(255, 152, 0, 0.1);
-      color: #ff9800;
-    }
-
-    &.status-andamento {
-      background: rgba(0, 105, 255, 0.1);
-      color: $primary-color;
-    }
-
-    &.status-concluída {
-      background: rgba(76, 175, 80, 0.1);
-      color: #4caf50;
-    }
-  }
-
-  .task-motor {
-    font-size: 14px;
-    font-weight: 500;
-    color: map.get($neutral, 30);
-    margin-bottom: 4px;
-  }
-
-  .task-description {
-    font-size: 13px;
-    color: map.get($neutral, 60);
-    margin-bottom: 8px;
-    line-height: 1.4;
-  }
-
-  .task-footer {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .task-date {
-    font-size: 12px;
-    color: map.get($neutral, 60);
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-
-  .task-arrow {
-    font-size: 18px;
-    color: map.get($neutral, 60);
-    flex-shrink: 0;
-    cursor: pointer;
-  }
-}
-
-.view-all-link {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  color: $primary-color;
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;
-  transition: gap 0.2s;
-
-  &:hover {
-    gap: 8px;
-  }
-}
-
-// Notifications
-.notifications-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.notification-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 12px;
-  border-radius: 8px;
-  background: map.get($neutral, 98);
-  border: 1px solid map.get($neutral, 90);
-}
-
-.notification-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: rgba(0, 105, 255, 0.1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-
-  .icon {
-    font-size: 18px;
-    color: $primary-color;
-  }
-}
-
-.notification-content {
-  flex: 1;
-  min-width: 0;
-}
-
-.notification-message {
-  font-size: 13px;
-  color: map.get($neutral, 30);
-  margin: 0;
-  line-height: 1.4;
-}
-
-.notification-close {
-  background: none;
-  border: none;
-  padding: 4px;
-  cursor: pointer;
-  color: map.get($neutral, 60);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 4px;
-  transition: all 0.2s;
-  flex-shrink: 0;
-
-  &:hover {
-    background: map.get($neutral, 90);
-    color: map.get($neutral, 30);
   }
 }
 
@@ -627,31 +296,7 @@ $dark-text: map.get($neutral, 87);
   }
 }
 
-// Empty State
-.empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 48px 24px;
-  text-align: center;
-
-  .icon {
-    &.large {
-      font-size: 64px;
-      color: map.get($neutral, 80);
-      margin-bottom: 16px;
-    }
-  }
-
-  p {
-    font-size: 14px;
-    color: map.get($neutral, 60);
-    margin: 0;
-  }
-}
-
-// Icons
+// Icons (apenas para elementos que não estão em componentes filhos)
 .icon {
   font-family: 'Material Symbols Outlined';
   font-weight: normal;
@@ -665,11 +310,9 @@ $dark-text: map.get($neutral, 87);
   word-wrap: normal;
   direction: ltr;
   -webkit-font-feature-settings: 'liga';
+  font-feature-settings: 'liga';
   -webkit-font-smoothing: antialiased;
-
-  &.small {
-    font-size: 18px;
-  }
+  -moz-osx-font-smoothing: grayscale;
 }
 
 // PowerBI Section
@@ -751,10 +394,6 @@ $dark-text: map.get($neutral, 87);
     color: map.get($neutral, 70) !important;
   }
 
-  .empty-state p {
-    color: map.get($neutral, 70) !important;
-  }
-
   .metric-card {
     background: map.get($neutral, 12);
     border-color: map.get($neutral, 20);
@@ -786,7 +425,6 @@ $dark-text: map.get($neutral, 87);
     color: $dark-text !important;
   }
 
-  .task-item,
   .action-item {
     background: map.get($neutral, 17);
     border-color: map.get($neutral, 20);
@@ -795,26 +433,6 @@ $dark-text: map.get($neutral, 87);
       background: map.get($neutral, 22);
       border-color: $primary-color;
     }
-  }
-
-  .task-item .task-id {
-    color: $dark-text !important;
-  }
-
-  .task-motor {
-    color: map.get($neutral, 70) !important;
-  }
-
-  .task-description {
-    color: map.get($neutral, 70) !important;
-  }
-
-  .task-date {
-    color: map.get($neutral, 70) !important;
-  }
-
-  .task-arrow {
-    color: map.get($neutral, 70) !important;
   }
 
   .section-title {
@@ -826,39 +444,10 @@ $dark-text: map.get($neutral, 87);
     border-color: map.get($neutral, 20);
   }
 
-  .view-all-link {
-    color: #5c8cff;
-  }
-
   .action-item .action-label {
     color: $dark-text !important;
   }
 
-  .powerbi-link {
-    color: map.get($neutral, 70) !important;
-
-    &:hover {
-      color: $primary-color !important;
-      background: rgba(0, 105, 255, 0.1) !important;
-      border-color: rgba(0, 105, 255, 0.3) !important;
-    }
-  }
-
-  .refresh-btn {
-    border-color: map.get($neutral, 20) !important;
-    color: map.get($neutral, 70) !important;
-
-    &:hover:not(:disabled) {
-      color: $primary-color !important;
-      background: rgba(0, 105, 255, 0.1) !important;
-      border-color: rgba(0, 105, 255, 0.3) !important;
-    }
-
-    &.refreshing {
-      color: $primary-color !important;
-      border-color: rgba(0, 105, 255, 0.4) !important;
-    }
-  }
 }
 
 // Responsive

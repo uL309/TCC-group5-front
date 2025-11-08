@@ -4,9 +4,11 @@ import { TranslateModule } from '@ngx-translate/core';
 import { Router, RouterModule } from '@angular/router';
 import { ReportService } from 'src/app/core/services/report.service';
 import { CabecalhoOrdemService } from 'src/app/core/services/cabecalho-ordem.service';
-import { NotificationService } from 'src/app/core/services/notification.service';
 import { CabecalhoOrdem } from 'src/app/interfaces/cabecalho-ordem';
-import { DateFormatterService } from 'src/app/core/services/date-formatter.service';
+import { MetricCardComponent } from 'src/app/shared/components/metric-card/metric-card.component';
+import { TaskListComponent } from 'src/app/shared/components/task-list/task-list.component';
+import { ActionButtonComponent } from 'src/app/shared/components/action-button/action-button.component';
+import { formatTime } from 'src/app/shared/utils/time-formatter.util';
 
 interface EngenheiroStats {
   total_os: number;
@@ -18,49 +20,34 @@ interface EngenheiroStats {
   os_completadas_este_mes: number;
 }
 
-interface Notification {
-  id: number;
-  type: string;
-  message: string;
-  [key: string]: any;
-}
-
-interface NotificationResponse {
-  content?: Notification[];
-  [key: string]: any;
-}
-
 @Component({
   selector: 'app-home-engenheiro',
   standalone: true,
   imports: [
     CommonModule,
     TranslateModule,
-    RouterModule
+    RouterModule,
+    MetricCardComponent,
+    TaskListComponent,
+    ActionButtonComponent
   ],
   templateUrl: './home-engenheiro.component.html',
   styleUrl: './home-engenheiro.component.scss',
 })
 export class HomeEngenheiroComponent implements OnInit, AfterViewInit {
-  username: string = sessionStorage.getItem('username') || 'Usuário';
   private report = inject(ReportService);
   private ordemService = inject(CabecalhoOrdemService);
-  private notificationService = inject(NotificationService);
-  private dateFormatter = inject(DateFormatterService);
   private router = inject(Router);
   private elementRef = inject(ElementRef);
 
   // Signals para dados
   myTasks = signal<CabecalhoOrdem[]>([]);
-  notifications = signal<Notification[]>([]);
-  unreadCount = signal<number>(0);
   stats = signal<EngenheiroStats | null>(null);
   loading = signal<boolean>(true);
   refreshing = signal<boolean>(false);
 
   ngOnInit() {
     this.loadData();
-    this.loadNotifications();
   }
 
   ngAfterViewInit() {
@@ -69,6 +56,7 @@ export class HomeEngenheiroComponent implements OnInit, AfterViewInit {
 
   setupScrollAnimations() {
     // Usar Intersection Observer para animações ao scrollar
+    // Observa elementos com classe scroll-reveal (incluindo componentes filhos)
     if (typeof window !== 'undefined' && 'IntersectionObserver' in window) {
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -81,8 +69,11 @@ export class HomeEngenheiroComponent implements OnInit, AfterViewInit {
         rootMargin: '0px 0px -50px 0px'
       });
 
-      const elements = this.elementRef.nativeElement.querySelectorAll('.scroll-reveal');
-      elements.forEach((el: Element) => observer.observe(el));
+      // Observar elementos scroll-reveal após um pequeno delay para garantir que os componentes filhos foram renderizados
+      setTimeout(() => {
+        const elements = this.elementRef.nativeElement.querySelectorAll('.scroll-reveal');
+        elements.forEach((el: Element) => observer.observe(el));
+      }, 100);
     }
   }
 
@@ -139,64 +130,11 @@ export class HomeEngenheiroComponent implements OnInit, AfterViewInit {
     });
   }
 
-  loadNotifications() {
-    this.notificationService.getUnreadCount().subscribe({
-      next: (count: number) => {
-        this.unreadCount.set(count);
-      },
-      error: (err: unknown) => {
-        console.error('Erro ao carregar contagem de notificações:', err);
-      }
-    });
-
-    this.notificationService.getNotifications(0, 5).subscribe({
-      next: (data: NotificationResponse) => {
-        if (data.content && Array.isArray(data.content)) {
-          this.notifications.set(data.content);
-        }
-      },
-      error: (err: unknown) => {
-        console.error('Erro ao carregar notificações:', err);
-      }
-    });
-  }
-
   downloadPdf() {
     this.report.downloadPdf();
   }
 
-  markNotificationAsRead(id: number) {
-    this.notificationService.markAsRead(id).subscribe({
-      next: () => {
-        this.loadNotifications();
-      },
-      error: (err: unknown) => {
-        console.error('Erro ao marcar notificação como lida:', err);
-      }
-    });
-  }
-
-  getNotificationIcon(type: string): string {
-    const iconMap: { [key: string]: string } = {
-      'OS_PENDING': 'assignment',
-      'MOTOR_TBO_EXPIRED': 'warning',
-      'DOCUMENT_UPLOADED': 'upload_file',
-      'OS_STATUS_CHANGED': 'update'
-    };
-    return iconMap[type] || 'notifications';
-  }
-
-  formatTime(hours: number): string {
-    if (!hours || hours === 0) return '0h';
-    const h = Math.floor(hours);
-    const m = Math.round((hours - h) * 60);
-    if (m === 0) return `${h}h`;
-    return `${h}h ${m}m`;
-  }
-
-  formatDate(date: Date | string | null | undefined): string {
-    return this.dateFormatter.formatDate(date);
-  }
+  formatTime = formatTime; // Expor a função utilitária para o template
 
   openOs(os: CabecalhoOrdem) {
     this.router.navigate(['/private/service-order'], {
@@ -219,7 +157,6 @@ export class HomeEngenheiroComponent implements OnInit, AfterViewInit {
     
     // Recarregar dados sem mostrar o loading geral
     this.loadData(false);
-    this.loadNotifications();
     
     // Resetar o estado de refreshing após um delay
     // para garantir que a animação seja visível e os dados sejam carregados

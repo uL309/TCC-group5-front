@@ -1,0 +1,227 @@
+@use "sass:map";
+@use "../../../../styles/_theme-colors.scss" as theme-colors;
+
+$neutral: theme-colors.$neutral-palette;
+$primary-color: #0069ff;
+$light-bg: map.get($neutral, 100);
+$dark-text: map.get($neutral, 87);
+
+// Animations
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  opacity: 0;
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+
+  &.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  background: $light-bg;
+  border-radius: 16px;
+  border: 1px solid map.get($neutral, 90);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  transition: all 0.2s;
+
+  &:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  }
+
+  &.tasks-card {
+    grid-column: span 2;
+
+    @media (max-width: 1024px) {
+      grid-column: span 1;
+    }
+  }
+
+  .card-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid map.get($neutral, 90);
+  }
+
+  .card-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: map.get($neutral, 10);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .icon {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 24px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-feature-settings: 'liga';
+      font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      color: $primary-color;
+    }
+  }
+
+  .card-body {
+    padding: 20px 24px;
+  }
+
+  .card-footer {
+    padding: 16px 24px;
+    border-top: 1px solid map.get($neutral, 90);
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .tasks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .view-all-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: $primary-color;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+
+    &:hover {
+      color: #0052cc;
+      gap: 8px;
+    }
+
+    .icon.small {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 16px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-feature-settings: 'liga';
+      font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+  }
+
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    text-align: center;
+    gap: 12px;
+
+    .icon.large {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 48px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-feature-settings: 'liga';
+      font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      color: map.get($neutral, 70);
+      opacity: 0.5;
+    }
+
+    p {
+      font-size: 14px;
+      color: map.get($neutral, 60);
+      margin: 0;
+    }
+  }
+}
+
+// Dark Mode
+::ng-deep body.dark {
+  .card {
+    background: map.get($neutral, 12);
+    border-color: map.get($neutral, 20);
+
+    &:hover {
+      border-color: map.get($neutral, 30);
+    }
+
+    .card-header {
+      border-bottom-color: map.get($neutral, 20);
+    }
+
+    .card-title {
+      color: $dark-text !important;
+    }
+
+    .card-footer {
+      border-top-color: map.get($neutral, 20);
+    }
+
+    .empty-state {
+      .icon.large {
+        color: map.get($neutral, 50);
+      }
+
+      p {
+        color: map.get($neutral, 70) !important;
+      }
+    }
+  }
+
+  .view-all-link {
+    color: #5c8cff;
+  }
+}
+
+// Prefer reduced motion
+@media (prefers-reduced-motion: reduce) {
+  .fade-in-up,
+  .scroll-reveal {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+

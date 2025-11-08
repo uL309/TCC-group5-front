@@ -7,18 +7,26 @@
         <p class="subtitle">{{ 'home.engenheiro.dashboardSubtitle' | translate }}</p>
       </div>
       <div class="header-actions">
-        <a class="powerbi-link" (click)="scrollToPowerBI()">
-          <span class="icon">insights</span>
-          <span>{{ 'home.engenheiro.viewDashboard' | translate }}</span>
-        </a>
-        <button class="refresh-btn" (click)="refreshData()" [class.refreshing]="refreshing()" [disabled]="refreshing()">
-          <span class="icon" [class.spinning]="refreshing()">refresh</span>
-          <span>{{ 'common_action.refresh' | translate }}</span>
-        </button>
-        <button class="download-btn" (click)="downloadPdf()">
-          <span class="icon">download</span>
-          <span>{{ 'home.downloadReport' | translate }}</span>
-        </button>
+        <app-action-button
+          icon="insights"
+          labelKey="home.engenheiro.viewDashboard"
+          variant="link"
+          (buttonClick)="scrollToPowerBI()">
+        </app-action-button>
+        <app-action-button
+          icon="refresh"
+          labelKey="common_action.refresh"
+          variant="refresh"
+          [loading]="refreshing()"
+          [disabled]="refreshing()"
+          (buttonClick)="refreshData()">
+        </app-action-button>
+        <app-action-button
+          icon="download"
+          labelKey="home.downloadReport"
+          variant="primary"
+          (buttonClick)="downloadPdf()">
+        </app-action-button>
       </div>
     </div>
   </div>
@@ -33,96 +41,56 @@
       <!-- Métricas Cards -->
       @if (stats()) {
         <div class="metrics">
-          <div class="metric-card fade-in-up" style="animation-delay: 0.1s;">
-            <div class="metric-icon" style="background: rgba(0, 105, 255, 0.1);">
-              <span class="icon" style="color: #0069ff;">assignment</span>
-            </div>
-            <div class="metric-content">
-              <div class="metric-value">{{ stats()!.total_os || 0 }}</div>
-              <div class="metric-label">{{ 'home.engenheiro.totalOS' | translate }}</div>
-            </div>
-          </div>
-
-          <div class="metric-card fade-in-up" style="animation-delay: 0.2s;">
-            <div class="metric-icon" style="background: rgba(255, 152, 0, 0.1);">
-              <span class="icon" style="color: #ff9800;">build</span>
-            </div>
-            <div class="metric-content">
-              <div class="metric-value">{{ stats()!.os_em_andamento || 0 }}</div>
-              <div class="metric-label">{{ 'home.engenheiro.osEmAndamento' | translate }}</div>
-            </div>
-          </div>
-
-          <div class="metric-card fade-in-up" style="animation-delay: 0.3s;">
-            <div class="metric-icon" style="background: rgba(76, 175, 80, 0.1);">
-              <span class="icon" style="color: #4caf50;">schedule</span>
-            </div>
-            <div class="metric-content">
-              <div class="metric-value">{{ formatTime(stats()!.tempo_total_trabalhado) }}</div>
-              <div class="metric-label">{{ 'home.engenheiro.tempoTrabalhado' | translate }}</div>
-            </div>
-          </div>
-
-          <div class="metric-card fade-in-up" style="animation-delay: 0.4s;">
-            <div class="metric-icon" style="background: rgba(156, 39, 176, 0.1);">
-              <span class="icon" style="color: #9c27b0;">check_circle</span>
-            </div>
-            <div class="metric-content">
-              <div class="metric-value">{{ stats()!.os_completadas_este_mes || 0 }}</div>
-              <div class="metric-label">{{ 'home.engenheiro.osCompletadasMes' | translate }}</div>
-            </div>
-          </div>
+          <app-metric-card
+            icon="assignment"
+            iconColor="#0069ff"
+            iconBackground="rgba(0, 105, 255, 0.1)"
+            [value]="stats()!.total_os || 0"
+            labelKey="home.engenheiro.totalOS"
+            animationDelay="0.1s">
+          </app-metric-card>
+          
+          <app-metric-card
+            icon="build"
+            iconColor="#ff9800"
+            iconBackground="rgba(255, 152, 0, 0.1)"
+            [value]="stats()!.os_em_andamento || 0"
+            labelKey="home.engenheiro.osEmAndamento"
+            animationDelay="0.2s">
+          </app-metric-card>
+          
+          <app-metric-card
+            icon="schedule"
+            iconColor="#4caf50"
+            iconBackground="rgba(76, 175, 80, 0.1)"
+            [value]="formatTime(stats()!.tempo_total_trabalhado || 0)"
+            labelKey="home.engenheiro.tempoTrabalhado"
+            animationDelay="0.3s">
+          </app-metric-card>
+          
+          <app-metric-card
+            icon="check_circle"
+            iconColor="#9c27b0"
+            iconBackground="rgba(156, 39, 176, 0.1)"
+            [value]="stats()!.os_completadas_este_mes || 0"
+            labelKey="home.engenheiro.osCompletadasMes"
+            animationDelay="0.4s">
+          </app-metric-card>
         </div>
       }
 
       <div class="content-grid">
         <!-- Minhas Tarefas -->
-        <div class="card tasks-card fade-in-up scroll-reveal" style="animation-delay: 0.5s;">
-          <div class="card-header">
-            <div class="card-title">
-              <span class="icon">assignment</span>
-              <span>{{ 'home.engenheiro.myTasks' | translate }}</span>
-            </div>
-          </div>
-          <div class="card-body">
-            @if (myTasks().length > 0) {
-              <div class="tasks-list">
-                @for (task of myTasks(); track task.id) {
-                  <a (click)="openOs(task)" class="task-item">
-                    <div class="task-content">
-                      <div class="task-header">
-                        <span class="task-id">OS #{{ task.id }}</span>
-                        <span class="task-status" [class]="'status-' + (task.status_descricao?.toLowerCase() || '')">
-                          {{ task.status_descricao }}
-                        </span>
-                      </div>
-                      <div class="task-motor">{{ task.motor_nome || 'Motor não especificado' }}</div>
-                      <div class="task-description">{{ task.descricao || 'Sem descrição' }}</div>
-                      <div class="task-footer">
-                        <span class="task-date">
-                          <span class="icon small">calendar_today</span>
-                          {{ formatDate(task.data_abertura) }}
-                        </span>
-                      </div>
-                    </div>
-                    <span class="icon task-arrow">arrow_forward_ios</span>
-                  </a>
-                }
-              </div>
-              <div class="card-footer">
-                <a [routerLink]="['/private/service-order']" class="view-all-link">
-                  {{ 'home.engenheiro.viewAllOS' | translate }}
-                  <span class="icon small">chevron_right</span>
-                </a>
-              </div>
-            } @else {
-              <div class="empty-state">
-                <span class="icon large">assignment</span>
-                <p>{{ 'home.engenheiro.noTasks' | translate }}</p>
-              </div>
-            }
-          </div>
-        </div>
+        <app-task-list 
+          [tasks]="myTasks()"
+          titleKey="home.engenheiro.myTasks"
+          icon="assignment"
+          emptyMessageKey="home.engenheiro.noTasks"
+          viewAllLink="/private/service-order"
+          viewAllTextKey="home.engenheiro.viewAllOS"
+          animationDelay="0.5s"
+          (taskClick)="openOs($event)">
+        </app-task-list>
 
         <!-- Ações Rápidas -->
         <div class="card actions-card fade-in-up scroll-reveal" style="animation-delay: 0.6s;">

@@ -1,0 +1,46 @@
+@if (routerLink) {
+  <a
+    [routerLink]="routerLink"
+    [class]="'action-btn action-btn-' + variant + ' action-btn-' + size"
+    [class.disabled]="disabled"
+    [class.loading]="loading">
+    @if (icon) {
+      <span class="icon" [class.spinning]="loading && variant === 'refresh'">
+        {{ icon }}
+      </span>
+    }
+    @if (labelKey || label) {
+      <span>
+        @if (labelKey) {
+          {{ labelKey | translate }}
+        } @else {
+          {{ label }}
+        }
+      </span>
+    }
+  </a>
+} @else {
+  <button
+    type="button"
+    (click)="onClick()"
+    [class]="'action-btn action-btn-' + variant + ' action-btn-' + size"
+    [disabled]="disabled || loading"
+    [class.disabled]="disabled"
+    [class.loading]="loading">
+    @if (icon) {
+      <span class="icon" [class.spinning]="loading && variant === 'refresh'">
+        {{ icon }}
+      </span>
+    }
+    @if (labelKey || label) {
+      <span>
+        @if (labelKey) {
+          {{ labelKey | translate }}
+        } @else {
+          {{ label }}
+        }
+      </span>
+    }
+  </button>
+}
+
