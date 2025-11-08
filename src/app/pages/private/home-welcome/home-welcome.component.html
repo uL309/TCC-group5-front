@@ -1,12 +1,17 @@
-<div class="p-4">
-  <button mat-flat-button (click)="downloadPdf()" class="btn btn-primary">
-    Baixar Relatório PDF
-  </button>
-</div>
-<div style="height:calc(100% - 72px); width:100%;">
-<iframe title="Airtrack" 
-width="100%" 
-height="100%" 
-src="https://app.powerbi.com/view?r=eyJrIjoiN2U2MzViYTItZmIyZi00OTllLWI3NzktYjNjOWE0MTBkZjY4IiwidCI6IjJkOTE1ODg3LTAzYTUtNGQ3ZS05MjY3LWQ5MjYwNTViZTNiNyJ9" 
-frameborder="0" 
-allowFullScreen="true"></iframe></div>
+@if (isEngenheiro()) {
+  <app-home-engenheiro></app-home-engenheiro>
+} @else {
+  <div class="p-4">
+    <button mat-flat-button (click)="downloadPdf()" class="btn btn-primary">
+      Baixar Relatório PDF
+    </button>
+  </div>
+  <div style="height:calc(100% - 72px); width:100%;">
+    <iframe title="Airtrack" 
+    width="100%" 
+    height="100%" 
+    src="https://app.powerbi.com/view?r=eyJrIjoiN2U2MzViYTItZmIyZi00OTllLWI3NzktYjNjOWE0MTBkZjY4IiwidCI6IjJkOTE1ODg3LTAzYTUtNGQ3ZS05MjY3LWQ5MjYwNTViZTNiNyJ9" 
+    frameborder="0" 
+    allowFullScreen="true"></iframe>
+  </div>
+}

@@ -339,9 +339,35 @@
     "soon": {
       "title": "✨ Something amazing is coming!",
       "subtitle": "We are developing this part of the site."
+    },
+    "downloadReport": "Download PDF Report",
+    "powerbi": {
+      "title": "PowerBI Dashboard",
+      "description": "View real-time analytics and reports"
+    },
+    "engenheiro": {
+      "welcome": "Welcome",
+      "subtitle": "Engineer Dashboard",
+      "totalOS": "Total SO",
+      "osEmAndamento": "In Progress SO",
+      "tempoTrabalhado": "Work Time",
+      "osCompletadasMes": "Completed SO (Month)",
+      "myTasks": "My Tasks",
+      "noTasks": "No tasks in progress at the moment",
+      "viewAllOS": "View All SO",
+      "notifications": "Notifications",
+      "noNotifications": "No notifications at the moment",
+      "workTimeThisWeek": "Work Time This Week",
+      "hoursWorkedThisWeek": "Hours worked this week",
+      "quickActions": "Quick Actions",
+      "registerPart": "Register New Part",
+      "viewOS": "View My SO",
+      "uploadDocuments": "Upload Documents"
     }
   },
   "common": {
+    "loading": "Loading...",
+    "view": "View",
     "summary": {
       "total": "Total",
       "active": "Active",

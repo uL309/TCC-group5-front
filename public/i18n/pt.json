@@ -342,9 +342,35 @@
     "soon": {
       "title": "✨ Algo incrível está chegando!",
       "subtitle": "Estamos desenvolvendo esta parte do site."
+    },
+    "downloadReport": "Baixar Relatório PDF",
+    "powerbi": {
+      "title": "Dashboard PowerBI",
+      "description": "Visualize análises e relatórios em tempo real"
+    },
+    "engenheiro": {
+      "welcome": "Bem-vindo",
+      "subtitle": "Painel do Engenheiro",
+      "totalOS": "Total de OS",
+      "osEmAndamento": "OS em Andamento",
+      "tempoTrabalhado": "Tempo Trabalhado",
+      "osCompletadasMes": "OS Completadas (Mês)",
+      "myTasks": "Minhas Tarefas",
+      "noTasks": "Nenhuma tarefa em andamento no momento",
+      "viewAllOS": "Ver Todas as OS",
+      "notifications": "Notificações",
+      "noNotifications": "Nenhuma notificação no momento",
+      "workTimeThisWeek": "Tempo de Trabalho Esta Semana",
+      "hoursWorkedThisWeek": "Horas trabalhadas nesta semana",
+      "quickActions": "Ações Rápidas",
+      "registerPart": "Cadastrar Nova Peça",
+      "viewOS": "Ver Minhas OS",
+      "uploadDocuments": "Upload de Documentos"
     }
   },
   "common": {
+    "loading": "Carregando...",
+    "view": "Ver",
     "summary": {
       "total": "Total",
       "active": "Ativos",

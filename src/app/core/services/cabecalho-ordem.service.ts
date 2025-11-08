@@ -572,4 +572,22 @@ export class CabecalhoOrdemService {
     
     xhr.send();
   }
+
+  /**
+   * Busca todas as ordens de serviço do engenheiro logado
+   */
+  listarPorEngenheiro(): Observable<CabecalhoOrdem[]> {
+    return this.httpClient.get<CabecalhoOrdem[]>(
+      `${this.API}${this.PATH}/engenheiro/minhas-os`
+    );
+  }
+
+  /**
+   * Busca estatísticas do engenheiro logado
+   */
+  getEstatisticasEngenheiro(): Observable<any> {
+    return this.httpClient.get<any>(
+      `${this.API}${this.PATH}/engenheiro/stats`
+    );
+  }
 }

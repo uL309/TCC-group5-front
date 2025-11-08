@@ -1,0 +1,229 @@
+<div class="home-container">
+  <!-- Header -->
+  <div class="header">
+    <div class="header-content">
+      <div>
+        <h1 class="greeting">{{ 'home.engenheiro.welcome' | translate }}, {{ username }}!</h1>
+        <p class="subtitle">{{ 'home.engenheiro.subtitle' | translate }}</p>
+      </div>
+      <button class="download-btn" (click)="downloadPdf()">
+        <span class="icon">download</span>
+        <span>{{ 'home.downloadReport' | translate }}</span>
+      </button>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>{{ 'common.loading' | translate }}</p>
+    </div>
+  } @else {
+    <div class="dashboard">
+      <!-- Métricas Cards -->
+      @if (stats()) {
+        <div class="metrics">
+          <div class="metric-card">
+            <div class="metric-icon" style="background: rgba(0, 105, 255, 0.1);">
+              <span class="icon" style="color: #0069ff;">assignment</span>
+            </div>
+            <div class="metric-content">
+              <div class="metric-value">{{ stats()!.total_os || 0 }}</div>
+              <div class="metric-label">{{ 'home.engenheiro.totalOS' | translate }}</div>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon" style="background: rgba(255, 152, 0, 0.1);">
+              <span class="icon" style="color: #ff9800;">build</span>
+            </div>
+            <div class="metric-content">
+              <div class="metric-value">{{ stats()!.os_em_andamento || 0 }}</div>
+              <div class="metric-label">{{ 'home.engenheiro.osEmAndamento' | translate }}</div>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon" style="background: rgba(76, 175, 80, 0.1);">
+              <span class="icon" style="color: #4caf50;">schedule</span>
+            </div>
+            <div class="metric-content">
+              <div class="metric-value">{{ formatTime(stats()!.tempo_total_trabalhado) }}</div>
+              <div class="metric-label">{{ 'home.engenheiro.tempoTrabalhado' | translate }}</div>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon" style="background: rgba(156, 39, 176, 0.1);">
+              <span class="icon" style="color: #9c27b0;">check_circle</span>
+            </div>
+            <div class="metric-content">
+              <div class="metric-value">{{ stats()!.os_completadas_este_mes || 0 }}</div>
+              <div class="metric-label">{{ 'home.engenheiro.osCompletadasMes' | translate }}</div>
+            </div>
+          </div>
+        </div>
+      }
+
+      <div class="content-grid">
+        <!-- Minhas Tarefas -->
+        <div class="card tasks-card">
+          <div class="card-header">
+            <div class="card-title">
+              <span class="icon">assignment</span>
+              <span>{{ 'home.engenheiro.myTasks' | translate }}</span>
+            </div>
+          </div>
+          <div class="card-body">
+            @if (myTasks().length > 0) {
+              <div class="tasks-list">
+                @for (task of myTasks(); track task.id) {
+                  <a [routerLink]="['/private/service-order']" class="task-item">
+                    <div class="task-content">
+                      <div class="task-header">
+                        <span class="task-id">OS #{{ task.id }}</span>
+                        <span class="task-status" [class]="'status-' + (task.status_descricao?.toLowerCase() || '')">
+                          {{ task.status_descricao }}
+                        </span>
+                      </div>
+                      <div class="task-motor">{{ task.motor_nome || 'Motor não especificado' }}</div>
+                      <div class="task-description">{{ task.descricao || 'Sem descrição' }}</div>
+                      <div class="task-footer">
+                        <span class="task-date">
+                          <span class="icon small">calendar_today</span>
+                          {{ formatDate(task.data_abertura) }}
+                        </span>
+                      </div>
+                    </div>
+                    <span class="task-arrow">arrow_forward_ios</span>
+                  </a>
+                }
+              </div>
+              <div class="card-footer">
+                <a [routerLink]="['/private/service-order']" class="view-all-link">
+                  {{ 'home.engenheiro.viewAllOS' | translate }}
+                  <span class="icon small">chevron_right</span>
+                </a>
+              </div>
+            } @else {
+              <div class="empty-state">
+                <span class="icon large">assignment</span>
+                <p>{{ 'home.engenheiro.noTasks' | translate }}</p>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Notificações -->
+        <div class="card notifications-card">
+          <div class="card-header">
+            <div class="card-title">
+              <span class="icon">notifications</span>
+              <span>{{ 'home.engenheiro.notifications' | translate }}</span>
+              @if (unreadCount() > 0) {
+                <span class="badge">{{ unreadCount() }}</span>
+              }
+            </div>
+          </div>
+          <div class="card-body">
+            @if (notifications().length > 0) {
+              <div class="notifications-list">
+                @for (notification of notifications(); track notification.id) {
+                  <div class="notification-item">
+                    <div class="notification-icon">
+                      <span class="icon">{{ getNotificationIcon(notification.type) }}</span>
+                    </div>
+                    <div class="notification-content">
+                      <p class="notification-message">{{ notification.message }}</p>
+                    </div>
+                    <button class="notification-close" (click)="markNotificationAsRead(notification.id)" type="button">
+                      <span class="icon small">close</span>
+                    </button>
+                  </div>
+                }
+              </div>
+            } @else {
+              <div class="empty-state">
+                <span class="icon large">notifications_none</span>
+                <p>{{ 'home.engenheiro.noNotifications' | translate }}</p>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Tempo Trabalhado Esta Semana -->
+        @if (stats() && stats()!.tempo_total_esta_semana > 0) {
+          <div class="card progress-card">
+            <div class="card-header">
+              <div class="card-title">
+                <span class="icon">schedule</span>
+                <span>{{ 'home.engenheiro.workTimeThisWeek' | translate }}</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="progress-content">
+                <div class="progress-circle">
+                  <div class="progress-value">{{ formatTime(stats()!.tempo_total_esta_semana) }}</div>
+                </div>
+                <p class="progress-text">{{ 'home.engenheiro.hoursWorkedThisWeek' | translate }}</p>
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- Ações Rápidas -->
+        <div class="card actions-card">
+          <div class="card-header">
+            <div class="card-title">
+              <span class="icon">flash_on</span>
+              <span>{{ 'home.engenheiro.quickActions' | translate }}</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="actions-list">
+              <a [routerLink]="['/private/peca']" class="action-item">
+                <div class="action-icon" style="background: rgba(0, 105, 255, 0.1);">
+                  <span class="icon" style="color: #0069ff;">add</span>
+                </div>
+                <span class="action-label">{{ 'home.engenheiro.registerPart' | translate }}</span>
+              </a>
+              <a [routerLink]="['/private/service-order']" class="action-item">
+                <div class="action-icon" style="background: rgba(76, 175, 80, 0.1);">
+                  <span class="icon" style="color: #4caf50;">assignment</span>
+                </div>
+                <span class="action-label">{{ 'home.engenheiro.viewOS' | translate }}</span>
+              </a>
+              <a [routerLink]="['/private/documents']" class="action-item">
+                <div class="action-icon" style="background: rgba(156, 39, 176, 0.1);">
+                  <span class="icon" style="color: #9c27b0;">upload_file</span>
+                </div>
+                <span class="action-label">{{ 'home.engenheiro.uploadDocuments' | translate }}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- PowerBI Section -->
+  <div class="powerbi-section">
+    <div class="section-header">
+      <h2 class="section-title">
+        <span class="icon">bar_chart</span>
+        {{ 'home.powerbi.title' | translate }}
+      </h2>
+      <p class="section-description">{{ 'home.powerbi.description' | translate }}</p>
+    </div>
+    <div class="powerbi-container">
+      <iframe 
+        title="AirTrack Dashboard" 
+        width="100%" 
+        height="100%"
+        src="https://app.powerbi.com/view?r=eyJrIjoiN2U2MzViYTItZmIyZi00OTllLWI3NzktYjNjOWE0MTBkZjY4IiwidCI6IjJkOTE1ODg3LTAzYTUtNGQ3ZS05MjY3LWQ5MjYwNTViZTNiNyJ9" 
+        frameborder="0" 
+        allowFullScreen="true">
+      </iframe>
+    </div>
+  </div>
+</div>
