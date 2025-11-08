@@ -348,6 +348,9 @@
     "engenheiro": {
       "welcome": "Welcome",
       "subtitle": "Engineer Dashboard",
+      "dashboardTitle": "Overview",
+      "dashboardSubtitle": "Track your activities and key metrics",
+      "viewDashboard": "View Dashboard",
       "totalOS": "Total SO",
       "osEmAndamento": "In Progress SO",
       "tempoTrabalhado": "Work Time",

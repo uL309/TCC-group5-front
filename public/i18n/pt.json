@@ -351,6 +351,9 @@
     "engenheiro": {
       "welcome": "Bem-vindo",
       "subtitle": "Painel do Engenheiro",
+      "dashboardTitle": "Visão Geral",
+      "dashboardSubtitle": "Acompanhe suas atividades e métricas principais",
+      "viewDashboard": "Ver Dashboard",
       "totalOS": "Total de OS",
       "osEmAndamento": "OS em Andamento",
       "tempoTrabalhado": "Tempo Trabalhado",

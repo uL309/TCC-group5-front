@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, AfterViewInit, inject, signal, ElementRef } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { ReportService } from 'src/app/core/services/report.service';
 import { CabecalhoOrdemService } from 'src/app/core/services/cabecalho-ordem.service';
 import { NotificationService } from 'src/app/core/services/notification.service';
@@ -41,12 +41,14 @@ interface NotificationResponse {
   templateUrl: './home-engenheiro.component.html',
   styleUrl: './home-engenheiro.component.scss',
 })
-export class HomeEngenheiroComponent implements OnInit {
+export class HomeEngenheiroComponent implements OnInit, AfterViewInit {
   username: string = sessionStorage.getItem('username') || 'Usuário';
   private report = inject(ReportService);
   private ordemService = inject(CabecalhoOrdemService);
   private notificationService = inject(NotificationService);
   private dateFormatter = inject(DateFormatterService);
+  private router = inject(Router);
+  private elementRef = inject(ElementRef);
 
   // Signals para dados
   myTasks = signal<CabecalhoOrdem[]>([]);
@@ -60,6 +62,36 @@ export class HomeEngenheiroComponent implements OnInit {
     this.loadNotifications();
   }
 
+  ngAfterViewInit() {
+    this.setupScrollAnimations();
+  }
+
+  setupScrollAnimations() {
+    // Usar Intersection Observer para animações ao scrollar
+    if (typeof window !== 'undefined' && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      });
+
+      const elements = this.elementRef.nativeElement.querySelectorAll('.scroll-reveal');
+      elements.forEach((el: Element) => observer.observe(el));
+    }
+  }
+
+  scrollToPowerBI() {
+    const powerbiSection = this.elementRef.nativeElement.querySelector('#powerbi-section');
+    if (powerbiSection) {
+      powerbiSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
   loadData() {
     this.loading.set(true);
     
@@ -68,7 +100,7 @@ export class HomeEngenheiroComponent implements OnInit {
       next: (ordens: CabecalhoOrdem[]) => {
         // Filtrar apenas OS em andamento para "Minhas Tarefas"
         const emAndamento = ordens.filter(os => os.status_descricao === 'Andamento');
-        this.myTasks.set(emAndamento.slice(0, 5));
+        this.myTasks.set(emAndamento.slice(0, 3));
         this.loading.set(false);
       },
       error: (err: unknown) => {
@@ -135,7 +167,7 @@ export class HomeEngenheiroComponent implements OnInit {
   }
 
   formatTime(hours: number): string {
-    if (!hours) return '0h';
+    if (!hours || hours === 0) return '0h';
     const h = Math.floor(hours);
     const m = Math.round((hours - h) * 60);
     if (m === 0) return `${h}h`;
@@ -144,6 +176,18 @@ export class HomeEngenheiroComponent implements OnInit {
 
   formatDate(date: Date | string | null | undefined): string {
     return this.dateFormatter.formatDate(date);
+  }
+
+  openOs(os: CabecalhoOrdem) {
+    this.router.navigate(['/private/service-order'], {
+      queryParams: { osId: os.id }
+    });
+  }
+
+  openCreatePeca() {
+    this.router.navigate(['/private/peca'], {
+      queryParams: { openModal: 'create' }
+    });
   }
 }
 
