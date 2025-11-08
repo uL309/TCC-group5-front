@@ -139,14 +139,19 @@ export class DocumentoService {
     xhr.onload = () => {
       if (xhr.status === 200) {
         const blob = xhr.response;
-        const contentDisposition = xhr.getResponseHeader('Content-Disposition');
         
+        // Tentar extrair filename do Content-Disposition, mas não falhar se não estiver disponível
         let fileName = `${tipo}_documento.pdf`;
-        if (contentDisposition) {
-          const fileNameMatch = contentDisposition.match(/filename="([^"]+)"/);
-          if (fileNameMatch) {
-            fileName = fileNameMatch[1];
+        try {
+          const contentDisposition = xhr.getResponseHeader('Content-Disposition');
+          if (contentDisposition) {
+            const fileNameMatch = contentDisposition.match(/filename="([^"]+)"/);
+            if (fileNameMatch) {
+              fileName = fileNameMatch[1];
+            }
           }
+        } catch (error) {
+          console.warn('Content-Disposition header não acessível, usando nome padrão');
         }
 
         // Criar link de download

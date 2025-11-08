@@ -39,10 +39,10 @@
 }
 
 .tab-content {
-  padding: 20px 0;
+  padding: 24px 0;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 32px;
 }
 
 // Upload Card Styles
@@ -112,6 +112,7 @@
     justify-content: space-between;
     align-items: flex-start;
     gap: 24px;
+    padding: 8px 0;
     
     @media (max-width: 768px) {
       flex-direction: column;
@@ -126,7 +127,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
       
       &:last-child {
         margin-bottom: 0;
@@ -198,31 +199,49 @@
   }
   
   .history-item {
-    margin-bottom: 12px;
+    margin-bottom: 16px;
     
     &:last-child {
       margin-bottom: 0;
     }
     
+    mat-expansion-panel-header {
+      padding: 16px 24px;
+      min-height: 64px;
+    }
+    
     mat-panel-title {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 12px;
+      flex: 1 1 auto;
+      min-width: 0;
+      margin-right: 16px;
       
       mat-icon {
         font-size: 20px;
         width: 20px;
         height: 20px;
+        flex-shrink: 0;
       }
+      
+      // Texto do nome do arquivo
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     
     mat-panel-description {
       display: flex;
       align-items: center;
+      justify-content: flex-end;
+      flex: 0 0 auto;
+      margin-left: auto;
       
       mat-chip-set {
         display: flex;
         gap: 8px;
+        flex-wrap: nowrap;
       }
     }
   }

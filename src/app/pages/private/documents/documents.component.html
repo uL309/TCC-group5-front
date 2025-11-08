@@ -18,7 +18,11 @@
       </div>
 
       <!-- Document Tabs -->
-      <mat-tab-group *ngIf="!loading()" animationDuration="300ms">
+      <mat-tab-group 
+        *ngIf="!loading()" 
+        animationDuration="300ms"
+        [selectedIndex]="selectedTabIndex()"
+        (selectedIndexChange)="selectedTabIndex.set($event)">
         
         <!-- MOM Tab -->
         <mat-tab [label]="'documents.mom' | translate">

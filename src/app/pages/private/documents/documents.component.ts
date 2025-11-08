@@ -74,6 +74,7 @@ export class DocumentsComponent implements OnInit {
   documentoMCQ = signal<DocumentoResponseDTO | null>(null);
   historicoMOM = signal<DocumentoResponseDTO[]>([]);
   historicoMCQ = signal<DocumentoResponseDTO[]>([]);
+  selectedTabIndex = signal(0); // Controla qual aba está selecionada
   
   // Formulários
   momForm: FormGroup;
@@ -141,31 +142,53 @@ export class DocumentsComponent implements OnInit {
     console.log('API URL:', this.apiUrl);
     
     // Carregar todos os documentos e filtrar
-    this.http.get<{documentos: DocumentoResponseDTO[], total: number}>(this.apiUrl, {
+    this.http.get<DocumentoResponseDTO[] | {documentos: DocumentoResponseDTO[], total: number}>(this.apiUrl, {
       headers: this.getHeaders()
     }).subscribe({
       next: (response) => {
-        console.log('Documentos carregados com sucesso:', response);
+        console.log('Resposta completa do servidor:', response);
+        console.log('Tipo da resposta:', Array.isArray(response) ? 'Array' : 'Object');
         
-        // Garantir que response.documentos seja um array
-        const documentos = Array.isArray(response?.documentos) ? response.documentos : [];
+        // Lidar com resposta que pode ser array direto ou objeto com documentos
+        let documentos: DocumentoResponseDTO[];
         
-        // Filtrar MOM e MCQ
-        const mom = documentos.find(doc => doc.tipo === 'MANUAL_ORGANIZACAO_MANUTENCAO');
-        const mcq = documentos.find(doc => doc.tipo === 'MANUAL_CONTROLE_QUALIDADE');
+        if (Array.isArray(response)) {
+          console.log('Resposta é um array direto');
+          documentos = response;
+        } else if (response && Array.isArray(response.documentos)) {
+          console.log('Resposta é um objeto com propriedade documentos');
+          documentos = response.documentos;
+        } else {
+          console.log('Resposta em formato inesperado:', response);
+          documentos = [];
+        }
+        
+        console.log('Total de documentos recebidos:', documentos.length);
+        console.log('Documentos:', documentos);
+        
+        // Filtrar apenas documentos ativos e pegar o mais recente de cada tipo
+        const mom = documentos
+          .filter(doc => doc.tipo === 'MANUAL_ORGANIZACAO_MANUTENCAO' && doc.ativo)
+          .sort((a, b) => b.versao - a.versao)[0];
+        
+        const mcq = documentos
+          .filter(doc => doc.tipo === 'MANUAL_CONTROLE_QUALIDADE' && doc.ativo)
+          .sort((a, b) => b.versao - a.versao)[0];
         
         if (mom) {
-          console.log('MOM encontrado:', mom);
+          console.log('MOM ativo encontrado:', mom);
           this.documentoMOM.set(mom);
         } else {
-          console.log('MOM não encontrado na resposta');
+          console.log('MOM ativo não encontrado');
+          this.documentoMOM.set(null);
         }
         
         if (mcq) {
-          console.log('MCQ encontrado:', mcq);
+          console.log('MCQ ativo encontrado:', mcq);
           this.documentoMCQ.set(mcq);
         } else {
-          console.log('MCQ não encontrado na resposta');
+          console.log('MCQ ativo não encontrado');
+          this.documentoMCQ.set(null);
         }
         
         // Carregar históricos após carregar documentos
@@ -174,6 +197,9 @@ export class DocumentsComponent implements OnInit {
       },
       error: (error: any) => {
         console.error('Erro ao carregar documentos:', error);
+        console.error('Status:', error.status);
+        console.error('Mensagem:', error.message);
+        console.error('Resposta de erro:', error.error);
         // Garantir que os signals sejam arrays mesmo em caso de erro
         this.historicoMOM.set([]);
         this.historicoMCQ.set([]);
@@ -189,17 +215,28 @@ export class DocumentsComponent implements OnInit {
    * Carrega histórico de versões do MOM
    */
   carregarHistoricoMOM(): void {
-    this.http.get<DocumentoResponseDTO[]>(`${this.apiUrl}/mom/historico`, {
+    const url = `${this.apiUrl}/mom/historico`;
+    console.log('Carregando histórico MOM de:', url);
+    
+    this.http.get<{tipo: string, historico: DocumentoResponseDTO[], total: number}>(url, {
       headers: this.getHeaders()
     }).subscribe({
-      next: (historico: DocumentoResponseDTO[]) => {
-        // Garantir que sempre seja um array
+      next: (response) => {
+        console.log('Resposta histórico MOM:', response);
+        // Extrair array de histórico do objeto de resposta
+        const historico = response?.historico || [];
+        console.log('Histórico MOM extraído:', historico);
         this.historicoMOM.set(Array.isArray(historico) ? historico : []);
+        console.log('Histórico MOM atualizado:', this.historicoMOM());
       },
       error: (error: any) => {
         console.error('Erro ao carregar histórico MOM:', error);
+        console.error('Detalhes do erro:', error.status, error.statusText, error.error);
         this.historicoMOM.set([]); // Garantir array vazio em caso de erro
-        this.toast.error(this.translate.instant('documents.errorLoadingHistory'));
+        // Não mostrar erro se for 404 (sem histórico)
+        if (error.status !== 404) {
+          this.toast.error(this.translate.instant('documents.errorLoadingHistory'));
+        }
       }
     });
   }
@@ -208,17 +245,28 @@ export class DocumentsComponent implements OnInit {
    * Carrega histórico de versões do MCQ
    */
   carregarHistoricoMCQ(): void {
-    this.http.get<DocumentoResponseDTO[]>(`${this.apiUrl}/mcq/historico`, {
+    const url = `${this.apiUrl}/mcq/historico`;
+    console.log('Carregando histórico MCQ de:', url);
+    
+    this.http.get<{tipo: string, historico: DocumentoResponseDTO[], total: number}>(url, {
       headers: this.getHeaders()
     }).subscribe({
-      next: (historico: DocumentoResponseDTO[]) => {
-        // Garantir que sempre seja um array
+      next: (response) => {
+        console.log('Resposta histórico MCQ:', response);
+        // Extrair array de histórico do objeto de resposta
+        const historico = response?.historico || [];
+        console.log('Histórico MCQ extraído:', historico);
         this.historicoMCQ.set(Array.isArray(historico) ? historico : []);
+        console.log('Histórico MCQ atualizado:', this.historicoMCQ());
       },
       error: (error: any) => {
         console.error('Erro ao carregar histórico MCQ:', error);
+        console.error('Detalhes do erro:', error.status, error.statusText, error.error);
         this.historicoMCQ.set([]); // Garantir array vazio em caso de erro
-        this.toast.error(this.translate.instant('documents.errorLoadingHistory'));
+        // Não mostrar erro se for 404 (sem histórico)
+        if (error.status !== 404) {
+          this.toast.error(this.translate.instant('documents.errorLoadingHistory'));
+        }
       }
     });
   }
@@ -265,14 +313,21 @@ export class DocumentsComponent implements OnInit {
       formData.append('observacoes', observacoes);
     }
     
-    this.http.post<DocumentoResponseDTO>(`${this.apiUrl}/mom`, formData, {
+    this.http.post<{documento: DocumentoResponseDTO, mensagem: string}>(`${this.apiUrl}/mom`, formData, {
       headers: this.getHeaders()
     }).subscribe({
-      next: (documento: DocumentoResponseDTO) => {
-        this.documentoMOM.set(documento);
+      next: (response) => {
+        console.log('Resposta upload MOM:', response);
+        // Extrair documento da resposta
+        const documento = response?.documento;
+        if (documento) {
+          this.documentoMOM.set(documento);
+        }
         this.momForm.reset();
-        this.toast.success(this.translate.instant('documents.momUploadSuccess'));
-        this.carregarHistoricoMOM(); // Atualizar histórico
+        this.toast.success(response.mensagem || this.translate.instant('documents.momUploadSuccess'));
+        // Recarregar documentos e histórico
+        this.carregarDocumentos();
+        this.carregarHistoricoMOM();
       },
       error: (error: any) => {
         console.error('Erro no upload MOM:', error);
@@ -304,14 +359,21 @@ export class DocumentsComponent implements OnInit {
       formData.append('observacoes', observacoes);
     }
     
-    this.http.post<DocumentoResponseDTO>(`${this.apiUrl}/mcq`, formData, {
+    this.http.post<{documento: DocumentoResponseDTO, mensagem: string}>(`${this.apiUrl}/mcq`, formData, {
       headers: this.getHeaders()
     }).subscribe({
-      next: (documento: DocumentoResponseDTO) => {
-        this.documentoMCQ.set(documento);
+      next: (response) => {
+        console.log('Resposta upload MCQ:', response);
+        // Extrair documento da resposta
+        const documento = response?.documento;
+        if (documento) {
+          this.documentoMCQ.set(documento);
+        }
         this.mcqForm.reset();
-        this.toast.success(this.translate.instant('documents.mcqUploadSuccess'));
-        this.carregarHistoricoMCQ(); // Atualizar histórico
+        this.toast.success(response.mensagem || this.translate.instant('documents.mcqUploadSuccess'));
+        // Recarregar documentos e histórico
+        this.carregarDocumentos();
+        this.carregarHistoricoMCQ();
       },
       error: (error: any) => {
         console.error('Erro no upload MCQ:', error);
@@ -362,14 +424,19 @@ export class DocumentsComponent implements OnInit {
     xhr.onload = () => {
       if (xhr.status === 200) {
         const blob = xhr.response;
-        const contentDisposition = xhr.getResponseHeader('Content-Disposition');
         
+        // Tentar extrair filename do Content-Disposition, mas não falhar se não estiver disponível
         let fileName = `${tipo}_documento.pdf`;
-        if (contentDisposition) {
-          const fileNameMatch = contentDisposition.match(/filename="([^"]+)"/);
-          if (fileNameMatch) {
-            fileName = fileNameMatch[1];
+        try {
+          const contentDisposition = xhr.getResponseHeader('Content-Disposition');
+          if (contentDisposition) {
+            const fileNameMatch = contentDisposition.match(/filename="([^"]+)"/);
+            if (fileNameMatch) {
+              fileName = fileNameMatch[1];
+            }
           }
+        } catch (error) {
+          console.warn('Content-Disposition header não acessível, usando nome padrão');
         }
 
         // Criar link de download
