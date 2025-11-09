@@ -1,5 +1,5 @@
 // src/app/pages/private/admin/user.component.ts
-import { Component, inject, OnInit, AfterViewInit, ViewChild } from '@angular/core';
+import { Component, inject, OnInit, AfterViewInit, ViewChild, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -30,6 +30,8 @@ import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
+import { TableSkeletonComponent } from 'src/app/shared/components/table-skeleton/table-skeleton.component';
+import { SummaryCardSkeletonComponent } from 'src/app/shared/components/summary-card-skeleton/summary-card-skeleton.component';
 
 @Component({
   selector: 'app-user',
@@ -52,6 +54,8 @@ import { MatChipsModule } from '@angular/material/chips';
     MatTooltipModule,
     MatCardModule,
     MatChipsModule,
+    TableSkeletonComponent,
+    SummaryCardSkeletonComponent,
   ],
   templateUrl: './user.component.html',
   styleUrls: ['./user.component.scss'],
@@ -80,6 +84,10 @@ export class UserComponent implements OnInit, AfterViewInit {
   activeCount = 0;
   inactiveCount = 0;
   pageSizeOptions = [5, 10, 20, 50];
+
+  // Loading states
+  readonly isFirstLoad = signal<boolean>(true);
+  readonly loading = signal<boolean>(false);
 
   // filter UI state
   statusFilter: 'all' | 'active' | 'inactive' = 'all';
@@ -123,9 +131,30 @@ export class UserComponent implements OnInit, AfterViewInit {
   }
 
   listar() {
+    const isFirstLoad = this.isFirstLoad();
+    if (isFirstLoad) {
+      this.loading.set(true);
+    }
+
     this.userService.listar(this.roleType).subscribe({
-      next: (users) => { this.allData = users; this.dataSource.data = users; this.totalCount = users.length; this.activeCount = users.filter(u=> !!u.status).length; this.inactiveCount = this.totalCount - this.activeCount; },
-      error: (err) => console.error(err),
+      next: (users) => { 
+        this.allData = users; 
+        this.dataSource.data = users; 
+        this.totalCount = users.length; 
+        this.activeCount = users.filter(u=> !!u.status).length; 
+        this.inactiveCount = this.totalCount - this.activeCount;
+        if (isFirstLoad) {
+          this.isFirstLoad.set(false);
+          this.loading.set(false);
+        }
+      },
+      error: (err) => {
+        console.error(err);
+        if (isFirstLoad) {
+          this.isFirstLoad.set(false);
+          this.loading.set(false);
+        }
+      },
     });
   }
 

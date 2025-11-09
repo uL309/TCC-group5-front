@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnInit, inject, ViewChild, AfterViewInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
@@ -22,6 +22,8 @@ import { FilterModel } from 'src/app/shared/filter-panel/filter-panel.component'
 import { PageTemplateComponent } from 'src/app/shared/page-template/page-template.component';
 import { DateFormatterService } from '../../../core/services/date-formatter.service';
 import { FilterDialogComponent, FilterDialogData } from 'src/app/shared/filter-dialog/filter-dialog.component';
+import { TableSkeletonComponent } from 'src/app/shared/components/table-skeleton/table-skeleton.component';
+import { SummaryCardSkeletonComponent } from 'src/app/shared/components/summary-card-skeleton/summary-card-skeleton.component';
 
 @Component({
   selector: 'app-motor',
@@ -41,8 +43,10 @@ import { FilterDialogComponent, FilterDialogData } from 'src/app/shared/filter-d
     DataSectionComponent,
     SummaryCardComponent,
     MatPaginatorModule,
-  PageTemplateComponent,
-  MatTooltipModule
+    PageTemplateComponent,
+    MatTooltipModule,
+    TableSkeletonComponent,
+    SummaryCardSkeletonComponent
   ],
 })
 export class MotorComponent implements OnInit, AfterViewInit {
@@ -65,6 +69,10 @@ export class MotorComponent implements OnInit, AfterViewInit {
   inactiveCount = 0;
   totalHours = 0;
   columnLabels: { [key: string]: string } = {};
+
+  // Loading states
+  readonly isFirstLoad = signal<boolean>(true);
+  readonly loading = signal<boolean>(false);
 
   @ViewChild(MatPaginator) paginator: MatPaginator | null = null;
 
@@ -190,6 +198,11 @@ export class MotorComponent implements OnInit, AfterViewInit {
   }
 
   listar() {
+    const isFirstLoad = this.isFirstLoad();
+    if (isFirstLoad) {
+      this.loading.set(true);
+    }
+
     this.motorService.listar().subscribe({
       next: (motores) => {
         this.allData = motores;
@@ -204,10 +217,20 @@ export class MotorComponent implements OnInit, AfterViewInit {
         this.activeCount = data.filter(d => !!d.status).length;
         this.inactiveCount = this.totalCount - this.activeCount;
         this.totalHours = data.reduce((s, e) => s + Number(e.horas_operacao || 0), 0);
+        if (isFirstLoad) {
+          this.isFirstLoad.set(false);
+          this.loading.set(false);
+        }
         // apply stagger after data loads
         setTimeout(() => this.applyStagger(), 80);
       },
-      error: (err) => console.error(err),
+      error: (err) => {
+        console.error(err);
+        if (isFirstLoad) {
+          this.isFirstLoad.set(false);
+          this.loading.set(false);
+        }
+      },
     });
   }
 

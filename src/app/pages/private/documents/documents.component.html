@@ -11,15 +11,8 @@
     </mat-card-header>
 
     <mat-card-content>
-      <!-- Loading Spinner -->
-      <div *ngIf="loading()" class="loading-container">
-        <mat-progress-spinner mode="indeterminate" diameter="50"></mat-progress-spinner>
-        <p>{{ 'common.loading' | translate }}</p>
-      </div>
-
       <!-- Document Tabs -->
       <mat-tab-group 
-        *ngIf="!loading()" 
         animationDuration="300ms"
         [selectedIndex]="selectedTabIndex()"
         (selectedIndexChange)="selectedTabIndex.set($event)">
@@ -105,76 +98,105 @@
               </mat-card-header>
               
               <mat-card-content>
-                <div *ngIf="documentoMOM(); else noMOMDoc" class="document-info">
-                  <div class="document-details">
-                    <div class="detail-row">
-                      <mat-icon [class]="getFileColor(documentoMOM()?.tipoConteudo)">
-                        {{ getFileIcon(documentoMOM()?.tipoConteudo) }}
-                      </mat-icon>
-                      <strong>{{ documentoMOM()?.nomeOriginal }}</strong>
-                    </div>
-                    
-                    <div class="detail-row">
-                      <mat-icon>person</mat-icon>
-                      <span>{{ 'documents.uploadedBy' | translate }}: {{ formatarUsuario(documentoMOM()?.usuarioUpload!) }}</span>
-                    </div>
-                    
-                    <div class="detail-row">
-                      <mat-icon>schedule</mat-icon>
-                      <span>{{ 'documents.uploadDate' | translate }}: {{ formatarData(documentoMOM()?.dataCriacao!) }}</span>
-                    </div>
-                    
-                    <div class="detail-row" *ngIf="documentoMOM()?.versao">
-                      <mat-icon>tag</mat-icon>
-                      <span>{{ 'documents.version' | translate }}: {{ documentoMOM()?.versao }}</span>
-                    </div>
-                    
-                    <div class="detail-row" *ngIf="documentoMOM()?.observacoes">
-                      <mat-icon>note</mat-icon>
-                      <span>{{ 'documents.observations' | translate }}: {{ documentoMOM()?.observacoes }}</span>
+                @if (documentosLoading() && isFirstLoad()) {
+                  <div class="document-info">
+                    <div class="document-details">
+                      <div class="detail-row">
+                        <app-skeleton type="circle" width="40px" height="40px" style="margin-right: 12px;"></app-skeleton>
+                        <app-skeleton type="text" width="200px" height="20px"></app-skeleton>
+                      </div>
+                      <div class="detail-row">
+                        <app-skeleton type="circle" width="40px" height="40px" style="margin-right: 12px;"></app-skeleton>
+                        <app-skeleton type="text" width="150px" height="16px"></app-skeleton>
+                      </div>
+                      <div class="detail-row">
+                        <app-skeleton type="circle" width="40px" height="40px" style="margin-right: 12px;"></app-skeleton>
+                        <app-skeleton type="text" width="180px" height="16px"></app-skeleton>
+                      </div>
                     </div>
                   </div>
-                  
-                  <div class="document-actions">
-                    <button 
-                      mat-raised-button 
-                      color="primary"
-                      (click)="downloadMOM()"
-                      matTooltip="{{ 'documents.download' | translate }}">
-                      <mat-icon>download</mat-icon>
-                      {{ 'documents.download' | translate }}
-                    </button>
+                } @else if (documentoMOM()) {
+                  @let mom = documentoMOM()!;
+                  <div class="document-info">
+                    <div class="document-details">
+                      <div class="detail-row">
+                        <mat-icon [class]="getFileColor(mom.tipoConteudo)">
+                          {{ getFileIcon(mom.tipoConteudo) }}
+                        </mat-icon>
+                        <strong>{{ mom.nomeOriginal }}</strong>
+                      </div>
+                      
+                      <div class="detail-row">
+                        <mat-icon>person</mat-icon>
+                        <span>{{ 'documents.uploadedBy' | translate }}: {{ formatarUsuario(mom.usuarioUpload) }}</span>
+                      </div>
+                      
+                      <div class="detail-row">
+                        <mat-icon>schedule</mat-icon>
+                        <span>{{ 'documents.uploadDate' | translate }}: {{ formatarData(mom.dataCriacao) }}</span>
+                      </div>
+                      
+                      @if (mom.versao) {
+                        <div class="detail-row">
+                          <mat-icon>tag</mat-icon>
+                          <span>{{ 'documents.version' | translate }}: {{ mom.versao }}</span>
+                        </div>
+                      }
+                      
+                      @if (mom.observacoes) {
+                        <div class="detail-row">
+                          <mat-icon>note</mat-icon>
+                          <span>{{ 'documents.observations' | translate }}: {{ mom.observacoes }}</span>
+                        </div>
+                      }
+                    </div>
+                    
+                    <div class="document-actions">
+                      <button 
+                        mat-raised-button 
+                        color="primary"
+                        (click)="downloadMOM()"
+                        matTooltip="{{ 'documents.download' | translate }}">
+                        <mat-icon>download</mat-icon>
+                        {{ 'documents.download' | translate }}
+                      </button>
+                    </div>
                   </div>
-                </div>
-
-                <ng-template #noMOMDoc>
+                } @else {
                   <div class="no-document">
                     <mat-icon>folder_open</mat-icon>
                     <p>{{ 'documents.noMOMDocument' | translate }}</p>
                   </div>
-                </ng-template>
+                }
               </mat-card-content>
             </mat-card>
 
             <!-- MOM History -->
-            <mat-card *ngIf="canViewHistory" class="history-card">
-              <mat-card-header>
-                <mat-card-title class="history-title">
-                  <mat-icon>history</mat-icon>
-                  {{ 'documents.momHistory' | translate }}
-                </mat-card-title>
-                <button 
-                  mat-icon-button 
-                  (click)="carregarHistoricoMOM()"
-                  matTooltip="{{ 'documents.refreshHistory' | translate }}">
-                  <mat-icon>refresh</mat-icon>
-                </button>
-              </mat-card-header>
-              
-              <mat-card-content>
-                <mat-expansion-panel 
-                  *ngFor="let documento of historicoMOM(); trackBy: trackByDocumento"
-                  class="history-item">
+            @if (canViewHistory) {
+              <mat-card class="history-card">
+                <mat-card-header>
+                  <mat-card-title class="history-title">
+                    <mat-icon>history</mat-icon>
+                    {{ 'documents.momHistory' | translate }}
+                  </mat-card-title>
+                  <button 
+                    mat-icon-button 
+                    (click)="carregarHistoricoMOM()"
+                    matTooltip="{{ 'documents.refreshHistory' | translate }}">
+                    <mat-icon>refresh</mat-icon>
+                  </button>
+                </mat-card-header>
+                
+                <mat-card-content>
+                  @if (historicoMOMLoading() && isFirstLoad()) {
+                    <div style="padding: 16px;">
+                      @for (item of [1,2,3]; track item) {
+                        <app-skeleton type="rectangle" width="100%" height="60px" style="margin-bottom: 8px;"></app-skeleton>
+                      }
+                    </div>
+                  } @else {
+                    @for (documento of historicoMOM(); track documento.id) {
+                      <mat-expansion-panel class="history-item">
                   
                   <mat-expansion-panel-header>
                     <mat-panel-title>
@@ -204,19 +226,26 @@
                       <mat-icon>schedule</mat-icon>
                       <span>{{ formatarData(documento.dataCriacao) }}</span>
                     </div>
-                    <div class="detail-row" *ngIf="documento.observacoes">
-                      <mat-icon>note</mat-icon>
-                      <span>{{ documento.observacoes }}</span>
-                    </div>
+                    @if (documento.observacoes) {
+                      <div class="detail-row">
+                        <mat-icon>note</mat-icon>
+                        <span>{{ documento.observacoes }}</span>
+                      </div>
+                    }
                   </div>
                 </mat-expansion-panel>
-                
-                <div *ngIf="historicoMOM().length === 0" class="no-history">
-                  <mat-icon>history</mat-icon>
-                  <p>{{ 'documents.noHistory' | translate }}</p>
-                </div>
-              </mat-card-content>
-            </mat-card>
+                    }
+                    
+                    @if (historicoMOM().length === 0 && !historicoMOMLoading()) {
+                      <div class="no-history">
+                        <mat-icon>history</mat-icon>
+                        <p>{{ 'documents.noHistory' | translate }}</p>
+                      </div>
+                    }
+                  }
+                </mat-card-content>
+              </mat-card>
+            }
           </div>
         </mat-tab>
 
@@ -301,76 +330,105 @@
               </mat-card-header>
               
               <mat-card-content>
-                <div *ngIf="documentoMCQ(); else noMCQDoc" class="document-info">
-                  <div class="document-details">
-                    <div class="detail-row">
-                      <mat-icon [class]="getFileColor(documentoMCQ()?.tipoConteudo)">
-                        {{ getFileIcon(documentoMCQ()?.tipoConteudo) }}
-                      </mat-icon>
-                      <strong>{{ documentoMCQ()?.nomeOriginal }}</strong>
-                    </div>
-                    
-                    <div class="detail-row">
-                      <mat-icon>person</mat-icon>
-                      <span>{{ 'documents.uploadedBy' | translate }}: {{ formatarUsuario(documentoMCQ()?.usuarioUpload!) }}</span>
-                    </div>
-                    
-                    <div class="detail-row">
-                      <mat-icon>schedule</mat-icon>
-                      <span>{{ 'documents.uploadDate' | translate }}: {{ formatarData(documentoMCQ()?.dataCriacao!) }}</span>
-                    </div>
-                    
-                    <div class="detail-row" *ngIf="documentoMCQ()?.versao">
-                      <mat-icon>tag</mat-icon>
-                      <span>{{ 'documents.version' | translate }}: {{ documentoMCQ()?.versao }}</span>
-                    </div>
-                    
-                    <div class="detail-row" *ngIf="documentoMCQ()?.observacoes">
-                      <mat-icon>note</mat-icon>
-                      <span>{{ 'documents.observations' | translate }}: {{ documentoMCQ()?.observacoes }}</span>
+                @if (documentosLoading() && isFirstLoad()) {
+                  <div class="document-info">
+                    <div class="document-details">
+                      <div class="detail-row">
+                        <app-skeleton type="circle" width="40px" height="40px" style="margin-right: 12px;"></app-skeleton>
+                        <app-skeleton type="text" width="200px" height="20px"></app-skeleton>
+                      </div>
+                      <div class="detail-row">
+                        <app-skeleton type="circle" width="40px" height="40px" style="margin-right: 12px;"></app-skeleton>
+                        <app-skeleton type="text" width="150px" height="16px"></app-skeleton>
+                      </div>
+                      <div class="detail-row">
+                        <app-skeleton type="circle" width="40px" height="40px" style="margin-right: 12px;"></app-skeleton>
+                        <app-skeleton type="text" width="180px" height="16px"></app-skeleton>
+                      </div>
                     </div>
                   </div>
-                  
-                  <div class="document-actions">
-                    <button 
-                      mat-raised-button 
-                      color="primary"
-                      (click)="downloadMCQ()"
-                      matTooltip="{{ 'documents.download' | translate }}">
-                      <mat-icon>download</mat-icon>
-                      {{ 'documents.download' | translate }}
-                    </button>
+                } @else if (documentoMCQ()) {
+                  @let mcq = documentoMCQ()!;
+                  <div class="document-info">
+                    <div class="document-details">
+                      <div class="detail-row">
+                        <mat-icon [class]="getFileColor(mcq.tipoConteudo)">
+                          {{ getFileIcon(mcq.tipoConteudo) }}
+                        </mat-icon>
+                        <strong>{{ mcq.nomeOriginal }}</strong>
+                      </div>
+                      
+                      <div class="detail-row">
+                        <mat-icon>person</mat-icon>
+                        <span>{{ 'documents.uploadedBy' | translate }}: {{ formatarUsuario(mcq.usuarioUpload) }}</span>
+                      </div>
+                      
+                      <div class="detail-row">
+                        <mat-icon>schedule</mat-icon>
+                        <span>{{ 'documents.uploadDate' | translate }}: {{ formatarData(mcq.dataCriacao) }}</span>
+                      </div>
+                      
+                      @if (mcq.versao) {
+                        <div class="detail-row">
+                          <mat-icon>tag</mat-icon>
+                          <span>{{ 'documents.version' | translate }}: {{ mcq.versao }}</span>
+                        </div>
+                      }
+                      
+                      @if (mcq.observacoes) {
+                        <div class="detail-row">
+                          <mat-icon>note</mat-icon>
+                          <span>{{ 'documents.observations' | translate }}: {{ mcq.observacoes }}</span>
+                        </div>
+                      }
+                    </div>
+                    
+                    <div class="document-actions">
+                      <button 
+                        mat-raised-button 
+                        color="primary"
+                        (click)="downloadMCQ()"
+                        matTooltip="{{ 'documents.download' | translate }}">
+                        <mat-icon>download</mat-icon>
+                        {{ 'documents.download' | translate }}
+                      </button>
+                    </div>
                   </div>
-                </div>
-
-                <ng-template #noMCQDoc>
+                } @else {
                   <div class="no-document">
                     <mat-icon>folder_open</mat-icon>
                     <p>{{ 'documents.noMCQDocument' | translate }}</p>
                   </div>
-                </ng-template>
+                }
               </mat-card-content>
             </mat-card>
 
             <!-- MCQ History -->
-            <mat-card *ngIf="canViewHistory" class="history-card">
-              <mat-card-header>
-                <mat-card-title class="history-title">
-                  <mat-icon>history</mat-icon>
-                  {{ 'documents.mcqHistory' | translate }}
-                </mat-card-title>
-                <button 
-                  mat-icon-button 
-                  (click)="carregarHistoricoMCQ()"
-                  matTooltip="{{ 'documents.refreshHistory' | translate }}">
-                  <mat-icon>refresh</mat-icon>
-                </button>
-              </mat-card-header>
-              
-              <mat-card-content>
-                <mat-expansion-panel 
-                  *ngFor="let documento of historicoMCQ(); trackBy: trackByDocumento"
-                  class="history-item">
+            @if (canViewHistory) {
+              <mat-card class="history-card">
+                <mat-card-header>
+                  <mat-card-title class="history-title">
+                    <mat-icon>history</mat-icon>
+                    {{ 'documents.mcqHistory' | translate }}
+                  </mat-card-title>
+                  <button 
+                    mat-icon-button 
+                    (click)="carregarHistoricoMCQ()"
+                    matTooltip="{{ 'documents.refreshHistory' | translate }}">
+                    <mat-icon>refresh</mat-icon>
+                  </button>
+                </mat-card-header>
+                
+                <mat-card-content>
+                  @if (historicoMCQLoading() && isFirstLoad()) {
+                    <div style="padding: 16px;">
+                      @for (item of [1,2,3]; track item) {
+                        <app-skeleton type="rectangle" width="100%" height="60px" style="margin-bottom: 8px;"></app-skeleton>
+                      }
+                    </div>
+                  } @else {
+                    @for (documento of historicoMCQ(); track documento.id) {
+                      <mat-expansion-panel class="history-item">
                   
                   <mat-expansion-panel-header>
                     <mat-panel-title>
@@ -400,19 +458,26 @@
                       <mat-icon>schedule</mat-icon>
                       <span>{{ formatarData(documento.dataCriacao) }}</span>
                     </div>
-                    <div class="detail-row" *ngIf="documento.observacoes">
-                      <mat-icon>note</mat-icon>
-                      <span>{{ documento.observacoes }}</span>
-                    </div>
+                    @if (documento.observacoes) {
+                      <div class="detail-row">
+                        <mat-icon>note</mat-icon>
+                        <span>{{ documento.observacoes }}</span>
+                      </div>
+                    }
                   </div>
                 </mat-expansion-panel>
-                
-                <div *ngIf="historicoMCQ().length === 0" class="no-history">
-                  <mat-icon>history</mat-icon>
-                  <p>{{ 'documents.noHistory' | translate }}</p>
-                </div>
-              </mat-card-content>
-            </mat-card>
+                    }
+                    
+                    @if (historicoMCQ().length === 0 && !historicoMCQLoading()) {
+                      <div class="no-history">
+                        <mat-icon>history</mat-icon>
+                        <p>{{ 'documents.noHistory' | translate }}</p>
+                      </div>
+                    }
+                  }
+                </mat-card-content>
+              </mat-card>
+            }
           </div>
         </mat-tab>
       </mat-tab-group>

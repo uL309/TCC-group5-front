@@ -7,7 +7,9 @@ import { CabecalhoOrdemService } from 'src/app/core/services/cabecalho-ordem.ser
 import { DateFormatterService } from 'src/app/core/services/date-formatter.service';
 import { CabecalhoOrdem } from 'src/app/interfaces/cabecalho-ordem';
 import { MetricCardComponent } from 'src/app/shared/components/metric-card/metric-card.component';
+import { MetricCardSkeletonComponent } from 'src/app/shared/components/metric-card-skeleton/metric-card-skeleton.component';
 import { TaskListComponent } from 'src/app/shared/components/task-list/task-list.component';
+import { TaskListSkeletonComponent } from 'src/app/shared/components/task-list-skeleton/task-list-skeleton.component';
 import { ActionButtonComponent } from 'src/app/shared/components/action-button/action-button.component';
 import { formatTime } from 'src/app/shared/utils/time-formatter.util';
 import { formatCurrentMonth, formatCurrentWeek } from 'src/app/shared/utils/period-formatter.util';
@@ -30,7 +32,9 @@ interface EngenheiroStats {
     TranslateModule,
     RouterModule,
     MetricCardComponent,
+    MetricCardSkeletonComponent,
     TaskListComponent,
+    TaskListSkeletonComponent,
     ActionButtonComponent
   ],
   templateUrl: './home-engenheiro.component.html',
@@ -50,8 +54,10 @@ export class HomeEngenheiroComponent implements OnInit, AfterViewInit {
   // Signals para dados
   myTasks = signal<CabecalhoOrdem[]>([]);
   stats = signal<EngenheiroStats | null>(null);
-  loading = signal<boolean>(true);
   refreshing = signal<boolean>(false);
+  readonly isFirstLoad = signal<boolean>(true);
+  readonly statsLoading = signal<boolean>(false);
+  readonly tasksLoading = signal<boolean>(false);
 
   ngOnInit() {
     this.loadData();
@@ -92,47 +98,100 @@ export class HomeEngenheiroComponent implements OnInit, AfterViewInit {
   }
 
   loadData(showLoading: boolean = true) {
-    if (showLoading) {
-      this.loading.set(true);
+    const isFirstLoad = this.isFirstLoad();
+    const isRefresh = !isFirstLoad && !showLoading;
+
+    if (isRefresh) {
+      this.refreshing.set(true);
     }
-    
+
+    // Carregar tudo em paralelo desde o início (não há dependências)
     let tasksLoaded = false;
     let statsLoaded = false;
-    
+
     const checkComplete = () => {
-      if (tasksLoaded && statsLoaded && showLoading) {
-        this.loading.set(false);
+      if (tasksLoaded && statsLoaded) {
+        if (isFirstLoad) {
+          this.isFirstLoad.set(false);
+        }
+        if (isRefresh) {
+          setTimeout(() => {
+            this.refreshing.set(false);
+          }, 200);
+        }
       }
     };
-    
-    // Carregar OS do engenheiro e estatísticas em paralelo
+
+    // Carregar stats
+    this.loadStats(isFirstLoad, () => {
+      statsLoaded = true;
+      checkComplete();
+    });
+
+    // Carregar tasks em paralelo
+    this.loadTasks(isFirstLoad, () => {
+      tasksLoaded = true;
+      checkComplete();
+    });
+  }
+
+  private loadStats(isFirstLoad: boolean, callback: () => void) {
+    if (isFirstLoad) {
+      this.statsLoading.set(true);
+    }
+
+    const startTime = Date.now();
+    this.ordemService.getEstatisticasEngenheiro().subscribe({
+      next: (stats: EngenheiroStats) => {
+        const loadTime = Date.now() - startTime;
+        if (isFirstLoad) {
+          if (loadTime < 300) {
+            setTimeout(() => {
+              this.stats.set(stats);
+              this.statsLoading.set(false);
+              callback();
+            }, Math.max(0, 300 - loadTime));
+          } else {
+            this.stats.set(stats);
+            this.statsLoading.set(false);
+            callback();
+          }
+        } else {
+          this.stats.set(stats);
+          callback();
+        }
+      },
+      error: (err: unknown) => {
+        console.error('Erro ao carregar estatísticas:', err);
+        if (isFirstLoad) {
+          this.statsLoading.set(false);
+        }
+        callback();
+      }
+    });
+  }
+
+  private loadTasks(isFirstLoad: boolean, callback: () => void) {
+    if (isFirstLoad) {
+      this.tasksLoading.set(true);
+    }
+
     this.ordemService.listarPorEngenheiro().subscribe({
       next: (ordens: CabecalhoOrdem[]) => {
         // Filtrar apenas OS em andamento para "Minhas Tarefas"
         const emAndamento = ordens.filter(os => os.status_descricao === 'Andamento');
         this.myTasks.set(emAndamento.slice(0, 3));
-        tasksLoaded = true;
-        checkComplete();
+        if (isFirstLoad) {
+          this.tasksLoading.set(false);
+        }
+        callback();
       },
       error: (err: unknown) => {
         console.error('Erro ao carregar OS:', err);
-        tasksLoaded = true;
-        if (showLoading) {
-          this.loading.set(false);
+        if (isFirstLoad) {
+          this.tasksLoading.set(false);
         }
-      }
-    });
-
-    this.ordemService.getEstatisticasEngenheiro().subscribe({
-      next: (stats: EngenheiroStats) => {
-        this.stats.set(stats);
-        statsLoaded = true;
-        checkComplete();
-      },
-      error: (err: unknown) => {
-        console.error('Erro ao carregar estatísticas:', err);
-        statsLoaded = true;
-        checkComplete();
+        callback();
       }
     });
   }
@@ -157,19 +216,11 @@ export class HomeEngenheiroComponent implements OnInit, AfterViewInit {
 
   refreshData() {
     if (this.refreshing()) {
-      return; // Evitar múltiplos cliques
+      return;
     }
 
     this.refreshing.set(true);
-    
-    // Recarregar dados sem mostrar o loading geral
-    this.loadData(false);
-    
-    // Resetar o estado de refreshing após um delay
-    // para garantir que a animação seja visível e os dados sejam carregados
-    setTimeout(() => {
-      this.refreshing.set(false);
-    }, 800);
+    this.loadData(false); // showLoading = false para não mostrar skeleton
   }
 }
 

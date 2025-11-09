@@ -1,4 +1,4 @@
-import { Component, OnInit, signal, inject } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatCardModule } from '@angular/material/card';
@@ -7,11 +7,12 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatDividerModule } from '@angular/material/divider';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatChipsModule } from '@angular/material/chips';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { SkeletonComponent } from 'src/app/shared/components/skeleton/skeleton.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { UserRole } from '../../../core/models/user-role.enum';
@@ -19,7 +20,6 @@ import { AuthService } from '../../../core/services/auth.service';
 import { DateFormatterService } from '../../../core/services/date-formatter.service';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
-import { Observable } from 'rxjs';
 
 // Interfaces locais
 interface DocumentoResponseDTO {
@@ -57,11 +57,12 @@ enum TipoDocumento {
     MatFormFieldModule,
     MatInputModule,
     MatDividerModule,
-    MatProgressSpinnerModule,
     MatTooltipModule,
     MatTabsModule,
     MatExpansionModule,
     MatChipsModule,
+    MatProgressSpinnerModule,
+    SkeletonComponent,
   ],
   templateUrl: './documents.component.html',
   styleUrls: ['./documents.component.scss'],
@@ -69,7 +70,6 @@ enum TipoDocumento {
 export class DocumentsComponent implements OnInit {
   
   // Sinais para gerenciar estado
-  loading = signal(false);
   documentoMOM = signal<DocumentoResponseDTO | null>(null);
   documentoMCQ = signal<DocumentoResponseDTO | null>(null);
   historicoMOM = signal<DocumentoResponseDTO[]>([]);
@@ -83,6 +83,12 @@ export class DocumentsComponent implements OnInit {
   // Estados de upload
   uploadingMOM = signal(false);
   uploadingMCQ = signal(false);
+  
+  // Estados de loading separados para skeleton
+  readonly isFirstLoad = signal<boolean>(true);
+  readonly documentosLoading = signal<boolean>(false);
+  readonly historicoMOMLoading = signal<boolean>(false);
+  readonly historicoMCQLoading = signal<boolean>(false);
   
   // Permissões
   role = signal<UserRole | null>(null);
@@ -136,12 +142,29 @@ export class DocumentsComponent implements OnInit {
    * Carrega os documentos ativos
    */
   carregarDocumentos(): void {
-    this.loading.set(true);
+    const isFirstLoad = this.isFirstLoad();
+    
+    if (isFirstLoad) {
+      this.documentosLoading.set(true);
+    }
     
     console.log('Carregando documentos...');
     console.log('API URL:', this.apiUrl);
     
-    // Carregar todos os documentos e filtrar
+    // Carregar documentos, histórico MOM e histórico MCQ em paralelo
+    let documentosLoaded = false;
+    let historicoMOMLoaded = false;
+    let historicoMCQLoaded = false;
+    
+    const checkComplete = () => {
+      if (documentosLoaded && historicoMOMLoaded && historicoMCQLoaded) {
+        if (isFirstLoad) {
+          this.isFirstLoad.set(false);
+        }
+      }
+    };
+    
+    // Carregar documentos principais
     this.http.get<DocumentoResponseDTO[] | {documentos: DocumentoResponseDTO[], total: number}>(this.apiUrl, {
       headers: this.getHeaders()
     }).subscribe({
@@ -191,30 +214,50 @@ export class DocumentsComponent implements OnInit {
           this.documentoMCQ.set(null);
         }
         
-        // Carregar históricos após carregar documentos
-        this.carregarHistoricoMOM();
-        this.carregarHistoricoMCQ();
+        if (isFirstLoad) {
+          this.documentosLoading.set(false);
+        }
+        documentosLoaded = true;
+        checkComplete();
       },
-      error: (error: any) => {
+      error: (error: unknown) => {
         console.error('Erro ao carregar documentos:', error);
-        console.error('Status:', error.status);
-        console.error('Mensagem:', error.message);
-        console.error('Resposta de erro:', error.error);
+        const errorObj = error as {status?: number, message?: string, error?: unknown};
+        console.error('Status:', errorObj.status);
+        console.error('Mensagem:', errorObj.message);
+        console.error('Resposta de erro:', errorObj.error);
         // Garantir que os signals sejam arrays mesmo em caso de erro
         this.historicoMOM.set([]);
         this.historicoMCQ.set([]);
+        if (isFirstLoad) {
+          this.documentosLoading.set(false);
+        }
+        documentosLoaded = true;
+        checkComplete();
         this.toast.error(this.translate.instant('documents.errorLoadingMOM'));
-      },
-      complete: () => {
-        this.loading.set(false);
       }
+    });
+    
+    // Carregar históricos em paralelo
+    this.carregarHistoricoMOM(isFirstLoad, () => {
+      historicoMOMLoaded = true;
+      checkComplete();
+    });
+    
+    this.carregarHistoricoMCQ(isFirstLoad, () => {
+      historicoMCQLoaded = true;
+      checkComplete();
     });
   }
 
   /**
    * Carrega histórico de versões do MOM
    */
-  carregarHistoricoMOM(): void {
+  carregarHistoricoMOM(isFirstLoad: boolean = false, callback?: () => void): void {
+    if (isFirstLoad) {
+      this.historicoMOMLoading.set(true);
+    }
+    
     const url = `${this.apiUrl}/mom/historico`;
     console.log('Carregando histórico MOM de:', url);
     
@@ -228,13 +271,22 @@ export class DocumentsComponent implements OnInit {
         console.log('Histórico MOM extraído:', historico);
         this.historicoMOM.set(Array.isArray(historico) ? historico : []);
         console.log('Histórico MOM atualizado:', this.historicoMOM());
+        if (isFirstLoad) {
+          this.historicoMOMLoading.set(false);
+        }
+        if (callback) callback();
       },
-      error: (error: any) => {
+      error: (error: unknown) => {
         console.error('Erro ao carregar histórico MOM:', error);
-        console.error('Detalhes do erro:', error.status, error.statusText, error.error);
+        const errorObj = error as {status?: number, statusText?: string, error?: unknown};
+        console.error('Detalhes do erro:', errorObj.status, errorObj.statusText, errorObj.error);
         this.historicoMOM.set([]); // Garantir array vazio em caso de erro
-        // Não mostrar erro se for 404 (sem histórico)
-        if (error.status !== 404) {
+        if (isFirstLoad) {
+          this.historicoMOMLoading.set(false);
+        }
+        if (callback) callback();
+        // Não mostrar erro se for 404 (sem histórico) ou em carregamento inicial
+        if (errorObj.status !== 404 && !isFirstLoad) {
           this.toast.error(this.translate.instant('documents.errorLoadingHistory'));
         }
       }
@@ -244,7 +296,11 @@ export class DocumentsComponent implements OnInit {
   /**
    * Carrega histórico de versões do MCQ
    */
-  carregarHistoricoMCQ(): void {
+  carregarHistoricoMCQ(isFirstLoad: boolean = false, callback?: () => void): void {
+    if (isFirstLoad) {
+      this.historicoMCQLoading.set(true);
+    }
+    
     const url = `${this.apiUrl}/mcq/historico`;
     console.log('Carregando histórico MCQ de:', url);
     
@@ -258,13 +314,22 @@ export class DocumentsComponent implements OnInit {
         console.log('Histórico MCQ extraído:', historico);
         this.historicoMCQ.set(Array.isArray(historico) ? historico : []);
         console.log('Histórico MCQ atualizado:', this.historicoMCQ());
+        if (isFirstLoad) {
+          this.historicoMCQLoading.set(false);
+        }
+        if (callback) callback();
       },
-      error: (error: any) => {
+      error: (error: unknown) => {
         console.error('Erro ao carregar histórico MCQ:', error);
-        console.error('Detalhes do erro:', error.status, error.statusText, error.error);
+        const errorObj = error as {status?: number, statusText?: string, error?: unknown};
+        console.error('Detalhes do erro:', errorObj.status, errorObj.statusText, errorObj.error);
         this.historicoMCQ.set([]); // Garantir array vazio em caso de erro
-        // Não mostrar erro se for 404 (sem histórico)
-        if (error.status !== 404) {
+        if (isFirstLoad) {
+          this.historicoMCQLoading.set(false);
+        }
+        if (callback) callback();
+        // Não mostrar erro se for 404 (sem histórico) ou em carregamento inicial
+        if (errorObj.status !== 404 && !isFirstLoad) {
           this.toast.error(this.translate.instant('documents.errorLoadingHistory'));
         }
       }
@@ -274,8 +339,9 @@ export class DocumentsComponent implements OnInit {
   /**
    * Manipula seleção de arquivo para MOM
    */
-  onMOMFileSelect(event: any): void {
-    const file = event.target.files?.[0];
+  onMOMFileSelect(event: Event): void {
+    const target = event.target as HTMLInputElement;
+    const file = target.files?.[0];
     if (file) {
       this.momForm.patchValue({ arquivo: file });
       this.momForm.get('arquivo')?.updateValueAndValidity();
@@ -285,8 +351,9 @@ export class DocumentsComponent implements OnInit {
   /**
    * Manipula seleção de arquivo para MCQ
    */
-  onMCQFileSelect(event: any): void {
-    const file = event.target.files?.[0];
+  onMCQFileSelect(event: Event): void {
+    const target = event.target as HTMLInputElement;
+    const file = target.files?.[0];
     if (file) {
       this.mcqForm.patchValue({ arquivo: file });
       this.mcqForm.get('arquivo')?.updateValueAndValidity();
@@ -329,9 +396,10 @@ export class DocumentsComponent implements OnInit {
         this.carregarDocumentos();
         this.carregarHistoricoMOM();
       },
-      error: (error: any) => {
+      error: (error: unknown) => {
         console.error('Erro no upload MOM:', error);
-        this.toast.error(error.error?.erro || this.translate.instant('documents.uploadError'));
+        const errorObj = error as {error?: {erro?: string}};
+        this.toast.error(errorObj.error?.erro || this.translate.instant('documents.uploadError'));
       },
       complete: () => {
         this.uploadingMOM.set(false);
@@ -375,9 +443,10 @@ export class DocumentsComponent implements OnInit {
         this.carregarDocumentos();
         this.carregarHistoricoMCQ();
       },
-      error: (error: any) => {
+      error: (error: unknown) => {
         console.error('Erro no upload MCQ:', error);
-        this.toast.error(error.error?.erro || this.translate.instant('documents.uploadError'));
+        const errorObj = error as {error?: {erro?: string}};
+        this.toast.error(errorObj.error?.erro || this.translate.instant('documents.uploadError'));
       },
       complete: () => {
         this.uploadingMCQ.set(false);

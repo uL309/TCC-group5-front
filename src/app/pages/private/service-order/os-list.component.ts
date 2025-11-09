@@ -27,6 +27,8 @@ import { MotorAlerta } from 'src/app/interfaces/motor-alerta';
 import { NgxMaskDirective } from 'ngx-mask';
 import { MatPaginatorIntl } from '@angular/material/paginator';
 import { CustomMatPaginatorIntl } from '../../../core/providers/custom-paginator-intl.provider';
+import { MetricCardSkeletonComponent } from 'src/app/shared/components/metric-card-skeleton/metric-card-skeleton.component';
+import { OsCardSkeletonComponent } from 'src/app/shared/components/os-card-skeleton/os-card-skeleton.component';
 
 // Interfaces para estatísticas
 interface EngenheiroStats {
@@ -83,6 +85,8 @@ interface AdminStats {
         MatTooltipModule,
         MatPaginatorModule,
         MetricCardComponent,
+        MetricCardSkeletonComponent,
+        OsCardSkeletonComponent,
         ActionButtonComponent,
         NgxMaskDirective,
       ],
@@ -136,9 +140,11 @@ export class OsListComponent implements OnInit, AfterViewInit {
   // Dados
   readonly osList = signal<CabecalhoOrdem[]>([]);
   readonly stats = signal<EngenheiroStats | AuditorStats | SupervisorStats | AdminStats | null>(null);
-  readonly loading = signal<boolean>(true);
   readonly refreshing = signal<boolean>(false);
   readonly today = signal<Date>(new Date());
+  readonly isFirstLoad = signal<boolean>(true); // Para controlar quando mostrar skeleton
+  readonly statsLoading = signal<boolean>(false); // Loading separado para stats
+  readonly osLoading = signal<boolean>(false); // Loading separado para OS
 
   // Períodos formatados
   currentMonth = formatCurrentMonth(this.dateFormatter);
@@ -419,20 +425,112 @@ export class OsListComponent implements OnInit, AfterViewInit {
   }
 
   loadData(showLoading: boolean = true) {
-    if (showLoading) {
-      this.loading.set(true);
+    const isFirstLoad = this.isFirstLoad();
+    const isRefresh = !isFirstLoad && !showLoading;
+
+    if (isRefresh) {
+      this.refreshing.set(true);
     }
 
-    let osLoaded = false;
+    // Carregar stats e OS em paralelo desde o início (não há dependência entre eles)
     let statsLoaded = false;
+    let osLoaded = false;
 
     const checkComplete = () => {
-      if (osLoaded && statsLoaded && showLoading) {
-        this.loading.set(false);
+      if (statsLoaded && osLoaded) {
+        // Carregar motores em alerta após OS carregar (depende de OS para filtrar)
+        if (this.role === UserRole.SUPERVISOR || this.role === UserRole.ADMIN || this.role === UserRole.AUDITOR) {
+          this.loadMotoresAlerta();
+        }
+
+        if (isFirstLoad) {
+          this.isFirstLoad.set(false);
+        }
+
+        if (isRefresh) {
+          setTimeout(() => {
+            this.refreshing.set(false);
+          }, 200);
+        }
       }
     };
 
-    // Carregar OS baseado no role
+    // Carregar stats e OS em paralelo
+    this.loadStats(isFirstLoad, () => {
+      statsLoaded = true;
+      checkComplete();
+    });
+
+    this.loadOs(isFirstLoad, () => {
+      osLoaded = true;
+      checkComplete();
+    });
+  }
+
+  private loadStats(isFirstLoad: boolean, callback: () => void) {
+    // Apenas mostrar loading state no primeiro carregamento
+    if (isFirstLoad) {
+      this.statsLoading.set(true);
+    }
+
+    const startTime = Date.now();
+    const loadStatsObservable = 
+      this.role === UserRole.ENGENHEIRO ? this.cabecalhoOrdemService.getEstatisticasEngenheiro() :
+      this.role === UserRole.AUDITOR ? this.cabecalhoOrdemService.getEstatisticasAuditor() :
+      this.role === UserRole.SUPERVISOR ? this.cabecalhoOrdemService.getEstatisticasSupervisor() :
+      this.role === UserRole.ADMIN ? this.cabecalhoOrdemService.getEstatisticasAdmin() :
+      null;
+
+    if (!loadStatsObservable) {
+      if (isFirstLoad) {
+        this.statsLoading.set(false);
+      }
+      callback();
+      return;
+    }
+
+    loadStatsObservable.subscribe({
+      next: (stats: EngenheiroStats | AuditorStats | SupervisorStats | AdminStats) => {
+        const loadTime = Date.now() - startTime;
+        
+        // Para primeiro carregamento, controlar timing para evitar flicker
+        if (isFirstLoad) {
+          // Se carregamento foi muito rápido (< 300ms), aguardar um pouco
+          if (loadTime < 300) {
+            setTimeout(() => {
+              this.stats.set(stats);
+              this.statsLoading.set(false);
+              callback();
+            }, Math.max(0, 300 - loadTime));
+          } else {
+            this.stats.set(stats);
+            this.statsLoading.set(false);
+            callback();
+          }
+        } else {
+          // Para refresh, apenas atualizar dados sem mostrar skeleton
+          this.stats.set(stats);
+          callback();
+        }
+      },
+      error: (err) => {
+        console.error('Erro ao carregar estatísticas:', err);
+        if (isFirstLoad) {
+          this.statsLoading.set(false);
+        }
+        callback();
+      }
+    });
+  }
+
+  private loadOs(isFirstLoad: boolean, callback: () => void) {
+    // Apenas mostrar loading state no primeiro carregamento
+    if (isFirstLoad) {
+      this.osLoading.set(true);
+    }
+
+    const startTime = Date.now();
+
     if (this.role === UserRole.ENGENHEIRO) {
       // Carregar minhas OS
       this.cabecalhoOrdemService.listarPorEngenheiro().subscribe({
@@ -440,6 +538,7 @@ export class OsListComponent implements OnInit, AfterViewInit {
           // Carregar todas as OS também
           this.cabecalhoOrdemService.listar().subscribe({
             next: (todasOrdens) => {
+              const loadTime = Date.now() - startTime;
               this.allOsList.set(todasOrdens);
               // Por padrão, mostrar apenas minhas OS
               if (this.showOnlyMyOs()) {
@@ -451,8 +550,22 @@ export class OsListComponent implements OnInit, AfterViewInit {
               }
               // Resetar página quando novos dados são carregados
               this.currentPage.set(0);
-              osLoaded = true;
-              checkComplete();
+              
+              // Para primeiro carregamento, controlar timing
+              if (isFirstLoad) {
+                if (loadTime < 300) {
+                  setTimeout(() => {
+                    this.osLoading.set(false);
+                    callback();
+                  }, Math.max(0, 300 - loadTime));
+                } else {
+                  this.osLoading.set(false);
+                  callback();
+                }
+              } else {
+                // Para refresh, apenas atualizar dados
+                callback();
+              }
             },
             error: (err) => {
               console.error('Erro ao carregar todas as OS:', err);
@@ -460,96 +573,54 @@ export class OsListComponent implements OnInit, AfterViewInit {
               this.osList.set(minhasOrdens);
               this.extractFilterOptions(minhasOrdens);
               this.currentPage.set(0);
-              osLoaded = true;
-              checkComplete();
+              if (isFirstLoad) {
+                this.osLoading.set(false);
+              }
+              callback();
             }
           });
         },
         error: (err) => {
           console.error('Erro ao carregar OS do engenheiro:', err);
-          osLoaded = true;
-          checkComplete();
+          if (isFirstLoad) {
+            this.osLoading.set(false);
+          }
+          callback();
         }
       });
     } else {
       this.cabecalhoOrdemService.listar().subscribe({
         next: (ordens) => {
+          const loadTime = Date.now() - startTime;
           this.osList.set(ordens);
           this.extractFilterOptions(ordens);
           // Resetar página quando novos dados são carregados
           this.currentPage.set(0);
-          osLoaded = true;
-          checkComplete();
+          
+          // Para primeiro carregamento, controlar timing
+          if (isFirstLoad) {
+            if (loadTime < 300) {
+              setTimeout(() => {
+                this.osLoading.set(false);
+                callback();
+              }, Math.max(0, 300 - loadTime));
+            } else {
+              this.osLoading.set(false);
+              callback();
+            }
+          } else {
+            // Para refresh, apenas atualizar dados
+            callback();
+          }
         },
         error: (err) => {
           console.error('Erro ao carregar OS:', err);
-          osLoaded = true;
-          checkComplete();
+          if (isFirstLoad) {
+            this.osLoading.set(false);
+          }
+          callback();
         }
       });
-    }
-
-    // Carregar estatísticas baseado no role
-    if (this.role === UserRole.ENGENHEIRO) {
-      this.cabecalhoOrdemService.getEstatisticasEngenheiro().subscribe({
-        next: (stats: EngenheiroStats) => {
-          this.stats.set(stats);
-          statsLoaded = true;
-          checkComplete();
-        },
-        error: (err) => {
-          console.error('Erro ao carregar estatísticas do engenheiro:', err);
-          statsLoaded = true;
-          checkComplete();
-        }
-      });
-    } else if (this.role === UserRole.AUDITOR) {
-      this.cabecalhoOrdemService.getEstatisticasAuditor().subscribe({
-        next: (stats: AuditorStats) => {
-          this.stats.set(stats);
-          statsLoaded = true;
-          checkComplete();
-        },
-        error: (err) => {
-          console.error('Erro ao carregar estatísticas do auditor:', err);
-          statsLoaded = true;
-          checkComplete();
-        }
-      });
-    } else if (this.role === UserRole.SUPERVISOR) {
-      this.cabecalhoOrdemService.getEstatisticasSupervisor().subscribe({
-        next: (stats: SupervisorStats) => {
-          this.stats.set(stats);
-          statsLoaded = true;
-          checkComplete();
-        },
-        error: (err) => {
-          console.error('Erro ao carregar estatísticas do supervisor:', err);
-          statsLoaded = true;
-          checkComplete();
-        }
-      });
-    } else if (this.role === UserRole.ADMIN) {
-      this.cabecalhoOrdemService.getEstatisticasAdmin().subscribe({
-        next: (stats: AdminStats) => {
-          this.stats.set(stats);
-          statsLoaded = true;
-          checkComplete();
-        },
-        error: (err) => {
-          console.error('Erro ao carregar estatísticas do admin:', err);
-          statsLoaded = true;
-          checkComplete();
-        }
-      });
-    } else {
-      statsLoaded = true;
-      checkComplete();
-    }
-
-    // Carregar motores em alerta (apenas para roles que têm acesso)
-    if (this.role === UserRole.SUPERVISOR || this.role === UserRole.ADMIN || this.role === UserRole.AUDITOR) {
-      this.loadMotoresAlerta();
     }
   }
 
@@ -572,12 +643,11 @@ export class OsListComponent implements OnInit, AfterViewInit {
       return;
     }
 
+    // Refresh: manter dados visíveis, apenas recarregar em background
     this.refreshing.set(true);
-    this.loadData(false);
-
-    setTimeout(() => {
-      this.refreshing.set(false);
-    }, 800);
+    this.loadData(false); // showLoading = false para não mostrar skeleton
+    
+    // O refreshing será resetado dentro do loadData após os dados serem carregados
   }
 
   parseDate(date: Date | string | null | undefined): Date | null {

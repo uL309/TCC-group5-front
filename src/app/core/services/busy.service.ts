@@ -16,9 +16,10 @@ export class BusyService {
     if (this.busyRequestCount === 1) {
       this.spinnerService.show(undefined, {
         type: 'ball-beat',
-        bdColor: 'rgba(0, 0, 0, 0.8)',
-        color: '#fff',
+        bdColor: 'rgba(0, 0, 0, 0.3)', // Mais transparente para permitir ver conteúdo
+        color: '#0069ff', // Cor do tema
         size: 'default',
+        fullScreen: true,
       });
     }
   }

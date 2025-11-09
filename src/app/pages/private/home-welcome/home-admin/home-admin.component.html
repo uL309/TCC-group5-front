@@ -31,57 +31,79 @@
     </div>
   </div>
 
-  @if (loading()) {
-    <div class="loading">
-      <div class="spinner"></div>
-      <p>{{ 'common.loading' | translate }}</p>
-    </div>
-  } @else {
-    <div class="dashboard">
-      <!-- Métricas Cards -->
-      @if (stats()) {
-        <div class="metrics">
-          <app-metric-card
-            icon="assignment"
-            iconColor="#0069ff"
-            iconBackground="rgba(0, 105, 255, 0.1)"
-            [value]="stats()!.total_os || 0"
-            labelKey="home.admin.totalOS"
-            animationDelay="0.1s">
-          </app-metric-card>
-          
-          <app-metric-card
-            icon="people"
-            iconColor="#4caf50"
-            iconBackground="rgba(76, 175, 80, 0.1)"
-            [value]="stats()!.total_usuarios_ativos || 0"
-            labelKey="home.admin.totalUsuariosAtivos"
-            animationDelay="0.2s">
-          </app-metric-card>
-          
-          <app-metric-card
-            icon="engineering"
-            iconColor="#ff9800"
-            iconBackground="rgba(255, 152, 0, 0.1)"
-            [value]="stats()!.total_motores_ativos || 0"
-            labelKey="home.admin.totalMotoresAtivos"
-            animationDelay="0.3s">
-          </app-metric-card>
-          
-          <app-metric-card
-            icon="warning"
-            iconColor="#f44336"
-            iconBackground="rgba(244, 67, 54, 0.1)"
-            [value]="stats()!.alertas_criticos || 0"
-            labelKey="home.admin.alertasCriticos"
-            animationDelay="0.4s">
-          </app-metric-card>
-        </div>
-      }
+  <div class="dashboard">
+    <!-- Métricas Cards: Skeleton durante primeiro carregamento, dados reais quando disponíveis -->
+    @if (statsLoading() && isFirstLoad()) {
+      <div class="metrics">
+        @for (item of [1,2,3,4]; track item) {
+          <app-metric-card-skeleton [animationDelay]="(item * 0.1) + 's'"></app-metric-card-skeleton>
+        }
+      </div>
+    } @else if (stats()) {
+      <div class="metrics">
+        <app-metric-card
+          icon="assignment"
+          iconColor="#0069ff"
+          iconBackground="rgba(0, 105, 255, 0.1)"
+          [value]="stats()!.total_os || 0"
+          labelKey="home.admin.totalOS"
+          animationDelay="0.1s">
+        </app-metric-card>
+        
+        <app-metric-card
+          icon="people"
+          iconColor="#4caf50"
+          iconBackground="rgba(76, 175, 80, 0.1)"
+          [value]="stats()!.total_usuarios_ativos || 0"
+          labelKey="home.admin.totalUsuariosAtivos"
+          animationDelay="0.2s">
+        </app-metric-card>
+        
+        <app-metric-card
+          icon="engineering"
+          iconColor="#ff9800"
+          iconBackground="rgba(255, 152, 0, 0.1)"
+          [value]="stats()!.total_motores_ativos || 0"
+          labelKey="home.admin.totalMotoresAtivos"
+          animationDelay="0.3s">
+        </app-metric-card>
+        
+        <app-metric-card
+          icon="warning"
+          iconColor="#f44336"
+          iconBackground="rgba(244, 67, 54, 0.1)"
+          [value]="stats()!.alertas_criticos || 0"
+          labelKey="home.admin.alertasCriticos"
+          animationDelay="0.4s">
+        </app-metric-card>
+      </div>
+    }
 
       <div class="content-grid">
-        <!-- Resumo por Role -->
-        @if (stats() && userStats()) {
+        <!-- Resumo por Role: Skeleton durante primeiro carregamento -->
+        @if ((statsLoading() || userStatsLoading()) && isFirstLoad()) {
+          <div class="card role-summary-card fade-in-up scroll-reveal" style="animation-delay: 0.5s;">
+            <div class="card-header">
+              <div class="card-title">
+                <span class="icon">dashboard</span>
+                <span>{{ 'home.admin.roleSummary' | translate }}</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="role-summary-content">
+                @for (item of [1,2,3]; track item) {
+                  <div class="role-item">
+                    <app-skeleton type="circle" width="48px" height="48px"></app-skeleton>
+                    <div class="role-info" style="flex: 1; margin-left: 16px;">
+                      <app-skeleton type="text" width="80px" height="16px" style="margin-bottom: 8px;"></app-skeleton>
+                      <app-skeleton type="text" width="120px" height="14px"></app-skeleton>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        } @else if (stats() && userStats()) {
           <div class="card role-summary-card fade-in-up scroll-reveal" style="animation-delay: 0.5s;">
             <div class="card-header">
               <div class="card-title">
@@ -144,8 +166,29 @@
           </div>
         }
 
-        <!-- Gestão Administrativa -->
-        @if (userStats()) {
+        <!-- Gestão Administrativa: Skeleton durante primeiro carregamento -->
+        @if (userStatsLoading() && isFirstLoad()) {
+          <div class="card admin-management-card fade-in-up scroll-reveal" style="animation-delay: 0.6s;">
+            <div class="card-header">
+              <div class="card-title">
+                <span class="icon">admin_panel_settings</span>
+                <span>{{ 'home.admin.adminManagement' | translate }}</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="admin-content">
+                <app-skeleton type="rectangle" width="100%" height="60px" style="margin-bottom: 16px;"></app-skeleton>
+                @if (logsLoading()) {
+                  <div style="padding-top: 16px; border-top: 1px solid rgba(0, 0, 0, 0.1);">
+                    @for (item of [1,2,3,4,5]; track item) {
+                      <app-skeleton type="rectangle" width="100%" height="40px" style="margin-bottom: 8px;"></app-skeleton>
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        } @else if (userStats()) {
           <div class="card admin-management-card fade-in-up scroll-reveal" style="animation-delay: 0.6s;">
             <div class="card-header">
               <div class="card-title">
@@ -166,7 +209,25 @@
                   <span class="icon admin-arrow">arrow_forward_ios</span>
                 </div>
 
-                @if (logsRecentes().length > 0) {
+                @if (logsLoading() && isFirstLoad()) {
+                  <div class="logs-preview">
+                    <div class="logs-header">
+                      <span class="logs-title">{{ 'home.admin.recentLogs' | translate }}</span>
+                    </div>
+                    <div class="logs-list">
+                      @for (item of [1,2,3,4,5]; track item) {
+                        <div class="log-item">
+                          <app-skeleton type="text" width="80px" height="14px" style="margin-bottom: 8px;"></app-skeleton>
+                          <div class="log-details" style="display: flex; gap: 8px; margin-bottom: 4px;">
+                            <app-skeleton type="text" width="100px" height="13px"></app-skeleton>
+                            <app-skeleton type="text" width="120px" height="13px"></app-skeleton>
+                          </div>
+                          <app-skeleton type="text" width="90px" height="12px"></app-skeleton>
+                        </div>
+                      }
+                    </div>
+                  </div>
+                } @else if (logsRecentes().length > 0) {
                   <div class="logs-preview">
                     <div class="logs-header">
                       <span class="logs-title">{{ 'home.admin.recentLogs' | translate }}</span>
@@ -268,7 +329,6 @@
         }
       </div>
     </div>
-  }
 
   <!-- PowerBI Section -->
   <div class="powerbi-section fade-in-up scroll-reveal" id="powerbi-section" style="animation-delay: 0.9s;">

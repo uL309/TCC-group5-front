@@ -31,16 +31,16 @@
     </div>
   </div>
 
-  @if (loading()) {
-    <div class="loading">
-      <div class="spinner"></div>
-      <p>{{ 'common.loading' | translate }}</p>
-    </div>
-  } @else {
-    <div class="dashboard">
-      <!-- Métricas Cards -->
-      @if (stats()) {
-        <div class="metrics">
+  <div class="dashboard">
+    <!-- Métricas Cards: Skeleton durante primeiro carregamento -->
+    @if (statsLoading() && isFirstLoad()) {
+      <div class="metrics">
+        @for (item of [1,2,3,4]; track item) {
+          <app-metric-card-skeleton [animationDelay]="(item * 0.1) + 's'"></app-metric-card-skeleton>
+        }
+      </div>
+    } @else if (stats()) {
+      <div class="metrics">
           <app-metric-card
             icon="engineering"
             iconColor="#0069ff"
@@ -80,68 +80,97 @@
       }
 
       <div class="content-grid">
-        <!-- Motores em Alerta -->
-        <div class="card motores-alerta-card fade-in-up scroll-reveal" style="animation-delay: 0.5s;">
-          <div class="card-header">
-            <div class="card-title">
-              <span class="icon">engineering</span>
-              <span>{{ 'home.supervisor.motoresEmAlerta' | translate }}</span>
+        <!-- Motores em Alerta: Skeleton durante primeiro carregamento -->
+        @if (motoresLoading() && isFirstLoad()) {
+          <div class="card motores-alerta-card fade-in-up scroll-reveal" style="animation-delay: 0.5s;">
+            <div class="card-header">
+              <div class="card-title">
+                <span class="icon">engineering</span>
+                <span>{{ 'home.supervisor.motoresEmAlerta' | translate }}</span>
+              </div>
+            </div>
+            <div class="card-body">
+              @for (item of [1,2,3,4,5]; track item) {
+                <div class="motor-item" style="pointer-events: none;">
+                  <div class="motor-content" style="flex: 1;">
+                    <app-skeleton type="text" width="120px" height="20px" style="margin-bottom: 8px;"></app-skeleton>
+                    <app-skeleton type="text" width="150px" height="16px" style="margin-bottom: 4px;"></app-skeleton>
+                    <app-skeleton type="text" width="100px" height="14px"></app-skeleton>
+                  </div>
+                </div>
+              }
             </div>
           </div>
-          <div class="card-body">
-            @if (motoresAlerta().length > 0) {
-              <div class="motores-list">
-                @for (motor of motoresAlerta(); track motor.id) {
-                  <a (click)="openMotor(motor)" class="motor-item">
-                    <div class="motor-content">
-                      <div class="motor-header">
-                        <span class="motor-serie">{{ motor.serie_motor }}</span>
-                        <span class="motor-status" [class]="getStatusAlertaClass(motor.status_alerta)">
-                          {{ 'home.supervisor.statusAlerta.' + motor.status_alerta | translate }}
-                        </span>
+        } @else {
+          <div class="card motores-alerta-card fade-in-up scroll-reveal" style="animation-delay: 0.5s;">
+            <div class="card-header">
+              <div class="card-title">
+                <span class="icon">engineering</span>
+                <span>{{ 'home.supervisor.motoresEmAlerta' | translate }}</span>
+              </div>
+            </div>
+            <div class="card-body">
+              @if (motoresAlerta().length > 0) {
+                <div class="motores-list">
+                  @for (motor of motoresAlerta(); track motor.id) {
+                    <a (click)="openMotor(motor)" class="motor-item">
+                      <div class="motor-content">
+                        <div class="motor-header">
+                          <span class="motor-serie">{{ motor.serie_motor }}</span>
+                          <span class="motor-status" [class]="getStatusAlertaClass(motor.status_alerta)">
+                            {{ 'home.supervisor.statusAlerta.' + motor.status_alerta | translate }}
+                          </span>
+                        </div>
+                        <div class="motor-info">
+                          <span class="motor-marca-modelo">{{ motor.marca }} {{ motor.modelo }}</span>
+                          @if (motor.cliente_nome) {
+                            <span class="motor-cliente">{{ motor.cliente_nome }}</span>
+                          }
+                        </div>
+                        <div class="motor-tbo">
+                          <span class="tbo-label">{{ 'home.supervisor.horasOperacao' | translate }}:</span>
+                          <span class="tbo-value">{{ motor.horas_operacao }}h / {{ motor.tbo }}h</span>
+                          <span class="tbo-percentual">({{ motor.percentual_tbo.toFixed(1) }}%)</span>
+                        </div>
                       </div>
-                      <div class="motor-info">
-                        <span class="motor-marca-modelo">{{ motor.marca }} {{ motor.modelo }}</span>
-                        @if (motor.cliente_nome) {
-                          <span class="motor-cliente">{{ motor.cliente_nome }}</span>
-                        }
-                      </div>
-                      <div class="motor-tbo">
-                        <span class="tbo-label">{{ 'home.supervisor.horasOperacao' | translate }}:</span>
-                        <span class="tbo-value">{{ motor.horas_operacao }}h / {{ motor.tbo }}h</span>
-                        <span class="tbo-percentual">({{ motor.percentual_tbo.toFixed(1) }}%)</span>
-                      </div>
-                    </div>
-                    <span class="icon motor-arrow">arrow_forward_ios</span>
+                      <span class="icon motor-arrow">arrow_forward_ios</span>
+                    </a>
+                  }
+                </div>
+                <div class="card-footer">
+                  <a [routerLink]="['/private/motor']" class="view-all-link">
+                    {{ 'home.supervisor.viewAllMotors' | translate }}
+                    <span class="icon small">chevron_right</span>
                   </a>
-                }
-              </div>
-              <div class="card-footer">
-                <a [routerLink]="['/private/motor']" class="view-all-link">
-                  {{ 'home.supervisor.viewAllMotors' | translate }}
-                  <span class="icon small">chevron_right</span>
-                </a>
-              </div>
-            } @else {
-              <div class="empty-state">
-                <span class="icon large">check_circle</span>
-                <p>{{ 'home.supervisor.noMotoresAlerta' | translate }}</p>
-              </div>
-            }
+                </div>
+              } @else if (!isFirstLoad() || !motoresLoading()) {
+                <div class="empty-state">
+                  <span class="icon large">check_circle</span>
+                  <p>{{ 'home.supervisor.noMotoresAlerta' | translate }}</p>
+                </div>
+              }
+            </div>
           </div>
-        </div>
+        }
 
-        <!-- OS Pendentes -->
-        <app-task-list 
-          [tasks]="osPendentes()"
-          titleKey="home.supervisor.osPendentes"
-          icon="pending_actions"
-          emptyMessageKey="home.supervisor.noOsPendentes"
-          viewAllLink="/private/service-order"
-          viewAllTextKey="home.supervisor.viewAllOS"
-          animationDelay="0.6s"
-          (taskClick)="openOs($event)">
-        </app-task-list>
+        <!-- OS Pendentes: Skeleton durante primeiro carregamento -->
+        @if (osLoading() && isFirstLoad()) {
+          <app-task-list-skeleton 
+            animationDelay="0.6s"
+            [itemCount]="5">
+          </app-task-list-skeleton>
+        } @else {
+          <app-task-list 
+            [tasks]="osPendentes()"
+            titleKey="home.supervisor.osPendentes"
+            icon="pending_actions"
+            emptyMessageKey="home.supervisor.noOsPendentes"
+            viewAllLink="/private/service-order"
+            viewAllTextKey="home.supervisor.viewAllOS"
+            animationDelay="0.6s"
+            (taskClick)="openOs($event)">
+          </app-task-list>
+        }
 
         <!-- Ações Rápidas -->
         <div class="card actions-card fade-in-up scroll-reveal" style="animation-delay: 0.7s;">
@@ -214,7 +243,6 @@
 
       </div>
     </div>
-  }
 
   <!-- PowerBI Section -->
   <div class="powerbi-section fade-in-up scroll-reveal" id="powerbi-section" style="animation-delay: 0.9s;">

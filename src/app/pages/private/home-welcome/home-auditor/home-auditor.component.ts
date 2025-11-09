@@ -9,8 +9,11 @@ import { CabecalhoOrdem } from 'src/app/interfaces/cabecalho-ordem';
 import { AlertaConformidade } from 'src/app/interfaces/alerta-conformidade';
 import { Riscos } from 'src/app/interfaces/riscos';
 import { MetricCardComponent } from 'src/app/shared/components/metric-card/metric-card.component';
+import { MetricCardSkeletonComponent } from 'src/app/shared/components/metric-card-skeleton/metric-card-skeleton.component';
 import { TaskListComponent } from 'src/app/shared/components/task-list/task-list.component';
+import { TaskListSkeletonComponent } from 'src/app/shared/components/task-list-skeleton/task-list-skeleton.component';
 import { ActionButtonComponent } from 'src/app/shared/components/action-button/action-button.component';
+import { SkeletonComponent } from 'src/app/shared/components/skeleton/skeleton.component';
 import { formatCurrentMonth, formatCurrentWeek, formatLast30Days } from 'src/app/shared/utils/period-formatter.util';
 
 interface AuditorStats {
@@ -34,8 +37,11 @@ interface AuditorStats {
     TranslateModule,
     RouterModule,
     MetricCardComponent,
+    MetricCardSkeletonComponent,
     TaskListComponent,
-    ActionButtonComponent
+    TaskListSkeletonComponent,
+    ActionButtonComponent,
+    SkeletonComponent
   ],
   templateUrl: './home-auditor.component.html',
   styleUrl: './home-auditor.component.scss',
@@ -52,8 +58,12 @@ export class HomeAuditorComponent implements OnInit, AfterViewInit {
   stats = signal<AuditorStats | null>(null);
   alertasConformidade = signal<AlertaConformidade[]>([]);
   riscos = signal<Riscos | null>(null);
-  loading = signal<boolean>(true);
   refreshing = signal<boolean>(false);
+  readonly isFirstLoad = signal<boolean>(true);
+  readonly statsLoading = signal<boolean>(false);
+  readonly osLoading = signal<boolean>(false);
+  readonly alertasLoading = signal<boolean>(false);
+  readonly riscosLoading = signal<boolean>(false);
 
   // Períodos formatados
   currentMonth = formatCurrentMonth(this.dateFormatter);
@@ -97,73 +107,155 @@ export class HomeAuditorComponent implements OnInit, AfterViewInit {
   }
 
   loadData(showLoading: boolean = true) {
-    if (showLoading) {
-      this.loading.set(true);
+    const isFirstLoad = this.isFirstLoad();
+    const isRefresh = !isFirstLoad && !showLoading;
+
+    if (isRefresh) {
+      this.refreshing.set(true);
     }
-    
-    let osLoaded = false;
+
+    // Carregar tudo em paralelo desde o início (não há dependências)
     let statsLoaded = false;
+    let osLoaded = false;
     let alertasLoaded = false;
     let riscosLoaded = false;
-    
+
     const checkComplete = () => {
-      if (osLoaded && statsLoaded && alertasLoaded && riscosLoaded && showLoading) {
-        this.loading.set(false);
-      }
-    };
-    
-    // Carregar dados em paralelo
-    this.ordemService.listarOsConcluidasRecentes(5).subscribe({
-      next: (ordens: CabecalhoOrdem[]) => {
-        this.osConcluidasRecentes.set(ordens);
-        osLoaded = true;
-        checkComplete();
-      },
-      error: (err: unknown) => {
-        console.error('Erro ao carregar OS concluídas:', err);
-        osLoaded = true;
-        if (showLoading) {
-          this.loading.set(false);
+      if (statsLoaded && osLoaded && alertasLoaded && riscosLoaded) {
+        if (isFirstLoad) {
+          this.isFirstLoad.set(false);
+        }
+        if (isRefresh) {
+          setTimeout(() => {
+            this.refreshing.set(false);
+          }, 200);
         }
       }
+    };
+
+    // Carregar tudo em paralelo
+    this.loadStats(isFirstLoad, () => {
+      statsLoaded = true;
+      checkComplete();
     });
 
+    this.loadOs(isFirstLoad, () => {
+      osLoaded = true;
+      checkComplete();
+    });
+
+    this.loadAlertas(isFirstLoad, () => {
+      alertasLoaded = true;
+      checkComplete();
+    });
+
+    this.loadRiscos(isFirstLoad, () => {
+      riscosLoaded = true;
+      checkComplete();
+    });
+  }
+
+  private loadStats(isFirstLoad: boolean, callback: () => void) {
+    if (isFirstLoad) {
+      this.statsLoading.set(true);
+    }
+
+    const startTime = Date.now();
     this.ordemService.getEstatisticasAuditor().subscribe({
       next: (stats: AuditorStats) => {
-        this.stats.set(stats);
-        statsLoaded = true;
-        checkComplete();
+        const loadTime = Date.now() - startTime;
+        if (isFirstLoad) {
+          if (loadTime < 300) {
+            setTimeout(() => {
+              this.stats.set(stats);
+              this.statsLoading.set(false);
+              callback();
+            }, Math.max(0, 300 - loadTime));
+          } else {
+            this.stats.set(stats);
+            this.statsLoading.set(false);
+            callback();
+          }
+        } else {
+          this.stats.set(stats);
+          callback();
+        }
       },
       error: (err: unknown) => {
         console.error('Erro ao carregar estatísticas:', err);
-        statsLoaded = true;
-        checkComplete();
+        if (isFirstLoad) {
+          this.statsLoading.set(false);
+        }
+        callback();
       }
     });
+  }
+
+  private loadOs(isFirstLoad: boolean, callback: () => void) {
+    if (isFirstLoad) {
+      this.osLoading.set(true);
+    }
+
+    this.ordemService.listarOsConcluidasRecentes(5).subscribe({
+      next: (ordens: CabecalhoOrdem[]) => {
+        this.osConcluidasRecentes.set(ordens);
+        if (isFirstLoad) {
+          this.osLoading.set(false);
+        }
+        callback();
+      },
+      error: (err: unknown) => {
+        console.error('Erro ao carregar OS concluídas:', err);
+        if (isFirstLoad) {
+          this.osLoading.set(false);
+        }
+        callback();
+      }
+    });
+  }
+
+  private loadAlertas(isFirstLoad: boolean, callback: () => void) {
+    if (isFirstLoad) {
+      this.alertasLoading.set(true);
+    }
 
     this.ordemService.listarAlertasConformidade(10).subscribe({
       next: (alertas: AlertaConformidade[]) => {
         this.alertasConformidade.set(alertas);
-        alertasLoaded = true;
-        checkComplete();
+        if (isFirstLoad) {
+          this.alertasLoading.set(false);
+        }
+        callback();
       },
       error: (err: unknown) => {
         console.error('Erro ao carregar alertas:', err);
-        alertasLoaded = true;
-        checkComplete();
+        if (isFirstLoad) {
+          this.alertasLoading.set(false);
+        }
+        callback();
       }
     });
+  }
+
+  private loadRiscos(isFirstLoad: boolean, callback: () => void) {
+    if (isFirstLoad) {
+      this.riscosLoading.set(true);
+    }
 
     this.ordemService.getRiscos().subscribe({
       next: (riscos: Riscos) => {
         this.riscos.set(riscos);
-        riscosLoaded = true;
-        checkComplete();
+        if (isFirstLoad) {
+          this.riscosLoading.set(false);
+        }
+        callback();
       },
       error: (err: unknown) => {
         console.error('Erro ao carregar riscos:', err);
-        riscosLoaded = true;
-        checkComplete();
+        if (isFirstLoad) {
+          this.riscosLoading.set(false);
+        }
+        callback();
       }
     });
   }
@@ -214,18 +306,11 @@ export class HomeAuditorComponent implements OnInit, AfterViewInit {
 
   refreshData() {
     if (this.refreshing()) {
-      return; // Evitar múltiplos cliques
+      return;
     }
 
     this.refreshing.set(true);
-    
-    // Recarregar dados sem mostrar o loading geral
-    this.loadData(false);
-    
-    // Resetar o estado de refreshing após um delay
-    setTimeout(() => {
-      this.refreshing.set(false);
-    }, 800);
+    this.loadData(false); // showLoading = false para não mostrar skeleton
   }
 }
 

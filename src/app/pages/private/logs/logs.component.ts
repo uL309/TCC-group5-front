@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, AfterViewInit, inject, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ViewChild, AfterViewInit, inject, ChangeDetectorRef, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatTableModule, MatTableDataSource } from '@angular/material/table';
 import { MatPaginatorModule, MatPaginator } from '@angular/material/paginator';
@@ -8,8 +8,8 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { TableSkeletonComponent } from 'src/app/shared/components/table-skeleton/table-skeleton.component';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -44,9 +44,9 @@ import { ToastrService } from 'ngx-toastr';
     MatSelectModule,
     MatButtonModule,
     MatIconModule,
-    MatProgressSpinnerModule,
     MatTooltipModule,
     MatDatepickerModule,
+    TableSkeletonComponent,
     MatNativeDateModule,
     FormsModule,
     ReactiveFormsModule,
@@ -64,7 +64,8 @@ export class LogsComponent implements OnInit, AfterViewInit {
   // Default to showing targetUserId column for USER logs
   displayedColumns: string[] = ['timestamp', 'operationType', 'controllerMethod', 'username', 'targetUserId'];
   dataSource = new MatTableDataSource<LogEntry | UserLogEntry | ClienteLogEntry | FornecedorLogEntry | MotorLogEntry | PecasLogEntry | OrdemServicoLogEntry>([]);
-  isLoading = false;
+  readonly isLoading = signal<boolean>(false);
+  readonly isFirstLoad = signal<boolean>(true);
   totalElements = 0;
   pageSize = 50;
   pageIndex = 0;
@@ -124,7 +125,10 @@ export class LogsComponent implements OnInit, AfterViewInit {
   }
   
   loadLogs(): void {
-    this.isLoading = true;
+    const isFirstLoad = this.isFirstLoad();
+    if (isFirstLoad) {
+      this.isLoading.set(true);
+    }
     
     const { 
       logType, username, entityId, operationType, 
@@ -133,7 +137,9 @@ export class LogsComponent implements OnInit, AfterViewInit {
     
     if (!logType) {
       this.toast.error('Tipo de log é obrigatório', 'Erro');
-      this.isLoading = false;
+      if (isFirstLoad) {
+        this.isLoading.set(false);
+      }
       return;
     }
     
@@ -154,7 +160,10 @@ export class LogsComponent implements OnInit, AfterViewInit {
         console.log('Sample log entry:', response.content[0]);
         this.dataSource.data = response.content;
         this.totalElements = response.totalElements;
-        this.isLoading = false;
+        if (isFirstLoad) {
+          this.isFirstLoad.set(false);
+          this.isLoading.set(false);
+        }
         
         // Update column titles based on log type
         this.updateEntityIdColumn(logType);
@@ -162,7 +171,10 @@ export class LogsComponent implements OnInit, AfterViewInit {
       error: (error) => {
         this.toast.error('Erro ao carregar logs', 'Erro');
         console.error('Error loading logs:', error);
-        this.isLoading = false;
+        if (isFirstLoad) {
+          this.isFirstLoad.set(false);
+          this.isLoading.set(false);
+        }
       }
     });
   }
@@ -210,8 +222,7 @@ export class LogsComponent implements OnInit, AfterViewInit {
   }
   
   exportToCsv(): void {
-    this.isLoading = true;
-    
+    // Não mostrar loading para exportação, apenas toast
     const { 
       logType, username, entityId, operationType, 
       startDate, endDate
@@ -219,7 +230,6 @@ export class LogsComponent implements OnInit, AfterViewInit {
     
     if (!logType) {
       this.toast.error('Tipo de log é obrigatório', 'Erro');
-      this.isLoading = false;
       return;
     }
     
@@ -236,12 +246,10 @@ export class LogsComponent implements OnInit, AfterViewInit {
         const filename = `airtrack_logs_${logType}_${date}.csv`;
         saveAs(blob, filename);
         this.toast.success('Logs exportados com sucesso', 'Sucesso');
-        this.isLoading = false;
       },
       error: (error) => {
         this.toast.error('Erro ao exportar logs', 'Erro');
         console.error('Error exporting logs:', error);
-        this.isLoading = false;
       }
     });
   }

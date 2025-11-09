@@ -73,7 +73,7 @@
         color="primary" 
         (click)="exportToCsv()" 
         matTooltip="Exportar logs para CSV"
-        [disabled]="isLoading"
+        [disabled]="isLoading()"
       >
         <mat-icon>download</mat-icon>
         Exportar CSV
@@ -82,13 +82,21 @@
   </form>
 </div>
 
-@if (isLoading) {
-  <div class="flex justify-center my-8">
-    <mat-spinner diameter="40"></mat-spinner>
-  </div>
-} @else {
-  <div class="mat-elevation-z8 rounded-lg overflow-hidden">
-    <div class="overflow-x-auto">
+<div class="mat-elevation-z8 rounded-lg overflow-hidden">
+  <div class="overflow-x-auto">
+    @if (isLoading() && isFirstLoad()) {
+      <app-table-skeleton 
+        [rows]="10"
+        [columns]="[
+          { headerWidth: '180px', width: '180px', height: '14px' },
+          { headerWidth: '120px', width: '120px', height: '14px' },
+          { headerWidth: '200px', width: '200px', height: '14px' },
+          { headerWidth: '150px', width: '150px', height: '14px' },
+          { headerWidth: '120px', width: '120px', height: '14px' }
+        ]">
+      </app-table-skeleton>
+      <div style="height: 56px;"></div>
+    } @else {
       <table mat-table [dataSource]="dataSource" matSort class="w-full">
         <!-- Timestamp Column -->
         <ng-container matColumnDef="timestamp">
@@ -170,8 +178,10 @@
           </td>
         </tr>
       </table>
-    </div>
-    
+    }
+  </div>
+  
+  @if (!isLoading() || !isFirstLoad()) {
     <mat-paginator 
       [length]="totalElements"
       [pageSize]="pageSize"
@@ -180,5 +190,5 @@
       showFirstLastButtons
       [attr.aria-label]="'logs.selectPage' | translate"
     ></mat-paginator>
-  </div>
-}
+  }
+</div>
