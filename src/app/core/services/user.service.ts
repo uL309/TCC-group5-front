@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Usuario } from '../../interfaces/usuario';
 import { UserRole } from '../models/user-role.enum';
+import { UserStats } from '../../interfaces/user-stats';
 
 @Injectable({
   providedIn: 'root'
@@ -34,5 +35,12 @@ export class UserService {
   buscarPorId(id: string | null, role: UserRole) : Observable<Usuario>{
     const url = `${this.API}/ge?param=${id}&role=${role}`
     return this.httpClient.get<Usuario>(url)
+  }
+
+  /**
+   * Busca estatísticas de usuários para administrador
+   */
+  getUserStats(): Observable<UserStats> {
+    return this.httpClient.get<UserStats>(`${this.API}/admin/users/stats`);
   }
 }

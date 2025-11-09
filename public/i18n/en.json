@@ -418,6 +418,36 @@
         "PROXIMO": "Near",
         "OK": "OK"
       }
+    },
+    "admin": {
+      "dashboardTitle": "Administrative Dashboard",
+      "dashboardSubtitle": "System overview and management",
+      "viewDashboard": "View Dashboard",
+      "totalOS": "Total SO",
+      "totalUsuariosAtivos": "Active Users",
+      "totalMotoresAtivos": "Active Motors",
+      "alertasCriticos": "Critical Alerts",
+      "roleSummary": "Role Summary",
+      "engenheiro": "Engineer",
+      "supervisor": "Supervisor",
+      "auditor": "Auditor",
+      "osEmAndamento": "In Progress SO",
+      "osPendentes": "Pending SO",
+      "osConcluidas": "Completed SO",
+      "taxaConclusao": "Completion Rate",
+      "users": "users",
+      "adminManagement": "Administrative Management",
+      "activeUsers": "Active Users",
+      "recentLogs": "Recent Logs",
+      "viewAllLogs": "View All Logs",
+      "quickActions": "Quick Actions",
+      "manageUsers": "Manage Users",
+      "viewLogs": "View Audit Logs",
+      "viewAllOS": "View All SO",
+      "viewMotors": "View Motors",
+      "criticalAlerts": "Critical Alerts",
+      "motoresTboExpirado": "Motors TBO Expired",
+      "osPendentesCriticas": "Critical Pending SO"
     }
   },
   "common": {

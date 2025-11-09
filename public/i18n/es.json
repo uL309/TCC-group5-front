@@ -419,6 +419,36 @@
         "PROXIMO": "Próximo",
         "OK": "OK"
       }
+    },
+    "admin": {
+      "dashboardTitle": "Panel Administrativo",
+      "dashboardSubtitle": "Visión general y gestión del sistema",
+      "viewDashboard": "Ver Dashboard",
+      "totalOS": "Total de OS",
+      "totalUsuariosAtivos": "Usuarios Activos",
+      "totalMotoresAtivos": "Motores Activos",
+      "alertasCriticos": "Alertas Críticos",
+      "roleSummary": "Resumen por Rol",
+      "engenheiro": "Ingeniero",
+      "supervisor": "Supervisor",
+      "auditor": "Auditor",
+      "osEmAndamento": "OS en Progreso",
+      "osPendentes": "OS Pendientes",
+      "osConcluidas": "OS Completadas",
+      "taxaConclusao": "Tasa de Conclusión",
+      "users": "usuarios",
+      "adminManagement": "Gestión Administrativa",
+      "activeUsers": "Usuarios Activos",
+      "recentLogs": "Logs Recientes",
+      "viewAllLogs": "Ver Todos los Logs",
+      "quickActions": "Acciones Rápidas",
+      "manageUsers": "Gestionar Usuarios",
+      "viewLogs": "Ver Logs de Auditoría",
+      "viewAllOS": "Ver Todas las OS",
+      "viewMotors": "Ver Motores",
+      "criticalAlerts": "Alertas Críticos",
+      "motoresTboExpirado": "Motores TBO Expirado",
+      "osPendentesCriticas": "OS Pendientes Críticas"
     }
   },
   "common": {

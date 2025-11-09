@@ -4,6 +4,8 @@
   <app-home-auditor></app-home-auditor>
 } @else if (isSupervisor()) {
   <app-home-supervisor></app-home-supervisor>
+} @else if (isAdmin()) {
+  <app-home-admin></app-home-admin>
 } @else {
   <div class="p-4">
     <button mat-flat-button (click)="downloadPdf()" class="btn btn-primary">

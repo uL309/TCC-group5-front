@@ -9,6 +9,7 @@ import { CabecalhoOrdem } from 'src/app/interfaces/cabecalho-ordem';
 import { MotorAlerta } from 'src/app/interfaces/motor-alerta';
 import { AlertaConformidade } from 'src/app/interfaces/alerta-conformidade';
 import { Riscos } from 'src/app/interfaces/riscos';
+import { AdminStats } from 'src/app/interfaces/admin-stats';
 import { FileUploadResponse, AnexoOrdemServico } from 'src/app/interfaces/file-upload';
 import { FileUploadService } from './file-upload.service';
 
@@ -654,6 +655,15 @@ export class CabecalhoOrdemService {
   getRiscos(): Observable<Riscos> {
     return this.httpClient.get<Riscos>(
       `${this.API}${this.PATH}/auditor/riscos`
+    );
+  }
+
+  /**
+   * Busca estatísticas gerais para administrador
+   */
+  getEstatisticasAdmin(): Observable<AdminStats> {
+    return this.httpClient.get<AdminStats>(
+      `${this.API}${this.PATH}/admin/stats`
     );
   }
 }

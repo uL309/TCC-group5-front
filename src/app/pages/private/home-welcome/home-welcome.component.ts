@@ -8,6 +8,7 @@ import { UserRole } from '../../../core/models/user-role.enum';
 import { HomeEngenheiroComponent } from './home-engenheiro/home-engenheiro.component';
 import { HomeAuditorComponent } from './home-auditor/home-auditor.component';
 import { HomeSupervisorComponent } from './home-supervisor/home-supervisor.component';
+import { HomeAdminComponent } from './home-admin/home-admin.component';
 
 @Component({
   selector: 'app-home-welcome',
@@ -17,7 +18,8 @@ import { HomeSupervisorComponent } from './home-supervisor/home-supervisor.compo
     MatButtonModule,
     HomeEngenheiroComponent,
     HomeAuditorComponent,
-    HomeSupervisorComponent
+    HomeSupervisorComponent,
+    HomeAdminComponent
   ],
   templateUrl: './home-welcome.component.html',
   styleUrl: './home-welcome.component.scss',
@@ -32,6 +34,7 @@ export class HomeWelcomeComponent {
   isEngenheiro = computed(() => this.role() === UserRole.ENGENHEIRO);
   isAuditor = computed(() => this.role() === UserRole.AUDITOR);
   isSupervisor = computed(() => this.role() === UserRole.SUPERVISOR);
+  isAdmin = computed(() => this.role() === UserRole.ADMIN);
   
   constructor(private report: ReportService){}
 
