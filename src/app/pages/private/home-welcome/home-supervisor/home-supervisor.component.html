@@ -1,0 +1,240 @@
+<div class="home-container">
+  <!-- Header -->
+  <div class="header fade-in">
+    <div class="header-content">
+      <div>
+        <h1 class="greeting">{{ 'home.supervisor.dashboardTitle' | translate }}</h1>
+        <p class="subtitle">{{ 'home.supervisor.dashboardSubtitle' | translate }}</p>
+      </div>
+      <div class="header-actions">
+        <app-action-button
+          icon="insights"
+          labelKey="home.supervisor.viewDashboard"
+          variant="link"
+          (buttonClick)="scrollToPowerBI()">
+        </app-action-button>
+        <app-action-button
+          icon="refresh"
+          labelKey="common_action.refresh"
+          variant="refresh"
+          [loading]="refreshing()"
+          [disabled]="refreshing()"
+          (buttonClick)="refreshData()">
+        </app-action-button>
+        <app-action-button
+          icon="download"
+          labelKey="home.downloadReport"
+          variant="primary"
+          (buttonClick)="downloadPdf()">
+        </app-action-button>
+      </div>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>{{ 'common.loading' | translate }}</p>
+    </div>
+  } @else {
+    <div class="dashboard">
+      <!-- Métricas Cards -->
+      @if (stats()) {
+        <div class="metrics">
+          <app-metric-card
+            icon="engineering"
+            iconColor="#0069ff"
+            iconBackground="rgba(0, 105, 255, 0.1)"
+            [value]="stats()!.total_motores || 0"
+            labelKey="home.supervisor.totalMotores"
+            animationDelay="0.1s">
+          </app-metric-card>
+          
+          <app-metric-card
+            icon="warning"
+            iconColor="#ff9800"
+            iconBackground="rgba(255, 152, 0, 0.1)"
+            [value]="getTotalMotoresAlerta()"
+            labelKey="home.supervisor.motoresTboAlerta"
+            animationDelay="0.2s">
+          </app-metric-card>
+          
+          <app-metric-card
+            icon="pending_actions"
+            iconColor="#ffc107"
+            iconBackground="rgba(255, 193, 7, 0.1)"
+            [value]="stats()!.os_pendentes || 0"
+            labelKey="home.supervisor.osPendentes"
+            animationDelay="0.3s">
+          </app-metric-card>
+          
+          <app-metric-card
+            icon="business"
+            iconColor="#9c27b0"
+            iconBackground="rgba(156, 39, 176, 0.1)"
+            [value]="stats()!.total_fornecedores || 0"
+            labelKey="home.supervisor.totalFornecedores"
+            animationDelay="0.4s">
+          </app-metric-card>
+        </div>
+      }
+
+      <div class="content-grid">
+        <!-- Motores em Alerta -->
+        <div class="card motores-alerta-card fade-in-up scroll-reveal" style="animation-delay: 0.5s;">
+          <div class="card-header">
+            <div class="card-title">
+              <span class="icon">engineering</span>
+              <span>{{ 'home.supervisor.motoresEmAlerta' | translate }}</span>
+            </div>
+          </div>
+          <div class="card-body">
+            @if (motoresAlerta().length > 0) {
+              <div class="motores-list">
+                @for (motor of motoresAlerta(); track motor.id) {
+                  <a (click)="openMotor(motor)" class="motor-item">
+                    <div class="motor-content">
+                      <div class="motor-header">
+                        <span class="motor-serie">{{ motor.serie_motor }}</span>
+                        <span class="motor-status" [class]="getStatusAlertaClass(motor.status_alerta)">
+                          {{ 'home.supervisor.statusAlerta.' + motor.status_alerta | translate }}
+                        </span>
+                      </div>
+                      <div class="motor-info">
+                        <span class="motor-marca-modelo">{{ motor.marca }} {{ motor.modelo }}</span>
+                        @if (motor.cliente_nome) {
+                          <span class="motor-cliente">{{ motor.cliente_nome }}</span>
+                        }
+                      </div>
+                      <div class="motor-tbo">
+                        <span class="tbo-label">{{ 'home.supervisor.horasOperacao' | translate }}:</span>
+                        <span class="tbo-value">{{ motor.horas_operacao }}h / {{ motor.tbo }}h</span>
+                        <span class="tbo-percentual">({{ motor.percentual_tbo.toFixed(1) }}%)</span>
+                      </div>
+                    </div>
+                    <span class="icon motor-arrow">arrow_forward_ios</span>
+                  </a>
+                }
+              </div>
+              <div class="card-footer">
+                <a [routerLink]="['/private/motor']" class="view-all-link">
+                  {{ 'home.supervisor.viewAllMotors' | translate }}
+                  <span class="icon small">chevron_right</span>
+                </a>
+              </div>
+            } @else {
+              <div class="empty-state">
+                <span class="icon large">check_circle</span>
+                <p>{{ 'home.supervisor.noMotoresAlerta' | translate }}</p>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- OS Pendentes -->
+        <app-task-list 
+          [tasks]="osPendentes()"
+          titleKey="home.supervisor.osPendentes"
+          icon="pending_actions"
+          emptyMessageKey="home.supervisor.noOsPendentes"
+          viewAllLink="/private/service-order"
+          viewAllTextKey="home.supervisor.viewAllOS"
+          animationDelay="0.6s"
+          (taskClick)="openOs($event)">
+        </app-task-list>
+
+        <!-- Ações Rápidas -->
+        <div class="card actions-card fade-in-up scroll-reveal" style="animation-delay: 0.7s;">
+          <div class="card-header">
+            <div class="card-title">
+              <span class="icon">flash_on</span>
+              <span>{{ 'home.supervisor.quickActions' | translate }}</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="actions-list">
+              <a (click)="openCreateOs()" class="action-item">
+                <div class="action-icon" style="background: rgba(0, 105, 255, 0.1);">
+                  <span class="icon" style="color: #0069ff;">add</span>
+                </div>
+                <span class="action-label">{{ 'home.supervisor.createOS' | translate }}</span>
+              </a>
+              <a [routerLink]="['/private/motor']" class="action-item">
+                <div class="action-icon" style="background: rgba(76, 175, 80, 0.1);">
+                  <span class="icon" style="color: #4caf50;">engineering</span>
+                </div>
+                <span class="action-label">{{ 'home.supervisor.manageMotors' | translate }}</span>
+              </a>
+              <a [routerLink]="['/private/fornecedor']" class="action-item">
+                <div class="action-icon" style="background: rgba(156, 39, 176, 0.1);">
+                  <span class="icon" style="color: #9c27b0;">business</span>
+                </div>
+                <span class="action-label">{{ 'home.supervisor.manageSuppliers' | translate }}</span>
+              </a>
+              <a [routerLink]="['/private/service-order']" class="action-item">
+                <div class="action-icon" style="background: rgba(255, 152, 0, 0.1);">
+                  <span class="icon" style="color: #ff9800;">assignment</span>
+                </div>
+                <span class="action-label">{{ 'home.supervisor.viewAllOS' | translate }}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Estatísticas de Gestão -->
+        @if (stats()) {
+          <div class="card summary-card fade-in-up scroll-reveal stats-below-actions" style="animation-delay: 0.8s;">
+            <div class="card-header">
+              <div class="card-title">
+                <span class="icon">dashboard</span>
+                <span>{{ 'home.supervisor.managementStats' | translate }}</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="summary-content">
+                <div class="summary-item">
+                  <span class="summary-label">{{ 'home.supervisor.osEmAndamento' | translate }}</span>
+                  <span class="summary-value">{{ stats()!.os_em_andamento || 0 }}</span>
+                </div>
+                <div class="summary-item">
+                  <div class="summary-label-wrapper">
+                    <span class="summary-label">{{ 'home.supervisor.osConcluidasMes' | translate }}</span>
+                    <span class="summary-period">({{ currentMonth }})</span>
+                  </div>
+                  <span class="summary-value">{{ stats()!.os_concluidas_mes || 0 }}</span>
+                </div>
+                <div class="summary-item">
+                  <span class="summary-label">{{ 'home.supervisor.motoresTboExpirado' | translate }}</span>
+                  <span class="summary-value" style="color: #f44336;">{{ stats()!.motores_tbo_expirado || 0 }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+
+      </div>
+    </div>
+  }
+
+  <!-- PowerBI Section -->
+  <div class="powerbi-section fade-in-up scroll-reveal" id="powerbi-section" style="animation-delay: 0.9s;">
+    <div class="section-header">
+      <h2 class="section-title">
+        <span class="icon">bar_chart</span>
+        {{ 'home.powerbi.title' | translate }}
+      </h2>
+      <p class="section-description">{{ 'home.powerbi.description' | translate }}</p>
+    </div>
+    <div class="powerbi-container">
+      <iframe 
+        title="AirTrack Dashboard" 
+        width="100%" 
+        height="100%"
+        src="https://app.powerbi.com/view?r=eyJrIjoiN2U2MzViYTItZmIyZi00OTllLWI3NzktYjNjOWE0MTBkZjY4IiwidCI6IjJkOTE1ODg3LTAzYTUtNGQ3ZS05MjY3LWQ5MjYwNTViZTNiNyJ9" 
+        frameborder="0" 
+        allowFullScreen="true">
+      </iframe>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,50 @@
+<div class="card tasks-card fade-in-up scroll-reveal" [style.animation-delay]="animationDelay">
+  <div class="card-header">
+    <div class="card-title">
+      <span class="icon">{{ icon }}</span>
+      <span>
+        @if (titleKey) {
+          {{ titleKey | translate }}
+        } @else {
+          {{ title }}
+        }
+      </span>
+    </div>
+  </div>
+  <div class="card-body">
+    @if (tasks.length > 0) {
+      <div class="tasks-list">
+        @for (task of tasks; track task.id) {
+          <app-task-item 
+            [task]="task" 
+            (taskClick)="onTaskClick(task)">
+          </app-task-item>
+        }
+      </div>
+      @if (viewAllLink) {
+        <div class="card-footer">
+          <a [routerLink]="[viewAllLink]" class="view-all-link">
+            @if (viewAllTextKey) {
+              {{ viewAllTextKey | translate }}
+            } @else {
+              {{ viewAllText }}
+            }
+            <span class="icon small">chevron_right</span>
+          </a>
+        </div>
+      }
+    } @else {
+      <div class="empty-state">
+        <span class="icon large">{{ icon }}</span>
+        <p>
+          @if (emptyMessageKey) {
+            {{ emptyMessageKey | translate }}
+          } @else {
+            {{ emptyMessage }}
+          }
+        </p>
+      </div>
+    }
+  </div>
+</div>
+

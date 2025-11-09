@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject, ViewChild, AfterViewInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -79,6 +80,8 @@ export class MotorComponent implements OnInit, AfterViewInit {
   private motorService = inject(MotorService);
   private toast = inject(ToastrService);
   private dateFormatter = inject(DateFormatterService);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
 
   ngOnInit(): void {
     this.listar();
@@ -108,6 +111,31 @@ export class MotorComponent implements OnInit, AfterViewInit {
       status: 'motor.status.label',
       acoes: 'user.action'
     };
+
+    // Verificar query parameters para abrir motor diretamente
+    this.route.queryParams.subscribe((params: { [key: string]: string }) => {
+      if (params['motorId']) {
+        const motorId = Number(params['motorId']);
+        // Limpar query params
+        this.router.navigate([], {
+          relativeTo: this.route,
+          queryParams: {},
+          replaceUrl: true
+        });
+        // Buscar motor e abrir modal
+        this.motorService.buscarPorId(motorId.toString()).subscribe({
+          next: (motor: Motor) => {
+            setTimeout(() => {
+              this.openEditMotorDialog(motor);
+            }, 300); // Pequeno delay para garantir que a página carregou
+          },
+          error: (err: unknown) => {
+            console.error('Erro ao buscar motor:', err);
+            this.toast.error('Erro ao carregar motor');
+          }
+        });
+      }
+    });
   }
 
   get selectedColumnsArray() {

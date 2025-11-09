@@ -6,6 +6,10 @@ import { environment } from '../../../environments/environment';
 import { Usuario } from '../../interfaces/usuario';
 import { UserRole } from '../models/user-role.enum';
 import { CabecalhoOrdem } from 'src/app/interfaces/cabecalho-ordem';
+import { MotorAlerta } from 'src/app/interfaces/motor-alerta';
+import { AlertaConformidade } from 'src/app/interfaces/alerta-conformidade';
+import { Riscos } from 'src/app/interfaces/riscos';
+import { AdminStats } from 'src/app/interfaces/admin-stats';
 import { FileUploadResponse, AnexoOrdemServico } from 'src/app/interfaces/file-upload';
 import { FileUploadService } from './file-upload.service';
 
@@ -571,5 +575,95 @@ export class CabecalhoOrdemService {
     };
     
     xhr.send();
+  }
+
+  /**
+   * Busca todas as ordens de serviço do engenheiro logado
+   */
+  listarPorEngenheiro(): Observable<CabecalhoOrdem[]> {
+    return this.httpClient.get<CabecalhoOrdem[]>(
+      `${this.API}${this.PATH}/engenheiro/minhas-os`
+    );
+  }
+
+  /**
+   * Busca estatísticas do engenheiro logado
+   */
+  getEstatisticasEngenheiro(): Observable<any> {
+    return this.httpClient.get<any>(
+      `${this.API}${this.PATH}/engenheiro/stats`
+    );
+  }
+
+  /**
+   * Busca OS concluídas recentes para auditoria
+   */
+  listarOsConcluidasRecentes(limit: number = 5): Observable<CabecalhoOrdem[]> {
+    return this.httpClient.get<CabecalhoOrdem[]>(
+      `${this.API}${this.PATH}/auditor/os-concluidas?limit=${limit}`
+    );
+  }
+
+  /**
+   * Busca estatísticas para auditoria
+   */
+  getEstatisticasAuditor(): Observable<any> {
+    return this.httpClient.get<any>(
+      `${this.API}${this.PATH}/auditor/stats`
+    );
+  }
+
+  /**
+   * Busca estatísticas para supervisor
+   */
+  getEstatisticasSupervisor(): Observable<any> {
+    return this.httpClient.get<any>(
+      `${this.API}${this.PATH}/supervisor/stats`
+    );
+  }
+
+  /**
+   * Busca motores em alerta (TBO próximo ou expirado)
+   */
+  listarMotoresAlerta(limit: number = 5): Observable<MotorAlerta[]> {
+    return this.httpClient.get<MotorAlerta[]>(
+      `${this.API}${this.PATH}/supervisor/motores-alerta?limit=${limit}`
+    );
+  }
+
+  /**
+   * Busca OS pendentes para supervisão
+   */
+  listarOsPendentes(limit: number = 5): Observable<CabecalhoOrdem[]> {
+    return this.httpClient.get<CabecalhoOrdem[]>(
+      `${this.API}${this.PATH}/supervisor/os-pendentes?limit=${limit}`
+    );
+  }
+
+  /**
+   * Busca alertas de conformidade para auditoria
+   */
+  listarAlertasConformidade(limit: number = 10): Observable<AlertaConformidade[]> {
+    return this.httpClient.get<AlertaConformidade[]>(
+      `${this.API}${this.PATH}/auditor/alertas-conformidade?limit=${limit}`
+    );
+  }
+
+  /**
+   * Busca resumo de riscos para auditoria
+   */
+  getRiscos(): Observable<Riscos> {
+    return this.httpClient.get<Riscos>(
+      `${this.API}${this.PATH}/auditor/riscos`
+    );
+  }
+
+  /**
+   * Busca estatísticas gerais para administrador
+   */
+  getEstatisticasAdmin(): Observable<AdminStats> {
+    return this.httpClient.get<AdminStats>(
+      `${this.API}${this.PATH}/admin/stats`
+    );
   }
 }

@@ -212,4 +212,13 @@ export class LogsService {
     
     return csvRows.join('\n');
   }
+
+  /**
+   * Busca logs recentes de todos os módulos
+   */
+  getLogsRecentes(limit: number = 10): Observable<any[]> {
+    return this.httpClient.get<any[]>(
+      `${this.API}/recentes?limit=${limit}`
+    );
+  }
 }

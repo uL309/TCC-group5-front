@@ -21,7 +21,7 @@ import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { ViewChild, AfterViewInit } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { SummaryCardComponent } from 'src/app/shared/summary-card/summary-card.component';
 import { FilterModel } from 'src/app/shared/filter-panel/filter-panel.component';
 import { FilterDialogComponent, FilterDialogData } from 'src/app/shared/filter-dialog/filter-dialog.component';
@@ -71,6 +71,7 @@ export class PecaComponent implements OnInit, AfterViewInit {
   private translate = inject(TranslateService);
   private pecaService = inject(PecaService);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
   private toast = inject(ToastrService);
   private dateFormatter = inject(DateFormatterService);
   private currencyFormatter = inject(CurrencyFormatterService);
@@ -123,6 +124,22 @@ export class PecaComponent implements OnInit, AfterViewInit {
       status: 'peca.status.label',
       acoes: 'user.action'
     };
+
+    // Verificar query parameters para abrir modal de cadastro
+    this.route.queryParams.subscribe((params: { [key: string]: string }) => {
+      if (params['openModal'] === 'create') {
+        // Limpar query params
+        this.router.navigate([], {
+          relativeTo: this.route,
+          queryParams: {},
+          replaceUrl: true
+        });
+        // Abrir modal após pequeno delay para garantir que a página carregou
+        setTimeout(() => {
+          this.openEditPecaDialog();
+        }, 300);
+      }
+    });
 
     this.dataSource.filterPredicate = (data: Peca, filter: string) => {
       const ft = filter.trim().toLowerCase();

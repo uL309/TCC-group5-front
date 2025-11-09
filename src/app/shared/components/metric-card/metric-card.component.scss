@@ -1,0 +1,144 @@
+@use "sass:map";
+@use "../../../../styles/_theme-colors.scss" as theme-colors;
+
+$neutral: theme-colors.$neutral-palette;
+$primary: theme-colors.$primary-palette;
+$primary-color: #0069ff;
+$light-bg: map.get($neutral, 100);
+$dark-bg: map.get($neutral, 6);
+$dark-text: map.get($neutral, 87);
+
+// Animations
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  opacity: 0;
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.metric-card {
+  background: $light-bg;
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  border: 1px solid map.get($neutral, 90);
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              box-shadow 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              border-color 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  cursor: default;
+  will-change: transform, box-shadow;
+
+  &:hover {
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12) !important;
+    transform: translateY(-4px) scale(1.01) !important;
+    border-color: map.get($neutral, 80) !important;
+  }
+
+  .metric-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    .icon {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 28px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-feature-settings: 'liga';
+      font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+  }
+
+  .metric-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .metric-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: map.get($neutral, 10);
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+
+  .metric-label {
+    font-size: 13px;
+    color: map.get($neutral, 60);
+    font-weight: 500;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .metric-period {
+    font-size: 11px;
+    color: map.get($neutral, 50);
+    font-weight: 400;
+    font-style: italic;
+  }
+}
+
+// Dark Mode
+::ng-deep body.dark {
+  .metric-card {
+    background: map.get($neutral, 12);
+    border-color: map.get($neutral, 20);
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                box-shadow 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                border-color 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    &:hover {
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25) !important;
+      transform: translateY(-4px) scale(1.01) !important;
+      border-color: map.get($neutral, 35) !important;
+    }
+  }
+
+  .metric-value {
+    color: $dark-text !important;
+  }
+
+  .metric-label {
+    color: map.get($neutral, 70) !important;
+  }
+
+  .metric-period {
+    color: map.get($neutral, 60) !important;
+  }
+}
+
+// Prefer reduced motion
+@media (prefers-reduced-motion: reduce) {
+  .fade-in-up {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+

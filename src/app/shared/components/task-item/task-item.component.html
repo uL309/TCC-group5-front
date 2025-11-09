@@ -1,0 +1,22 @@
+<a (click)="onTaskClick()" class="task-item">
+  <div class="task-content">
+    <div class="task-header">
+      <span class="task-id">OS #{{ task.id }}</span>
+      <span class="task-status" [class]="'status-' + (task.status_descricao?.toLowerCase() || '')">
+        {{ task.status_descricao }}
+      </span>
+    </div>
+    <div class="task-motor">{{ task.motor_nome || 'Motor não especificado' }}</div>
+    <div class="task-description">{{ task.descricao || 'Sem descrição' }}</div>
+    <div class="task-footer">
+      <span class="task-date">
+        <span class="icon small">calendar_today</span>
+        {{ formatDate(task.data_abertura) }}
+      </span>
+    </div>
+  </div>
+  @if (showArrow) {
+    <span class="icon task-arrow">arrow_forward_ios</span>
+  }
+</a>
+

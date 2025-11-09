@@ -10,7 +10,7 @@ import { MatDividerModule } from '@angular/material/divider';
 import { CommonModule, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { RouterModule } from '@angular/router';
+import { RouterModule, ActivatedRoute, Router } from '@angular/router';
 import { RegistryOsDialogComponent } from './registry-os-dialog/registry-os-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
@@ -61,6 +61,8 @@ export class OsListComponent implements OnInit {
   translate = inject(TranslateService);
   private toast = inject(ToastrService);
   private dialog = inject(MatDialog);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
   readonly osList = signal<CabecalhoOrdem[]>([]);
   readonly today = signal<Date>(new Date());
   private auth = inject(AuthService);
@@ -115,6 +117,42 @@ export class OsListComponent implements OnInit {
     setInterval(() => {
       this.today.set(new Date());
     }, 1000);
+
+    // Verificar query parameters para abrir OS diretamente ou criar nova
+    this.route.queryParams.subscribe((params: { [key: string]: string }) => {
+      if (params['osId']) {
+        const osId = Number(params['osId']);
+        // Limpar query params
+        this.router.navigate([], {
+          relativeTo: this.route,
+          queryParams: {},
+          replaceUrl: true
+        });
+        // Buscar OS e abrir modal
+        this.cabecalhoOrdemService.buscarPorId(osId).subscribe({
+          next: (os: CabecalhoOrdem) => {
+            setTimeout(() => {
+              this.openRegistryOsDialog(os);
+            }, 300); // Pequeno delay para garantir que a página carregou
+          },
+          error: (err: unknown) => {
+            console.error('Erro ao buscar OS:', err);
+            this.toast.error('Erro ao carregar OS');
+          }
+        });
+      } else if (params['openModal'] === 'create') {
+        // Limpar query params
+        this.router.navigate([], {
+          relativeTo: this.route,
+          queryParams: {},
+          replaceUrl: true
+        });
+        // Abrir modal de criação
+        setTimeout(() => {
+          this.openRegistryOsDialog();
+        }, 300); // Pequeno delay para garantir que a página carregou
+      }
+    });
   }
 
   listar() {

@@ -1,0 +1,294 @@
+<div class="home-container">
+  <!-- Header -->
+  <div class="header fade-in">
+    <div class="header-content">
+      <div>
+        <h1 class="greeting">{{ 'home.admin.dashboardTitle' | translate }}</h1>
+        <p class="subtitle">{{ 'home.admin.dashboardSubtitle' | translate }}</p>
+      </div>
+      <div class="header-actions">
+        <app-action-button
+          icon="insights"
+          labelKey="home.admin.viewDashboard"
+          variant="link"
+          (buttonClick)="scrollToPowerBI()">
+        </app-action-button>
+        <app-action-button
+          icon="refresh"
+          labelKey="common_action.refresh"
+          variant="refresh"
+          [loading]="refreshing()"
+          [disabled]="refreshing()"
+          (buttonClick)="refreshData()">
+        </app-action-button>
+        <app-action-button
+          icon="download"
+          labelKey="home.downloadReport"
+          variant="primary"
+          (buttonClick)="downloadPdf()">
+        </app-action-button>
+      </div>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>{{ 'common.loading' | translate }}</p>
+    </div>
+  } @else {
+    <div class="dashboard">
+      <!-- Métricas Cards -->
+      @if (stats()) {
+        <div class="metrics">
+          <app-metric-card
+            icon="assignment"
+            iconColor="#0069ff"
+            iconBackground="rgba(0, 105, 255, 0.1)"
+            [value]="stats()!.total_os || 0"
+            labelKey="home.admin.totalOS"
+            animationDelay="0.1s">
+          </app-metric-card>
+          
+          <app-metric-card
+            icon="people"
+            iconColor="#4caf50"
+            iconBackground="rgba(76, 175, 80, 0.1)"
+            [value]="stats()!.total_usuarios_ativos || 0"
+            labelKey="home.admin.totalUsuariosAtivos"
+            animationDelay="0.2s">
+          </app-metric-card>
+          
+          <app-metric-card
+            icon="engineering"
+            iconColor="#ff9800"
+            iconBackground="rgba(255, 152, 0, 0.1)"
+            [value]="stats()!.total_motores_ativos || 0"
+            labelKey="home.admin.totalMotoresAtivos"
+            animationDelay="0.3s">
+          </app-metric-card>
+          
+          <app-metric-card
+            icon="warning"
+            iconColor="#f44336"
+            iconBackground="rgba(244, 67, 54, 0.1)"
+            [value]="stats()!.alertas_criticos || 0"
+            labelKey="home.admin.alertasCriticos"
+            animationDelay="0.4s">
+          </app-metric-card>
+        </div>
+      }
+
+      <div class="content-grid">
+        <!-- Resumo por Role -->
+        @if (stats() && userStats()) {
+          <div class="card role-summary-card fade-in-up scroll-reveal" style="animation-delay: 0.5s;">
+            <div class="card-header">
+              <div class="card-title">
+                <span class="icon">dashboard</span>
+                <span>{{ 'home.admin.roleSummary' | translate }}</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="role-summary-content">
+                <!-- Engenheiro -->
+                <div class="role-item">
+                  <div class="role-icon" style="background: rgba(0, 105, 255, 0.1);">
+                    <span class="icon" style="color: #0069ff;">build</span>
+                  </div>
+                  <div class="role-info">
+                    <div class="role-name">{{ 'home.admin.engenheiro' | translate }}</div>
+                    <div class="role-stats">
+                      <span class="role-stat-label">{{ 'home.admin.osEmAndamento' | translate }}:</span>
+                      <span class="role-stat-value">{{ stats()!.os_em_andamento || 0 }}</span>
+                    </div>
+                    <div class="role-users">{{ userStats()!.usuarios_engenheiro || 0 }} {{ 'home.admin.users' | translate }}</div>
+                  </div>
+                </div>
+
+                <!-- Supervisor -->
+                <div class="role-item">
+                  <div class="role-icon" style="background: rgba(255, 152, 0, 0.1);">
+                    <span class="icon" style="color: #ff9800;">supervisor_account</span>
+                  </div>
+                  <div class="role-info">
+                    <div class="role-name">{{ 'home.admin.supervisor' | translate }}</div>
+                    <div class="role-stats">
+                      <span class="role-stat-label">{{ 'home.admin.osPendentes' | translate }}:</span>
+                      <span class="role-stat-value">{{ stats()!.os_pendentes || 0 }}</span>
+                    </div>
+                    <div class="role-users">{{ userStats()!.usuarios_supervisor || 0 }} {{ 'home.admin.users' | translate }}</div>
+                  </div>
+                </div>
+
+                <!-- Auditor -->
+                <div class="role-item">
+                  <div class="role-icon" style="background: rgba(156, 39, 176, 0.1);">
+                    <span class="icon" style="color: #9c27b0;">verified_user</span>
+                  </div>
+                  <div class="role-info">
+                    <div class="role-name">{{ 'home.admin.auditor' | translate }}</div>
+                    <div class="role-stats">
+                      <span class="role-stat-label">{{ 'home.admin.osConcluidas' | translate }}:</span>
+                      <span class="role-stat-value">{{ stats()!.os_concluidas || 0 }}</span>
+                    </div>
+                    <div class="role-stats">
+                      <span class="role-stat-label">{{ 'home.admin.taxaConclusao' | translate }}:</span>
+                      <span class="role-stat-value">{{ formatTaxaConclusao() }}</span>
+                    </div>
+                    <div class="role-users">{{ userStats()!.usuarios_auditor || 0 }} {{ 'home.admin.users' | translate }}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- Gestão Administrativa -->
+        @if (userStats()) {
+          <div class="card admin-management-card fade-in-up scroll-reveal" style="animation-delay: 0.6s;">
+            <div class="card-header">
+              <div class="card-title">
+                <span class="icon">admin_panel_settings</span>
+                <span>{{ 'home.admin.adminManagement' | translate }}</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="admin-content">
+                <div class="admin-item" (click)="navigateToUsers()" style="cursor: pointer;">
+                  <div class="admin-icon" style="background: rgba(0, 105, 255, 0.1);">
+                    <span class="icon" style="color: #0069ff;">people</span>
+                  </div>
+                  <div class="admin-info">
+                    <div class="admin-label">{{ 'home.admin.activeUsers' | translate }}</div>
+                    <div class="admin-value">{{ userStats()!.usuarios_ativos || 0 }} / {{ userStats()!.total_usuarios || 0 }}</div>
+                  </div>
+                  <span class="icon admin-arrow">arrow_forward_ios</span>
+                </div>
+
+                @if (logsRecentes().length > 0) {
+                  <div class="logs-preview">
+                    <div class="logs-header">
+                      <span class="logs-title">{{ 'home.admin.recentLogs' | translate }}</span>
+                      <a (click)="navigateToLogs()" class="logs-link">{{ 'home.admin.viewAllLogs' | translate }}</a>
+                    </div>
+                    <div class="logs-list">
+                      @for (log of logsRecentes(); track log.timestamp + log.username) {
+                        <div class="log-item">
+                          <div class="log-module">{{ log.module }}</div>
+                          <div class="log-details">
+                            <span class="log-user">{{ log.username }}</span>
+                            <span class="log-method" [title]="log.controller_method">{{ log.controller_method }}</span>
+                          </div>
+                          <div class="log-time">{{ formatDate(log.timestamp) }}</div>
+                        </div>
+                      }
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- Ações Rápidas -->
+        <div class="card actions-card fade-in-up scroll-reveal" style="animation-delay: 0.7s;">
+          <div class="card-header">
+            <div class="card-title">
+              <span class="icon">flash_on</span>
+              <span>{{ 'home.admin.quickActions' | translate }}</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="actions-list">
+              <a (click)="navigateToUsers()" class="action-item">
+                <div class="action-icon" style="background: rgba(0, 105, 255, 0.1);">
+                  <span class="icon" style="color: #0069ff;">people</span>
+                </div>
+                <span class="action-label">{{ 'home.admin.manageUsers' | translate }}</span>
+              </a>
+              <a (click)="navigateToLogs()" class="action-item">
+                <div class="action-icon" style="background: rgba(76, 175, 80, 0.1);">
+                  <span class="icon" style="color: #4caf50;">history</span>
+                </div>
+                <span class="action-label">{{ 'home.admin.viewLogs' | translate }}</span>
+              </a>
+              <a [routerLink]="['/private/service-order']" class="action-item">
+                <div class="action-icon" style="background: rgba(156, 39, 176, 0.1);">
+                  <span class="icon" style="color: #9c27b0;">assignment</span>
+                </div>
+                <span class="action-label">{{ 'home.admin.viewAllOS' | translate }}</span>
+              </a>
+              <a [routerLink]="['/private/motor']" class="action-item">
+                <div class="action-icon" style="background: rgba(255, 152, 0, 0.1);">
+                  <span class="icon" style="color: #ff9800;">engineering</span>
+                </div>
+                <span class="action-label">{{ 'home.admin.viewMotors' | translate }}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alertas Críticos -->
+        @if (stats() && (stats()!.motores_tbo_expirado > 0 || stats()!.os_pendentes_criticas > 0)) {
+          <div class="card alerts-card fade-in-up scroll-reveal" style="animation-delay: 0.8s;">
+            <div class="card-header">
+              <div class="card-title">
+                <span class="icon">warning</span>
+                <span>{{ 'home.admin.criticalAlerts' | translate }}</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="alerts-content">
+                @if (stats()!.motores_tbo_expirado > 0) {
+                  <div class="alert-item critical">
+                    <div class="alert-icon">
+                      <span class="icon">engineering</span>
+                    </div>
+                    <div class="alert-info">
+                      <div class="alert-title">{{ 'home.admin.motoresTboExpirado' | translate }}</div>
+                      <div class="alert-value">{{ stats()!.motores_tbo_expirado }}</div>
+                    </div>
+                  </div>
+                }
+                @if (stats()!.os_pendentes_criticas > 0) {
+                  <div class="alert-item critical">
+                    <div class="alert-icon">
+                      <span class="icon">schedule</span>
+                    </div>
+                    <div class="alert-info">
+                      <div class="alert-title">{{ 'home.admin.osPendentesCriticas' | translate }}</div>
+                      <div class="alert-value">{{ stats()!.os_pendentes_criticas }}</div>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- PowerBI Section -->
+  <div class="powerbi-section fade-in-up scroll-reveal" id="powerbi-section" style="animation-delay: 0.9s;">
+    <div class="section-header">
+      <h2 class="section-title">
+        <span class="icon">bar_chart</span>
+        {{ 'home.powerbi.title' | translate }}
+      </h2>
+      <p class="section-description">{{ 'home.powerbi.description' | translate }}</p>
+    </div>
+    <div class="powerbi-container">
+      <iframe 
+        title="AirTrack Dashboard" 
+        width="100%" 
+        height="100%"
+        src="https://app.powerbi.com/view?r=eyJrIjoiN2U2MzViYTItZmIyZi00OTllLWI3NzktYjNjOWE0MTBkZjY4IiwidCI6IjJkOTE1ODg3LTAzYTUtNGQ3ZS05MjY3LWQ5MjYwNTViZTNiNyJ9" 
+        frameborder="0" 
+        allowFullScreen="true">
+      </iframe>
+    </div>
+  </div>
+</div>
+

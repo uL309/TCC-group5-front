@@ -1,0 +1,19 @@
+<div class="metric-card fade-in-up" [style.animation-delay]="animationDelay">
+  <div class="metric-icon" [style.background]="iconBackground" [style.color]="iconColor">
+    <span class="icon" [style.color]="iconColor">{{ icon }}</span>
+  </div>
+  <div class="metric-content">
+    <div class="metric-value">{{ value }}</div>
+    <div class="metric-label">
+      @if (labelKey) {
+        {{ labelKey | translate }}
+      } @else {
+        {{ label }}
+      }
+      @if (period) {
+        <span class="metric-period">{{ period }}</span>
+      }
+    </div>
+  </div>
+</div>
+
