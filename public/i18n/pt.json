@@ -388,6 +388,34 @@
       "activitySummary": "Resumo de Atividade",
       "osConcluidasEsteMes": "OS Concluídas Este Mês",
       "osConcluidasEstaSemana": "OS Concluídas Esta Semana"
+    },
+    "supervisor": {
+      "dashboardTitle": "Painel de Supervisão",
+      "dashboardSubtitle": "Gestão de recursos, equipe e operações",
+      "viewDashboard": "Ver Dashboard",
+      "totalMotores": "Total de Motores",
+      "motoresTboAlerta": "Motores em Alerta TBO",
+      "osPendentes": "OS Pendentes",
+      "totalFornecedores": "Total de Fornecedores",
+      "motoresEmAlerta": "Motores em Alerta",
+      "noMotoresAlerta": "Nenhum motor em alerta no momento",
+      "viewAllMotors": "Ver Todos os Motores",
+      "noOsPendentes": "Nenhuma OS pendente no momento",
+      "viewAllOS": "Ver Todas as OS",
+      "quickActions": "Ações Rápidas",
+      "createOS": "Criar Nova OS",
+      "manageMotors": "Gerenciar Motores",
+      "manageSuppliers": "Gerenciar Fornecedores",
+      "managementStats": "Estatísticas de Gestão",
+      "osEmAndamento": "OS em Andamento",
+      "osConcluidasMes": "OS Concluídas (Mês)",
+      "motoresTboExpirado": "Motores TBO Expirado",
+      "horasOperacao": "Horas de Operação",
+      "statusAlerta": {
+        "EXPIRADO": "Expirado",
+        "PROXIMO": "Próximo",
+        "OK": "OK"
+      }
     }
   },
   "common": {

@@ -385,6 +385,34 @@
       "activitySummary": "Activity Summary",
       "osConcluidasEsteMes": "Completed SO This Month",
       "osConcluidasEstaSemana": "Completed SO This Week"
+    },
+    "supervisor": {
+      "dashboardTitle": "Supervision Dashboard",
+      "dashboardSubtitle": "Resource, team and operations management",
+      "viewDashboard": "View Dashboard",
+      "totalMotores": "Total Motors",
+      "motoresTboAlerta": "Motors TBO Alert",
+      "osPendentes": "Pending SO",
+      "totalFornecedores": "Total Suppliers",
+      "motoresEmAlerta": "Motors in Alert",
+      "noMotoresAlerta": "No motors in alert at the moment",
+      "viewAllMotors": "View All Motors",
+      "noOsPendentes": "No pending SO at the moment",
+      "viewAllOS": "View All SO",
+      "quickActions": "Quick Actions",
+      "createOS": "Create New SO",
+      "manageMotors": "Manage Motors",
+      "manageSuppliers": "Manage Suppliers",
+      "managementStats": "Management Statistics",
+      "osEmAndamento": "In Progress SO",
+      "osConcluidasMes": "Completed SO (Month)",
+      "motoresTboExpirado": "Motors TBO Expired",
+      "horasOperacao": "Operation Hours",
+      "statusAlerta": {
+        "EXPIRADO": "Expired",
+        "PROXIMO": "Near",
+        "OK": "OK"
+      }
     }
   },
   "common": {

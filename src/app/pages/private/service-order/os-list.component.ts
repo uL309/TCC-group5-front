@@ -118,7 +118,7 @@ export class OsListComponent implements OnInit {
       this.today.set(new Date());
     }, 1000);
 
-    // Verificar query parameters para abrir OS diretamente
+    // Verificar query parameters para abrir OS diretamente ou criar nova
     this.route.queryParams.subscribe((params: { [key: string]: string }) => {
       if (params['osId']) {
         const osId = Number(params['osId']);
@@ -140,6 +140,17 @@ export class OsListComponent implements OnInit {
             this.toast.error('Erro ao carregar OS');
           }
         });
+      } else if (params['openModal'] === 'create') {
+        // Limpar query params
+        this.router.navigate([], {
+          relativeTo: this.route,
+          queryParams: {},
+          replaceUrl: true
+        });
+        // Abrir modal de criação
+        setTimeout(() => {
+          this.openRegistryOsDialog();
+        }, 300); // Pequeno delay para garantir que a página carregou
       }
     });
   }

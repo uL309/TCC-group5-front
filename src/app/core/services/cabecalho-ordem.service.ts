@@ -6,6 +6,7 @@ import { environment } from '../../../environments/environment';
 import { Usuario } from '../../interfaces/usuario';
 import { UserRole } from '../models/user-role.enum';
 import { CabecalhoOrdem } from 'src/app/interfaces/cabecalho-ordem';
+import { MotorAlerta } from 'src/app/interfaces/motor-alerta';
 import { FileUploadResponse, AnexoOrdemServico } from 'src/app/interfaces/file-upload';
 import { FileUploadService } from './file-upload.service';
 
@@ -606,6 +607,33 @@ export class CabecalhoOrdemService {
   getEstatisticasAuditor(): Observable<any> {
     return this.httpClient.get<any>(
       `${this.API}${this.PATH}/auditor/stats`
+    );
+  }
+
+  /**
+   * Busca estatísticas para supervisor
+   */
+  getEstatisticasSupervisor(): Observable<any> {
+    return this.httpClient.get<any>(
+      `${this.API}${this.PATH}/supervisor/stats`
+    );
+  }
+
+  /**
+   * Busca motores em alerta (TBO próximo ou expirado)
+   */
+  listarMotoresAlerta(limit: number = 5): Observable<MotorAlerta[]> {
+    return this.httpClient.get<MotorAlerta[]>(
+      `${this.API}${this.PATH}/supervisor/motores-alerta?limit=${limit}`
+    );
+  }
+
+  /**
+   * Busca OS pendentes para supervisão
+   */
+  listarOsPendentes(limit: number = 5): Observable<CabecalhoOrdem[]> {
+    return this.httpClient.get<CabecalhoOrdem[]>(
+      `${this.API}${this.PATH}/supervisor/os-pendentes?limit=${limit}`
     );
   }
 }
