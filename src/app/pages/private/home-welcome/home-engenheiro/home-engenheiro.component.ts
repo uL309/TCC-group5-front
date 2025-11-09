@@ -4,11 +4,13 @@ import { TranslateModule } from '@ngx-translate/core';
 import { Router, RouterModule } from '@angular/router';
 import { ReportService } from 'src/app/core/services/report.service';
 import { CabecalhoOrdemService } from 'src/app/core/services/cabecalho-ordem.service';
+import { DateFormatterService } from 'src/app/core/services/date-formatter.service';
 import { CabecalhoOrdem } from 'src/app/interfaces/cabecalho-ordem';
 import { MetricCardComponent } from 'src/app/shared/components/metric-card/metric-card.component';
 import { TaskListComponent } from 'src/app/shared/components/task-list/task-list.component';
 import { ActionButtonComponent } from 'src/app/shared/components/action-button/action-button.component';
 import { formatTime } from 'src/app/shared/utils/time-formatter.util';
+import { formatCurrentMonth, formatCurrentWeek } from 'src/app/shared/utils/period-formatter.util';
 
 interface EngenheiroStats {
   total_os: number;
@@ -39,6 +41,11 @@ export class HomeEngenheiroComponent implements OnInit, AfterViewInit {
   private ordemService = inject(CabecalhoOrdemService);
   private router = inject(Router);
   private elementRef = inject(ElementRef);
+  private dateFormatter = inject(DateFormatterService);
+
+  // Períodos formatados
+  currentMonth = formatCurrentMonth(this.dateFormatter);
+  currentWeek = formatCurrentWeek(this.dateFormatter);
 
   // Signals para dados
   myTasks = signal<CabecalhoOrdem[]>([]);

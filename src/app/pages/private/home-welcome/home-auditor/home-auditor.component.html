@@ -92,8 +92,38 @@
           (taskClick)="openOs($event)">
         </app-task-list>
 
+        <!-- Resumo de Atividade -->
+        @if (stats()) {
+          <div class="card summary-card fade-in-up scroll-reveal" style="animation-delay: 0.6s;">
+            <div class="card-header">
+              <div class="card-title">
+                <span class="icon">analytics</span>
+                <span>{{ 'home.auditor.activitySummary' | translate }}</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="summary-content">
+                <div class="summary-item">
+                  <div class="summary-label-wrapper">
+                    <span class="summary-label">{{ 'home.auditor.osConcluidasEsteMes' | translate }}</span>
+                    <span class="summary-period">({{ currentMonth }})</span>
+                  </div>
+                  <span class="summary-value">{{ stats()!.os_concluidas_este_mes || 0 }}</span>
+                </div>
+                <div class="summary-item">
+                  <div class="summary-label-wrapper">
+                    <span class="summary-label">{{ 'home.auditor.osConcluidasEstaSemana' | translate }}</span>
+                    <span class="summary-period">({{ currentWeek }})</span>
+                  </div>
+                  <span class="summary-value">{{ stats()!.os_concluidas_esta_semana || 0 }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+
         <!-- Ações Rápidas -->
-        <div class="card actions-card fade-in-up scroll-reveal" style="animation-delay: 0.6s;">
+        <div class="card actions-card fade-in-up scroll-reveal" style="animation-delay: 0.7s;">
           <div class="card-header">
             <div class="card-title">
               <span class="icon">flash_on</span>
@@ -120,35 +150,63 @@
                 </div>
                 <span class="action-label">{{ 'home.auditor.viewDocuments' | translate }}</span>
               </a>
-              <a [routerLink]="['/private/motor']" class="action-item">
-                <div class="action-icon" style="background: rgba(255, 152, 0, 0.1);">
-                  <span class="icon" style="color: #ff9800;">engineering</span>
-                </div>
-                <span class="action-label">{{ 'home.auditor.viewMotors' | translate }}</span>
-              </a>
             </div>
           </div>
         </div>
 
-        <!-- Resumo de Atividade -->
-        @if (stats()) {
-          <div class="card summary-card fade-in-up scroll-reveal" style="animation-delay: 0.7s;">
+        <!-- Riscos Identificados -->
+        @if (riscos()) {
+          <div class="card risks-card fade-in-up scroll-reveal" style="animation-delay: 0.8s;">
             <div class="card-header">
               <div class="card-title">
-                <span class="icon">analytics</span>
-                <span>{{ 'home.auditor.activitySummary' | translate }}</span>
+                <span class="icon">warning</span>
+                <span>{{ 'home.auditor.riscosIdentificados' | translate }}</span>
               </div>
             </div>
             <div class="card-body">
-              <div class="summary-content">
-                <div class="summary-item">
-                  <span class="summary-label">{{ 'home.auditor.osConcluidasEsteMes' | translate }}</span>
-                  <span class="summary-value">{{ stats()!.os_concluidas_este_mes || 0 }}</span>
+              <div class="risks-content">
+                <div class="risk-item">
+                  <span class="risk-label">{{ 'home.auditor.motoresTboExpirado' | translate }}</span>
+                  <span class="risk-value critical">{{ riscos()!.motores_tbo_expirado || 0 }}</span>
                 </div>
-                <div class="summary-item">
-                  <span class="summary-label">{{ 'home.auditor.osConcluidasEstaSemana' | translate }}</span>
-                  <span class="summary-value">{{ stats()!.os_concluidas_esta_semana || 0 }}</span>
+                <div class="risk-item">
+                  <span class="risk-label">{{ 'home.auditor.osPendentesCriticas' | translate }}</span>
+                  <span class="risk-value high">{{ riscos()!.os_pendentes_criticas || 0 }}</span>
                 </div>
+                <div class="risk-item">
+                  <span class="risk-label">{{ 'home.auditor.taxaConclusao' | translate }}</span>
+                  <span class="risk-value" [class.low]="riscos()!.taxa_conclusao_baixa">{{ formatTaxaConclusao() }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- Alertas de Conformidade -->
+        @if (alertasConformidade().length > 0) {
+          <div class="card alertas-card fade-in-up scroll-reveal" style="animation-delay: 0.9s;">
+            <div class="card-header">
+              <div class="card-title">
+                <span class="icon">notifications_active</span>
+                <span>{{ 'home.auditor.alertasConformidade' | translate }}</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="alertas-list">
+                @for (alerta of alertasConformidade(); track alerta.os_id || alerta.motor_id) {
+                  <div class="alerta-item" [class]="getSeveridadeClass(alerta.severidade)">
+                    <div class="alerta-icon">
+                      <span class="icon">{{ getTipoIcon(alerta.tipo) }}</span>
+                    </div>
+                    <div class="alerta-content">
+                      <div class="alerta-title">{{ alerta.titulo }}</div>
+                      <div class="alerta-descricao">{{ alerta.descricao }}</div>
+                      @if (alerta.os_id) {
+                        <a (click)="openOsById(alerta.os_id!)" class="alerta-link">{{ 'home.auditor.verOS' | translate }} #{{ alerta.os_id }}</a>
+                      }
+                    </div>
+                  </div>
+                }
               </div>
             </div>
           </div>

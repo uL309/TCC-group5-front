@@ -16,6 +16,7 @@ export class MetricCardComponent {
   @Input() value: string | number = 0;
   @Input() label: string = '';
   @Input() labelKey: string = ''; // Para tradução
+  @Input() period: string = ''; // Período ex: "(Jan/2025)" ou "(13-19 Jan)"
   @Input() animationDelay: string = '0s';
 }
 

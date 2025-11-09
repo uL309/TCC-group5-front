@@ -480,10 +480,23 @@ $dark-text: map.get($neutral, 87);
     border: 1px solid map.get($neutral, 90);
   }
 
+  .summary-label-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
   .summary-label {
     font-size: 14px;
     color: map.get($neutral, 60);
     font-weight: 500;
+  }
+
+  .summary-period {
+    font-size: 11px;
+    color: map.get($neutral, 50);
+    font-weight: 400;
+    font-style: italic;
   }
 
   .summary-value {
@@ -636,6 +649,10 @@ $dark-text: map.get($neutral, 87);
 
   .summary-label {
     color: map.get($neutral, 70) !important;
+  }
+
+  .summary-period {
+    color: map.get($neutral, 60) !important;
   }
 
   .motor-serie {

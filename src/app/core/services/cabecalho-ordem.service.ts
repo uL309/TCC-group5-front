@@ -7,6 +7,8 @@ import { Usuario } from '../../interfaces/usuario';
 import { UserRole } from '../models/user-role.enum';
 import { CabecalhoOrdem } from 'src/app/interfaces/cabecalho-ordem';
 import { MotorAlerta } from 'src/app/interfaces/motor-alerta';
+import { AlertaConformidade } from 'src/app/interfaces/alerta-conformidade';
+import { Riscos } from 'src/app/interfaces/riscos';
 import { FileUploadResponse, AnexoOrdemServico } from 'src/app/interfaces/file-upload';
 import { FileUploadService } from './file-upload.service';
 
@@ -634,6 +636,24 @@ export class CabecalhoOrdemService {
   listarOsPendentes(limit: number = 5): Observable<CabecalhoOrdem[]> {
     return this.httpClient.get<CabecalhoOrdem[]>(
       `${this.API}${this.PATH}/supervisor/os-pendentes?limit=${limit}`
+    );
+  }
+
+  /**
+   * Busca alertas de conformidade para auditoria
+   */
+  listarAlertasConformidade(limit: number = 10): Observable<AlertaConformidade[]> {
+    return this.httpClient.get<AlertaConformidade[]>(
+      `${this.API}${this.PATH}/auditor/alertas-conformidade?limit=${limit}`
+    );
+  }
+
+  /**
+   * Busca resumo de riscos para auditoria
+   */
+  getRiscos(): Observable<Riscos> {
+    return this.httpClient.get<Riscos>(
+      `${this.API}${this.PATH}/auditor/riscos`
     );
   }
 }

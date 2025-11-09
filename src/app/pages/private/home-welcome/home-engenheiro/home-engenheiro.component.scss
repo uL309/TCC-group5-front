@@ -163,13 +163,22 @@ $dark-text: map.get($neutral, 87);
     border-bottom: 1px solid map.get($neutral, 90);
   }
 
-  .card-title {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 16px;
-    font-weight: 600;
-    color: map.get($neutral, 10);
+       .card-title {
+         display: flex;
+         align-items: center;
+         gap: 12px;
+         font-size: 16px;
+         font-weight: 600;
+         color: map.get($neutral, 10);
+         flex-wrap: wrap;
+
+         .period-badge {
+           font-size: 12px;
+           font-weight: 400;
+           color: map.get($neutral, 50);
+           font-style: italic;
+           margin-left: 4px;
+         }
 
     .icon {
       font-family: 'Material Symbols Outlined';
@@ -421,9 +430,13 @@ $dark-text: map.get($neutral, 87);
     color: $dark-text !important;
   }
 
-  .card-title {
-    color: $dark-text !important;
-  }
+         .card-title {
+           color: $dark-text !important;
+
+           .period-badge {
+             color: map.get($neutral, 60) !important;
+           }
+         }
 
   .action-item {
     background: map.get($neutral, 17);

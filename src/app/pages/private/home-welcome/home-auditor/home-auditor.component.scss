@@ -205,11 +205,96 @@ $dark-text: map.get($neutral, 87);
 // Content Grid
 .content-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
+  grid-auto-flow: row;
+
+  @media (max-width: 1200px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
   @media (max-width: 768px) {
     grid-template-columns: 1fr;
+  }
+
+  // Primeira coluna: OS Concluídas Recentes
+  app-task-list {
+    grid-column: 1;
+    grid-row: 1 / 3; // Ocupa 2 linhas
+
+    @media (max-width: 1200px) {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    @media (max-width: 768px) {
+      grid-column: 1;
+      grid-row: auto;
+    }
+  }
+
+  // Segunda coluna: Resumo de Atividade (primeira linha)
+  .summary-card {
+    grid-column: 2;
+    grid-row: 1;
+
+    @media (max-width: 1200px) {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    @media (max-width: 768px) {
+      grid-column: 1;
+      grid-row: auto;
+    }
+  }
+
+  // Segunda coluna: Riscos Identificados (segunda linha)
+  .risks-card {
+    grid-column: 2;
+    grid-row: 2;
+
+    @media (max-width: 1200px) {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    @media (max-width: 768px) {
+      grid-column: 1;
+      grid-row: auto;
+    }
+  }
+
+  // Terceira coluna: Ações Rápidas (primeira linha)
+  .actions-card {
+    grid-column: 3;
+    grid-row: 1;
+
+    @media (max-width: 1200px) {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+    @media (max-width: 768px) {
+      grid-column: 1;
+      grid-row: auto;
+    }
+  }
+
+  // Terceira coluna: Alertas de Conformidade (segunda linha)
+  .alertas-card {
+    grid-column: 3;
+    grid-row: 2;
+
+    @media (max-width: 1200px) {
+      grid-column: 2;
+      grid-row: 3;
+    }
+
+    @media (max-width: 768px) {
+      grid-column: 1;
+      grid-row: auto;
+    }
   }
 }
 
@@ -232,16 +317,233 @@ $dark-text: map.get($neutral, 87);
     border: 1px solid map.get($neutral, 90);
   }
 
+  .summary-label-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
   .summary-label {
     font-size: 14px;
     color: map.get($neutral, 60);
     font-weight: 500;
   }
 
+  .summary-period {
+    font-size: 11px;
+    color: map.get($neutral, 50);
+    font-weight: 400;
+    font-style: italic;
+  }
+
   .summary-value {
     font-size: 24px;
     font-weight: 700;
     color: $primary-color;
+  }
+}
+
+// Risks Card
+.risks-card {
+  .risks-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 8px 0;
+  }
+
+  .risk-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px;
+    border-radius: 10px;
+    background: map.get($neutral, 98);
+    border: 1px solid map.get($neutral, 90);
+  }
+
+  .risk-label {
+    font-size: 13px;
+    color: map.get($neutral, 60);
+    font-weight: 500;
+  }
+
+  .risk-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: $primary-color;
+
+    &.critical {
+      color: #f44336;
+    }
+
+    &.high {
+      color: #ff9800;
+    }
+
+    &.low {
+      color: #f44336;
+    }
+  }
+}
+
+// Light mode - garantir que os cards não usem cores do modo escuro
+::ng-deep body:not(.dark) {
+  .risks-card {
+    background: $light-bg !important;
+    border-color: map.get($neutral, 90) !important;
+
+    .risk-item {
+      background: map.get($neutral, 98) !important;
+      border-color: map.get($neutral, 90) !important;
+    }
+
+    .risk-label {
+      color: map.get($neutral, 60) !important;
+    }
+
+    .risk-value {
+      color: $primary-color !important;
+
+      &.critical {
+        color: #f44336 !important;
+      }
+
+      &.high {
+        color: #ff9800 !important;
+      }
+
+      &.low {
+        color: #f44336 !important;
+      }
+    }
+  }
+
+  .alertas-card {
+    background: $light-bg !important;
+    border-color: map.get($neutral, 90) !important;
+
+    .alerta-item {
+      background: map.get($neutral, 98) !important;
+      border-color: map.get($neutral, 90) !important;
+
+      &.severidade-critico {
+        border-left-color: #f44336 !important;
+        background: rgba(244, 67, 54, 0.05) !important;
+      }
+
+      &.severidade-alto {
+        border-left-color: #ff9800 !important;
+        background: rgba(255, 152, 0, 0.05) !important;
+      }
+
+      &.severidade-medio {
+        border-left-color: #ffc107 !important;
+        background: rgba(255, 193, 7, 0.05) !important;
+      }
+    }
+
+    .alerta-title {
+      color: map.get($neutral, 10) !important;
+    }
+
+    .alerta-descricao {
+      color: map.get($neutral, 60) !important;
+    }
+
+    .alerta-icon {
+      background: map.get($neutral, 95) !important;
+
+      .icon {
+        color: map.get($neutral, 40) !important;
+      }
+    }
+  }
+}
+
+// Alertas Card
+.alertas-card {
+  .alertas-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 8px 0;
+  }
+
+  .alerta-item {
+    display: flex;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 10px;
+    background: map.get($neutral, 98);
+    border: 1px solid map.get($neutral, 90);
+    border-left: 4px solid map.get($neutral, 90);
+
+    &.severidade-critico {
+      border-left-color: #f44336;
+      background: rgba(244, 67, 54, 0.05);
+    }
+
+    &.severidade-alto {
+      border-left-color: #ff9800;
+      background: rgba(255, 152, 0, 0.05);
+    }
+
+    &.severidade-medio {
+      border-left-color: #ffc107;
+      background: rgba(255, 193, 7, 0.05);
+    }
+  }
+
+  .alerta-icon {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: map.get($neutral, 95);
+
+    .icon {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 20px;
+      line-height: 1;
+      color: map.get($neutral, 40);
+    }
+  }
+
+  .alerta-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .alerta-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: map.get($neutral, 10);
+  }
+
+  .alerta-descricao {
+    font-size: 12px;
+    color: map.get($neutral, 60);
+    line-height: 1.4;
+  }
+
+  .alerta-link {
+    font-size: 12px;
+    color: $primary-color;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: 500;
+
+    &:hover {
+      text-decoration: underline;
+    }
   }
 }
 
@@ -454,14 +756,75 @@ $dark-text: map.get($neutral, 87);
     border-color: map.get($neutral, 20) !important;
   }
 
-  .summary-label {
-    color: map.get($neutral, 70) !important;
-  }
+         .summary-label {
+           color: map.get($neutral, 70) !important;
+         }
 
-  .summary-value {
-    color: $primary-color !important;
-  }
-}
+         .summary-period {
+           color: map.get($neutral, 60) !important;
+         }
+
+         .summary-value {
+           color: $primary-color !important;
+         }
+
+         .summary-item {
+           background: map.get($neutral, 17) !important;
+           border-color: map.get($neutral, 20) !important;
+         }
+       }
+
+       .risks-card {
+         background: map.get($neutral, 12) !important;
+         border-color: map.get($neutral, 20) !important;
+       }
+
+       .risk-item {
+         background: map.get($neutral, 17) !important;
+         border-color: map.get($neutral, 20) !important;
+       }
+
+       .risk-label {
+         color: map.get($neutral, 70) !important;
+       }
+
+       .alertas-card {
+         background: map.get($neutral, 12) !important;
+         border-color: map.get($neutral, 20) !important;
+       }
+
+       .alerta-item {
+         background: map.get($neutral, 17) !important;
+         border-color: map.get($neutral, 20) !important;
+
+         &.severidade-critico {
+           background: rgba(244, 67, 54, 0.1) !important;
+         }
+
+         &.severidade-alto {
+           background: rgba(255, 152, 0, 0.1) !important;
+         }
+
+         &.severidade-medio {
+           background: rgba(255, 193, 7, 0.1) !important;
+         }
+       }
+
+       .alerta-title {
+         color: $dark-text !important;
+       }
+
+       .alerta-descricao {
+         color: map.get($neutral, 70) !important;
+       }
+
+       .alerta-icon {
+         background: map.get($neutral, 22) !important;
+
+         .icon {
+           color: map.get($neutral, 60) !important;
+         }
+       }
 
 // Responsive
 @media (max-width: 768px) {

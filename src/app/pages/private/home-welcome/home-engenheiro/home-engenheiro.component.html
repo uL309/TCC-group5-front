@@ -74,6 +74,7 @@
             iconBackground="rgba(156, 39, 176, 0.1)"
             [value]="stats()!.os_completadas_este_mes || 0"
             labelKey="home.engenheiro.osCompletadasMes"
+            [period]="'(' + currentMonth + ')'"
             animationDelay="0.4s">
           </app-metric-card>
         </div>
@@ -131,6 +132,7 @@
               <div class="card-title">
                 <span class="icon">schedule</span>
                 <span>{{ 'home.engenheiro.workTimeThisWeek' | translate }}</span>
+                <span class="period-badge">({{ currentWeek }})</span>
               </div>
             </div>
             <div class="card-body">

@@ -197,7 +197,10 @@
                   <span class="summary-value">{{ stats()!.os_em_andamento || 0 }}</span>
                 </div>
                 <div class="summary-item">
-                  <span class="summary-label">{{ 'home.supervisor.osConcluidasMes' | translate }}</span>
+                  <div class="summary-label-wrapper">
+                    <span class="summary-label">{{ 'home.supervisor.osConcluidasMes' | translate }}</span>
+                    <span class="summary-period">({{ currentMonth }})</span>
+                  </div>
                   <span class="summary-value">{{ stats()!.os_concluidas_mes || 0 }}</span>
                 </div>
                 <div class="summary-item">

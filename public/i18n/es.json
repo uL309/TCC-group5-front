@@ -382,10 +382,15 @@
       "quickActions": "Acciones Rápidas",
       "viewClients": "Ver Clientes",
       "viewDocuments": "Ver Documentos",
-      "viewMotors": "Ver Motores",
       "activitySummary": "Resumen de Actividad",
       "osConcluidasEsteMes": "OS Completadas Este Mes",
-      "osConcluidasEstaSemana": "OS Completadas Esta Semana"
+      "osConcluidasEstaSemana": "OS Completadas Esta Semana",
+      "riscosIdentificados": "Riesgos Identificados",
+      "motoresTboExpirado": "Motores TBO Expirado",
+      "osPendentesCriticas": "OS Pendientes Críticas",
+      "taxaConclusao": "Tasa de Conclusión",
+      "alertasConformidade": "Alertas de Cumplimiento",
+      "verOS": "Ver OS"
     },
     "supervisor": {
       "dashboardTitle": "Panel de Supervisión",

@@ -381,10 +381,15 @@
       "quickActions": "Quick Actions",
       "viewClients": "View Clients",
       "viewDocuments": "View Documents",
-      "viewMotors": "View Motors",
       "activitySummary": "Activity Summary",
       "osConcluidasEsteMes": "Completed SO This Month",
-      "osConcluidasEstaSemana": "Completed SO This Week"
+      "osConcluidasEstaSemana": "Completed SO This Week",
+      "riscosIdentificados": "Identified Risks",
+      "motoresTboExpirado": "Motors TBO Expired",
+      "osPendentesCriticas": "Critical Pending SO",
+      "taxaConclusao": "Completion Rate",
+      "alertasConformidade": "Compliance Alerts",
+      "verOS": "View SO"
     },
     "supervisor": {
       "dashboardTitle": "Supervision Dashboard",

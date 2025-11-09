@@ -4,11 +4,13 @@ import { TranslateModule } from '@ngx-translate/core';
 import { Router, RouterModule } from '@angular/router';
 import { ReportService } from 'src/app/core/services/report.service';
 import { CabecalhoOrdemService } from 'src/app/core/services/cabecalho-ordem.service';
+import { DateFormatterService } from 'src/app/core/services/date-formatter.service';
 import { CabecalhoOrdem } from 'src/app/interfaces/cabecalho-ordem';
 import { MotorAlerta } from 'src/app/interfaces/motor-alerta';
 import { MetricCardComponent } from 'src/app/shared/components/metric-card/metric-card.component';
 import { TaskListComponent } from 'src/app/shared/components/task-list/task-list.component';
 import { ActionButtonComponent } from 'src/app/shared/components/action-button/action-button.component';
+import { formatCurrentMonth } from 'src/app/shared/utils/period-formatter.util';
 
 interface SupervisorStats {
   total_motores: number;
@@ -39,6 +41,10 @@ export class HomeSupervisorComponent implements OnInit, AfterViewInit {
   private ordemService = inject(CabecalhoOrdemService);
   private router = inject(Router);
   private elementRef = inject(ElementRef);
+  private dateFormatter = inject(DateFormatterService);
+
+  // Períodos formatados
+  currentMonth = formatCurrentMonth(this.dateFormatter);
 
   // Signals para dados
   motoresAlerta = signal<MotorAlerta[]>([]);

@@ -91,6 +91,16 @@ $dark-text: map.get($neutral, 87);
     font-size: 13px;
     color: map.get($neutral, 60);
     font-weight: 500;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .metric-period {
+    font-size: 11px;
+    color: map.get($neutral, 50);
+    font-weight: 400;
+    font-style: italic;
   }
 }
 
@@ -116,6 +126,10 @@ $dark-text: map.get($neutral, 87);
 
   .metric-label {
     color: map.get($neutral, 70) !important;
+  }
+
+  .metric-period {
+    color: map.get($neutral, 60) !important;
   }
 }
 
