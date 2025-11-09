@@ -373,6 +373,20 @@ $dark-text: map.get($neutral, 87);
 
       .custom-input {
         padding-right: 48px;
+        // Esconder ícones nativos do browser
+        &::-webkit-calendar-picker-indicator,
+        &::-webkit-inner-spin-button {
+          display: none;
+          -webkit-appearance: none;
+          opacity: 0;
+          pointer-events: none;
+          width: 0;
+          height: 0;
+        }
+        // Para Firefox
+        &::-moz-calendar-picker-indicator {
+          display: none;
+        }
       }
 
       .date-icon {
@@ -385,6 +399,7 @@ $dark-text: map.get($neutral, 87);
         pointer-events: none;
         width: 20px;
         height: 20px;
+        z-index: 1;
       }
     }
 
@@ -775,22 +790,22 @@ $dark-text: map.get($neutral, 87);
     .filters-header {
       .custom-search-field {
         .custom-input {
-          background: map.get($neutral, 17);
-          border-color: map.get($neutral, 20);
-          color: $dark-text;
+          background: map.get($neutral, 17) !important;
+          border-color: map.get($neutral, 20) !important;
+          color: $dark-text !important;
 
           &:focus {
-            border-color: $primary-color;
-            box-shadow: 0 0 0 3px rgba(0, 105, 255, 0.2);
+            border-color: $primary-color !important;
+            box-shadow: 0 0 0 3px rgba(0, 105, 255, 0.2) !important;
           }
 
           &::placeholder {
-            color: map.get($neutral, 60);
+            color: map.get($neutral, 60) !important;
           }
         }
 
         .search-icon {
-          color: map.get($neutral, 60);
+          color: map.get($neutral, 60) !important;
         }
       }
 
@@ -846,45 +861,45 @@ $dark-text: map.get($neutral, 87);
           }
 
           .custom-input {
-            background: map.get($neutral, 17);
-            border-color: map.get($neutral, 20);
-            color: $dark-text;
+            background: map.get($neutral, 17) !important;
+            border-color: map.get($neutral, 20) !important;
+            color: $dark-text !important;
 
             &:focus {
-              border-color: $primary-color;
-              box-shadow: 0 0 0 3px rgba(0, 105, 255, 0.2);
+              border-color: $primary-color !important;
+              box-shadow: 0 0 0 3px rgba(0, 105, 255, 0.2) !important;
             }
 
             &::placeholder {
-              color: map.get($neutral, 60);
+              color: map.get($neutral, 60) !important;
             }
           }
 
           .custom-date-input {
             .date-icon {
-              color: map.get($neutral, 60);
+              color: map.get($neutral, 60) !important;
             }
           }
 
           .custom-select-wrapper {
             .custom-select {
-              background: map.get($neutral, 17);
-              border-color: map.get($neutral, 20);
-              color: $dark-text;
+              background: map.get($neutral, 17) !important;
+              border-color: map.get($neutral, 20) !important;
+              color: $dark-text !important;
 
               &:focus {
-                border-color: $primary-color;
-                box-shadow: 0 0 0 3px rgba(0, 105, 255, 0.2);
+                border-color: $primary-color !important;
+                box-shadow: 0 0 0 3px rgba(0, 105, 255, 0.2) !important;
               }
 
               option {
-                background: map.get($neutral, 12);
-                color: $dark-text;
+                background: map.get($neutral, 12) !important;
+                color: $dark-text !important;
               }
             }
 
             .select-arrow {
-              color: map.get($neutral, 60);
+              color: map.get($neutral, 60) !important;
             }
           }
         }

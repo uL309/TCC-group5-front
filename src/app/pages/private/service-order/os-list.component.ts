@@ -24,6 +24,9 @@ import { ActionButtonComponent } from 'src/app/shared/components/action-button/a
 import { formatTime } from 'src/app/shared/utils/time-formatter.util';
 import { formatCurrentMonth } from 'src/app/shared/utils/period-formatter.util';
 import { MotorAlerta } from 'src/app/interfaces/motor-alerta';
+import { NgxMaskDirective } from 'ngx-mask';
+import { MatPaginatorIntl } from '@angular/material/paginator';
+import { CustomMatPaginatorIntl } from '../../../core/providers/custom-paginator-intl.provider';
 
 // Interfaces para estatísticas
 interface EngenheiroStats {
@@ -81,10 +84,22 @@ interface AdminStats {
         MatPaginatorModule,
         MetricCardComponent,
         ActionButtonComponent,
+        NgxMaskDirective,
       ],
   templateUrl: './os-list.component.html',
   styleUrls: ['./os-list.component.scss'],
-  providers: [DecimalPipe],
+  providers: [
+    DecimalPipe,
+    {
+      provide: MatPaginatorIntl,
+      useFactory: (translateService: TranslateService) => {
+        const intl = new CustomMatPaginatorIntl();
+        intl.setTranslateService(translateService);
+        return intl;
+      },
+      deps: [TranslateService]
+    }
+  ],
   animations: [
     trigger('listAnimation', [
       transition('* <=> *', [
@@ -155,7 +170,7 @@ export class OsListComponent implements OnInit, AfterViewInit {
   readonly showOnlyAlerts = signal<boolean>(false);
 
   // Paginação
-  readonly pageSize = 12;
+  readonly pageSize = signal<number>(12);
   readonly currentPage = signal<number>(0);
   readonly pageSizeOptions = [12, 24, 48, 96];
 
@@ -299,7 +314,7 @@ export class OsListComponent implements OnInit, AfterViewInit {
     }
     
     const currentPageIndex = this.currentPage();
-    const pageSize = this.pageSize;
+    const pageSize = this.pageSize();
     const start = currentPageIndex * pageSize;
     const end = start + pageSize;
     
@@ -308,7 +323,7 @@ export class OsListComponent implements OnInit, AfterViewInit {
 
   // Total de páginas (não usado diretamente, mas útil para debug)
   readonly totalPages = computed(() => {
-    return Math.ceil(this.filteredList().length / this.pageSize);
+    return Math.ceil(this.filteredList().length / this.pageSize());
   });
 
   // Total de itens filtrados
@@ -619,12 +634,14 @@ export class OsListComponent implements OnInit, AfterViewInit {
     this.currentPage.set(0); // Reset para primeira página ao filtrar
   }
 
-  onDateFromChange(date: Date | null) {
+  onDateFromChange(dateString: string) {
+    const date = this.parseDateFromInput(dateString);
     this.dateFrom.set(date);
     this.currentPage.set(0);
   }
 
-  onDateToChange(date: Date | null) {
+  onDateToChange(dateString: string) {
+    const date = this.parseDateFromInput(dateString);
     this.dateTo.set(date);
     this.currentPage.set(0);
   }
@@ -714,26 +731,38 @@ export class OsListComponent implements OnInit, AfterViewInit {
     if (!date || !(date instanceof Date) || isNaN(date.getTime())) {
       return '';
     }
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, '0');
     const day = String(date.getDate()).padStart(2, '0');
-    return `${year}-${month}-${day}`;
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const year = date.getFullYear();
+    return `${day}/${month}/${year}`;
   }
 
-  parseDateFromInput(dateString: string): Date {
+  parseDateFromInput(dateString: string): Date | null {
     if (!dateString) {
-      return null as any;
+      return null;
     }
-    // Input type="date" retorna formato YYYY-MM-DD
-    const date = new Date(dateString + 'T00:00:00');
-    if (isNaN(date.getTime())) {
-      return null as any;
+    // Input com máscara retorna formato DD/MM/YYYY
+    const parts = dateString.split('/');
+    if (parts.length === 3) {
+      const day = parseInt(parts[0], 10);
+      const month = parseInt(parts[1], 10) - 1;
+      const year = parseInt(parts[2], 10);
+      if (!isNaN(day) && !isNaN(month) && !isNaN(year)) {
+        const date = new Date(year, month, day);
+        if (!isNaN(date.getTime())) {
+          return date;
+        }
+      }
     }
-    return date;
+    return null;
   }
 
   onPageChange(event: PageEvent) {
     this.currentPage.set(event.pageIndex);
+    if (event.pageSize !== this.pageSize()) {
+      this.pageSize.set(event.pageSize);
+      this.currentPage.set(0); // Reset para primeira página quando mudar pageSize
+    }
     // Scroll para o topo da lista
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }

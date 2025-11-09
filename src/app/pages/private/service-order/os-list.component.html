@@ -268,10 +268,12 @@
               <label class="custom-label">{{ 'orderList.filter.dateFrom' | translate }}</label>
               <div class="custom-date-input">
                 <input
-                  type="date"
+                  type="text"
                   class="custom-input"
                   [value]="dateFrom() ? formatDateForInput(dateFrom()!) : ''"
-                  (change)="onDateFromChange($any($event.target).value ? parseDateFromInput($any($event.target).value) : null)"
+                  (blur)="onDateFromChange($any($event.target).value)"
+                  placeholder="dd/mm/aaaa"
+                  mask="00/00/0000"
                 />
                 <mat-icon class="date-icon">calendar_today</mat-icon>
               </div>
@@ -281,10 +283,12 @@
               <label class="custom-label">{{ 'orderList.filter.dateTo' | translate }}</label>
               <div class="custom-date-input">
                 <input
-                  type="date"
+                  type="text"
                   class="custom-input"
                   [value]="dateTo() ? formatDateForInput(dateTo()!) : ''"
-                  (change)="onDateToChange($any($event.target).value ? parseDateFromInput($any($event.target).value) : null)"
+                  (blur)="onDateToChange($any($event.target).value)"
+                  placeholder="dd/mm/aaaa"
+                  mask="00/00/0000"
                 />
                 <mat-icon class="date-icon">calendar_today</mat-icon>
               </div>
@@ -476,11 +480,11 @@
         </div>
 
         <!-- Paginação -->
-        @if (totalFiltered() > pageSize) {
+        @if (totalFiltered() > pageSize()) {
           <div class="pagination-container fade-in-up scroll-reveal" style="animation-delay: 0.7s;">
             <mat-paginator
               [length]="totalFiltered()"
-              [pageSize]="pageSize"
+              [pageSize]="pageSize()"
               [pageIndex]="currentPage()"
               [pageSizeOptions]="pageSizeOptions"
               [showFirstLastButtons]="true"

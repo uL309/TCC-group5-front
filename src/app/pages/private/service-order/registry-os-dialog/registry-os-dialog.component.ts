@@ -342,6 +342,28 @@ export class RegistryOsDialogComponent implements OnInit {
   }
 
   /**
+   * Converte Date para string no formato YYYY-MM-DD (formato esperado pelo backend)
+   */
+  private formatDateForBackend(date: Date | string | null | undefined): string | null {
+    if (!date) return null;
+    
+    try {
+      const dateObj = typeof date === 'string' ? new Date(date) : date;
+      if (isNaN(dateObj.getTime())) {
+        return null;
+      }
+      
+      const year = dateObj.getFullYear();
+      const month = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const day = String(dateObj.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    } catch (error) {
+      console.error('Erro ao formatar data para backend:', error);
+      return null;
+    }
+  }
+
+  /**
    * Realiza a submissão da OS (cadastrar ou atualizar), incluindo upload de anexos
    */
   private _submitOs() {
@@ -351,16 +373,35 @@ export class RegistryOsDialogComponent implements OnInit {
 
     const selectedEngine = this.engines.find(e => e.id === this.form.controls['engine'].value);
     const clienteCpf = selectedEngine?.cliente_cpf ?? '';
+    const statusValue = this.form.controls['status'].value;
+    const isConcluida = statusValue === 2;
+    
+    // Determinar data_fechamento baseado no status
+    // Backend vai setar automaticamente se status = CONCLUIDA, mas podemos enviar também
+    // Se status não é CONCLUIDA, não enviar data_fechamento (ou enviar null) - backend vai limpar
+    let dataFechamento: Date | string | null = null;
+    if (isConcluida) {
+      // Se status é CONCLUIDA
+      if (this.originalData?.data_fechamento) {
+        // Se já existe data_fechamento, manter (backend vai preservar se não for null/vazio)
+        dataFechamento = this.originalData.data_fechamento;
+      }
+      // Se não existe, deixar null - backend vai setar automaticamente com data atual
+    }
+    // Se status não é CONCLUIDA, dataFechamento fica null (backend vai limpar)
+
+    // Converter data_abertura para string YYYY-MM-DD
+    const dataAberturaDate = new Date(this.form.controls['date'].value);
+    const dataAberturaStr = this.formatDateForBackend(dataAberturaDate);
+    
+    // Converter data_fechamento para string YYYY-MM-DD se existir
+    const dataFechamentoStr = dataFechamento ? this.formatDateForBackend(dataFechamento) : null;
+
     const os: CabecalhoOrdem = {
       id: this.id ?? undefined,
-      status: this.form.controls['status'].value,
-      data_abertura: new Date(this.form.controls['date'].value),
-      data_fechamento:
-        this.originalData &&
-          !this.originalData.data_fechamento &&
-          this.form.controls['status'].value === 2
-          ? new Date()
-          : this.originalData?.data_fechamento ?? new Date(),
+      status: statusValue,
+      data_abertura: dataAberturaStr || '',
+      data_fechamento: dataFechamentoStr,
       motor: this.form.controls['engine'].value?.toString(),
       cliente: clienteCpf,
       descricao: this.form.controls['description'].value,

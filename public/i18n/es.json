@@ -610,6 +610,14 @@
     "empty": {
       "title": "No se encontraron OS",
       "message": "No hay órdenes de servicio que coincidan con los filtros aplicados."
+    },
+    "pagination": {
+      "itemsPerPage": "Elementos por página",
+      "nextPage": "Página siguiente",
+      "previousPage": "Página anterior",
+      "firstPage": "Primera página",
+      "lastPage": "Última página",
+      "of": "de"
     }
   },
   "notificationBell": {
