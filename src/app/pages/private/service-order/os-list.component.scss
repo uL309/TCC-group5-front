@@ -815,19 +815,19 @@ $dark-text: map.get($neutral, 87);
         }
 
         .filter-type-button {
-          background: map.get($neutral, 17);
-          border-color: map.get($neutral, 20);
-          color: map.get($neutral, 70);
+          background: map.get($neutral, 17) !important;
+          border-color: map.get($neutral, 20) !important;
+          color: map.get($neutral, 70) !important;
 
-          &:hover {
-            background: map.get($neutral, 22);
-            border-color: map.get($neutral, 30);
+          &:hover:not(.active) {
+            background: map.get($neutral, 22) !important;
+            border-color: map.get($neutral, 30) !important;
           }
 
           &.active {
-            background: $primary-color;
-            color: white;
-            border-color: $primary-color;
+            background: $primary-color !important;
+            color: white !important;
+            border-color: $primary-color !important;
           }
         }
       }
@@ -928,12 +928,22 @@ $dark-text: map.get($neutral, 87);
   }
 
   .os-card {
-    background: map.get($neutral, 12);
-    border-color: map.get($neutral, 20);
+    background: map.get($neutral, 12) !important;
+    border-color: map.get($neutral, 20) !important;
 
     &:hover {
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-      border-color: map.get($neutral, 30);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25) !important;
+      border-color: map.get($neutral, 30) !important;
+    }
+
+    &.has-alert {
+      &.alert-expired {
+        background: linear-gradient(to right, rgba(239, 68, 68, 0.05) 0%, map.get($neutral, 12) 10%) !important;
+      }
+
+      &.alert-warning {
+        background: linear-gradient(to right, rgba(245, 158, 11, 0.05) 0%, map.get($neutral, 12) 10%) !important;
+      }
     }
   }
 
