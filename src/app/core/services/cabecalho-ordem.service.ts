@@ -590,4 +590,22 @@ export class CabecalhoOrdemService {
       `${this.API}${this.PATH}/engenheiro/stats`
     );
   }
+
+  /**
+   * Busca OS concluídas recentes para auditoria
+   */
+  listarOsConcluidasRecentes(limit: number = 5): Observable<CabecalhoOrdem[]> {
+    return this.httpClient.get<CabecalhoOrdem[]>(
+      `${this.API}${this.PATH}/auditor/os-concluidas?limit=${limit}`
+    );
+  }
+
+  /**
+   * Busca estatísticas para auditoria
+   */
+  getEstatisticasAuditor(): Observable<any> {
+    return this.httpClient.get<any>(
+      `${this.API}${this.PATH}/auditor/stats`
+    );
+  }
 }

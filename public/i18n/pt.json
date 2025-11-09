@@ -369,6 +369,25 @@
       "registerPart": "Cadastrar Nova Peça",
       "viewOS": "Ver Minhas OS",
       "uploadDocuments": "Upload de Documentos"
+    },
+    "auditor": {
+      "dashboardTitle": "Painel de Auditoria",
+      "dashboardSubtitle": "Visualização e análise de dados do sistema",
+      "viewDashboard": "Ver Dashboard",
+      "totalOS": "Total de OS",
+      "osConcluidas": "OS Concluídas",
+      "osEmAndamento": "OS em Andamento",
+      "osPendentes": "OS Pendentes",
+      "osConcluidasRecentes": "OS Concluídas Recentes",
+      "noOsConcluidas": "Nenhuma OS concluída no momento",
+      "viewAllOS": "Ver Todas as OS",
+      "quickActions": "Ações Rápidas",
+      "viewClients": "Ver Clientes",
+      "viewDocuments": "Ver Documentos",
+      "viewMotors": "Ver Motores",
+      "activitySummary": "Resumo de Atividade",
+      "osConcluidasEsteMes": "OS Concluídas Este Mês",
+      "osConcluidasEstaSemana": "OS Concluídas Esta Semana"
     }
   },
   "common": {

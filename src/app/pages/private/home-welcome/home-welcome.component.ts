@@ -6,6 +6,7 @@ import { ReportService } from 'src/app/core/services/report.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { UserRole } from '../../../core/models/user-role.enum';
 import { HomeEngenheiroComponent } from './home-engenheiro/home-engenheiro.component';
+import { HomeAuditorComponent } from './home-auditor/home-auditor.component';
 
 @Component({
   selector: 'app-home-welcome',
@@ -13,7 +14,8 @@ import { HomeEngenheiroComponent } from './home-engenheiro/home-engenheiro.compo
     CommonModule, 
     TranslateModule, 
     MatButtonModule,
-    HomeEngenheiroComponent
+    HomeEngenheiroComponent,
+    HomeAuditorComponent
   ],
   templateUrl: './home-welcome.component.html',
   styleUrl: './home-welcome.component.scss',
@@ -24,8 +26,9 @@ export class HomeWelcomeComponent {
   role = this.auth.role;
   UserRole = UserRole;
   
-  // Computed para verificar se é engenheiro
+  // Computed para verificar roles
   isEngenheiro = computed(() => this.role() === UserRole.ENGENHEIRO);
+  isAuditor = computed(() => this.role() === UserRole.AUDITOR);
   
   constructor(private report: ReportService){}
 

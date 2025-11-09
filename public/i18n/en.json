@@ -366,6 +366,25 @@
       "registerPart": "Register New Part",
       "viewOS": "View My SO",
       "uploadDocuments": "Upload Documents"
+    },
+    "auditor": {
+      "dashboardTitle": "Audit Dashboard",
+      "dashboardSubtitle": "System data visualization and analysis",
+      "viewDashboard": "View Dashboard",
+      "totalOS": "Total SO",
+      "osConcluidas": "Completed SO",
+      "osEmAndamento": "In Progress SO",
+      "osPendentes": "Pending SO",
+      "osConcluidasRecentes": "Recently Completed SO",
+      "noOsConcluidas": "No completed SO at the moment",
+      "viewAllOS": "View All SO",
+      "quickActions": "Quick Actions",
+      "viewClients": "View Clients",
+      "viewDocuments": "View Documents",
+      "viewMotors": "View Motors",
+      "activitySummary": "Activity Summary",
+      "osConcluidasEsteMes": "Completed SO This Month",
+      "osConcluidasEstaSemana": "Completed SO This Week"
     }
   },
   "common": {
