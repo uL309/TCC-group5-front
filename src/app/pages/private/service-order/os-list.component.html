@@ -1,185 +1,506 @@
-<!-- os-list.component.html -->
-<div class="p-6 mat-typography">
+<div class="os-list-container">
   <!-- Header -->
-  <div
-    class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-4"
-  >
-    <div class="flex items-center space-x-4">
+  <div class="header fade-in">
+    <div class="header-content">
       <div>
-        <h2 class="text-xl font-bold animate-fade-in delay-[300ms]">
-          {{ "orderList.title" | translate }}
-        </h2>
-        <p class="mat-caption">{{ formatLongDate(today()) }}</p>
+        <h1 class="greeting">{{ "orderList.title" | translate }}</h1>
+        <p class="subtitle">{{ "orderList.subtitle" | translate }}</p>
+      </div>
+      <div class="header-actions">
+        <app-action-button
+          icon="refresh"
+          labelKey="common_action.refresh"
+          variant="refresh"
+          [loading]="refreshing()"
+          [disabled]="refreshing()"
+          (buttonClick)="refreshData()"
+        ></app-action-button>
+        <app-action-button
+          icon="add"
+          labelKey="orderList.createButton"
+          variant="primary"
+          *ngIf="canCreate()"
+          (buttonClick)="createOs()"
+        ></app-action-button>
       </div>
     </div>
-    <mat-form-field appearance="outline" class="w-full sm:w-1/3">
-      <mat-icon matPrefix>search</mat-icon>
-      <input
-        matInput
-        placeholder="{{ 'orderList.searchPlaceholder' | translate }}"
-        [ngModel]="filterText()"
-        (ngModelChange)="onSearch($event)"
-      />
-    </mat-form-field>
   </div>
 
-  <!-- Status Filters and Add Button -->
-  <div
-    class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4"
-  >
-    <div class="flex flex-wrap gap-2">
-      <ng-container *ngFor="let status of statuses">
-        <button
-          *ngIf="selectedStatus() === status"
-          mat-flat-button
-          color="primary"
-          (click)="onStatusFilter(status)"
-        >
-          {{
-            status === "All"
-              ? ("orderList.all" | translate)
-              : ("orderList.status." + status | translate)
-          }}
-        </button>
-        <button
-          *ngIf="selectedStatus() !== status"
-          mat-stroked-button
-          color="primary"
-          (click)="onStatusFilter(status)"
-        >
-          {{
-            status === "All"
-              ? ("orderList.all" | translate)
-              : ("orderList.status." + status | translate)
-          }}
-        </button>
-      </ng-container>
+  @if (loading()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>{{ "common.loading" | translate }}</p>
     </div>
+  } @else {
+    <div class="dashboard">
+      <!-- Métricas Cards -->
+      @if (stats()) {
+        <div class="metrics">
+          <!-- Métricas para Engenheiro -->
+          @if (isEngenheiro() && getEngenheiroStats()) {
+            <app-metric-card
+              icon="assignment"
+              iconColor="#0069ff"
+              iconBackground="rgba(0, 105, 255, 0.1)"
+              [value]="getEngenheiroStats()!.total_os || 0"
+              labelKey="orderList.metrics.totalOS"
+              animationDelay="0.1s"
+            ></app-metric-card>
 
-    <button
-      *ngIf="!(role == UserRole.AUDITOR || role == UserRole.ENGENHEIRO)"
-      mat-flat-button
-      color="primary"
-      (click)="openRegistryOsDialog()"
-    >
-      <mat-icon>add</mat-icon>
-      {{ "orderList.createButton" | translate }}
-    </button>
-  </div>
+            <app-metric-card
+              icon="build"
+              iconColor="#ff9800"
+              iconBackground="rgba(255, 152, 0, 0.1)"
+              [value]="getEngenheiroStats()!.os_em_andamento || 0"
+              labelKey="orderList.metrics.osEmAndamento"
+              animationDelay="0.2s"
+            ></app-metric-card>
 
-  <!-- Cards List with Animation -->
-  <div
-    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-    [@listAnimation]="selectedStatus()"
-  >
-    <ng-container *ngFor="let os of filteredList(); trackBy: trackByOsId">
-      <mat-card
-        class="os-card p-4 flex flex-col justify-between shadow-none hover:shadow-lg dark:hover:shadow-lg transition-shadow duration-200"
-        [style.border-width.px]="1"
-        style="border-style: solid"
-        [style.border-color]="
-          os.status_descricao === 'Pendente'
-            ? '#facc15'
-            : os.status_descricao === 'Andamento'
-            ? '#60a5fa'
-            : '#4ade80'
-        "
-      >
-        <div>
-          <div class="flex justify-between items-center gap-3 mb-2">
-            <div>
-              <strong
-                ><h2 class="mat-subheading-2">OS #{{ os.id }}</h2></strong
-              >
-              <p class="mat-caption">
-                {{ formatDate(os.data_abertura) }}
-                    @if(os.status_descricao){ - {{ formatDate(os.data_fechamento) }}}
-              </p>
-          
-            </div>
-            <p class="mat-caption">
-              <strong>{{ "orderList.requester" | translate }}:</strong>
-              {{ os.cliente_nome }}
-            </p>
+            <app-metric-card
+              icon="schedule"
+              iconColor="#4caf50"
+              iconBackground="rgba(76, 175, 80, 0.1)"
+              [value]="formatTime(getEngenheiroStats()!.tempo_total_trabalhado || 0)"
+              labelKey="orderList.metrics.tempoTrabalhado"
+              animationDelay="0.3s"
+            ></app-metric-card>
+
+            <app-metric-card
+              icon="check_circle"
+              iconColor="#9c27b0"
+              iconBackground="rgba(156, 39, 176, 0.1)"
+              [value]="getEngenheiroStats()!.os_completadas_este_mes || 0"
+              labelKey="orderList.metrics.osCompletadasMes"
+              [period]="'(' + currentMonth + ')'"
+              animationDelay="0.4s"
+            ></app-metric-card>
+          }
+
+          <!-- Métricas para Auditor -->
+          @if (isAuditor() && getAuditorStats()) {
+            <app-metric-card
+              icon="assignment"
+              iconColor="#0069ff"
+              iconBackground="rgba(0, 105, 255, 0.1)"
+              [value]="getAuditorStats()!.total_os || 0"
+              labelKey="orderList.metrics.totalOS"
+              animationDelay="0.1s"
+            ></app-metric-card>
+
+            <app-metric-card
+              icon="check_circle"
+              iconColor="#4caf50"
+              iconBackground="rgba(76, 175, 80, 0.1)"
+              [value]="getAuditorStats()!.os_concluidas || 0"
+              labelKey="orderList.metrics.osConcluidas"
+              animationDelay="0.2s"
+            ></app-metric-card>
+
+            <app-metric-card
+              icon="build"
+              iconColor="#ff9800"
+              iconBackground="rgba(255, 152, 0, 0.1)"
+              [value]="getAuditorStats()!.os_em_andamento || 0"
+              labelKey="orderList.metrics.osEmAndamento"
+              animationDelay="0.3s"
+            ></app-metric-card>
+
+            <app-metric-card
+              icon="schedule"
+              iconColor="#f44336"
+              iconBackground="rgba(244, 67, 54, 0.1)"
+              [value]="getAuditorStats()!.os_pendentes || 0"
+              labelKey="orderList.metrics.osPendentes"
+              animationDelay="0.4s"
+            ></app-metric-card>
+          }
+
+          <!-- Métricas para Supervisor -->
+          @if (isSupervisor() && getSupervisorStats()) {
+            <app-metric-card
+              icon="assignment"
+              iconColor="#0069ff"
+              iconBackground="rgba(0, 105, 255, 0.1)"
+              [value]="getSupervisorStats()!.os_pendentes || 0"
+              labelKey="orderList.metrics.osPendentes"
+              animationDelay="0.1s"
+            ></app-metric-card>
+
+            <app-metric-card
+              icon="build"
+              iconColor="#ff9800"
+              iconBackground="rgba(255, 152, 0, 0.1)"
+              [value]="getSupervisorStats()!.os_em_andamento || 0"
+              labelKey="orderList.metrics.osEmAndamento"
+              animationDelay="0.2s"
+            ></app-metric-card>
+
+            <app-metric-card
+              icon="check_circle"
+              iconColor="#4caf50"
+              iconBackground="rgba(76, 175, 80, 0.1)"
+              [value]="getSupervisorStats()!.os_concluidas_mes || 0"
+              labelKey="orderList.metrics.osCompletadasMes"
+              [period]="'(' + currentMonth + ')'"
+              animationDelay="0.3s"
+            ></app-metric-card>
+
+            <app-metric-card
+              icon="warning"
+              iconColor="#f44336"
+              iconBackground="rgba(244, 67, 54, 0.1)"
+              [value]="(getSupervisorStats()!.motores_tbo_proximo || 0) + (getSupervisorStats()!.motores_tbo_expirado || 0)"
+              labelKey="orderList.metrics.motoresAlerta"
+              animationDelay="0.4s"
+            ></app-metric-card>
+          }
+
+          <!-- Métricas para Admin -->
+          @if (isAdmin() && getAdminStats()) {
+            <app-metric-card
+              icon="assignment"
+              iconColor="#0069ff"
+              iconBackground="rgba(0, 105, 255, 0.1)"
+              [value]="getAdminStats()!.total_os || 0"
+              labelKey="orderList.metrics.totalOS"
+              animationDelay="0.1s"
+            ></app-metric-card>
+
+            <app-metric-card
+              icon="check_circle"
+              iconColor="#4caf50"
+              iconBackground="rgba(76, 175, 80, 0.1)"
+              [value]="getAdminStats()!.os_concluidas || 0"
+              labelKey="orderList.metrics.osConcluidas"
+              animationDelay="0.2s"
+            ></app-metric-card>
+
+            <app-metric-card
+              icon="build"
+              iconColor="#ff9800"
+              iconBackground="rgba(255, 152, 0, 0.1)"
+              [value]="getAdminStats()!.os_em_andamento || 0"
+              labelKey="orderList.metrics.osEmAndamento"
+              animationDelay="0.3s"
+            ></app-metric-card>
+
+            <app-metric-card
+              icon="warning"
+              iconColor="#f44336"
+              iconBackground="rgba(244, 67, 54, 0.1)"
+              [value]="getAdminStats()!.alertas_criticos || 0"
+              labelKey="orderList.metrics.alertasCriticos"
+              animationDelay="0.4s"
+            ></app-metric-card>
+          }
+        </div>
+      }
+
+      <!-- Filtros e Busca -->
+      <div class="filters-section fade-in-up scroll-reveal" style="animation-delay: 0.5s;">
+        <div class="filters-header">
+          <!-- Busca customizada -->
+          <div class="custom-search-field">
+            <mat-icon class="search-icon">search</mat-icon>
+            <input
+              type="text"
+              class="custom-input"
+              placeholder="{{ 'orderList.searchPlaceholder' | translate }}"
+              [ngModel]="filterText()"
+              (ngModelChange)="onSearch($event)"
+            />
           </div>
-          <div class="flex justify-between mb-2">
-            <p class="mat-body-2">
-              <strong>{{ "orderList.engineLabel" | translate }}:</strong>
-              {{ os.motor_nome }}
-            </p>
-          </div>
-          @if(role == UserRole.SUPERVISOR || role == UserRole.AUDITOR || role == UserRole.ADMIN) {
-            <div class="flex justify-between mb-2">
-              <p class="mat-body-2">
-                <strong>{{ "orderList.engineerLabel" | translate }}:</strong>
-                {{ os.engenheiro_atuante_nome || '-' }}
-              </p>
+
+          <!-- Filtro de tipo de OS para Engenheiro -->
+          @if (isEngenheiro()) {
+            <div class="engineer-filter-section">
+              <label class="filter-label">{{ 'orderList.filter.osType' | translate }}</label>
+              <div class="engineer-filter-buttons">
+                <button
+                  [class.active]="showOnlyMyOs()"
+                  class="filter-type-button"
+                  (click)="toggleOsType(true)">
+                  <mat-icon class="icon-small">person</mat-icon>
+                  {{ 'orderList.filter.myOS' | translate }}
+                </button>
+                <button
+                  [class.active]="!showOnlyMyOs()"
+                  class="filter-type-button"
+                  (click)="toggleOsType(false)">
+                  <mat-icon class="icon-small">list</mat-icon>
+                  {{ 'orderList.filter.allOS' | translate }}
+                </button>
+              </div>
             </div>
           }
-           <div class="flex justify-between mb-2">
-            <p class="mat-body-2">
-              <strong>{{ "peca.value.label" | translate}}: </strong>{{ formatCurrency(os.valor_hora) }}
-            </p>
-          </div>
-          <p class="mat-body-2 mb-2">
-            <strong>{{ "orderList.description" | translate }}:</strong>
-            {{ os.descricao }}
-          </p>
-          <mat-divider></mat-divider>
-        </div>
-        <div class="flex justify-between items-center mt-4">
-          <span
-            class="px-2 py-1 rounded-full text-xs font-medium"
-            [ngClass]="{
-              'bg-yellow-100 text-yellow-800': os.status_descricao === 'Pendente',
-              'bg-blue-100 text-blue-800': os.status_descricao === 'Andamento',
-              'bg-green-100 text-green-800': os.status_descricao === 'Concluída'
-            }"
-          >
-            {{ "orderList.status." + os.status_descricao | translate }}
-          </span>
-          <mat-menu #actionsMenu="matMenu">
-            <button
-              mat-menu-item
-              (click)="changeStatus(os, 0)"
-              [disabled]="os.status_descricao === 'Pendente'"
-            >
-              <mat-icon>schedule</mat-icon>
-              {{ "orderList.status.Pendente" | translate }}
-            </button>
-            <button
-              mat-menu-item
-              (click)="changeStatus(os, 1)"
-              [disabled]="os.status_descricao === 'Andamento'"
-            >
-              <mat-icon>build</mat-icon>
-              {{ "orderList.status.Andamento" | translate }}
-            </button>
-            <button
-              mat-menu-item
-              (click)="changeStatus(os, 2)"
-              [disabled]="os.status_descricao === 'Concluída'"
-            >
-              <mat-icon>check_circle</mat-icon>
-              {{ "orderList.status.Concluída" | translate }}
-            </button>
-          </mat-menu>
 
-          <div class="flex items-center">
-            @if (role != UserRole.ENGENHEIRO && role != UserRole.AUDITOR) {
-              <button mat-icon-button [matMenuTriggerFor]="actionsMenu">
-                <mat-icon>more_vert</mat-icon>
+          <div class="status-filters">
+            @for (status of statuses; track status) {
+              <button
+                [class.active]="selectedStatus() === status"
+                class="status-button"
+                (click)="onStatusFilter(status)">
+                {{
+                  status === "All"
+                    ? ("orderList.all" | translate)
+                    : ("orderList.status." + status | translate)
+                }}
               </button>
             }
-            <button mat-icon-button (click)="downloadPdf(os)" matTooltip="{{ 'orderList.downloadPdf' | translate }}">
-              <mat-icon>picture_as_pdf</mat-icon>
-            </button>
-            <button mat-icon-button (click)="openRegistryOsDialog(os)" matTooltip="{{ 'orderList.viewDetails' | translate }}">
-              <mat-icon>visibility</mat-icon>
-            </button>
+            <!-- Filtro de Alertas -->
+            @if (isSupervisor() || isAdmin() || isAuditor()) {
+              <button
+                [class.active]="showOnlyAlerts()"
+                class="status-button alert-filter-button"
+                (click)="toggleAlertFilter()">
+                <mat-icon class="icon-small">warning</mat-icon>
+                {{ 'orderList.filter.alerts' | translate }}
+              </button>
+            }
           </div>
         </div>
-      </mat-card>
-    </ng-container>
-  </div>
+
+        <!-- Filtros Avançados -->
+        <div class="advanced-filters">
+          <div class="filters-row">
+            <!-- Filtro de Data -->
+            <div class="custom-filter-field">
+              <label class="custom-label">{{ 'orderList.filter.dateFrom' | translate }}</label>
+              <div class="custom-date-input">
+                <input
+                  type="date"
+                  class="custom-input"
+                  [value]="dateFrom() ? formatDateForInput(dateFrom()!) : ''"
+                  (change)="onDateFromChange($any($event.target).value ? parseDateFromInput($any($event.target).value) : null)"
+                />
+                <mat-icon class="date-icon">calendar_today</mat-icon>
+              </div>
+            </div>
+
+            <div class="custom-filter-field">
+              <label class="custom-label">{{ 'orderList.filter.dateTo' | translate }}</label>
+              <div class="custom-date-input">
+                <input
+                  type="date"
+                  class="custom-input"
+                  [value]="dateTo() ? formatDateForInput(dateTo()!) : ''"
+                  (change)="onDateToChange($any($event.target).value ? parseDateFromInput($any($event.target).value) : null)"
+                />
+                <mat-icon class="date-icon">calendar_today</mat-icon>
+              </div>
+            </div>
+
+            <!-- Filtro de Motor (se houver opções) -->
+            @if (motoresOptions().length > 0 && (isEngenheiro() || isAuditor() || isSupervisor() || isAdmin())) {
+              <div class="custom-filter-field">
+                <label class="custom-label">{{ 'orderList.filter.motor' | translate }}</label>
+                <div class="custom-select-wrapper">
+                  <select
+                    class="custom-select"
+                    [value]="selectedMotor() || ''"
+                    (change)="onMotorChange($any($event.target).value || null)">
+                    <option value="">{{ 'orderList.filter.all' | translate }}</option>
+                    @for (motor of motoresOptions(); track motor) {
+                      <option [value]="motor">{{ motor }}</option>
+                    }
+                  </select>
+                  <mat-icon class="select-arrow">expand_more</mat-icon>
+                </div>
+              </div>
+            }
+
+            <!-- Filtro de Cliente (se houver opções) -->
+            @if (clientesOptions().length > 0 && (isEngenheiro() || isAuditor() || isAdmin())) {
+              <div class="custom-filter-field">
+                <label class="custom-label">{{ 'orderList.filter.cliente' | translate }}</label>
+                <div class="custom-select-wrapper">
+                  <select
+                    class="custom-select"
+                    [value]="selectedCliente() || ''"
+                    (change)="onClienteChange($any($event.target).value || null)">
+                    <option value="">{{ 'orderList.filter.all' | translate }}</option>
+                    @for (cliente of clientesOptions(); track cliente) {
+                      <option [value]="cliente">{{ cliente }}</option>
+                    }
+                  </select>
+                  <mat-icon class="select-arrow">expand_more</mat-icon>
+                </div>
+              </div>
+            }
+
+            <!-- Filtro de Engenheiro (se houver opções) -->
+            @if (engenheirosOptions().length > 0 && (isSupervisor() || isAdmin())) {
+              <div class="custom-filter-field">
+                <label class="custom-label">{{ 'orderList.filter.engenheiro' | translate }}</label>
+                <div class="custom-select-wrapper">
+                  <select
+                    class="custom-select"
+                    [value]="selectedEngenheiro() || ''"
+                    (change)="onEngenheiroChange($any($event.target).value || null)">
+                    <option value="">{{ 'orderList.filter.all' | translate }}</option>
+                    @for (engenheiro of engenheirosOptions(); track engenheiro) {
+                      <option [value]="engenheiro">{{ engenheiro }}</option>
+                    }
+                  </select>
+                  <mat-icon class="select-arrow">expand_more</mat-icon>
+                </div>
+              </div>
+            }
+
+            <!-- Botão Limpar Filtros -->
+            @if (selectedStatus() !== 'All' || filterText() || dateFrom() || dateTo() || selectedMotor() || selectedCliente() || selectedEngenheiro() || showOnlyAlerts()) {
+              <button (click)="clearFilters()" class="clear-filters-button">
+                <mat-icon class="icon-small">clear</mat-icon>
+                {{ 'orderList.filter.clear' | translate }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <!-- Informações de Filtro -->
+        <div class="filter-info">
+          <span class="filter-count">
+            {{ totalFiltered() }} {{ 'orderList.filter.results' | translate }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Lista de OS -->
+      @if (totalFiltered() > 0 && paginatedList().length > 0) {
+        <div class="os-grid fade-in-up scroll-reveal" style="animation-delay: 0.6s;">
+          @for (os of paginatedList(); track os.id) {
+            @let alertInfo = isOsInAlert(os);
+            <div class="os-card scroll-reveal" 
+                 [class]="'status-' + (os.status_descricao?.toLowerCase() || 'pendente')"
+                 [class.has-alert]="alertInfo.inAlert"
+                 [class.alert-expired]="alertInfo.alertType === 'TBO_EXPIRADO' || alertInfo.alertType === 'OS_PENDENTE_CRITICA'"
+                 [class.alert-warning]="alertInfo.alertType === 'TBO_PROXIMO'">
+              <div class="os-card-header">
+                <div class="os-id">
+                  <div class="os-id-row">
+                    <span class="os-id-label">OS #{{ os.id }}</span>
+                    @if (alertInfo.inAlert) {
+                      <span class="alert-badge" 
+                            [class]="alertInfo.alertType === 'TBO_EXPIRADO' || alertInfo.alertType === 'OS_PENDENTE_CRITICA' ? 'alert-critical' : 'alert-warning'"
+                            [matTooltip]="alertInfo.message">
+                        <mat-icon class="alert-icon">{{ alertInfo.alertType === 'TBO_EXPIRADO' || alertInfo.alertType === 'OS_PENDENTE_CRITICA' ? 'error' : 'warning' }}</mat-icon>
+                        <span class="alert-text">
+                          {{ alertInfo.alertType === 'TBO_EXPIRADO' ? ('orderList.alert.expired' | translate) : 
+                             alertInfo.alertType === 'TBO_PROXIMO' ? ('orderList.alert.warning' | translate) : 
+                             ('orderList.alert.critical' | translate) }}
+                        </span>
+                      </span>
+                    }
+                  </div>
+                  <span class="os-date">{{ formatDate(os.data_abertura) }}</span>
+                </div>
+                <span class="os-status-badge" [class]="'status-' + (os.status_descricao?.toLowerCase() || 'pendente')">
+                  {{ "orderList.status." + os.status_descricao | translate }}
+                </span>
+              </div>
+
+              <div class="os-card-body">
+                <div class="os-info-row">
+                  <span class="os-info-label">{{ "orderList.engineLabel" | translate }}:</span>
+                  <span class="os-info-value">{{ os.motor_nome || '-' }}</span>
+                </div>
+
+                <div class="os-info-row">
+                  <span class="os-info-label">{{ "orderList.requester" | translate }}:</span>
+                  <span class="os-info-value">{{ os.cliente_nome || '-' }}</span>
+                </div>
+
+                @if ((isSupervisor() || isAuditor() || isAdmin()) && os.engenheiro_atuante_nome) {
+                  <div class="os-info-row">
+                    <span class="os-info-label">{{ "orderList.engineerLabel" | translate }}:</span>
+                    <span class="os-info-value">{{ os.engenheiro_atuante_nome }}</span>
+                  </div>
+                }
+
+                <div class="os-info-row">
+                  <span class="os-info-label">{{ "peca.value.label" | translate }}:</span>
+                  <span class="os-info-value">{{ formatCurrency(os.valor_hora) }}</span>
+                </div>
+
+                @if (os.descricao) {
+                  <div class="os-description">
+                    <span class="os-info-label">{{ "orderList.description" | translate }}:</span>
+                    <p class="os-description-text">{{ os.descricao }}</p>
+                  </div>
+                }
+              </div>
+
+              <div class="os-card-footer">
+                <div class="os-actions">
+                  <button
+                    mat-icon-button
+                    (click)="downloadPdf(os)"
+                    matTooltip="{{ 'orderList.downloadPdf' | translate }}"
+                    class="action-button">
+                    <mat-icon>picture_as_pdf</mat-icon>
+                  </button>
+                  <button
+                    mat-icon-button
+                    (click)="viewOs(os)"
+                    matTooltip="{{ 'orderList.viewDetails' | translate }}"
+                    class="action-button">
+                    <mat-icon>visibility</mat-icon>
+                  </button>
+                  @if (role !== UserRole.ENGENHEIRO && role !== UserRole.AUDITOR) {
+                    <mat-menu #actionsMenu="matMenu">
+                      <button mat-menu-item (click)="changeStatus(os, 0)" [disabled]="os.status_descricao === 'Pendente'">
+                        <mat-icon>schedule</mat-icon>
+                        {{ "orderList.status.Pendente" | translate }}
+                      </button>
+                      <button mat-menu-item (click)="changeStatus(os, 1)" [disabled]="os.status_descricao === 'Andamento'">
+                        <mat-icon>build</mat-icon>
+                        {{ "orderList.status.Andamento" | translate }}
+                      </button>
+                      <button mat-menu-item (click)="changeStatus(os, 2)" [disabled]="os.status_descricao === 'Concluída'">
+                        <mat-icon>check_circle</mat-icon>
+                        {{ "orderList.status.Concluída" | translate }}
+                      </button>
+                    </mat-menu>
+                    <button
+                      mat-icon-button
+                      [matMenuTriggerFor]="actionsMenu"
+                      matTooltip="{{ 'orderList.changeStatus' | translate }}"
+                      class="action-button">
+                      <mat-icon>more_vert</mat-icon>
+                    </button>
+                  }
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+
+        <!-- Paginação -->
+        @if (totalFiltered() > pageSize) {
+          <div class="pagination-container fade-in-up scroll-reveal" style="animation-delay: 0.7s;">
+            <mat-paginator
+              [length]="totalFiltered()"
+              [pageSize]="pageSize"
+              [pageIndex]="currentPage()"
+              [pageSizeOptions]="pageSizeOptions"
+              [showFirstLastButtons]="true"
+              (page)="onPageChange($event)">
+            </mat-paginator>
+          </div>
+        }
+      } @else if (!loading()) {
+        <div class="empty-state fade-in-up scroll-reveal" style="animation-delay: 0.6s;">
+          <mat-icon class="empty-icon">assignment</mat-icon>
+          <h3>{{ 'orderList.empty.title' | translate }}</h3>
+          <p>{{ 'orderList.empty.message' | translate }}</p>
+          @if (canCreate()) {
+            <button mat-flat-button color="primary" (click)="createOs()">
+              <mat-icon>add</mat-icon>
+              {{ 'orderList.createButton' | translate }}
+            </button>
+          }
+        </div>
+      }
+    </div>
+  }
 </div>

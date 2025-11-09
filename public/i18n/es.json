@@ -525,9 +525,11 @@
     "summarySection": "Resumen de la Orden",
     "summarySectionDescription": "Revise a continuación el resumen de los principales datos antes de guardar la orden.",
     "title": "Órdenes de Servicio",
+    "subtitle": "Gestione y visualice todas las órdenes de servicio",
     "searchPlaceholder": "Buscar por código, descripción, motor...",
     "all": "Todas",
     "createButton": "Nueva OS",
+    "changeStatus": "Cambiar Estado",
     "editTitle": "Editar OS",
     "createTitle": "Nueva OS",
     "description": "Descripción",
@@ -575,7 +577,40 @@
     "engineFlightHours": "Horas de Vuelo del Motor",
     "engineFlightHoursHint": "Tiempo de vuelo actual del motor.",
     "engineFlightHoursPlaceholder": "Ej: 1200 (horas de vuelo)",
-    "timeEstimatedHint": "El tiempo de vuelo debe ser menor o igual al TBO ({{tbo}}h)."
+    "timeEstimatedHint": "El tiempo de vuelo debe ser menor o igual al TBO ({{tbo}}h).",
+    "metrics": {
+      "totalOS": "Total de OS",
+      "osEmAndamento": "OS en Progreso",
+      "osConcluidas": "OS Completadas",
+      "osPendentes": "OS Pendientes",
+      "tempoTrabalhado": "Tiempo Trabajado",
+      "osCompletadasMes": "OS Completadas",
+      "motoresAlerta": "Motores en Alerta",
+      "alertasCriticos": "Alertas Críticos"
+    },
+    "filter": {
+      "dateFrom": "Fecha Inicio",
+      "dateTo": "Fecha Fin",
+      "motor": "Motor",
+      "cliente": "Cliente",
+      "engenheiro": "Ingeniero",
+      "all": "Todas",
+      "clear": "Limpiar Filtros",
+      "results": "resultados",
+      "osType": "Tipo de OS",
+      "myOS": "Mis OS",
+      "allOS": "Todas las OS",
+      "alerts": "Con Alertas"
+    },
+    "alert": {
+      "expired": "TBO Expirado",
+      "warning": "TBO Cercano",
+      "critical": "Crítico"
+    },
+    "empty": {
+      "title": "No se encontraron OS",
+      "message": "No hay órdenes de servicio que coincidan con los filtros aplicados."
+    }
   },
   "notificationBell": {
     "title": "Notificaciones",

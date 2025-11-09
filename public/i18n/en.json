@@ -524,9 +524,11 @@
     "summarySection": "Order Summary",
     "summarySectionDescription": "Review below the summary of the main data before saving the order.",
     "title": "Service Orders",
+    "subtitle": "Manage and view all service orders",
     "searchPlaceholder": "Search by ID, description, engine...",
     "all": "All",
     "createButton": "New Order",
+    "changeStatus": "Change Status",
     "editTitle": "Edit Order",
     "createTitle": "New Order",
     "description": "Description",
@@ -574,7 +576,40 @@
     "engineFlightHours": "Engine Flight Hours",
     "engineFlightHoursHint": "Current engine flight hours.",
     "engineFlightHoursPlaceholder": "Ex: 1200 (flight hours)",
-    "timeEstimatedHint": "Flight hours must be less than or equal to TBO ({{tbo}}h)."
+    "timeEstimatedHint": "Flight hours must be less than or equal to TBO ({{tbo}}h).",
+    "metrics": {
+      "totalOS": "Total Orders",
+      "osEmAndamento": "In Progress",
+      "osConcluidas": "Completed",
+      "osPendentes": "Pending",
+      "tempoTrabalhado": "Worked Time",
+      "osCompletadasMes": "Completed This Month",
+      "motoresAlerta": "Engines Alert",
+      "alertasCriticos": "Critical Alerts"
+    },
+    "filter": {
+      "dateFrom": "Start Date",
+      "dateTo": "End Date",
+      "motor": "Engine",
+      "cliente": "Client",
+      "engenheiro": "Engineer",
+      "all": "All",
+      "clear": "Clear Filters",
+      "results": "results",
+      "osType": "OS Type",
+      "myOS": "My OS",
+      "allOS": "All OS",
+      "alerts": "With Alerts"
+    },
+    "alert": {
+      "expired": "TBO Expired",
+      "warning": "TBO Near",
+      "critical": "Critical"
+    },
+    "empty": {
+      "title": "No orders found",
+      "message": "There are no service orders that match the applied filters."
+    }
   },
   "notificationBell": {
     "title": "Notifications",

@@ -1,46 +1,87 @@
 import { CabecalhoOrdem } from './../../../interfaces/cabecalho-ordem';
-import { Component, OnInit, inject, signal, computed } from '@angular/core';
+import { Component, OnInit, AfterViewInit, inject, signal, computed, ElementRef, effect } from '@angular/core';
 import { trigger, transition, style, animate } from '@angular/animations';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatDividerModule } from '@angular/material/divider';
 import { CommonModule, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { RouterModule, ActivatedRoute, Router } from '@angular/router';
 import { RegistryOsDialogComponent } from './registry-os-dialog/registry-os-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
-import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { UserRole } from '../../../core/models/user-role.enum';
 import { AuthService } from '../../../core/services/auth.service';
 import { CabecalhoOrdemService } from 'src/app/core/services/cabecalho-ordem.service';
 import { ToastrService } from 'ngx-toastr';
 import { DateFormatterService } from '../../../core/services/date-formatter.service';
 import { CurrencyFormatterService } from '../../../core/services/currency-formatter.service';
+import { MetricCardComponent } from 'src/app/shared/components/metric-card/metric-card.component';
+import { ActionButtonComponent } from 'src/app/shared/components/action-button/action-button.component';
+import { formatTime } from 'src/app/shared/utils/time-formatter.util';
+import { formatCurrentMonth } from 'src/app/shared/utils/period-formatter.util';
+import { MotorAlerta } from 'src/app/interfaces/motor-alerta';
+
+// Interfaces para estatísticas
+interface EngenheiroStats {
+  total_os: number;
+  os_em_andamento: number;
+  os_pendentes: number;
+  os_concluidas: number;
+  tempo_total_trabalhado: number;
+  tempo_total_esta_semana: number;
+  os_completadas_este_mes: number;
+}
+
+interface AuditorStats {
+  total_os: number;
+  os_concluidas: number;
+  os_em_andamento: number;
+  os_pendentes: number;
+  os_concluidas_este_mes: number;
+  os_concluidas_esta_semana: number;
+  taxa_conclusao: number;
+}
+
+interface SupervisorStats {
+  total_motores: number;
+  motores_tbo_proximo: number;
+  motores_tbo_expirado: number;
+  os_pendentes: number;
+  os_em_andamento: number;
+  os_concluidas_mes: number;
+  total_fornecedores: number;
+}
+
+interface AdminStats {
+  total_os: number;
+  os_concluidas: number;
+  os_em_andamento: number;
+  os_pendentes: number;
+  total_usuarios_ativos: number;
+  alertas_criticos: number;
+}
 
 @Component({
   selector: 'app-os-list',
   standalone: true,
-  imports: [
-    CommonModule,
-    RouterModule,
-    FormsModule,
-    TranslateModule,
-    MatCardModule,
-    MatButtonModule,
-    MatIconModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatDividerModule,
-    MatButtonToggleModule,
-    MatMenuModule,
-    MatTooltipModule,
-  ],
+      imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule,
+        TranslateModule,
+        MatCardModule,
+        MatButtonModule,
+        MatIconModule,
+        MatMenuModule,
+        MatTooltipModule,
+        MatPaginatorModule,
+        MetricCardComponent,
+        ActionButtonComponent,
+      ],
   templateUrl: './os-list.component.html',
   styleUrls: ['./os-list.component.scss'],
   providers: [DecimalPipe],
@@ -56,26 +97,68 @@ import { CurrencyFormatterService } from '../../../core/services/currency-format
     ]),
   ],
 })
-export class OsListComponent implements OnInit {
+export class OsListComponent implements OnInit, AfterViewInit {
   private cabecalhoOrdemService = inject(CabecalhoOrdemService);
   translate = inject(TranslateService);
   private toast = inject(ToastrService);
   private dialog = inject(MatDialog);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
-  readonly osList = signal<CabecalhoOrdem[]>([]);
-  readonly today = signal<Date>(new Date());
+  private elementRef = inject(ElementRef);
   private auth = inject(AuthService);
   private dateFormatter = inject(DateFormatterService);
   private currencyFormatter = inject(CurrencyFormatterService);
+  
   public UserRole = UserRole;
   readonly role: UserRole = this.auth.role();
+  readonly isEngenheiro = computed(() => this.role === UserRole.ENGENHEIRO);
+  readonly isAuditor = computed(() => this.role === UserRole.AUDITOR);
+  readonly isSupervisor = computed(() => this.role === UserRole.SUPERVISOR);
+  readonly isAdmin = computed(() => this.role === UserRole.ADMIN);
+  readonly canCreate = computed(() => this.role === UserRole.ADMIN || this.role === UserRole.SUPERVISOR);
 
-  // filtros
+
+  // Dados
+  readonly osList = signal<CabecalhoOrdem[]>([]);
+  readonly stats = signal<EngenheiroStats | AuditorStats | SupervisorStats | AdminStats | null>(null);
+  readonly loading = signal<boolean>(true);
+  readonly refreshing = signal<boolean>(false);
+  readonly today = signal<Date>(new Date());
+
+  // Períodos formatados
+  currentMonth = formatCurrentMonth(this.dateFormatter);
+
+  // Filtros
   readonly filterText = signal<string>('');
-  readonly selectedStatus = signal<'All' | CabecalhoOrdem['status_descricao']>(
-    'All'
-  );
+  readonly selectedStatus = signal<'All' | CabecalhoOrdem['status_descricao']>('All');
+  readonly dateFrom = signal<Date | null>(null);
+  readonly dateTo = signal<Date | null>(null);
+  readonly selectedMotor = signal<string | null>(null);
+  readonly selectedCliente = signal<string | null>(null);
+  readonly selectedEngenheiro = signal<string | null>(null);
+  
+  // Filtro específico para engenheiro (minhas OS vs todas)
+  readonly showOnlyMyOs = signal<boolean>(true); // Por padrão, engenheiro vê apenas suas OS
+  
+  // Opções para dropdowns (extraídas dos dados)
+  readonly motoresOptions = signal<string[]>([]);
+  readonly clientesOptions = signal<string[]>([]);
+  readonly engenheirosOptions = signal<string[]>([]);
+  
+  // Lista completa de OS (para engenheiro poder ver todas)
+  readonly allOsList = signal<CabecalhoOrdem[]>([]);
+  
+  // Motores em alerta (TBO próximo ou expirado)
+  readonly motoresAlerta = signal<Map<number, { status: 'EXPIRADO' | 'PROXIMO', percentual: number }>>(new Map());
+  
+  // Filtro de alerta
+  readonly showOnlyAlerts = signal<boolean>(false);
+
+  // Paginação
+  readonly pageSize = 12;
+  readonly currentPage = signal<number>(0);
+  readonly pageSizeOptions = [12, 24, 48, 96];
+
   readonly statuses: ('All' | CabecalhoOrdem['status_descricao'])[] = [
     'All',
     'Pendente',
@@ -83,17 +166,65 @@ export class OsListComponent implements OnInit {
     'Concluída',
   ];
 
-  // Lista filtrada: busca em id, descrição, motor, solicitante, engenheiro, e peças (nome)
+  // Verifica se uma OS está em alerta
+  readonly isOsInAlert = (os: CabecalhoOrdem): { inAlert: boolean; alertType?: 'TBO_EXPIRADO' | 'TBO_PROXIMO' | 'OS_PENDENTE_CRITICA'; message?: string } => {
+    // Verificar se o motor está em alerta
+    const motorId = typeof os.motor === 'string' ? parseInt(os.motor, 10) : os.motor;
+    if (motorId && !isNaN(motorId)) {
+      const motorAlerta = this.motoresAlerta().get(motorId);
+      if (motorAlerta) {
+        if (motorAlerta.status === 'EXPIRADO') {
+          return { 
+            inAlert: true, 
+            alertType: 'TBO_EXPIRADO',
+            message: `Motor com TBO expirado (${motorAlerta.percentual.toFixed(1)}%)`
+          };
+        } else if (motorAlerta.status === 'PROXIMO') {
+          return { 
+            inAlert: true, 
+            alertType: 'TBO_PROXIMO',
+            message: `Motor próximo do TBO (${motorAlerta.percentual.toFixed(1)}%)`
+          };
+        }
+      }
+    }
+
+    // Verificar se a OS está pendente há mais de 7 dias
+    if (os.status_descricao === 'Pendente' && os.data_abertura) {
+      const osDate = this.parseDate(os.data_abertura);
+      if (osDate) {
+        const daysDiff = Math.floor((this.today().getTime() - osDate.getTime()) / (1000 * 60 * 60 * 24));
+        if (daysDiff > 7) {
+          return { 
+            inAlert: true, 
+            alertType: 'OS_PENDENTE_CRITICA',
+            message: `OS pendente há ${daysDiff} dias`
+          };
+        }
+      }
+    }
+
+    return { inAlert: false };
+  };
+
+  // Lista filtrada com todos os filtros
   readonly filteredList = computed(() => {
+    let filtered = [...this.osList()];
     const term = this.filterText().toLowerCase();
-    return this.osList()
-      .filter(
-        (os) =>
-          this.selectedStatus() === 'All' ||
-          os.status_descricao === this.selectedStatus()
-      )
-      .filter((os) => {
-        if (!term) return true;
+
+    // Filtro de status
+    if (this.selectedStatus() !== 'All') {
+      filtered = filtered.filter(os => os.status_descricao === this.selectedStatus());
+    }
+
+    // Filtro de alerta
+    if (this.showOnlyAlerts()) {
+      filtered = filtered.filter(os => this.isOsInAlert(os).inAlert);
+    }
+
+    // Filtro de busca textual
+    if (term) {
+      filtered = filtered.filter((os) => {
         const formatDate = (date: any) => {
           return this.dateFormatter.formatDate(date);
         };
@@ -110,10 +241,83 @@ export class OsListComponent implements OnInit {
           formatDate(os.data_fechamento),
         ].some((field) => field.toLowerCase().includes(term));
       });
+    }
+
+    // Filtro de data de abertura
+    if (this.dateFrom()) {
+      filtered = filtered.filter(os => {
+        if (!os.data_abertura) return false;
+        const osDate = this.parseDate(os.data_abertura);
+        return osDate && osDate >= this.dateFrom()!;
+      });
+    }
+
+    if (this.dateTo()) {
+      filtered = filtered.filter(os => {
+        if (!os.data_abertura) return false;
+        const osDate = this.parseDate(os.data_abertura);
+        return osDate && osDate <= this.dateTo()!;
+      });
+    }
+
+    // Filtro de motor
+    if (this.selectedMotor()) {
+      filtered = filtered.filter(os => os.motor_nome === this.selectedMotor());
+    }
+
+    // Filtro de cliente
+    if (this.selectedCliente()) {
+      filtered = filtered.filter(os => os.cliente_nome === this.selectedCliente());
+    }
+
+    // Filtro de engenheiro
+    if (this.selectedEngenheiro()) {
+      filtered = filtered.filter(os => os.engenheiro_atuante_nome === this.selectedEngenheiro());
+    }
+
+    // Ordenação: OS com alerta primeiro, depois por mais recente (por ID)
+    return filtered.sort((a, b) => {
+      const alertA = this.isOsInAlert(a);
+      const alertB = this.isOsInAlert(b);
+      
+      // OS com alerta primeiro
+      if (alertA.inAlert && !alertB.inAlert) return -1;
+      if (!alertA.inAlert && alertB.inAlert) return 1;
+      
+      // Dentro do mesmo grupo, ordenar por ID (mais recente primeiro)
+      const idA = a.id || 0;
+      const idB = b.id || 0;
+      return idB - idA;
+    });
+  });
+
+  // Lista paginada
+  readonly paginatedList = computed(() => {
+    const filtered = this.filteredList();
+    if (!filtered || filtered.length === 0) {
+      return [];
+    }
+    
+    const currentPageIndex = this.currentPage();
+    const pageSize = this.pageSize;
+    const start = currentPageIndex * pageSize;
+    const end = start + pageSize;
+    
+    return filtered.slice(start, end);
+  });
+
+  // Total de páginas (não usado diretamente, mas útil para debug)
+  readonly totalPages = computed(() => {
+    return Math.ceil(this.filteredList().length / this.pageSize);
+  });
+
+  // Total de itens filtrados
+  readonly totalFiltered = computed(() => {
+    return this.filteredList().length;
   });
 
   ngOnInit() {
-    this.listar();
+    this.loadData();
     setInterval(() => {
       this.today.set(new Date());
     }, 1000);
@@ -133,7 +337,7 @@ export class OsListComponent implements OnInit {
           next: (os: CabecalhoOrdem) => {
             setTimeout(() => {
               this.openRegistryOsDialog(os);
-            }, 300); // Pequeno delay para garantir que a página carregou
+            }, 300);
           },
           error: (err: unknown) => {
             console.error('Erro ao buscar OS:', err);
@@ -150,23 +354,388 @@ export class OsListComponent implements OnInit {
         // Abrir modal de criação
         setTimeout(() => {
           this.openRegistryOsDialog();
-        }, 300); // Pequeno delay para garantir que a página carregou
+        }, 300);
       }
     });
   }
 
-  listar() {
-    this.cabecalhoOrdemService.listar().subscribe({
-      next: (ordens) => this.osList.set(ordens),
-      error: (err) => console.error(err),
-    });
+  ngAfterViewInit() {
+    this.setupScrollAnimations();
+  }
+
+  setupScrollAnimations() {
+    if (typeof IntersectionObserver !== 'undefined') {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.01, rootMargin: '50px' } // Threshold mais baixo e margem para detectar mais cedo
+      );
+
+      // Aguardar um pouco mais para garantir que o DOM está renderizado
+      setTimeout(() => {
+        const elements = this.elementRef.nativeElement.querySelectorAll('.scroll-reveal');
+        elements.forEach((element: HTMLElement) => {
+          // Se o elemento já está visível, adicionar is-visible imediatamente
+          const rect = element.getBoundingClientRect();
+          const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+          if (isVisible) {
+            element.classList.add('is-visible');
+          } else {
+            observer.observe(element);
+          }
+        });
+      }, 300);
+    } else {
+      // Fallback: se IntersectionObserver não estiver disponível, mostrar todos após delay
+      setTimeout(() => {
+        this.elementRef.nativeElement
+          .querySelectorAll('.scroll-reveal')
+          .forEach((element: HTMLElement) => {
+            element.classList.add('is-visible');
+          });
+      }, 500);
+    }
+  }
+
+  loadData(showLoading: boolean = true) {
+    if (showLoading) {
+      this.loading.set(true);
+    }
+
+    let osLoaded = false;
+    let statsLoaded = false;
+
+    const checkComplete = () => {
+      if (osLoaded && statsLoaded && showLoading) {
+        this.loading.set(false);
+      }
+    };
+
+    // Carregar OS baseado no role
+    if (this.role === UserRole.ENGENHEIRO) {
+      // Carregar minhas OS
+      this.cabecalhoOrdemService.listarPorEngenheiro().subscribe({
+        next: (minhasOrdens) => {
+          // Carregar todas as OS também
+          this.cabecalhoOrdemService.listar().subscribe({
+            next: (todasOrdens) => {
+              this.allOsList.set(todasOrdens);
+              // Por padrão, mostrar apenas minhas OS
+              if (this.showOnlyMyOs()) {
+                this.osList.set(minhasOrdens);
+                this.extractFilterOptions(minhasOrdens);
+              } else {
+                this.osList.set(todasOrdens);
+                this.extractFilterOptions(todasOrdens);
+              }
+              // Resetar página quando novos dados são carregados
+              this.currentPage.set(0);
+              osLoaded = true;
+              checkComplete();
+            },
+            error: (err) => {
+              console.error('Erro ao carregar todas as OS:', err);
+              // Fallback: usar apenas minhas OS
+              this.osList.set(minhasOrdens);
+              this.extractFilterOptions(minhasOrdens);
+              this.currentPage.set(0);
+              osLoaded = true;
+              checkComplete();
+            }
+          });
+        },
+        error: (err) => {
+          console.error('Erro ao carregar OS do engenheiro:', err);
+          osLoaded = true;
+          checkComplete();
+        }
+      });
+    } else {
+      this.cabecalhoOrdemService.listar().subscribe({
+        next: (ordens) => {
+          this.osList.set(ordens);
+          this.extractFilterOptions(ordens);
+          // Resetar página quando novos dados são carregados
+          this.currentPage.set(0);
+          osLoaded = true;
+          checkComplete();
+        },
+        error: (err) => {
+          console.error('Erro ao carregar OS:', err);
+          osLoaded = true;
+          checkComplete();
+        }
+      });
+    }
+
+    // Carregar estatísticas baseado no role
+    if (this.role === UserRole.ENGENHEIRO) {
+      this.cabecalhoOrdemService.getEstatisticasEngenheiro().subscribe({
+        next: (stats: EngenheiroStats) => {
+          this.stats.set(stats);
+          statsLoaded = true;
+          checkComplete();
+        },
+        error: (err) => {
+          console.error('Erro ao carregar estatísticas do engenheiro:', err);
+          statsLoaded = true;
+          checkComplete();
+        }
+      });
+    } else if (this.role === UserRole.AUDITOR) {
+      this.cabecalhoOrdemService.getEstatisticasAuditor().subscribe({
+        next: (stats: AuditorStats) => {
+          this.stats.set(stats);
+          statsLoaded = true;
+          checkComplete();
+        },
+        error: (err) => {
+          console.error('Erro ao carregar estatísticas do auditor:', err);
+          statsLoaded = true;
+          checkComplete();
+        }
+      });
+    } else if (this.role === UserRole.SUPERVISOR) {
+      this.cabecalhoOrdemService.getEstatisticasSupervisor().subscribe({
+        next: (stats: SupervisorStats) => {
+          this.stats.set(stats);
+          statsLoaded = true;
+          checkComplete();
+        },
+        error: (err) => {
+          console.error('Erro ao carregar estatísticas do supervisor:', err);
+          statsLoaded = true;
+          checkComplete();
+        }
+      });
+    } else if (this.role === UserRole.ADMIN) {
+      this.cabecalhoOrdemService.getEstatisticasAdmin().subscribe({
+        next: (stats: AdminStats) => {
+          this.stats.set(stats);
+          statsLoaded = true;
+          checkComplete();
+        },
+        error: (err) => {
+          console.error('Erro ao carregar estatísticas do admin:', err);
+          statsLoaded = true;
+          checkComplete();
+        }
+      });
+    } else {
+      statsLoaded = true;
+      checkComplete();
+    }
+
+    // Carregar motores em alerta (apenas para roles que têm acesso)
+    if (this.role === UserRole.SUPERVISOR || this.role === UserRole.ADMIN || this.role === UserRole.AUDITOR) {
+      this.loadMotoresAlerta();
+    }
+  }
+
+  extractFilterOptions(osList: CabecalhoOrdem[]) {
+    // Extrair motores únicos
+    const motores = [...new Set(osList.map(os => os.motor_nome).filter(Boolean))] as string[];
+    this.motoresOptions.set(motores.sort());
+
+    // Extrair clientes únicos
+    const clientes = [...new Set(osList.map(os => os.cliente_nome).filter(Boolean))] as string[];
+    this.clientesOptions.set(clientes.sort());
+
+    // Extrair engenheiros únicos
+    const engenheiros = [...new Set(osList.map(os => os.engenheiro_atuante_nome).filter(Boolean))] as string[];
+    this.engenheirosOptions.set(engenheiros.sort());
+  }
+
+  refreshData() {
+    if (this.refreshing()) {
+      return;
+    }
+
+    this.refreshing.set(true);
+    this.loadData(false);
+
+    setTimeout(() => {
+      this.refreshing.set(false);
+    }, 800);
+  }
+
+  parseDate(date: Date | string | null | undefined): Date | null {
+    if (!date) return null;
+    try {
+      if (typeof date === 'string') {
+        // Backend envia datas no formato ISO (YYYY-MM-DD) ou pode vir formatada
+        // Tentar parsear como ISO primeiro (formato mais comum do backend)
+        if (date.match(/^\d{4}-\d{2}-\d{2}/)) {
+          // Formato ISO: YYYY-MM-DD
+          const parsed = new Date(date + 'T00:00:00'); // Adiciona hora para evitar problemas de timezone
+          if (!isNaN(parsed.getTime())) {
+            return parsed;
+          }
+        }
+        
+        // Tentar parsear como Date padrão
+        const parsed = new Date(date);
+        if (!isNaN(parsed.getTime())) {
+          return parsed;
+        }
+        
+        // Tentar formato brasileiro DD/MM/YYYY
+        const parts = date.split('/');
+        if (parts.length === 3) {
+          const day = parseInt(parts[0], 10);
+          const month = parseInt(parts[1], 10) - 1;
+          const year = parseInt(parts[2], 10);
+          if (!isNaN(day) && !isNaN(month) && !isNaN(year)) {
+            return new Date(year, month, day);
+          }
+        }
+        
+        return null;
+      }
+      return date instanceof Date ? date : null;
+    } catch {
+      return null;
+    }
+  }
+
+  openFilterDialog() {
+    // Por enquanto, os filtros estão disponíveis inline na UI
+    // Futuramente podemos criar um modal de filtros específico para OS
   }
 
   onSearch(text: string) {
     this.filterText.set(text);
+    this.currentPage.set(0); // Reset para primeira página ao filtrar
   }
+
   onStatusFilter(status: 'All' | CabecalhoOrdem['status_descricao']) {
     this.selectedStatus.set(status);
+    this.currentPage.set(0); // Reset para primeira página ao filtrar
+  }
+
+  onDateFromChange(date: Date | null) {
+    this.dateFrom.set(date);
+    this.currentPage.set(0);
+  }
+
+  onDateToChange(date: Date | null) {
+    this.dateTo.set(date);
+    this.currentPage.set(0);
+  }
+
+  onMotorChange(motor: string | null) {
+    this.selectedMotor.set(motor);
+    this.currentPage.set(0);
+  }
+
+  onClienteChange(cliente: string | null) {
+    this.selectedCliente.set(cliente);
+    this.currentPage.set(0);
+  }
+
+  onEngenheiroChange(engenheiro: string | null) {
+    this.selectedEngenheiro.set(engenheiro);
+    this.currentPage.set(0);
+  }
+
+  loadMotoresAlerta() {
+    // Carregar todos os motores em alerta (sem limite para ter lista completa)
+    this.cabecalhoOrdemService.listarMotoresAlerta(1000).subscribe({
+      next: (motores: MotorAlerta[]) => {
+        const alertaMap = new Map<number, { status: 'EXPIRADO' | 'PROXIMO', percentual: number }>();
+        motores.forEach(motor => {
+          if (motor.id) {
+            alertaMap.set(motor.id, {
+              status: motor.status_alerta === 'EXPIRADO' ? 'EXPIRADO' : 'PROXIMO',
+              percentual: motor.percentual_tbo
+            });
+          }
+        });
+        this.motoresAlerta.set(alertaMap);
+      },
+      error: (err) => {
+        console.error('Erro ao carregar motores em alerta:', err);
+        // Não é crítico, apenas logar o erro
+      }
+    });
+  }
+
+  toggleAlertFilter() {
+    this.showOnlyAlerts.set(!this.showOnlyAlerts());
+    this.currentPage.set(0);
+  }
+
+  clearFilters() {
+    this.filterText.set('');
+    this.selectedStatus.set('All');
+    this.dateFrom.set(null);
+    this.dateTo.set(null);
+    this.selectedMotor.set(null);
+    this.selectedCliente.set(null);
+    this.selectedEngenheiro.set(null);
+    this.showOnlyAlerts.set(false);
+    this.currentPage.set(0);
+  }
+
+  toggleOsType(onlyMyOs: boolean) {
+    this.showOnlyMyOs.set(onlyMyOs);
+    this.currentPage.set(0);
+    
+    // Se for engenheiro, atualizar a lista baseado no filtro
+    if (this.role === UserRole.ENGENHEIRO && this.allOsList().length > 0) {
+      if (onlyMyOs) {
+        // Carregar apenas minhas OS
+        this.cabecalhoOrdemService.listarPorEngenheiro().subscribe({
+          next: (ordens) => {
+            this.osList.set(ordens);
+            this.extractFilterOptions(ordens);
+            this.currentPage.set(0);
+          },
+          error: (err) => {
+            console.error('Erro ao carregar minhas OS:', err);
+          }
+        });
+      } else {
+        // Mostrar todas as OS
+        this.osList.set(this.allOsList());
+        this.extractFilterOptions(this.allOsList());
+        this.currentPage.set(0);
+      }
+    }
+  }
+
+  formatDateForInput(date: Date): string {
+    if (!date || !(date instanceof Date) || isNaN(date.getTime())) {
+      return '';
+    }
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
+  parseDateFromInput(dateString: string): Date {
+    if (!dateString) {
+      return null as any;
+    }
+    // Input type="date" retorna formato YYYY-MM-DD
+    const date = new Date(dateString + 'T00:00:00');
+    if (isNaN(date.getTime())) {
+      return null as any;
+    }
+    return date;
+  }
+
+  onPageChange(event: PageEvent) {
+    this.currentPage.set(event.pageIndex);
+    // Scroll para o topo da lista
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   createOs() {
@@ -189,7 +758,7 @@ export class OsListComponent implements OnInit {
     dialogRef.afterClosed().subscribe((result?: CabecalhoOrdem) => {
       if (!result) return;
       setTimeout(() => {
-        this.listar();
+        this.loadData(false);
       }, 100);
     });
   }
@@ -204,7 +773,7 @@ export class OsListComponent implements OnInit {
       .subscribe({
         next: () => {
           setTimeout(() => {
-            this.listar();
+            this.loadData(false);
           }, 100);
           this.toast.success(this.translate.instant('success.generic'));
         },
@@ -213,6 +782,34 @@ export class OsListComponent implements OnInit {
           this.toast.error(message);
         },
       });
+  }
+
+  formatTime(seconds: number): string {
+    return formatTime(seconds);
+  }
+
+  formatTaxaConclusao(): string {
+    const stats = this.stats();
+    if (!stats || !('taxa_conclusao' in stats)) return '0%';
+    const taxa = (stats as AuditorStats).taxa_conclusao;
+    return `${taxa.toFixed(1)}%`;
+  }
+
+  // Métodos helper para acessar propriedades das stats no template
+  getEngenheiroStats(): EngenheiroStats | null {
+    return this.isEngenheiro() ? (this.stats() as EngenheiroStats) : null;
+  }
+
+  getAuditorStats(): AuditorStats | null {
+    return this.isAuditor() ? (this.stats() as AuditorStats) : null;
+  }
+
+  getSupervisorStats(): SupervisorStats | null {
+    return this.isSupervisor() ? (this.stats() as SupervisorStats) : null;
+  }
+
+  getAdminStats(): AdminStats | null {
+    return this.isAdmin() ? (this.stats() as AdminStats) : null;
   }
   
   /**
