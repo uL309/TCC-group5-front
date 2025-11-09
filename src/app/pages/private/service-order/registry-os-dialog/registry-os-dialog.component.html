@@ -1,6 +1,11 @@
 <div class="p-6 registry-os-dialog h-full max-h-[80vh]" @staggerInputs>
+  @let osId = data.os?.id;
   <h2 class="text-xl font-bold mb-1">
-    {{ data.os ? ("orderList.editTitle" | translate) : ("orderList.createTitle" | translate) }}
+    @if (osId) {
+      {{ "orderList.editTitle" | translate }} #{{ osId }}
+    } @else {
+      {{ "orderList.createTitle" | translate }}
+    }
   </h2>
   <p class="mb-6 text-sm" style="opacity:.85">
     {{ 'orderList.pageDescription' | translate }}

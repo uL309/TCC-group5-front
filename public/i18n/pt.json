@@ -527,9 +527,11 @@
     "summarySection": "Resumo da Ordem",
     "summarySectionDescription": "Confira abaixo o resumo dos principais dados preenchidos antes de salvar a ordem.",
     "title": "Ordens de Serviço",
+    "subtitle": "Gerencie e visualize todas as ordens de serviço",
     "searchPlaceholder": "Buscar por código, descrição, motor...",
     "all": "Todos",
     "createButton": "Nova OS",
+    "changeStatus": "Alterar Status",
     "editTitle": "Editar OS",
     "createTitle": "Nova OS",
     "description": "Descrição",
@@ -577,7 +579,48 @@
     "engineFlightHours": "Horas de Voo do Motor",
     "engineFlightHoursHint": "Tempo de voo atual do motor.",
     "engineFlightHoursPlaceholder": "Ex: 1200 (horas de voo)",
-    "timeEstimatedHint": "O tempo de voo deve ser menor ou igual ao TBO ({{tbo}}h)."
+    "timeEstimatedHint": "O tempo de voo deve ser menor ou igual ao TBO ({{tbo}}h).",
+    "metrics": {
+      "totalOS": "Total de OS",
+      "osEmAndamento": "OS em Andamento",
+      "osConcluidas": "OS Concluídas",
+      "osPendentes": "OS Pendentes",
+      "tempoTrabalhado": "Tempo Trabalhado",
+      "osCompletadasMes": "OS Completadas",
+      "motoresAlerta": "Motores em Alerta",
+      "alertasCriticos": "Alertas Críticos"
+    },
+    "filter": {
+      "dateFrom": "Data Início",
+      "dateTo": "Data Fim",
+      "motor": "Motor",
+      "cliente": "Cliente",
+      "engenheiro": "Engenheiro",
+      "all": "Todos",
+      "clear": "Limpar Filtros",
+      "results": "resultados",
+      "osType": "Tipo de OS",
+      "myOS": "Minhas OS",
+      "allOS": "Todas as OS",
+      "alerts": "Com Alertas"
+    },
+    "alert": {
+      "expired": "TBO Expirado",
+      "warning": "TBO Próximo",
+      "critical": "Crítico"
+    },
+    "empty": {
+      "title": "Nenhuma OS encontrada",
+      "message": "Não há ordens de serviço que correspondam aos filtros aplicados."
+    },
+    "pagination": {
+      "itemsPerPage": "Itens por página",
+      "nextPage": "Próxima página",
+      "previousPage": "Página anterior",
+      "firstPage": "Primeira página",
+      "lastPage": "Última página",
+      "of": "de"
+    }
   },
   "notificationBell": {
     "title": "Notificações",

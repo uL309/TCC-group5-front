@@ -6,8 +6,8 @@ export interface CabecalhoOrdem {
   cliente_nome?: string;
   motor: string;
   motor_nome?: string;
-  data_abertura: Date;
-  data_fechamento: Date;
+  data_abertura: Date | string;
+  data_fechamento?: Date | string | null;
   descricao:string;
   tempo_usado?: Number;
   tempo_estimado: Number;

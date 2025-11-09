@@ -167,5 +167,30 @@ export class DateFormatterService {
         return 'dd/MM/yyyy HH:mm';
     }
   }
+
+  /**
+   * Converte uma Date para string no formato YYYY-MM-DD (formato esperado pelo backend)
+   * @param date Data a ser convertida
+   * @returns String no formato YYYY-MM-DD ou null se a data for inválida
+   */
+  formatDateForBackend(date: Date | string | null | undefined): string | null {
+    if (!date) return null;
+    
+    try {
+      const dateObj = typeof date === 'string' ? new Date(date) : date;
+      if (isNaN(dateObj.getTime())) {
+        console.error('Data inválida para backend:', date);
+        return null;
+      }
+      
+      const year = dateObj.getFullYear();
+      const month = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const day = String(dateObj.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    } catch (error) {
+      console.error('Erro ao formatar data para backend:', error, 'Data original:', date);
+      return null;
+    }
+  }
 }
 
