@@ -217,9 +217,12 @@
                     <div class="logs-list">
                       @for (item of [1,2,3,4,5]; track item) {
                         <div class="log-item">
-                          <app-skeleton type="text" width="60px" height="12px" style="margin-bottom: 4px;"></app-skeleton>
-                          <app-skeleton type="text" width="100px" height="10px" style="margin-bottom: 4px;"></app-skeleton>
-                          <app-skeleton type="text" width="80px" height="10px"></app-skeleton>
+                          <app-skeleton type="text" width="80px" height="14px" style="margin-bottom: 8px;"></app-skeleton>
+                          <div class="log-details" style="display: flex; gap: 8px; margin-bottom: 4px;">
+                            <app-skeleton type="text" width="100px" height="13px"></app-skeleton>
+                            <app-skeleton type="text" width="120px" height="13px"></app-skeleton>
+                          </div>
+                          <app-skeleton type="text" width="90px" height="12px"></app-skeleton>
                         </div>
                       }
                     </div>

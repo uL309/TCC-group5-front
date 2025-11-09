@@ -100,7 +100,28 @@
         }
 
         <!-- Resumo de Atividade -->
-        @if (stats()) {
+        @if (statsLoading() && isFirstLoad()) {
+          <div class="card summary-card fade-in-up scroll-reveal" style="animation-delay: 0.6s;">
+            <div class="card-header">
+              <div class="card-title">
+                <span class="icon">analytics</span>
+                <span>{{ 'home.auditor.activitySummary' | translate }}</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="summary-content">
+                <div class="summary-item">
+                  <app-skeleton type="text" width="60%" height="16px" style="margin-bottom: 8px;"></app-skeleton>
+                  <app-skeleton type="text" width="40px" height="24px"></app-skeleton>
+                </div>
+                <div class="summary-item">
+                  <app-skeleton type="text" width="65%" height="16px" style="margin-bottom: 8px;"></app-skeleton>
+                  <app-skeleton type="text" width="40px" height="24px"></app-skeleton>
+                </div>
+              </div>
+            </div>
+          </div>
+        } @else if (stats()) {
           <div class="card summary-card fade-in-up scroll-reveal" style="animation-delay: 0.6s;">
             <div class="card-header">
               <div class="card-title">

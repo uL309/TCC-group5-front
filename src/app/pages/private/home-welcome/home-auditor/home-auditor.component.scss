@@ -65,6 +65,13 @@ $dark-text: map.get($neutral, 87);
   max-width: 1400px;
   margin: 0 auto;
   min-height: 100vh;
+  width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+
+  @media (max-width: 768px) {
+    padding: 16px;
+  }
 }
 
 // Header
@@ -152,6 +159,9 @@ $dark-text: map.get($neutral, 87);
   border: 1px solid map.get($neutral, 90);
   overflow: hidden;
   transition: all 0.2s;
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
 
   &:hover {
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
@@ -160,6 +170,11 @@ $dark-text: map.get($neutral, 87);
   .card-header {
     padding: 20px 24px;
     border-bottom: 1px solid map.get($neutral, 90);
+    min-width: 0;
+
+    @media (max-width: 768px) {
+      padding: 16px;
+    }
   }
 
   .card-title {
@@ -169,6 +184,11 @@ $dark-text: map.get($neutral, 87);
     font-size: 16px;
     font-weight: 600;
     color: map.get($neutral, 10);
+    min-width: 0;
+
+    @media (max-width: 768px) {
+      font-size: 14px;
+    }
 
     .icon {
       font-family: 'Material Symbols Outlined';
@@ -187,11 +207,24 @@ $dark-text: map.get($neutral, 87);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       color: $primary-color;
+      flex-shrink: 0;
+
+      @media (max-width: 768px) {
+        font-size: 20px;
+      }
     }
   }
 
   .card-body {
     padding: 24px;
+    min-width: 0;
+    box-sizing: border-box;
+    width: 100%;
+    overflow-x: hidden;
+
+    @media (max-width: 768px) {
+      padding: 16px;
+    }
   }
 
   .card-footer {
@@ -199,6 +232,11 @@ $dark-text: map.get($neutral, 87);
     border-top: 1px solid map.get($neutral, 90);
     display: flex;
     justify-content: flex-end;
+    min-width: 0;
+
+    @media (max-width: 768px) {
+      padding: 12px 16px;
+    }
   }
 }
 
@@ -208,13 +246,18 @@ $dark-text: map.get($neutral, 87);
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
   grid-auto-flow: row;
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
 
   @media (max-width: 1200px) {
     grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
   }
 
   @media (max-width: 768px) {
     grid-template-columns: 1fr;
+    gap: 16px;
   }
 
   // Primeira coluna: OS Concluídas Recentes
@@ -463,6 +506,31 @@ $dark-text: map.get($neutral, 87);
 
 // Alertas Card
 .alertas-card {
+  .card-body {
+    max-height: 400px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    
+    // Custom scrollbar
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    &::-webkit-scrollbar-track {
+      background: map.get($neutral, 95);
+      border-radius: 3px;
+    }
+    
+    &::-webkit-scrollbar-thumb {
+      background: map.get($neutral, 70);
+      border-radius: 3px;
+      
+      &:hover {
+        background: map.get($neutral, 60);
+      }
+    }
+  }
+
   .alertas-list {
     display: flex;
     flex-direction: column;
@@ -532,6 +600,18 @@ $dark-text: map.get($neutral, 87);
     font-size: 12px;
     color: map.get($neutral, 60);
     line-height: 1.4;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .alerta-content {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .alerta-title {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
   }
 
   .alerta-link {

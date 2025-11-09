@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, ChangeDetectorRef } from '@angular/core';
 import {
   FormBuilder,
   FormGroup,
@@ -79,6 +79,7 @@ export class PecaComponent implements OnInit, AfterViewInit {
   private toast = inject(ToastrService);
   private dateFormatter = inject(DateFormatterService);
   private currencyFormatter = inject(CurrencyFormatterService);
+  private cdr = inject(ChangeDetectorRef);
 
   displayedColumns = [
     'nome',
@@ -196,12 +197,25 @@ export class PecaComponent implements OnInit, AfterViewInit {
         this.activeCount = sorted.filter((s) => s.status === true).length;
         this.inactiveCount = this.totalCount - this.activeCount;
         this.totalValue = sorted.reduce((acc, cur) => acc + Number(cur.valor || 0), 0);
+        
+        // Atualizar estados de loading após definir os dados
+        const wasFirstLoad = isFirstLoad;
         if (isFirstLoad) {
           this.isFirstLoad.set(false);
           this.loading.set(false);
         }
-        // attach paginator after data
-        setTimeout(() => { if (this.paginator) this.dataSource.paginator = this.paginator; }, 0);
+        
+        // attach paginator after data e aplicar stagger
+        setTimeout(() => { 
+          if (this.paginator) {
+            this.dataSource.paginator = this.paginator;
+          }
+          // Forçar detecção de mudanças para garantir que a tabela seja renderizada
+          this.cdr.detectChanges();
+          if (wasFirstLoad) {
+            this.applyStagger();
+          }
+        }, 0);
       },
       error: (err) => {
         console.error(err);

@@ -37,7 +37,7 @@
         ]">
       </app-table-skeleton>
       <div style="height: 56px;"></div>
-    } @else if (!loading() || !isFirstLoad()) {
+    } @else {
       <table mat-table [dataSource]="dataSource" class="w-full">
       <ng-container matColumnDef="nome">
         <th mat-header-cell *matHeaderCellDef>{{ "peca.name.label" | translate }}</th>
