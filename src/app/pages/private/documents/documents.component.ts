@@ -7,11 +7,12 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatDividerModule } from '@angular/material/divider';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatChipsModule } from '@angular/material/chips';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { SkeletonComponent } from 'src/app/shared/components/skeleton/skeleton.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { UserRole } from '../../../core/models/user-role.enum';
@@ -57,11 +58,12 @@ enum TipoDocumento {
     MatFormFieldModule,
     MatInputModule,
     MatDividerModule,
-    MatProgressSpinnerModule,
     MatTooltipModule,
     MatTabsModule,
     MatExpansionModule,
     MatChipsModule,
+    MatProgressSpinnerModule,
+    SkeletonComponent,
   ],
   templateUrl: './documents.component.html',
   styleUrls: ['./documents.component.scss'],
@@ -69,7 +71,6 @@ enum TipoDocumento {
 export class DocumentsComponent implements OnInit {
   
   // Sinais para gerenciar estado
-  loading = signal(false);
   documentoMOM = signal<DocumentoResponseDTO | null>(null);
   documentoMCQ = signal<DocumentoResponseDTO | null>(null);
   historicoMOM = signal<DocumentoResponseDTO[]>([]);
@@ -82,6 +83,12 @@ export class DocumentsComponent implements OnInit {
   // Estados de upload
   uploadingMOM = signal(false);
   uploadingMCQ = signal(false);
+  
+  // Estados de loading separados para skeleton
+  readonly isFirstLoad = signal<boolean>(true);
+  readonly documentosLoading = signal<boolean>(false);
+  readonly historicoMOMLoading = signal<boolean>(false);
+  readonly historicoMCQLoading = signal<boolean>(false);
   
   // Permissões
   role = signal<UserRole | null>(null);
@@ -135,12 +142,29 @@ export class DocumentsComponent implements OnInit {
    * Carrega os documentos ativos
    */
   carregarDocumentos(): void {
-    this.loading.set(true);
+    const isFirstLoad = this.isFirstLoad();
+    
+    if (isFirstLoad) {
+      this.documentosLoading.set(true);
+    }
     
     console.log('Carregando documentos...');
     console.log('API URL:', this.apiUrl);
     
-    // Carregar todos os documentos e filtrar
+    // Carregar documentos, histórico MOM e histórico MCQ em paralelo
+    let documentosLoaded = false;
+    let historicoMOMLoaded = false;
+    let historicoMCQLoaded = false;
+    
+    const checkComplete = () => {
+      if (documentosLoaded && historicoMOMLoaded && historicoMCQLoaded) {
+        if (isFirstLoad) {
+          this.isFirstLoad.set(false);
+        }
+      }
+    };
+    
+    // Carregar documentos principais
     this.http.get<{documentos: DocumentoResponseDTO[], total: number}>(this.apiUrl, {
       headers: this.getHeaders()
     }).subscribe({
@@ -168,38 +192,65 @@ export class DocumentsComponent implements OnInit {
           console.log('MCQ não encontrado na resposta');
         }
         
-        // Carregar históricos após carregar documentos
-        this.carregarHistoricoMOM();
-        this.carregarHistoricoMCQ();
+        if (isFirstLoad) {
+          this.documentosLoading.set(false);
+        }
+        documentosLoaded = true;
+        checkComplete();
       },
       error: (error: any) => {
         console.error('Erro ao carregar documentos:', error);
-        // Garantir que os signals sejam arrays mesmo em caso de erro
-        this.historicoMOM.set([]);
-        this.historicoMCQ.set([]);
+        if (isFirstLoad) {
+          this.documentosLoading.set(false);
+        }
+        documentosLoaded = true;
+        checkComplete();
         this.toast.error(this.translate.instant('documents.errorLoadingMOM'));
-      },
-      complete: () => {
-        this.loading.set(false);
       }
+    });
+    
+    // Carregar históricos em paralelo
+    this.carregarHistoricoMOM(isFirstLoad, () => {
+      historicoMOMLoaded = true;
+      checkComplete();
+    });
+    
+    this.carregarHistoricoMCQ(isFirstLoad, () => {
+      historicoMCQLoaded = true;
+      checkComplete();
     });
   }
 
   /**
    * Carrega histórico de versões do MOM
    */
-  carregarHistoricoMOM(): void {
+  carregarHistoricoMOM(isFirstLoad: boolean = false, callback?: () => void): void {
+    if (isFirstLoad) {
+      this.historicoMOMLoading.set(true);
+    }
+    
     this.http.get<DocumentoResponseDTO[]>(`${this.apiUrl}/mom/historico`, {
       headers: this.getHeaders()
     }).subscribe({
       next: (historico: DocumentoResponseDTO[]) => {
         // Garantir que sempre seja um array
         this.historicoMOM.set(Array.isArray(historico) ? historico : []);
+        if (isFirstLoad) {
+          this.historicoMOMLoading.set(false);
+        }
+        if (callback) callback();
       },
       error: (error: any) => {
         console.error('Erro ao carregar histórico MOM:', error);
         this.historicoMOM.set([]); // Garantir array vazio em caso de erro
-        this.toast.error(this.translate.instant('documents.errorLoadingHistory'));
+        if (isFirstLoad) {
+          this.historicoMOMLoading.set(false);
+        }
+        if (callback) callback();
+        // Não mostrar toast em carregamento inicial para não poluir
+        if (!isFirstLoad) {
+          this.toast.error(this.translate.instant('documents.errorLoadingHistory'));
+        }
       }
     });
   }
@@ -207,18 +258,33 @@ export class DocumentsComponent implements OnInit {
   /**
    * Carrega histórico de versões do MCQ
    */
-  carregarHistoricoMCQ(): void {
+  carregarHistoricoMCQ(isFirstLoad: boolean = false, callback?: () => void): void {
+    if (isFirstLoad) {
+      this.historicoMCQLoading.set(true);
+    }
+    
     this.http.get<DocumentoResponseDTO[]>(`${this.apiUrl}/mcq/historico`, {
       headers: this.getHeaders()
     }).subscribe({
       next: (historico: DocumentoResponseDTO[]) => {
         // Garantir que sempre seja um array
         this.historicoMCQ.set(Array.isArray(historico) ? historico : []);
+        if (isFirstLoad) {
+          this.historicoMCQLoading.set(false);
+        }
+        if (callback) callback();
       },
       error: (error: any) => {
         console.error('Erro ao carregar histórico MCQ:', error);
         this.historicoMCQ.set([]); // Garantir array vazio em caso de erro
-        this.toast.error(this.translate.instant('documents.errorLoadingHistory'));
+        if (isFirstLoad) {
+          this.historicoMCQLoading.set(false);
+        }
+        if (callback) callback();
+        // Não mostrar toast em carregamento inicial para não poluir
+        if (!isFirstLoad) {
+          this.toast.error(this.translate.instant('documents.errorLoadingHistory'));
+        }
       }
     });
   }

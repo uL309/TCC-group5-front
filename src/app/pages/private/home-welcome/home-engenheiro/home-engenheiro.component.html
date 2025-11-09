@@ -31,57 +31,63 @@
     </div>
   </div>
 
-  @if (loading()) {
-    <div class="loading">
-      <div class="spinner"></div>
-      <p>{{ 'common.loading' | translate }}</p>
-    </div>
-  } @else {
-    <div class="dashboard">
-      <!-- Métricas Cards -->
-      @if (stats()) {
-        <div class="metrics">
-          <app-metric-card
-            icon="assignment"
-            iconColor="#0069ff"
-            iconBackground="rgba(0, 105, 255, 0.1)"
-            [value]="stats()!.total_os || 0"
-            labelKey="home.engenheiro.totalOS"
-            animationDelay="0.1s">
-          </app-metric-card>
-          
-          <app-metric-card
-            icon="build"
-            iconColor="#ff9800"
-            iconBackground="rgba(255, 152, 0, 0.1)"
-            [value]="stats()!.os_em_andamento || 0"
-            labelKey="home.engenheiro.osEmAndamento"
-            animationDelay="0.2s">
-          </app-metric-card>
-          
-          <app-metric-card
-            icon="schedule"
-            iconColor="#4caf50"
-            iconBackground="rgba(76, 175, 80, 0.1)"
-            [value]="formatTime(stats()!.tempo_total_trabalhado || 0)"
-            labelKey="home.engenheiro.tempoTrabalhado"
-            animationDelay="0.3s">
-          </app-metric-card>
-          
-          <app-metric-card
-            icon="check_circle"
-            iconColor="#9c27b0"
-            iconBackground="rgba(156, 39, 176, 0.1)"
-            [value]="stats()!.os_completadas_este_mes || 0"
-            labelKey="home.engenheiro.osCompletadasMes"
-            [period]="'(' + currentMonth + ')'"
-            animationDelay="0.4s">
-          </app-metric-card>
-        </div>
-      }
+  <div class="dashboard">
+    <!-- Métricas Cards: Skeleton durante primeiro carregamento -->
+    @if (statsLoading() && isFirstLoad()) {
+      <div class="metrics">
+        @for (item of [1,2,3,4]; track item) {
+          <app-metric-card-skeleton [animationDelay]="(item * 0.1) + 's'"></app-metric-card-skeleton>
+        }
+      </div>
+    } @else if (stats()) {
+      <div class="metrics">
+        <app-metric-card
+          icon="assignment"
+          iconColor="#0069ff"
+          iconBackground="rgba(0, 105, 255, 0.1)"
+          [value]="stats()!.total_os || 0"
+          labelKey="home.engenheiro.totalOS"
+          animationDelay="0.1s">
+        </app-metric-card>
+        
+        <app-metric-card
+          icon="build"
+          iconColor="#ff9800"
+          iconBackground="rgba(255, 152, 0, 0.1)"
+          [value]="stats()!.os_em_andamento || 0"
+          labelKey="home.engenheiro.osEmAndamento"
+          animationDelay="0.2s">
+        </app-metric-card>
+        
+        <app-metric-card
+          icon="schedule"
+          iconColor="#4caf50"
+          iconBackground="rgba(76, 175, 80, 0.1)"
+          [value]="formatTime(stats()!.tempo_total_trabalhado || 0)"
+          labelKey="home.engenheiro.tempoTrabalhado"
+          animationDelay="0.3s">
+        </app-metric-card>
+        
+        <app-metric-card
+          icon="check_circle"
+          iconColor="#9c27b0"
+          iconBackground="rgba(156, 39, 176, 0.1)"
+          [value]="stats()!.os_completadas_este_mes || 0"
+          labelKey="home.engenheiro.osCompletadasMes"
+          [period]="'(' + currentMonth + ')'"
+          animationDelay="0.4s">
+        </app-metric-card>
+      </div>
+    }
 
-      <div class="content-grid">
-        <!-- Minhas Tarefas -->
+    <div class="content-grid">
+      <!-- Minhas Tarefas: Skeleton durante primeiro carregamento -->
+      @if (tasksLoading() && isFirstLoad()) {
+        <app-task-list-skeleton 
+          animationDelay="0.5s"
+          [itemCount]="3">
+        </app-task-list-skeleton>
+      } @else {
         <app-task-list 
           [tasks]="myTasks()"
           titleKey="home.engenheiro.myTasks"
@@ -92,6 +98,7 @@
           animationDelay="0.5s"
           (taskClick)="openOs($event)">
         </app-task-list>
+      }
 
         <!-- Ações Rápidas -->
         <div class="card actions-card fade-in-up scroll-reveal" style="animation-delay: 0.6s;">
@@ -148,7 +155,6 @@
 
       </div>
     </div>
-  }
 
   <!-- PowerBI Section -->
   <div class="powerbi-section fade-in-up scroll-reveal" id="powerbi-section" style="animation-delay: 0.8s;">

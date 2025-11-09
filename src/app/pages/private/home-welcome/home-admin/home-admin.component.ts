@@ -11,7 +11,9 @@ import { AdminStats } from 'src/app/interfaces/admin-stats';
 import { UserStats } from 'src/app/interfaces/user-stats';
 import { RecentLogEntry } from 'src/app/interfaces/log-entry';
 import { MetricCardComponent } from 'src/app/shared/components/metric-card/metric-card.component';
+import { MetricCardSkeletonComponent } from 'src/app/shared/components/metric-card-skeleton/metric-card-skeleton.component';
 import { ActionButtonComponent } from 'src/app/shared/components/action-button/action-button.component';
+import { SkeletonComponent } from 'src/app/shared/components/skeleton/skeleton.component';
 import { AuthService } from 'src/app/core/services/auth.service';
 import { UserRole } from 'src/app/core/models/user-role.enum';
 
@@ -23,7 +25,9 @@ import { UserRole } from 'src/app/core/models/user-role.enum';
     TranslateModule,
     RouterModule,
     MetricCardComponent,
-    ActionButtonComponent
+    MetricCardSkeletonComponent,
+    ActionButtonComponent,
+    SkeletonComponent
   ],
   templateUrl: './home-admin.component.html',
   styleUrl: './home-admin.component.scss',
@@ -42,8 +46,11 @@ export class HomeAdminComponent implements OnInit, AfterViewInit {
   stats = signal<AdminStats | null>(null);
   userStats = signal<UserStats | null>(null);
   logsRecentes = signal<RecentLogEntry[]>([]);
-  loading = signal<boolean>(true);
   refreshing = signal<boolean>(false);
+  readonly isFirstLoad = signal<boolean>(true); // Para controlar quando mostrar skeleton
+  readonly statsLoading = signal<boolean>(false); // Loading separado para stats
+  readonly userStatsLoading = signal<boolean>(false); // Loading separado para user stats
+  readonly logsLoading = signal<boolean>(false); // Loading separado para logs
 
   UserRole = UserRole;
 
@@ -69,59 +76,140 @@ export class HomeAdminComponent implements OnInit, AfterViewInit {
   }
 
   loadData(showLoading: boolean = true) {
-    if (showLoading) {
-      this.loading.set(true);
+    const isFirstLoad = this.isFirstLoad();
+    const isRefresh = !isFirstLoad && !showLoading;
+
+    // Para refresh, mostrar indicador sutil
+    if (isRefresh) {
+      this.refreshing.set(true);
     }
-    
+
+    // Carregar tudo em paralelo desde o início (não há dependências entre eles)
     let statsLoaded = false;
     let userStatsLoaded = false;
     let logsLoaded = false;
-    
+
     const checkComplete = () => {
-      if (statsLoaded && userStatsLoaded && logsLoaded && showLoading) {
-        this.loading.set(false);
+      if (statsLoaded && userStatsLoaded && logsLoaded) {
+        if (isFirstLoad) {
+          this.isFirstLoad.set(false);
+        }
+        if (isRefresh) {
+          setTimeout(() => {
+            this.refreshing.set(false);
+          }, 200);
+        }
       }
     };
-    
-    // Carregar estatísticas gerais
+
+    // Carregar tudo em paralelo
+    this.loadStats(isFirstLoad, () => {
+      statsLoaded = true;
+      checkComplete();
+    });
+
+    this.loadUserStats(isFirstLoad, () => {
+      userStatsLoaded = true;
+      checkComplete();
+    });
+
+    this.loadLogs(isFirstLoad, () => {
+      logsLoaded = true;
+      checkComplete();
+    });
+  }
+
+  private loadStats(isFirstLoad: boolean, callback: () => void) {
+    if (isFirstLoad) {
+      this.statsLoading.set(true);
+    }
+
+    const startTime = Date.now();
     this.ordemService.getEstatisticasAdmin().subscribe({
       next: (stats: AdminStats) => {
-        this.stats.set(stats);
-        statsLoaded = true;
-        checkComplete();
+        const loadTime = Date.now() - startTime;
+        if (isFirstLoad) {
+          if (loadTime < 300) {
+            setTimeout(() => {
+              this.stats.set(stats);
+              this.statsLoading.set(false);
+              callback();
+            }, Math.max(0, 300 - loadTime));
+          } else {
+            this.stats.set(stats);
+            this.statsLoading.set(false);
+            callback();
+          }
+        } else {
+          this.stats.set(stats);
+          callback();
+        }
       },
       error: (err: unknown) => {
         console.error('Erro ao carregar estatísticas:', err);
-        statsLoaded = true;
-        checkComplete();
+        if (isFirstLoad) {
+          this.statsLoading.set(false);
+        }
+        callback();
       }
     });
+  }
 
-    // Carregar estatísticas de usuários
+  private loadUserStats(isFirstLoad: boolean, callback: () => void) {
+    if (isFirstLoad) {
+      this.userStatsLoading.set(true);
+    }
+
+    const startTime = Date.now();
     this.userService.getUserStats().subscribe({
       next: (userStats: UserStats) => {
-        this.userStats.set(userStats);
-        userStatsLoaded = true;
-        checkComplete();
+        const loadTime = Date.now() - startTime;
+        if (isFirstLoad) {
+          if (loadTime < 300) {
+            setTimeout(() => {
+              this.userStats.set(userStats);
+              this.userStatsLoading.set(false);
+              callback();
+            }, Math.max(0, 300 - loadTime));
+          } else {
+            this.userStats.set(userStats);
+            this.userStatsLoading.set(false);
+            callback();
+          }
+        } else {
+          this.userStats.set(userStats);
+          callback();
+        }
       },
       error: (err: unknown) => {
         console.error('Erro ao carregar estatísticas de usuários:', err);
-        userStatsLoaded = true;
-        checkComplete();
+        if (isFirstLoad) {
+          this.userStatsLoading.set(false);
+        }
+        callback();
       }
     });
+  }
 
-    // Carregar logs recentes
+  private loadLogs(isFirstLoad: boolean, callback: () => void) {
+    if (isFirstLoad) {
+      this.logsLoading.set(true);
+    }
+
     this.logsService.getLogsRecentes(5).subscribe({
       next: (logs: RecentLogEntry[]) => {
         this.logsRecentes.set(logs);
-        logsLoaded = true;
-        checkComplete();
+        if (isFirstLoad) {
+          this.logsLoading.set(false);
+        }
+        callback();
       },
       error: (err: unknown) => {
         console.error('Erro ao carregar logs:', err);
-        logsLoaded = true;
-        checkComplete();
+        if (isFirstLoad) {
+          this.logsLoading.set(false);
+        }
+        callback();
       }
     });
   }
@@ -131,12 +219,9 @@ export class HomeAdminComponent implements OnInit, AfterViewInit {
       return;
     }
 
+    // Refresh: manter dados visíveis, apenas recarregar em background
     this.refreshing.set(true);
-    this.loadData(false);
-    
-    setTimeout(() => {
-      this.refreshing.set(false);
-    }, 800);
+    this.loadData(false); // showLoading = false para não mostrar skeleton
   }
 
   scrollToPowerBI() {

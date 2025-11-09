@@ -31,16 +31,16 @@
     </div>
   </div>
 
-  @if (loading()) {
-    <div class="loading">
-      <div class="spinner"></div>
-      <p>{{ 'common.loading' | translate }}</p>
-    </div>
-  } @else {
-    <div class="dashboard">
-      <!-- Métricas Cards -->
-      @if (stats()) {
-        <div class="metrics">
+  <div class="dashboard">
+    <!-- Métricas Cards: Skeleton durante primeiro carregamento -->
+    @if (statsLoading() && isFirstLoad()) {
+      <div class="metrics">
+        @for (item of [1,2,3,4]; track item) {
+          <app-metric-card-skeleton [animationDelay]="(item * 0.1) + 's'"></app-metric-card-skeleton>
+        }
+      </div>
+    } @else if (stats()) {
+      <div class="metrics">
           <app-metric-card
             icon="assignment"
             iconColor="#0069ff"
@@ -80,17 +80,24 @@
       }
 
       <div class="content-grid">
-        <!-- OS Concluídas Recentes -->
-        <app-task-list 
-          [tasks]="osConcluidasRecentes()"
-          titleKey="home.auditor.osConcluidasRecentes"
-          icon="verified"
-          emptyMessageKey="home.auditor.noOsConcluidas"
-          viewAllLink="/private/service-order"
-          viewAllTextKey="home.auditor.viewAllOS"
-          animationDelay="0.5s"
-          (taskClick)="openOs($event)">
-        </app-task-list>
+        <!-- OS Concluídas Recentes: Skeleton durante primeiro carregamento -->
+        @if (osLoading() && isFirstLoad()) {
+          <app-task-list-skeleton 
+            animationDelay="0.5s"
+            [itemCount]="5">
+          </app-task-list-skeleton>
+        } @else {
+          <app-task-list 
+            [tasks]="osConcluidasRecentes()"
+            titleKey="home.auditor.osConcluidasRecentes"
+            icon="verified"
+            emptyMessageKey="home.auditor.noOsConcluidas"
+            viewAllLink="/private/service-order"
+            viewAllTextKey="home.auditor.viewAllOS"
+            animationDelay="0.5s"
+            (taskClick)="openOs($event)">
+          </app-task-list>
+        }
 
         <!-- Resumo de Atividade -->
         @if (stats()) {
@@ -154,8 +161,27 @@
           </div>
         </div>
 
-        <!-- Riscos Identificados -->
-        @if (riscos()) {
+        <!-- Riscos Identificados: Skeleton durante primeiro carregamento -->
+        @if (riscosLoading() && isFirstLoad()) {
+          <div class="card risks-card fade-in-up scroll-reveal" style="animation-delay: 0.8s;">
+            <div class="card-header">
+              <div class="card-title">
+                <span class="icon">warning</span>
+                <span>{{ 'home.auditor.riscosIdentificados' | translate }}</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="risks-content">
+                @for (item of [1,2,3]; track item) {
+                  <div class="risk-item">
+                    <app-skeleton type="text" width="120px" height="16px" style="margin-bottom: 8px;"></app-skeleton>
+                    <app-skeleton type="text" width="40px" height="20px"></app-skeleton>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        } @else if (riscos()) {
           <div class="card risks-card fade-in-up scroll-reveal" style="animation-delay: 0.8s;">
             <div class="card-header">
               <div class="card-title">
@@ -182,8 +208,30 @@
           </div>
         }
 
-        <!-- Alertas de Conformidade -->
-        @if (alertasConformidade().length > 0) {
+        <!-- Alertas de Conformidade: Skeleton durante primeiro carregamento -->
+        @if (alertasLoading() && isFirstLoad()) {
+          <div class="card alertas-card fade-in-up scroll-reveal" style="animation-delay: 0.9s;">
+            <div class="card-header">
+              <div class="card-title">
+                <span class="icon">notifications_active</span>
+                <span>{{ 'home.auditor.alertasConformidade' | translate }}</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="alertas-list">
+                @for (item of [1,2,3,4,5]; track item) {
+                  <div class="alerta-item">
+                    <app-skeleton type="circle" width="40px" height="40px" style="margin-right: 12px;"></app-skeleton>
+                    <div style="flex: 1;">
+                      <app-skeleton type="text" width="80%" height="16px" style="margin-bottom: 8px;"></app-skeleton>
+                      <app-skeleton type="text" width="60%" height="14px"></app-skeleton>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        } @else if (alertasConformidade().length > 0) {
           <div class="card alertas-card fade-in-up scroll-reveal" style="animation-delay: 0.9s;">
             <div class="card-header">
               <div class="card-title">
@@ -214,7 +262,6 @@
 
       </div>
     </div>
-  }
 
   <!-- PowerBI Section -->
   <div class="powerbi-section fade-in-up scroll-reveal" id="powerbi-section" style="animation-delay: 0.8s;">

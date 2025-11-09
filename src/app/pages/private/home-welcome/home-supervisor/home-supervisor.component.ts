@@ -8,8 +8,11 @@ import { DateFormatterService } from 'src/app/core/services/date-formatter.servi
 import { CabecalhoOrdem } from 'src/app/interfaces/cabecalho-ordem';
 import { MotorAlerta } from 'src/app/interfaces/motor-alerta';
 import { MetricCardComponent } from 'src/app/shared/components/metric-card/metric-card.component';
+import { MetricCardSkeletonComponent } from 'src/app/shared/components/metric-card-skeleton/metric-card-skeleton.component';
 import { TaskListComponent } from 'src/app/shared/components/task-list/task-list.component';
+import { TaskListSkeletonComponent } from 'src/app/shared/components/task-list-skeleton/task-list-skeleton.component';
 import { ActionButtonComponent } from 'src/app/shared/components/action-button/action-button.component';
+import { SkeletonComponent } from 'src/app/shared/components/skeleton/skeleton.component';
 import { formatCurrentMonth } from 'src/app/shared/utils/period-formatter.util';
 
 interface SupervisorStats {
@@ -30,8 +33,11 @@ interface SupervisorStats {
     TranslateModule,
     RouterModule,
     MetricCardComponent,
+    MetricCardSkeletonComponent,
     TaskListComponent,
-    ActionButtonComponent
+    TaskListSkeletonComponent,
+    ActionButtonComponent,
+    SkeletonComponent
   ],
   templateUrl: './home-supervisor.component.html',
   styleUrl: './home-supervisor.component.scss',
@@ -50,8 +56,11 @@ export class HomeSupervisorComponent implements OnInit, AfterViewInit {
   motoresAlerta = signal<MotorAlerta[]>([]);
   osPendentes = signal<CabecalhoOrdem[]>([]);
   stats = signal<SupervisorStats | null>(null);
-  loading = signal<boolean>(true);
   refreshing = signal<boolean>(false);
+  readonly isFirstLoad = signal<boolean>(true);
+  readonly statsLoading = signal<boolean>(false);
+  readonly motoresLoading = signal<boolean>(false);
+  readonly osLoading = signal<boolean>(false);
 
   ngOnInit() {
     this.loadData();
@@ -89,59 +98,126 @@ export class HomeSupervisorComponent implements OnInit, AfterViewInit {
   }
 
   loadData(showLoading: boolean = true) {
-    if (showLoading) {
-      this.loading.set(true);
+    const isFirstLoad = this.isFirstLoad();
+    const isRefresh = !isFirstLoad && !showLoading;
+
+    if (isRefresh) {
+      this.refreshing.set(true);
     }
-    
+
+    // Carregar tudo em paralelo desde o início (não há dependências)
+    let statsLoaded = false;
     let motoresLoaded = false;
     let osLoaded = false;
-    let statsLoaded = false;
-    
+
     const checkComplete = () => {
-      if (motoresLoaded && osLoaded && statsLoaded && showLoading) {
-        this.loading.set(false);
+      if (statsLoaded && motoresLoaded && osLoaded) {
+        if (isFirstLoad) {
+          this.isFirstLoad.set(false);
+        }
+        if (isRefresh) {
+          setTimeout(() => {
+            this.refreshing.set(false);
+          }, 200);
+        }
       }
     };
-    
-    // Carregar dados em paralelo
+
+    // Carregar tudo em paralelo
+    this.loadStats(isFirstLoad, () => {
+      statsLoaded = true;
+      checkComplete();
+    });
+
+    this.loadMotores(isFirstLoad, () => {
+      motoresLoaded = true;
+      checkComplete();
+    });
+
+    this.loadOs(isFirstLoad, () => {
+      osLoaded = true;
+      checkComplete();
+    });
+  }
+
+  private loadStats(isFirstLoad: boolean, callback: () => void) {
+    if (isFirstLoad) {
+      this.statsLoading.set(true);
+    }
+
+    const startTime = Date.now();
+    this.ordemService.getEstatisticasSupervisor().subscribe({
+      next: (stats: SupervisorStats) => {
+        const loadTime = Date.now() - startTime;
+        if (isFirstLoad) {
+          if (loadTime < 300) {
+            setTimeout(() => {
+              this.stats.set(stats);
+              this.statsLoading.set(false);
+              callback();
+            }, Math.max(0, 300 - loadTime));
+          } else {
+            this.stats.set(stats);
+            this.statsLoading.set(false);
+            callback();
+          }
+        } else {
+          this.stats.set(stats);
+          callback();
+        }
+      },
+      error: (err: unknown) => {
+        console.error('Erro ao carregar estatísticas:', err);
+        if (isFirstLoad) {
+          this.statsLoading.set(false);
+        }
+        callback();
+      }
+    });
+  }
+
+  private loadMotores(isFirstLoad: boolean, callback: () => void) {
+    if (isFirstLoad) {
+      this.motoresLoading.set(true);
+    }
+
     this.ordemService.listarMotoresAlerta(5).subscribe({
       next: (motores: MotorAlerta[]) => {
         this.motoresAlerta.set(motores);
-        motoresLoaded = true;
-        checkComplete();
+        if (isFirstLoad) {
+          this.motoresLoading.set(false);
+        }
+        callback();
       },
       error: (err: unknown) => {
         console.error('Erro ao carregar motores em alerta:', err);
-        motoresLoaded = true;
-        if (showLoading) {
-          this.loading.set(false);
+        if (isFirstLoad) {
+          this.motoresLoading.set(false);
         }
+        callback();
       }
     });
+  }
+
+  private loadOs(isFirstLoad: boolean, callback: () => void) {
+    if (isFirstLoad) {
+      this.osLoading.set(true);
+    }
 
     this.ordemService.listarOsPendentes(5).subscribe({
       next: (ordens: CabecalhoOrdem[]) => {
         this.osPendentes.set(ordens);
-        osLoaded = true;
-        checkComplete();
+        if (isFirstLoad) {
+          this.osLoading.set(false);
+        }
+        callback();
       },
       error: (err: unknown) => {
         console.error('Erro ao carregar OS pendentes:', err);
-        osLoaded = true;
-        checkComplete();
-      }
-    });
-
-    this.ordemService.getEstatisticasSupervisor().subscribe({
-      next: (stats: SupervisorStats) => {
-        this.stats.set(stats);
-        statsLoaded = true;
-        checkComplete();
-      },
-      error: (err: unknown) => {
-        console.error('Erro ao carregar estatísticas:', err);
-        statsLoaded = true;
-        checkComplete();
+        if (isFirstLoad) {
+          this.osLoading.set(false);
+        }
+        callback();
       }
     });
   }
@@ -174,11 +250,7 @@ export class HomeSupervisorComponent implements OnInit, AfterViewInit {
     }
 
     this.refreshing.set(true);
-    this.loadData(false);
-    
-    setTimeout(() => {
-      this.refreshing.set(false);
-    }, 800);
+    this.loadData(false); // showLoading = false para não mostrar skeleton
   }
 
   getStatusAlertaClass(status: string): string {

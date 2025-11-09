@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import {
   FormBuilder,
   FormGroup,
@@ -35,6 +35,8 @@ import { DataSectionComponent } from 'src/app/shared/data-section/data-section.c
 import { PageTemplateComponent } from 'src/app/shared/page-template/page-template.component';
 import { DateFormatterService } from '../../../core/services/date-formatter.service';
 import { CurrencyFormatterService } from '../../../core/services/currency-formatter.service';
+import { TableSkeletonComponent } from 'src/app/shared/components/table-skeleton/table-skeleton.component';
+import { SummaryCardSkeletonComponent } from 'src/app/shared/components/summary-card-skeleton/summary-card-skeleton.component';
 // import { PecaService } from 'src/app/core/services/peca.service';
 // import { RegistryPecaDialogComponent } from 'src/app/pages/private/peca/registry-peca-dialog/registry-peca-dialog.component';
 
@@ -63,7 +65,9 @@ import { CurrencyFormatterService } from '../../../core/services/currency-format
     TranslateModule,
     DataSectionComponent,
     SummaryCardComponent,
-    PageTemplateComponent
+    PageTemplateComponent,
+    TableSkeletonComponent,
+    SummaryCardSkeletonComponent
   ],
 })
 export class PecaComponent implements OnInit, AfterViewInit {
@@ -107,6 +111,10 @@ export class PecaComponent implements OnInit, AfterViewInit {
   dateTo?: Date | null = null;
   statusFilter: 'all' | 'active' | 'inactive' = 'all';
   columnLabels: { [key: string]: string } = {};
+
+  // Loading states
+  readonly isFirstLoad = signal<boolean>(true);
+  readonly loading = signal<boolean>(false);
 
   constructor(private fb: FormBuilder) { }
 
@@ -168,6 +176,11 @@ export class PecaComponent implements OnInit, AfterViewInit {
   }
 
   listar() {
+    const isFirstLoad = this.isFirstLoad();
+    if (isFirstLoad) {
+      this.loading.set(true);
+    }
+
     this.pecaService.listar().subscribe({
       next: (users) => {
         // Ordena pelo mais recente (data_aquisicao decrescente)
@@ -183,10 +196,20 @@ export class PecaComponent implements OnInit, AfterViewInit {
         this.activeCount = sorted.filter((s) => s.status === true).length;
         this.inactiveCount = this.totalCount - this.activeCount;
         this.totalValue = sorted.reduce((acc, cur) => acc + Number(cur.valor || 0), 0);
+        if (isFirstLoad) {
+          this.isFirstLoad.set(false);
+          this.loading.set(false);
+        }
         // attach paginator after data
         setTimeout(() => { if (this.paginator) this.dataSource.paginator = this.paginator; }, 0);
       },
-      error: (err) => console.error(err),
+      error: (err) => {
+        console.error(err);
+        if (isFirstLoad) {
+          this.isFirstLoad.set(false);
+          this.loading.set(false);
+        }
+      },
     });
   }
 

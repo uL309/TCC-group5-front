@@ -26,16 +26,16 @@
     </div>
   </div>
 
-  @if (loading()) {
-    <div class="loading">
-      <div class="spinner"></div>
-      <p>{{ "common.loading" | translate }}</p>
-    </div>
-  } @else {
-    <div class="dashboard">
-      <!-- Métricas Cards -->
-      @if (stats()) {
-        <div class="metrics">
+  <div class="dashboard">
+    <!-- Métricas Cards: Skeleton durante primeiro carregamento, dados reais quando disponíveis -->
+    @if (statsLoading() && isFirstLoad()) {
+      <div class="metrics">
+        @for (item of [1,2,3,4]; track item) {
+          <app-metric-card-skeleton [animationDelay]="(item * 0.1) + 's'"></app-metric-card-skeleton>
+        }
+      </div>
+    } @else if (stats()) {
+      <div class="metrics">
           <!-- Métricas para Engenheiro -->
           @if (isEngenheiro() && getEngenheiroStats()) {
             <app-metric-card
@@ -369,8 +369,14 @@
         </div>
       </div>
 
-      <!-- Lista de OS -->
-      @if (totalFiltered() > 0 && paginatedList().length > 0) {
+      <!-- Lista de OS: Skeleton durante primeiro carregamento, dados reais quando disponíveis -->
+      @if (osLoading() && isFirstLoad()) {
+        <div class="os-grid fade-in-up scroll-reveal" style="animation-delay: 0.6s;">
+          @for (item of [1,2,3,4,5,6,7,8,9,10,11,12]; track item) {
+            <app-os-card-skeleton></app-os-card-skeleton>
+          }
+        </div>
+      } @else if (totalFiltered() > 0 && paginatedList().length > 0) {
         <div class="os-grid fade-in-up scroll-reveal" style="animation-delay: 0.6s;">
           @for (os of paginatedList(); track os.id) {
             @let alertInfo = isOsInAlert(os);
@@ -492,7 +498,7 @@
             </mat-paginator>
           </div>
         }
-      } @else if (!loading()) {
+      } @else if (!isFirstLoad() && !osLoading() && totalFiltered() === 0) {
         <div class="empty-state fade-in-up scroll-reveal" style="animation-delay: 0.6s;">
           <mat-icon class="empty-icon">assignment</mat-icon>
           <h3>{{ 'orderList.empty.title' | translate }}</h3>
@@ -506,5 +512,4 @@
         </div>
       }
     </div>
-  }
 </div>
