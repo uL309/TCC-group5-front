@@ -12,7 +12,10 @@
 
     <mat-card-content>
       <!-- Document Tabs -->
-      <mat-tab-group animationDuration="300ms">
+      <mat-tab-group 
+        animationDuration="300ms"
+        [selectedIndex]="selectedTabIndex()"
+        (selectedIndexChange)="selectedTabIndex.set($event)">
         
         <!-- MOM Tab -->
         <mat-tab [label]="'documents.mom' | translate">
@@ -192,7 +195,7 @@
                       }
                     </div>
                   } @else {
-                    @for (documento of historicoMOM(); track trackByDocumento($index, documento)) {
+                    @for (documento of historicoMOM(); track documento.id) {
                       <mat-expansion-panel class="history-item">
                   
                   <mat-expansion-panel-header>
