@@ -12,7 +12,7 @@ import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { NgxMaskPipe } from 'ngx-mask';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '../../../core/services/toast.service';
 import { RoleConfig } from '../../../core/models/user-role.config';
 import { UserRole } from '../../../core/models/user-role.enum';
 import { ClienteService } from '../../../core/services/cliente.service';
@@ -73,7 +73,7 @@ export class ClienteComponent implements OnInit, AfterViewInit {
   private userService = inject(ClienteService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
-  private toast = inject(ToastrService);
+  private toast = inject(ToastService);
 
   roleType!: UserRole;
   config!: RoleConfig | undefined;
@@ -222,7 +222,7 @@ export class ClienteComponent implements OnInit, AfterViewInit {
 
   applyFilter() { this.dataSource.filter = this.searchValue.trim().toLowerCase(); }
 
-  atualizarStatus(usuario: Cliente) { const updated = { ...usuario, status: !usuario.status } as Cliente; this.userService.atualizar(updated).subscribe({ next: () => { usuario.status = updated.status; const idx = this.allData.findIndex(a => (a as any).id === (usuario as any).id); if (idx > -1) this.allData[idx].status = updated.status; this.applyAdvancedFilter(); this.toast.success(this.translate.instant('user.statusUpdated')); }, error: (err) => console.error('Erro ao atualizar status', err) }); }
+  atualizarStatus(usuario: Cliente) { const updated = { ...usuario, status: !usuario.status } as Cliente; this.userService.atualizar(updated).subscribe({ next: () => { usuario.status = updated.status; const idx = this.allData.findIndex(a => (a as any).id === (usuario as any).id); if (idx > -1) this.allData[idx].status = updated.status; this.applyAdvancedFilter(); this.toast.success('user.statusUpdated'); }, error: (err) => console.error('Erro ao atualizar status', err) }); }
 
   getRowActionCount(_row: Cliente) { return 2; }
 

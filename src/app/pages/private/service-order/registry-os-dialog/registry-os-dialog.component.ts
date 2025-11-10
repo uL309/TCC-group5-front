@@ -43,7 +43,7 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { NgxMaskDirective } from 'ngx-mask';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '../../../../core/services/toast.service';
 import { forkJoin } from 'rxjs';
 import { CabecalhoOrdemService } from 'src/app/core/services/cabecalho-ordem.service';
 import { ClienteService } from 'src/app/core/services/cliente.service';
@@ -121,7 +121,7 @@ export class RegistryOsDialogComponent implements OnInit {
   }
   attachedFiles: File[] = [];
   translate = inject(TranslateService);
-  private toast = inject(ToastrService);
+  private toast = inject(ToastService);
   private fb = inject(FormBuilder);
   private dialogRef = inject(MatDialogRef<RegistryOsDialogComponent>);
   private cabecalhoOrdemService = inject(CabecalhoOrdemService);
@@ -330,7 +330,7 @@ export class RegistryOsDialogComponent implements OnInit {
             setTimeout(() => {
               this.cdr.detectChanges();
             }, 0);
-            this.toast.error(this.translate.instant('orderList.tboAttachmentRequired'));
+            this.toast.error('orderList.tboAttachmentRequired');
             return;
           }
           this._submitOs();
@@ -437,7 +437,7 @@ export class RegistryOsDialogComponent implements OnInit {
           // Verificar se temos um ID válido
           if (!orderId) {
             console.warn('[ORDEM-SERVICE] Não foi possível obter um ID válido para a ordem');
-            this.toast.success(this.translate.instant('success.generic'));
+            this.toast.success('success.generic');
             this.dialogRef.close(true);
             return;
           }
@@ -445,7 +445,7 @@ export class RegistryOsDialogComponent implements OnInit {
           // Verificar se existem arquivos para fazer upload
           if (!this.attachedFiles || this.attachedFiles.length === 0) {
             console.log('[ORDEM-ANEXOS] Nenhum arquivo para upload. Operação concluída.');
-            this.toast.success(this.translate.instant('success.generic'));
+            this.toast.success('success.generic');
             this.dialogRef.close(true);
             return;
           }
@@ -465,7 +465,7 @@ export class RegistryOsDialogComponent implements OnInit {
 
           if (arquivosParaUpload.length === 0) {
             console.log('[ORDEM-ANEXOS] Nenhum arquivo novo para upload. Operação concluída.');
-            this.toast.success(this.translate.instant('success.generic'));
+            this.toast.success('success.generic');
             this.dialogRef.close(true);
             return;
           }
@@ -514,23 +514,23 @@ export class RegistryOsDialogComponent implements OnInit {
           Promise.all(uploadPromises)
             .then(() => {
               console.log('[ORDEM-ANEXOS] Todos os arquivos foram enviados com sucesso');
-              this.toast.success(this.translate.instant('success.generic'));
+              this.toast.success('success.generic');
               this.dialogRef.close(true);
             })
             .catch((error) => {
               console.error('[ORDEM-ANEXOS] Ocorreram erros ao enviar alguns arquivos:', error);
-              this.toast.warning(this.translate.instant('warning.partialUpload'));
+              this.toast.warning('warning.partialUpload');
               this.dialogRef.close(true);
             });
         } catch (error) {
           console.error('[ORDEM-SERVICE] Erro ao processar a resposta ou enviar anexos:', error);
-          this.toast.success(this.translate.instant('success.generic')); // A ordem foi criada, então mostramos sucesso
+          this.toast.success('success.generic'); // A ordem foi criada, então mostramos sucesso
           this.dialogRef.close(true);
         }
       },
       error: (err: { error: any }) => {
-        const message = err?.error || this.translate.instant('error.unexpected');
-        this.toast.error(message);
+        console.error('Erro ao criar/atualizar OS:', err);
+        this.toast.error('error.generic');
       },
     });
   }
@@ -594,7 +594,7 @@ export class RegistryOsDialogComponent implements OnInit {
     // Verificar novamente se o ID da ordem é válido
     if (!this.id) {
       console.error('[ORDEM-DOWNLOAD] Não é possível baixar arquivo sem ID de ordem');
-      this.toast.error(this.translate.instant('error.download'));
+      this.toast.error('error.download');
       return;
     }
 
@@ -609,12 +609,12 @@ export class RegistryOsDialogComponent implements OnInit {
           this.cabecalhoOrdemService.downloadFile((response as any).downloadUrl, fileName);
         } else {
           console.error('[ORDEM-DOWNLOAD] Resposta não contém URL válida:', response);
-          this.toast.error(this.translate.instant('error.download'));
+          this.toast.error('error.download');
         }
       },
       error: (erro) => {
         console.error('[ORDEM-DOWNLOAD] Erro ao obter URL para download:', erro);
-        this.toast.error(this.translate.instant('error.download'));
+        this.toast.error('error.download');
       }
     });
   }

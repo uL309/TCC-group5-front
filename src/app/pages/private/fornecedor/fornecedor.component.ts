@@ -12,7 +12,7 @@ import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { NgxMaskPipe } from 'ngx-mask';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '../../../core/services/toast.service';
 import { RoleConfig } from '../../../core/models/user-role.config';
 import { UserRole } from '../../../core/models/user-role.enum';
 import { FornecedorService } from '../../../core/services/fornecedor.service';
@@ -77,7 +77,7 @@ export class FornecedorComponent implements OnInit, AfterViewInit {
   private userService = inject(FornecedorService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
-  private toast = inject(ToastrService);
+  private toast = inject(ToastService);
 
   roleType!: UserRole;
   config!: RoleConfig | undefined;
@@ -260,7 +260,7 @@ export class FornecedorComponent implements OnInit, AfterViewInit {
         const idx = this.allData.findIndex(a => (a as any).id === (usuario as any).id);
         if (idx > -1) this.allData[idx].status = updated.status;
         this.applyAdvancedFilter();
-        this.toast.success(this.translate.instant('user.statusUpdated'));
+        this.toast.success('user.statusUpdated');
       },
       error: (err) => { console.error('Erro ao atualizar status', err); }
     });

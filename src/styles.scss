@@ -1,8 +1,8 @@
 @use "@angular/material" as mat;
 @use "./styles/_theme-colors.scss" as theme-colors;
 @use "sass:map";
-@use "ngx-toastr/toastr";
 @use "tailwindcss";
+@use '@ngxpert/hot-toast/src/styles/styles.scss';
 @include mat.core();
 
 
@@ -278,4 +278,70 @@ tr.mat-row:hover {
         background: var(--bg-color) !important;
         border-color: #606060 !important;
     }
+}
+
+/* Estilos personalizados para hot-toast - Compatível com tema claro e escuro */
+:root {
+  /* Variáveis CSS para tema claro */
+  --hot-toast-bg: #ffffff;
+  --hot-toast-color: #363636;
+  --hot-toast-border-radius: 8px;
+  --hot-toast-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --hot-toast-max-width: 400px;
+  --hot-toast-padding: 12px 16px;
+  --hot-toast-font-family: 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+body.dark {
+  /* Variáveis CSS para tema escuro */
+  --hot-toast-bg: #1e1e1e;
+  --hot-toast-color: #e0e0e0;
+  --hot-toast-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+::ng-deep {
+  /* Aplicar estilos personalizados aos toasts usando variáveis CSS do hot-toast */
+  .hot-toast-bar-base {
+    font-family: var(--hot-toast-font-family, 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif) !important;
+    border-radius: var(--hot-toast-border-radius, 8px) !important;
+    box-shadow: var(--hot-toast-shadow, 0 4px 12px rgba(0, 0, 0, 0.15)) !important;
+    background-color: var(--hot-toast-bg, #ffffff) !important;
+    color: var(--hot-toast-color, #363636) !important;
+    max-width: var(--hot-toast-max-width, 400px) !important;
+    padding: var(--hot-toast-padding, 12px 16px) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    border-left: 4px solid transparent;
+  }
+
+  /* Melhorar contraste e legibilidade */
+  .hot-toast-message {
+    font-weight: 500;
+    line-height: 1.5;
+    color: inherit;
+  }
+
+  /* Botão de fechar - melhorar visibilidade */
+  button[aria-label="Close"] {
+    opacity: 0.7;
+    transition: opacity 0.2s;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  body.dark button[aria-label="Close"] {
+    color: #bdbdbd;
+    
+    &:hover {
+      color: #ffffff;
+    }
+  }
+}
+
+/* Override das cores do hot-toast para melhor compatibilidade com temas */
+body.dark ::ng-deep .hot-toast-bar-base {
+  --hot-toast-bg: #1e1e1e;
+  --hot-toast-color: #e0e0e0;
+  --hot-toast-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
 }

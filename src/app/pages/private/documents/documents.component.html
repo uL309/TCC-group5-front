@@ -181,7 +181,7 @@
                   </mat-card-title>
                   <button 
                     mat-icon-button 
-                    (click)="carregarHistoricoMOM()"
+                    (click)="carregarHistoricoMOM(false, undefined, true)"
                     matTooltip="{{ 'documents.refreshHistory' | translate }}">
                     <mat-icon>refresh</mat-icon>
                   </button>
@@ -413,7 +413,7 @@
                   </mat-card-title>
                   <button 
                     mat-icon-button 
-                    (click)="carregarHistoricoMCQ()"
+                    (click)="carregarHistoricoMCQ(false, undefined, true)"
                     matTooltip="{{ 'documents.refreshHistory' | translate }}">
                     <mat-icon>refresh</mat-icon>
                   </button>

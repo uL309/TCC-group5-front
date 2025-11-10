@@ -32,7 +32,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '../../../../core/services/toast.service';
 import { dddValidator } from 'src/app/validators/DDD.validator';
 import { EmailValidator } from 'src/app/validators/email.validator';
 import { DefaultManagerLayoutComponent } from '../../../../components/default-manager-layout/default-manager-layout.component';
@@ -89,7 +89,7 @@ export class RegistryFornecedorDialogComponent {
 
   private route = inject(ActivatedRoute);
   translate = inject(TranslateService);
-  private toast = inject(ToastrService);
+  private toast = inject(ToastService);
   registryForm!: FormGroup;
   hide = signal(true);
   readonly dialogRef = inject(MatDialogRef<RegistryFornecedorDialogComponent>);
@@ -100,7 +100,7 @@ export class RegistryFornecedorDialogComponent {
   constructor(
     private router: Router,
     private fornecedorService: FornecedorService,
-    private toastService: ToastrService
+    private toastService: ToastService
   ) {}
 
   ngOnInit(): void {
@@ -144,7 +144,7 @@ export class RegistryFornecedorDialogComponent {
       .call(this.fornecedorService, fornecedor)
       .subscribe({
         next: (res) => {
-          this.toast.success(this.translate.instant('success.generic'));
+          this.toast.success('success.generic');
           this.dialogRef.close(true);
         },
         error: (err) => {
@@ -154,13 +154,10 @@ export class RegistryFornecedorDialogComponent {
             typeof err.error === 'string' &&
             err.error.includes('already exists')
           ) {
-            this.toast.error(
-              this.translate.instant('supplier.cnpjAlreadyExists')
-            );
+            this.toast.error('supplier.cnpjAlreadyExists');
           } else {
-            const message =
-              err?.error || this.translate.instant('error.unexpected');
-            this.toast.error(message);
+            console.error('Erro ao salvar fornecedor:', err);
+            this.toast.error('error.generic');
           }
         },
       });

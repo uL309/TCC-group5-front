@@ -9,7 +9,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '../../../../core/services/toast.service';
 import { MotorService } from 'src/app/core/services/motor.service';
 import { Motor } from 'src/app/interfaces/motor';
 // Update the path below to the correct one for DefaultManagerLayoutComponent
@@ -75,7 +75,7 @@ export class RegistryMotorDialogComponent implements OnInit {
   private motorService = inject(MotorService);
   private tipomotorService = inject(TipomotorService);
   private clienteService = inject(ClienteService);
-  private toastr = inject(ToastrService);
+  private toast = inject(ToastService);
   marcaMotor: tipoMotor[] = [];
   modeloMotor: tipoMotor[] = [];
   clientes : Cliente[] = [];
@@ -104,7 +104,7 @@ export class RegistryMotorDialogComponent implements OnInit {
       this.marcaMotor = marcasUnicas;
     },
     error: () => {
-      this.toastr.error('Erro ao carregar tipos de motor');
+      this.toast.error('motor.errorLoadingTypes');
       this.marcaMotor = [];
     }
   });
@@ -135,7 +135,7 @@ export class RegistryMotorDialogComponent implements OnInit {
       },
       error: (err) => {
         this.modeloMotor = [];
-        this.toastr.error(this.translate.instant('error.loadingSuppliers'));
+        this.toast.error('error.loadingSuppliers');
       },
     });
   }
@@ -146,7 +146,7 @@ export class RegistryMotorDialogComponent implements OnInit {
         this.clientes = clientes;
       },
       error: (err) => {
-        this.toastr.error(this.translate.instant('error.loadingClients'));
+        this.toast.error('error.loadingClients');
       },
     });
   }
@@ -163,12 +163,12 @@ submit() {
 
   serviceMethod.call(this.motorService, this.registryForm.value).subscribe({
     next: (res) => {
-      this.toastr.success(this.translate.instant('success.generic'));
+      this.toast.success('success.generic');
       this.dialogRef.close(true);
     },
     error: (err) => {
-      const message = err?.error || this.translate.instant('error.unexpected');
-      this.toastr.error(message);
+      console.error('Erro ao salvar motor:', err);
+      this.toast.error('error.generic');
     },
   });
 }

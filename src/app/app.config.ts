@@ -19,7 +19,7 @@ import { provideRouter } from '@angular/router';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { provideNgxMask } from 'ngx-mask';
-import { provideToastr } from 'ngx-toastr';
+import { provideHotToastConfig } from '@ngxpert/hot-toast';
 import { routes } from './app.routes';
 import { authInterceptor } from './core/interceptors/auth.interceptor';
 import {
@@ -60,17 +60,22 @@ export const appConfig: ApplicationConfig = {
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
     provideAnimations(),
-    provideToastr(),
+    provideHotToastConfig({
+      position: 'top-right',
+      duration: 4000,
+      dismissible: true,
+      autoClose: true,
+      theme: 'toast',
+    }),
     provideNgxMask(),
     { provide: DateAdapter, useClass: CustomDateAdapter },
     { provide: MAT_DATE_FORMATS, useValue: MY_DATE_FORMATS },
+    { provide: LOCALE_ID, useValue: 'pt-BR' },
+    { provide: MAT_DATE_LOCALE, useValue: 'pt-BR' },
     provideHttpClient(
       withFetch(),
       withInterceptors([authInterceptor, loadingInterceptor])
     ),
-    { provide: LOCALE_ID, useValue: 'pt-BR' },
-    { provide: MAT_DATE_LOCALE, useValue: 'pt-BR' },
-    provideHttpClient(withFetch()),
     importProvidersFrom([
       TranslateModule.forRoot({
         loader: {

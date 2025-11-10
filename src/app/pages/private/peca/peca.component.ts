@@ -26,7 +26,7 @@ import { SummaryCardComponent } from 'src/app/shared/summary-card/summary-card.c
 import { FilterModel } from 'src/app/shared/filter-panel/filter-panel.component';
 import { FilterDialogComponent, FilterDialogData } from 'src/app/shared/filter-dialog/filter-dialog.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '../../../core/services/toast.service';
 import { UserRole } from '../../../core/models/user-role.enum';
 import { PecaService } from '../../../core/services/peca.service';
 import { Peca } from '../../../interfaces/peca';
@@ -76,7 +76,7 @@ export class PecaComponent implements OnInit, AfterViewInit {
   private pecaService = inject(PecaService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
-  private toast = inject(ToastrService);
+  private toast = inject(ToastService);
   private dateFormatter = inject(DateFormatterService);
   private currencyFormatter = inject(CurrencyFormatterService);
   private cdr = inject(ChangeDetectorRef);
@@ -408,7 +408,7 @@ export class PecaComponent implements OnInit, AfterViewInit {
         if (idx > -1) this.allData[idx].status = updatedPecas.status;
         // re-apply filters so the table and summary cards refresh
         this.applyAdvancedFilter();
-        this.toast.success(this.translate.instant('user.statusUpdated'));
+        this.toast.success('user.statusUpdated');
       },
       error: (err) => console.error('Erro ao atualizar status', err),
     });

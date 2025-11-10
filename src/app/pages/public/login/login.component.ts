@@ -18,7 +18,7 @@ import {
 } from '@angular/forms';
 import { Router } from '@angular/router';
 import { LoginService } from '../../../core/services/login.service';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '../../../core/services/toast.service';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -70,7 +70,7 @@ export class LoginComponent {
   private dialog = inject(MatDialog);
   private loginService = inject(LoginService);
   private translate = inject(TranslateService);
-  private toast = inject(ToastrService);
+  private toast = inject(ToastService);
   private router = inject(Router);
 
   readonly loading = signal(false);
@@ -126,7 +126,7 @@ export class LoginComponent {
     this.loading.set(true);
     this.loginService.login(user!?.trim(), password!.trim()).subscribe({
       next: () => {
-        this.toast.success(this.translate.instant('login.success'));
+        this.toast.success('login.success');
         this.loading.set(false);
         this.router.navigate(["private/home"]);
       },

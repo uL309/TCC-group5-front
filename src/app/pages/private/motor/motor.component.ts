@@ -12,7 +12,7 @@ import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '../../../core/services/toast.service';
 import { MotorService } from 'src/app/core/services/motor.service';
 import { Motor } from 'src/app/interfaces/motor';
 import { DataSectionComponent } from 'src/app/shared/data-section/data-section.component';
@@ -86,7 +86,7 @@ export class MotorComponent implements OnInit, AfterViewInit {
   private dialog = inject(MatDialog);
   private translate = inject(TranslateService);
   private motorService = inject(MotorService);
-  private toast = inject(ToastrService);
+  private toast = inject(ToastService);
   private dateFormatter = inject(DateFormatterService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
@@ -139,7 +139,7 @@ export class MotorComponent implements OnInit, AfterViewInit {
           },
           error: (err: unknown) => {
             console.error('Erro ao buscar motor:', err);
-            this.toast.error('Erro ao carregar motor');
+            this.toast.error('motor.errorLoading');
           }
         });
       }
@@ -188,10 +188,10 @@ export class MotorComponent implements OnInit, AfterViewInit {
   if (idx > -1) this.allData[idx].status = updatedMotor.status;
   // re-apply filters so the table and summary cards refresh
   this.applyAdvancedFilter();
-  this.toast.success(this.translate.instant('motor.statusUpdated'));
+  this.toast.success('motor.statusUpdated');
       },
       error: (err) => {
-        this.toast.error(this.translate.instant('motor.statusUpdateError'));
+        this.toast.error('motor.statusUpdateError');
         console.error('Erro ao atualizar status', err);
       },
     });

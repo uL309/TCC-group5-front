@@ -16,7 +16,7 @@ import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { UserRole } from '../../../core/models/user-role.enum';
 import { AuthService } from '../../../core/services/auth.service';
 import { CabecalhoOrdemService } from 'src/app/core/services/cabecalho-ordem.service';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '../../../core/services/toast.service';
 import { DateFormatterService } from '../../../core/services/date-formatter.service';
 import { CurrencyFormatterService } from '../../../core/services/currency-formatter.service';
 import { MetricCardComponent } from 'src/app/shared/components/metric-card/metric-card.component';
@@ -119,7 +119,7 @@ interface AdminStats {
 export class OsListComponent implements OnInit, AfterViewInit {
   private cabecalhoOrdemService = inject(CabecalhoOrdemService);
   translate = inject(TranslateService);
-  private toast = inject(ToastrService);
+  private toast = inject(ToastService);
   private dialog = inject(MatDialog);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
@@ -362,7 +362,7 @@ export class OsListComponent implements OnInit, AfterViewInit {
           },
           error: (err: unknown) => {
             console.error('Erro ao buscar OS:', err);
-            this.toast.error('Erro ao carregar OS');
+            this.toast.error('orderList.errorLoading');
           }
         });
       } else if (params['openModal'] === 'create') {
@@ -874,11 +874,11 @@ export class OsListComponent implements OnInit, AfterViewInit {
           setTimeout(() => {
             this.loadData(false);
           }, 100);
-          this.toast.success(this.translate.instant('success.generic'));
+          this.toast.success('success.generic');
         },
         error: (err: { error: any }) => {
-          const message = err?.error || this.translate.instant('error.unexpected');
-          this.toast.error(message);
+          console.error('Erro ao alterar status:', err);
+          this.toast.error('error.generic');
         },
       });
   }
@@ -917,16 +917,16 @@ export class OsListComponent implements OnInit, AfterViewInit {
    */
   downloadPdf(os: any): void {
     if (!os || !os.id) {
-      this.toast.error(this.translate.instant('error.generic'));
+      this.toast.error('error.generic');
       return;
     }
     
     try {
       this.cabecalhoOrdemService.downloadOrdemServicoPdf(os.id);
-      this.toast.info(this.translate.instant('orderList.pdfDownloadStarted'));
+      this.toast.info('orderList.pdfDownloadStarted');
     } catch (error) {
       console.error('Erro ao fazer download do PDF:', error);
-      this.toast.error(this.translate.instant('error.download'));
+      this.toast.error('error.download');
     }
   }
 

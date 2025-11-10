@@ -29,7 +29,7 @@ import {
 } from '../../../interfaces/log-entry';
 import { debounceTime } from 'rxjs/operators';
 import { saveAs } from 'file-saver';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '../../../core/services/toast.service';
 
 @Component({
   selector: 'app-logs',
@@ -57,7 +57,7 @@ import { ToastrService } from 'ngx-toastr';
 })
 export class LogsComponent implements OnInit, AfterViewInit {
   private logsService = inject(LogsService);
-  private toast = inject(ToastrService);
+  private toast = inject(ToastService);
   private cdr = inject(ChangeDetectorRef);
   private dateFormatter = inject(DateFormatterService);
   
@@ -136,7 +136,7 @@ export class LogsComponent implements OnInit, AfterViewInit {
     } = this.filterForm.value;
     
     if (!logType) {
-      this.toast.error('Tipo de log é obrigatório', 'Erro');
+      this.toast.error('logs.logTypeRequired');
       if (isFirstLoad) {
         this.isLoading.set(false);
       }
@@ -169,7 +169,7 @@ export class LogsComponent implements OnInit, AfterViewInit {
         this.updateEntityIdColumn(logType);
       },
       error: (error) => {
-        this.toast.error('Erro ao carregar logs', 'Erro');
+        this.toast.error('logs.errorLoading');
         console.error('Error loading logs:', error);
         if (isFirstLoad) {
           this.isFirstLoad.set(false);
@@ -229,7 +229,7 @@ export class LogsComponent implements OnInit, AfterViewInit {
     } = this.filterForm.value;
     
     if (!logType) {
-      this.toast.error('Tipo de log é obrigatório', 'Erro');
+      this.toast.error('logs.logTypeRequired');
       return;
     }
     
@@ -245,10 +245,10 @@ export class LogsComponent implements OnInit, AfterViewInit {
         const date = new Date().toISOString().split('T')[0];
         const filename = `airtrack_logs_${logType}_${date}.csv`;
         saveAs(blob, filename);
-        this.toast.success('Logs exportados com sucesso', 'Sucesso');
+        this.toast.success('logs.exportSuccess');
       },
       error: (error) => {
-        this.toast.error('Erro ao exportar logs', 'Erro');
+        this.toast.error('logs.exportError');
         console.error('Error exporting logs:', error);
       }
     });

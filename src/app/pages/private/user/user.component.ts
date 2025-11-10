@@ -14,7 +14,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 
 import { MatDialog } from '@angular/material/dialog';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '../../../core/services/toast.service';
 import { RoleConfig, RoleConfigs } from '../../../core/models/user-role.config';
 import { UserRole } from '../../../core/models/user-role.enum';
 import { UserService } from '../../../core/services/user.service';
@@ -66,7 +66,7 @@ export class UserComponent implements OnInit, AfterViewInit {
   private userService = inject(UserService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
-  private toast = inject(ToastrService);
+  private toast = inject(ToastService);
   roleType!: UserRole;
   config!: RoleConfig | undefined;
   routePath!: string;
@@ -213,7 +213,7 @@ export class UserComponent implements OnInit, AfterViewInit {
 
   applyFilter() { this.dataSource.filter = this.searchValue.trim().toLowerCase(); }
 
-  atualizarStatus(usuario: Usuario) { const updated = { ...usuario, status: !usuario.status } as Usuario; this.userService.atualizar(updated).subscribe({ next: () => { usuario.status = updated.status; const idx = this.allData.findIndex(a => (a as any).id === (usuario as any).id); if (idx > -1) this.allData[idx].status = updated.status; this.applyAdvancedFilter(); this.toast.success(this.translate.instant('user.statusUpdated')); }, error: (err) => console.error('Erro ao atualizar status', err) }); }
+  atualizarStatus(usuario: Usuario) { const updated = { ...usuario, status: !usuario.status } as Usuario; this.userService.atualizar(updated).subscribe({ next: () => { usuario.status = updated.status; const idx = this.allData.findIndex(a => (a as any).id === (usuario as any).id); if (idx > -1) this.allData[idx].status = updated.status; this.applyAdvancedFilter(); this.toast.success('user.statusUpdated'); }, error: (err) => console.error('Erro ao atualizar status', err) }); }
 
   getRowActionCount(_row: Usuario) { return 2; }
 

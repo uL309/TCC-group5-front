@@ -33,7 +33,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '../../../../core/services/toast.service';
 import { DefaultManagerLayoutComponent } from '../../../../components/default-manager-layout/default-manager-layout.component';
 import {
   RoleConfig,
@@ -97,7 +97,7 @@ export class RegistryUserDialogComponent implements OnInit {
 
   private route = inject(ActivatedRoute);
   translate = inject(TranslateService);
-  private toast = inject(ToastrService);
+  private toast = inject(ToastService);
   registryForm!: FormGroup;
   hide = signal(true);
   readonly dialogRef = inject(MatDialogRef<RegistryUserDialogComponent>);
@@ -111,7 +111,7 @@ export class RegistryUserDialogComponent implements OnInit {
   constructor(
     private router: Router,
     private userService: UserService,
-    private toastService: ToastrService
+    private toastService: ToastService
   ) {}
 
   ngOnInit(): void {
@@ -160,12 +160,12 @@ submit() {
 
   serviceMethod.call(this.userService, this.registryForm.value).subscribe({
     next: (res) => {
-      this.toast.success(this.translate.instant('success.generic'));
+      this.toast.success('success.generic');
       this.dialogRef.close(true);
     },
     error: (err) => {
-      const message = err?.error || this.translate.instant('error.unexpected');
-      this.toast.error(message);
+      console.error('Erro ao salvar usuário:', err);
+      this.toast.error('error.generic');
     },
   });
 }

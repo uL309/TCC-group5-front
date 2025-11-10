@@ -14,12 +14,14 @@ import { MatChipsModule } from '@angular/material/chips';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { SkeletonComponent } from 'src/app/shared/components/skeleton/skeleton.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '../../../core/services/toast.service';
 import { UserRole } from '../../../core/models/user-role.enum';
 import { AuthService } from '../../../core/services/auth.service';
 import { DateFormatterService } from '../../../core/services/date-formatter.service';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
+import { Observable, from } from 'rxjs';
+import { map } from 'rxjs/operators';
 
 // Interfaces locais
 interface DocumentoResponseDTO {
@@ -96,7 +98,7 @@ export class DocumentsComponent implements OnInit {
 
   constructor(
     private authService: AuthService,
-    private toast: ToastrService,
+    private toast: ToastService,
     private translate: TranslateService,
     private fb: FormBuilder,
     private http: HttpClient,
@@ -234,7 +236,7 @@ export class DocumentsComponent implements OnInit {
         }
         documentosLoaded = true;
         checkComplete();
-        this.toast.error(this.translate.instant('documents.errorLoadingMOM'));
+        this.toast.error('documents.errorLoadingMOM');
       }
     });
     
@@ -253,7 +255,7 @@ export class DocumentsComponent implements OnInit {
   /**
    * Carrega histórico de versões do MOM
    */
-  carregarHistoricoMOM(isFirstLoad: boolean = false, callback?: () => void): void {
+  carregarHistoricoMOM(isFirstLoad: boolean = false, callback?: () => void, showToast: boolean = false): void {
     if (isFirstLoad) {
       this.historicoMOMLoading.set(true);
     }
@@ -275,6 +277,9 @@ export class DocumentsComponent implements OnInit {
           this.historicoMOMLoading.set(false);
         }
         if (callback) callback();
+        if (showToast) {
+          this.toast.success('documents.historyRefreshed');
+        }
       },
       error: (error: unknown) => {
         console.error('Erro ao carregar histórico MOM:', error);
@@ -287,7 +292,7 @@ export class DocumentsComponent implements OnInit {
         if (callback) callback();
         // Não mostrar erro se for 404 (sem histórico) ou em carregamento inicial
         if (errorObj.status !== 404 && !isFirstLoad) {
-          this.toast.error(this.translate.instant('documents.errorLoadingHistory'));
+          this.toast.error('documents.errorLoadingHistory');
         }
       }
     });
@@ -296,7 +301,7 @@ export class DocumentsComponent implements OnInit {
   /**
    * Carrega histórico de versões do MCQ
    */
-  carregarHistoricoMCQ(isFirstLoad: boolean = false, callback?: () => void): void {
+  carregarHistoricoMCQ(isFirstLoad: boolean = false, callback?: () => void, showToast: boolean = false): void {
     if (isFirstLoad) {
       this.historicoMCQLoading.set(true);
     }
@@ -318,6 +323,9 @@ export class DocumentsComponent implements OnInit {
           this.historicoMCQLoading.set(false);
         }
         if (callback) callback();
+        if (showToast) {
+          this.toast.success('documents.historyRefreshed');
+        }
       },
       error: (error: unknown) => {
         console.error('Erro ao carregar histórico MCQ:', error);
@@ -330,7 +338,7 @@ export class DocumentsComponent implements OnInit {
         if (callback) callback();
         // Não mostrar erro se for 404 (sem histórico) ou em carregamento inicial
         if (errorObj.status !== 404 && !isFirstLoad) {
-          this.toast.error(this.translate.instant('documents.errorLoadingHistory'));
+          this.toast.error('documents.errorLoadingHistory');
         }
       }
     });
@@ -365,7 +373,7 @@ export class DocumentsComponent implements OnInit {
    */
   uploadMOM(): void {
     if (this.momForm.invalid) {
-      this.toast.error(this.translate.instant('documents.invalidForm'));
+      this.toast.error('documents.invalidForm');
       return;
     }
 
@@ -382,7 +390,13 @@ export class DocumentsComponent implements OnInit {
     
     this.http.post<{documento: DocumentoResponseDTO, mensagem: string}>(`${this.apiUrl}/mom`, formData, {
       headers: this.getHeaders()
-    }).subscribe({
+    }).pipe(
+      this.toast.observe({
+        loading: 'documents.uploading',
+        success: 'documents.momUploadSuccess',
+        error: 'documents.uploadError'
+      })
+    ).subscribe({
       next: (response) => {
         console.log('Resposta upload MOM:', response);
         // Extrair documento da resposta
@@ -391,15 +405,12 @@ export class DocumentsComponent implements OnInit {
           this.documentoMOM.set(documento);
         }
         this.momForm.reset();
-        this.toast.success(response.mensagem || this.translate.instant('documents.momUploadSuccess'));
         // Recarregar documentos e histórico
         this.carregarDocumentos();
         this.carregarHistoricoMOM();
       },
       error: (error: unknown) => {
         console.error('Erro no upload MOM:', error);
-        const errorObj = error as {error?: {erro?: string}};
-        this.toast.error(errorObj.error?.erro || this.translate.instant('documents.uploadError'));
       },
       complete: () => {
         this.uploadingMOM.set(false);
@@ -412,7 +423,7 @@ export class DocumentsComponent implements OnInit {
    */
   uploadMCQ(): void {
     if (this.mcqForm.invalid) {
-      this.toast.error(this.translate.instant('documents.invalidForm'));
+      this.toast.error('documents.invalidForm');
       return;
     }
 
@@ -429,7 +440,13 @@ export class DocumentsComponent implements OnInit {
     
     this.http.post<{documento: DocumentoResponseDTO, mensagem: string}>(`${this.apiUrl}/mcq`, formData, {
       headers: this.getHeaders()
-    }).subscribe({
+    }).pipe(
+      this.toast.observe({
+        loading: 'documents.uploading',
+        success: 'documents.mcqUploadSuccess',
+        error: 'documents.uploadError'
+      })
+    ).subscribe({
       next: (response) => {
         console.log('Resposta upload MCQ:', response);
         // Extrair documento da resposta
@@ -438,15 +455,12 @@ export class DocumentsComponent implements OnInit {
           this.documentoMCQ.set(documento);
         }
         this.mcqForm.reset();
-        this.toast.success(response.mensagem || this.translate.instant('documents.mcqUploadSuccess'));
         // Recarregar documentos e histórico
         this.carregarDocumentos();
         this.carregarHistoricoMCQ();
       },
       error: (error: unknown) => {
         console.error('Erro no upload MCQ:', error);
-        const errorObj = error as {error?: {erro?: string}};
-        this.toast.error(errorObj.error?.erro || this.translate.instant('documents.uploadError'));
       },
       complete: () => {
         this.uploadingMCQ.set(false);
@@ -459,8 +473,15 @@ export class DocumentsComponent implements OnInit {
    */
   downloadMOM(): void {
     if (this.documentoMOM()) {
-      this.downloadArquivo(`${this.apiUrl}/mom/download`, 'MOM');
-      this.toast.info(this.translate.instant('documents.downloadStarted'));
+      this.downloadArquivo(`${this.apiUrl}/mom/download`, 'MOM')
+        .pipe(
+          this.toast.observe({
+            loading: 'documents.downloading',
+            success: 'documents.downloadSuccess',
+            error: 'documents.downloadError'
+          })
+        )
+        .subscribe();
     }
   }
 
@@ -469,66 +490,65 @@ export class DocumentsComponent implements OnInit {
    */
   downloadMCQ(): void {
     if (this.documentoMCQ()) {
-      this.downloadArquivo(`${this.apiUrl}/mcq/download`, 'MCQ');
-      this.toast.info(this.translate.instant('documents.downloadStarted'));
+      this.downloadArquivo(`${this.apiUrl}/mcq/download`, 'MCQ')
+        .pipe(
+          this.toast.observe({
+            loading: 'documents.downloading',
+            success: 'documents.downloadSuccess',
+            error: 'documents.downloadError'
+          })
+        )
+        .subscribe();
     }
   }
 
   /**
-   * Download genérico de arquivo
+   * Download genérico de arquivo - retorna Observable
    */
-  private downloadArquivo(url: string, tipo: string): void {
+  private downloadArquivo(url: string, tipo: string): Observable<void> {
     const token = sessionStorage.getItem('auth-token');
     
     if (!token) {
       console.error('Token não encontrado');
-      return;
+      return new Observable(observer => {
+        observer.error(new Error('Token não encontrado'));
+      });
     }
 
-    const xhr = new XMLHttpRequest();
-    xhr.open('GET', url, true);
-    xhr.setRequestHeader('Authorization', `Bearer ${token}`);
-    xhr.responseType = 'blob';
+    return this.http.get(url, {
+      headers: this.getHeaders(),
+      responseType: 'blob',
+      observe: 'response'
+    }).pipe(
+      map(response => {
+        const blob = response.body;
+        if (!blob) {
+          throw new Error('Resposta vazia do servidor');
+        }
 
-    xhr.onload = () => {
-      if (xhr.status === 200) {
-        const blob = xhr.response;
-        
-        // Tentar extrair filename do Content-Disposition, mas não falhar se não estiver disponível
+        // Tentar extrair filename do Content-Disposition
         let fileName = `${tipo}_documento.pdf`;
-        try {
-          const contentDisposition = xhr.getResponseHeader('Content-Disposition');
-          if (contentDisposition) {
-            const fileNameMatch = contentDisposition.match(/filename="([^"]+)"/);
-            if (fileNameMatch) {
-              fileName = fileNameMatch[1];
-            }
+        const contentDisposition = response.headers.get('Content-Disposition');
+        if (contentDisposition) {
+          const fileNameMatch = contentDisposition.match(/filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/);
+          if (fileNameMatch && fileNameMatch[1]) {
+            fileName = fileNameMatch[1].replace(/['"]/g, '');
           }
-        } catch (error) {
-          console.warn('Content-Disposition header não acessível, usando nome padrão');
         }
 
         // Criar link de download
-        const url = window.URL.createObjectURL(blob);
+        const blobUrl = window.URL.createObjectURL(blob);
         const link = document.createElement('a');
-        link.href = url;
+        link.href = blobUrl;
         link.download = fileName;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-        window.URL.revokeObjectURL(url);
+        window.URL.revokeObjectURL(blobUrl);
         
         console.log(`${tipo} baixado com sucesso:`, fileName);
-      } else {
-        console.error(`Erro ao baixar ${tipo}:`, xhr.status, xhr.statusText);
-      }
-    };
-
-    xhr.onerror = () => {
-      console.error(`Erro de rede ao baixar ${tipo}`);
-    };
-
-    xhr.send();
+      })
+    );
   }
 
   /**

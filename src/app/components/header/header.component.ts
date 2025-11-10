@@ -15,7 +15,7 @@ import { LoginService } from '../../core/services/login.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ThemeService } from '../../core/services/theme.service';
 import { NotificationBellComponent } from '../../shared/notification-bell/notification-bell.component';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '../../core/services/toast.service';
 
 @Component({
   selector: 'app-header',
@@ -42,7 +42,7 @@ export class HeaderComponent {
   private auth = inject(AuthService);
   private router = inject(Router);
   private loginService = inject(LoginService);
-  private toast = inject(ToastrService);
+  private toast = inject(ToastService);
   private translate = inject(TranslateService);
   themeService = inject(ThemeService);
 
@@ -81,13 +81,13 @@ export class HeaderComponent {
       next: () => {
         // Token já foi atualizado no interceptor
         this.auth.setRoleOverride(targetRole);
-        this.toast.success(this.translate.instant('roleSwitch.success'));
+        this.toast.success('roleSwitch.success');
         // Recarrega a página para aplicar as mudanças de permissão
         window.location.reload();
       },
       error: (err) => {
         console.error('Erro ao trocar role:', err);
-        this.toast.error(this.translate.instant('roleSwitch.error'));
+        this.toast.error('roleSwitch.error');
       }
     });
   }
