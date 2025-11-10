@@ -115,5 +115,11 @@
         </td>
       </tr>
     </table>
-    <mat-paginator [pageSizeOptions]="pageSizeOptions" showFirstLastButtons></mat-paginator>
+    <mat-paginator 
+      [pageSizeOptions]="pageSizeOptions" 
+      [pageSize]="pageSize"
+      [pageIndex]="pageIndex"
+      [length]="dataSource.data.length"
+      (page)="onPageChange($event)"
+      showFirstLastButtons></mat-paginator>
     }

@@ -9,7 +9,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
-import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
+import { MatPaginator, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ToastService } from '../../../core/services/toast.service';
@@ -24,12 +24,25 @@ import { DateFormatterService } from '../../../core/services/date-formatter.serv
 import { FilterDialogComponent, FilterDialogData } from 'src/app/shared/filter-dialog/filter-dialog.component';
 import { TableSkeletonComponent } from 'src/app/shared/components/table-skeleton/table-skeleton.component';
 import { SummaryCardSkeletonComponent } from 'src/app/shared/components/summary-card-skeleton/summary-card-skeleton.component';
+import { MatPaginatorIntl } from '@angular/material/paginator';
+import { CustomMatPaginatorIntl } from '../../../core/providers/custom-paginator-intl.provider';
 
 @Component({
   selector: 'app-motor',
   templateUrl: './motor.component.html',
   styleUrls: ['./motor.component.scss'],
   standalone: true,
+  providers: [
+    {
+      provide: MatPaginatorIntl,
+      useFactory: (translateService: TranslateService) => {
+        const intl = new CustomMatPaginatorIntl();
+        intl.setTranslateService(translateService);
+        return intl;
+      },
+      deps: [TranslateService]
+    }
+  ],
   imports: [
     CommonModule,
     FormsModule,
@@ -77,6 +90,8 @@ export class MotorComponent implements OnInit, AfterViewInit {
   @ViewChild(MatPaginator) paginator: MatPaginator | null = null;
 
   pageSizeOptions = [5, 10, 20, 50];
+  pageSize = 5;
+  pageIndex = 0;
   displayedColumnsMaster = [...this.displayedColumns];
   selectedColumns = new Set(this.displayedColumns);
   dateFrom?: Date | null = null;
@@ -152,8 +167,17 @@ export class MotorComponent implements OnInit, AfterViewInit {
   // for parity with peca: how many inline actions to show
   getRowActionCount(_row: Motor) { return 2; }
   ngAfterViewInit(): void {
-    if (this.paginator) this.dataSource.paginator = this.paginator;
+    if (this.paginator) {
+      this.dataSource.paginator = this.paginator;
+      // Configurar pageSize inicial
+      this.paginator.pageSize = this.pageSize;
+    }
     setTimeout(() => this.applyStagger(), 120);
+  }
+
+  onPageChange(event: PageEvent): void {
+    this.pageSize = event.pageSize;
+    this.pageIndex = event.pageIndex;
   }
 
   applyFilter() {
@@ -225,8 +249,17 @@ export class MotorComponent implements OnInit, AfterViewInit {
           this.isFirstLoad.set(false);
           this.loading.set(false);
         }
-        // apply stagger after data loads
-        setTimeout(() => this.applyStagger(), 80);
+        // Garantir que o paginator está vinculado após carregar dados
+        setTimeout(() => {
+          if (this.paginator) {
+            this.dataSource.paginator = this.paginator;
+            // Garantir pageSize inicial
+            if (!this.paginator.pageSize) {
+              this.paginator.pageSize = this.pageSize;
+            }
+          }
+          this.applyStagger();
+        }, 80);
       },
       error: (err) => {
         console.error(err);

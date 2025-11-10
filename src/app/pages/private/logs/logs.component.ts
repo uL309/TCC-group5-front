@@ -30,10 +30,24 @@ import {
 import { debounceTime } from 'rxjs/operators';
 import { saveAs } from 'file-saver';
 import { ToastService } from '../../../core/services/toast.service';
+import { MatPaginatorIntl } from '@angular/material/paginator';
+import { CustomMatPaginatorIntl } from '../../../core/providers/custom-paginator-intl.provider';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-logs',
   standalone: true,
+  providers: [
+    {
+      provide: MatPaginatorIntl,
+      useFactory: (translateService: TranslateService) => {
+        const intl = new CustomMatPaginatorIntl();
+        intl.setTranslateService(translateService);
+        return intl;
+      },
+      deps: [TranslateService]
+    }
+  ],
   imports: [
     CommonModule,
     MatTableModule,

@@ -13,6 +13,8 @@ import { TaskListSkeletonComponent } from 'src/app/shared/components/task-list-s
 import { ActionButtonComponent } from 'src/app/shared/components/action-button/action-button.component';
 import { formatTime } from 'src/app/shared/utils/time-formatter.util';
 import { formatCurrentMonth, formatCurrentWeek } from 'src/app/shared/utils/period-formatter.util';
+import { ToastService } from 'src/app/core/services/toast.service';
+import { forkJoin } from 'rxjs';
 
 interface EngenheiroStats {
   total_os: number;
@@ -46,6 +48,7 @@ export class HomeEngenheiroComponent implements OnInit, AfterViewInit {
   private router = inject(Router);
   private elementRef = inject(ElementRef);
   private dateFormatter = inject(DateFormatterService);
+  private toast = inject(ToastService);
 
   // Períodos formatados
   currentMonth = formatCurrentMonth(this.dateFormatter);
@@ -214,13 +217,38 @@ export class HomeEngenheiroComponent implements OnInit, AfterViewInit {
     });
   }
 
-  refreshData() {
+  refreshData(): void {
     if (this.refreshing()) {
       return;
     }
 
     this.refreshing.set(true);
-    this.loadData(false); // showLoading = false para não mostrar skeleton
+    
+    // Combinar todas as requisições
+    forkJoin({
+      stats: this.ordemService.getEstatisticasEngenheiro(),
+      tasks: this.ordemService.listarPorEngenheiro()
+    })
+      .pipe(
+        this.toast.observe({
+          loading: 'common.refreshing',
+          success: 'common.refreshSuccess',
+          error: 'common.refreshError'
+        })
+      )
+      .subscribe({
+        next: (results) => {
+          this.stats.set(results.stats);
+          // Filtrar apenas OS em andamento para "Minhas Tarefas"
+          const emAndamento = results.tasks.filter((os: CabecalhoOrdem) => os.status_descricao === 'Andamento');
+          this.myTasks.set(emAndamento.slice(0, 3));
+          this.refreshing.set(false);
+        },
+        error: (err: unknown) => {
+          console.error('Erro ao atualizar dados:', err);
+          this.refreshing.set(false);
+        }
+      });
   }
 }
 

@@ -469,6 +469,14 @@
       "active": "Activos",
       "inactive": "Inactivos",
       "totalValue": "Valor Total"
+    },
+    "pagination": {
+      "itemsPerPage": "Elementos por página",
+      "nextPage": "Página siguiente",
+      "previousPage": "Página anterior",
+      "firstPage": "Primera página",
+      "lastPage": "Última página",
+      "of": "de"
     }
   },
   "common_action": {

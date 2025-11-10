@@ -195,14 +195,11 @@ export class ToastService {
     // Loading message
     if (messages.loading) {
       const translatedLoading = this.translateMessage(messages.loading);
-      if (options) {
-        observeMessages.loading = {
-          content: translatedLoading,
-          ...options,
-        };
-      } else {
-        observeMessages.loading = translatedLoading;
-      }
+      observeMessages.loading = {
+        content: translatedLoading,
+        duration: options?.duration ?? Infinity,
+        dismissible: options?.dismissible ?? false,
+      };
     }
     
     // Success message
@@ -213,31 +210,22 @@ export class ToastService {
       if (isSuccessFunction) {
         // Função que retorna chave de tradução
         const successFn = successValue as (data: T) => string;
-        if (options) {
-          observeMessages.success = {
-            content: (data: T) => {
-              const translationKey = successFn(data);
-              return this.translateMessage(translationKey);
-            },
-            ...options,
-          };
-        } else {
-          observeMessages.success = (data: T) => {
+        observeMessages.success = {
+          content: (data: T) => {
             const translationKey = successFn(data);
             return this.translateMessage(translationKey);
-          };
-        }
+          },
+          duration: options?.duration ?? 4000,
+          dismissible: options?.dismissible ?? true,
+        };
       } else {
         // String (chave de tradução)
         const translatedSuccess = this.translateMessage(successValue);
-        if (options) {
-          observeMessages.success = {
-            content: translatedSuccess,
-            ...options,
-          };
-        } else {
-          observeMessages.success = translatedSuccess;
-        }
+        observeMessages.success = {
+          content: translatedSuccess,
+          duration: options?.duration ?? 4000,
+          dismissible: options?.dismissible ?? true,
+        };
       }
     }
     
@@ -249,31 +237,22 @@ export class ToastService {
       if (isErrorFunction) {
         // Função que retorna chave de tradução
         const errorFn = errorValue as (error: unknown) => string;
-        if (options) {
-          observeMessages.error = {
-            content: (error: unknown) => {
-              const translationKey = errorFn(error);
-              return this.translateMessage(translationKey);
-            },
-            ...options,
-          };
-        } else {
-          observeMessages.error = (error: unknown) => {
+        observeMessages.error = {
+          content: (error: unknown) => {
             const translationKey = errorFn(error);
             return this.translateMessage(translationKey);
-          };
-        }
+          },
+          duration: options?.duration ?? 5000,
+          dismissible: options?.dismissible ?? true,
+        };
       } else {
         // String (chave de tradução)
         const translatedError = this.translateMessage(errorValue);
-        if (options) {
-          observeMessages.error = {
-            content: translatedError,
-            ...options,
-          };
-        } else {
-          observeMessages.error = translatedError;
-        }
+        observeMessages.error = {
+          content: translatedError,
+          duration: options?.duration ?? 5000,
+          dismissible: options?.dismissible ?? true,
+        };
       }
     }
 

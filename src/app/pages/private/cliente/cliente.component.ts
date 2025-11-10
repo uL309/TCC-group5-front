@@ -23,18 +23,31 @@ import { SummaryCardComponent } from 'src/app/shared/summary-card/summary-card.c
 import { FilterModel } from 'src/app/shared/filter-panel/filter-panel.component';
 import { FilterDialogComponent, FilterDialogData } from 'src/app/shared/filter-dialog/filter-dialog.component';
 import { PageTemplateComponent } from 'src/app/shared/page-template/page-template.component';
-import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
+import { MatPaginator, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
 import { TableSkeletonComponent } from 'src/app/shared/components/table-skeleton/table-skeleton.component';
 import { SummaryCardSkeletonComponent } from 'src/app/shared/components/summary-card-skeleton/summary-card-skeleton.component';
+import { MatPaginatorIntl } from '@angular/material/paginator';
+import { CustomMatPaginatorIntl } from '../../../core/providers/custom-paginator-intl.provider';
 
 @Component({
   selector: 'app-cliente',
   templateUrl: './cliente.component.html',
   styleUrls: ['./cliente.component.scss'],
   standalone: true,
+  providers: [
+    {
+      provide: MatPaginatorIntl,
+      useFactory: (translateService: TranslateService) => {
+        const intl = new CustomMatPaginatorIntl();
+        intl.setTranslateService(translateService);
+        return intl;
+      },
+      deps: [TranslateService]
+    }
+  ],
   imports: [
     CommonModule,
     FormsModule,
@@ -92,6 +105,8 @@ export class ClienteComponent implements OnInit, AfterViewInit {
   activeCount = 0;
   inactiveCount = 0;
   pageSizeOptions = [5, 10, 20, 50];
+  pageSize = 5;
+  pageIndex = 0;
 
   // Loading states
   readonly isFirstLoad = signal<boolean>(true);
@@ -130,8 +145,17 @@ export class ClienteComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    if (this.paginator) this.dataSource.paginator = this.paginator;
+    if (this.paginator) {
+      this.dataSource.paginator = this.paginator;
+      // Configurar pageSize inicial
+      this.paginator.pageSize = this.pageSize;
+    }
     setTimeout(() => this.applyStagger(), 120);
+  }
+
+  onPageChange(event: PageEvent): void {
+    this.pageSize = event.pageSize;
+    this.pageIndex = event.pageIndex;
   }
 
   listar() {
@@ -151,6 +175,16 @@ export class ClienteComponent implements OnInit, AfterViewInit {
           this.isFirstLoad.set(false);
           this.loading.set(false);
         }
+        // Garantir que o paginator está vinculado após carregar dados
+        setTimeout(() => {
+          if (this.paginator) {
+            this.dataSource.paginator = this.paginator;
+            // Garantir pageSize inicial
+            if (!this.paginator.pageSize) {
+              this.paginator.pageSize = this.pageSize;
+            }
+          }
+        }, 0);
       },
       error: (err) => {
         console.error(err);

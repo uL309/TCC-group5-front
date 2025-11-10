@@ -321,22 +321,72 @@ body.dark {
   }
 
   /* Botão de fechar - melhorar visibilidade */
-  button[aria-label="Close"] {
+  button[aria-label="Close"],
+  .hot-toast-close-btn,
+  .hot-toast-bar-base button {
     opacity: 0.7;
-    transition: opacity 0.2s;
+    transition: opacity 0.2s, color 0.2s;
 
     &:hover {
       opacity: 1;
     }
   }
+}
 
-  body.dark button[aria-label="Close"] {
-    color: #bdbdbd;
+/* Botão de fechar no modo escuro - cor branca */
+body.dark ::ng-deep .hot-toast-bar-base button[aria-label="Close"],
+body.dark ::ng-deep .hot-toast-bar-base .hot-toast-close-btn {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  
+  /* Forçar cor branca através de filtro CSS se necessário */
+  filter: brightness(0) invert(1) !important;
+  
+  /* Estilos para pseudo-elementos */
+  &::before,
+  &::after {
+    background-color: #ffffff !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+  }
+  
+  &:hover {
+    color: #ffffff !important;
+    opacity: 1 !important;
+    filter: brightness(0) invert(1) !important;
     
-    &:hover {
-      color: #ffffff;
+    &::before,
+    &::after {
+      background-color: #ffffff !important;
+      border-color: #ffffff !important;
+      color: #ffffff !important;
     }
   }
+  
+  /* Estilos para SVG e elementos internos */
+  svg,
+  svg *,
+  path,
+  line,
+  circle,
+  polyline,
+  polygon,
+  g,
+  rect {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+    stroke: #ffffff !important;
+    background-color: #ffffff !important;
+  }
+}
+
+/* Aplicar estilos a todos os elementos filhos */
+body.dark ::ng-deep .hot-toast-bar-base button[aria-label="Close"] *,
+body.dark ::ng-deep .hot-toast-bar-base .hot-toast-close-btn * {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+  stroke: #ffffff !important;
+  background-color: #ffffff !important;
 }
 
 /* Override das cores do hot-toast para melhor compatibilidade com temas */
@@ -344,4 +394,25 @@ body.dark ::ng-deep .hot-toast-bar-base {
   --hot-toast-bg: #1e1e1e;
   --hot-toast-color: #e0e0e0;
   --hot-toast-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* Skeleton da tabela - garantir header escuro no modo noturno */
+body.dark ::ng-deep .table-skeleton-container {
+  background: #1d1f28 !important;
+  border-color: #2d3039 !important;
+}
+
+body.dark ::ng-deep .table-header-skeleton {
+  background: #272a33 !important;
+  border-bottom-color: #2d3039 !important;
+}
+
+body.dark ::ng-deep .table-row-skeleton {
+  background: #1d1f28 !important;
+  border-bottom-color: #2d3039 !important;
+}
+
+body.dark ::ng-deep .table-header-skeleton .header-cell-skeleton,
+body.dark ::ng-deep .table-row-skeleton .table-cell-skeleton {
+  background: transparent !important;
 }

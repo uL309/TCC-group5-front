@@ -17,7 +17,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
+import { MatPaginator, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { ViewChild, AfterViewInit } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
@@ -37,6 +37,8 @@ import { DateFormatterService } from '../../../core/services/date-formatter.serv
 import { CurrencyFormatterService } from '../../../core/services/currency-formatter.service';
 import { TableSkeletonComponent } from 'src/app/shared/components/table-skeleton/table-skeleton.component';
 import { SummaryCardSkeletonComponent } from 'src/app/shared/components/summary-card-skeleton/summary-card-skeleton.component';
+import { MatPaginatorIntl } from '@angular/material/paginator';
+import { CustomMatPaginatorIntl } from '../../../core/providers/custom-paginator-intl.provider';
 // import { PecaService } from 'src/app/core/services/peca.service';
 // import { RegistryPecaDialogComponent } from 'src/app/pages/private/peca/registry-peca-dialog/registry-peca-dialog.component';
 
@@ -45,6 +47,17 @@ import { SummaryCardSkeletonComponent } from 'src/app/shared/components/summary-
   templateUrl: './peca.component.html',
   styleUrls: ['./peca.component.scss'],
   standalone: true,
+  providers: [
+    {
+      provide: MatPaginatorIntl,
+      useFactory: (translateService: TranslateService) => {
+        const intl = new CustomMatPaginatorIntl();
+        intl.setTranslateService(translateService);
+        return intl;
+      },
+      deps: [TranslateService]
+    }
+  ],
   imports: [
     CommonModule,
     MatFormFieldModule,
@@ -104,6 +117,8 @@ export class PecaComponent implements OnInit, AfterViewInit {
   inactiveCount = 0;
   totalValue = 0;
   pageSizeOptions = [5, 10, 20, 50];
+  pageSize = 5;
+  pageIndex = 0;
   // advanced filter state
   allData: Peca[] = [];
   displayedColumnsMaster = [...this.displayedColumns];
@@ -172,8 +187,17 @@ export class PecaComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    if (this.paginator) this.dataSource.paginator = this.paginator;
+    if (this.paginator) {
+      this.dataSource.paginator = this.paginator;
+      // Configurar pageSize inicial
+      this.paginator.pageSize = this.pageSize;
+    }
     setTimeout(() => this.applyStagger(), 120);
+  }
+
+  onPageChange(event: PageEvent): void {
+    this.pageSize = event.pageSize;
+    this.pageIndex = event.pageIndex;
   }
 
   listar() {
@@ -368,6 +392,10 @@ export class PecaComponent implements OnInit, AfterViewInit {
           setTimeout(() => {
             if (this.paginator) {
               this.dataSource.paginator = this.paginator;
+              // Garantir pageSize inicial
+              if (!this.paginator.pageSize) {
+                this.paginator.pageSize = this.pageSize;
+              }
             }
             this.cdr.detectChanges();
           }, 0);

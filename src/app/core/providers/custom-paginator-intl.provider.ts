@@ -22,27 +22,28 @@ export class CustomMatPaginatorIntl extends MatPaginatorIntl {
     if (!this.translateService) return;
 
     this.translateService.get([
-      'orderList.pagination.itemsPerPage',
-      'orderList.pagination.nextPage',
-      'orderList.pagination.previousPage',
-      'orderList.pagination.firstPage',
-      'orderList.pagination.lastPage',
-      'orderList.pagination.of'
+      'common.pagination.itemsPerPage',
+      'common.pagination.nextPage',
+      'common.pagination.previousPage',
+      'common.pagination.firstPage',
+      'common.pagination.lastPage',
+      'common.pagination.of'
     ]).subscribe(translations => {
-      this.itemsPerPageLabel = translations['orderList.pagination.itemsPerPage'] || 'Items per page:';
-      this.nextPageLabel = translations['orderList.pagination.nextPage'] || 'Next page';
-      this.previousPageLabel = translations['orderList.pagination.previousPage'] || 'Previous page';
-      this.firstPageLabel = translations['orderList.pagination.firstPage'] || 'First page';
-      this.lastPageLabel = translations['orderList.pagination.lastPage'] || 'Last page';
+      this.itemsPerPageLabel = translations['common.pagination.itemsPerPage'] || 'Items per page:';
+      this.nextPageLabel = translations['common.pagination.nextPage'] || 'Next page';
+      this.previousPageLabel = translations['common.pagination.previousPage'] || 'Previous page';
+      this.firstPageLabel = translations['common.pagination.firstPage'] || 'First page';
+      this.lastPageLabel = translations['common.pagination.lastPage'] || 'Last page';
       this.changes.next();
     });
   }
 
   override getRangeLabel = (page: number, pageSize: number, length: number): string => {
     if (length === 0 || pageSize === 0) {
-      return this.translateService 
-        ? `${this.translateService.instant('orderList.pagination.of') || 'of'} 0`
-        : `0 of 0`;
+      const of = this.translateService 
+        ? this.translateService.instant('common.pagination.of') || 'de'
+        : 'de';
+      return `0 ${of} 0`;
     }
     
     length = Math.max(length, 0);
@@ -52,8 +53,8 @@ export class CustomMatPaginatorIntl extends MatPaginatorIntl {
         : startIndex + pageSize;
     
     const of = this.translateService 
-      ? this.translateService.instant('orderList.pagination.of') || 'of'
-      : 'of';
+      ? this.translateService.instant('common.pagination.of') || 'de'
+      : 'de';
     
     return `${startIndex + 1} - ${endIndex} ${of} ${length}`;
   };
