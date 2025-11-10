@@ -29,6 +29,7 @@ import { MatPaginatorIntl } from '@angular/material/paginator';
 import { CustomMatPaginatorIntl } from '../../../core/providers/custom-paginator-intl.provider';
 import { MetricCardSkeletonComponent } from 'src/app/shared/components/metric-card-skeleton/metric-card-skeleton.component';
 import { OsCardSkeletonComponent } from 'src/app/shared/components/os-card-skeleton/os-card-skeleton.component';
+import { forkJoin } from 'rxjs';
 
 // Interfaces para estatísticas
 interface EngenheiroStats {
@@ -638,16 +639,105 @@ export class OsListComponent implements OnInit, AfterViewInit {
     this.engenheirosOptions.set(engenheiros.sort());
   }
 
-  refreshData() {
+  refreshData(): void {
     if (this.refreshing()) {
       return;
     }
 
-    // Refresh: manter dados visíveis, apenas recarregar em background
     this.refreshing.set(true);
-    this.loadData(false); // showLoading = false para não mostrar skeleton
     
-    // O refreshing será resetado dentro do loadData após os dados serem carregados
+    // Criar observables para stats e OS
+    const loadStatsObservable = 
+      this.role === UserRole.ENGENHEIRO ? this.cabecalhoOrdemService.getEstatisticasEngenheiro() :
+      this.role === UserRole.AUDITOR ? this.cabecalhoOrdemService.getEstatisticasAuditor() :
+      this.role === UserRole.SUPERVISOR ? this.cabecalhoOrdemService.getEstatisticasSupervisor() :
+      this.role === UserRole.ADMIN ? this.cabecalhoOrdemService.getEstatisticasAdmin() :
+      null;
+
+    const loadOsObservable = this.role === UserRole.ENGENHEIRO
+      ? this.cabecalhoOrdemService.listarPorEngenheiro()
+      : this.cabecalhoOrdemService.listar();
+
+    // Combinar observables com tipos explícitos
+    let combinedObservable: any;
+    
+    if (this.role === UserRole.ENGENHEIRO) {
+      if (loadStatsObservable) {
+        // 3 observables: stats, minhas OS, todas OS
+        combinedObservable = forkJoin({
+          stats: loadStatsObservable,
+          minhasOs: loadOsObservable,
+          todasOs: this.cabecalhoOrdemService.listar()
+        });
+      } else {
+        // 2 observables: minhas OS, todas OS
+        combinedObservable = forkJoin({
+          minhasOs: loadOsObservable,
+          todasOs: this.cabecalhoOrdemService.listar()
+        });
+      }
+    } else {
+      if (loadStatsObservable) {
+        // 2 observables: stats, OS
+        combinedObservable = forkJoin({
+          stats: loadStatsObservable,
+          os: loadOsObservable
+        });
+      } else {
+        // 1 observable: OS
+        combinedObservable = forkJoin({
+          os: loadOsObservable
+        });
+      }
+    }
+
+    // Usar toast observe para feedback
+    combinedObservable
+      .pipe(
+        this.toast.observe({
+          loading: 'common.refreshing',
+          success: 'common.refreshSuccess',
+          error: 'common.refreshError'
+        })
+      )
+      .subscribe({
+        next: (results: any) => {
+          // Processar resultados
+          if (results.stats) {
+            this.stats.set(results.stats as EngenheiroStats | AuditorStats | SupervisorStats | AdminStats);
+          }
+          
+          if (this.role === UserRole.ENGENHEIRO) {
+            const minhasOrdens = results.minhasOs as CabecalhoOrdem[];
+            const todasOrdens = results.todasOs as CabecalhoOrdem[];
+            this.allOsList.set(todasOrdens);
+            if (this.showOnlyMyOs()) {
+              this.osList.set(minhasOrdens);
+              this.extractFilterOptions(minhasOrdens);
+            } else {
+              this.osList.set(todasOrdens);
+              this.extractFilterOptions(todasOrdens);
+            }
+          } else {
+            const ordens = results.os as CabecalhoOrdem[];
+            this.osList.set(ordens);
+            this.extractFilterOptions(ordens);
+          }
+          
+          this.currentPage.set(0);
+          
+          // Carregar motores em alerta se necessário
+          if (this.role === UserRole.SUPERVISOR || this.role === UserRole.ADMIN || this.role === UserRole.AUDITOR) {
+            this.loadMotoresAlerta();
+          }
+          
+          this.refreshing.set(false);
+        },
+        error: (err: unknown) => {
+          console.error('Erro ao atualizar dados:', err);
+          this.refreshing.set(false);
+        }
+      });
   }
 
   parseDate(date: Date | string | null | undefined): Date | null {
@@ -869,16 +959,21 @@ export class OsListComponent implements OnInit, AfterViewInit {
   changeStatus(os: CabecalhoOrdem, status: CabecalhoOrdem['status']) {
     this.cabecalhoOrdemService
       .atualizarStatus(Number(os.id), status)
+      .pipe(
+        this.toast.observe({
+          loading: 'common.updating',
+          success: 'success.generic',
+          error: 'error.generic'
+        })
+      )
       .subscribe({
         next: () => {
           setTimeout(() => {
             this.loadData(false);
           }, 100);
-          this.toast.success('success.generic');
         },
         error: (err: { error: any }) => {
           console.error('Erro ao alterar status:', err);
-          this.toast.error('error.generic');
         },
       });
   }

@@ -14,6 +14,7 @@ import {
   Component,
   OnInit,
   inject,
+  signal,
 } from '@angular/core';
 import {
   FormArray,
@@ -41,6 +42,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { NgxMaskDirective } from 'ngx-mask';
 import { ToastService } from '../../../../core/services/toast.service';
@@ -84,6 +86,7 @@ import { ConfirmTboDialogComponent } from './confirm-tbo-dialog.component';
     FileUploadComponent,
     MatTabsModule,
     MatTooltipModule,
+    MatProgressSpinnerModule,
   ],
   templateUrl: './registry-os-dialog.component.html',
   styleUrls: ['./registry-os-dialog.component.scss'],
@@ -141,6 +144,7 @@ export class RegistryOsDialogComponent implements OnInit {
 
   form!: FormGroup;
   engines: Motor[] = [];
+  loading = signal<boolean>(false);
   statuses = [
     { id: 0, status_nome: 'Pendente' },
     { id: 1, status_nome: 'Andamento' },
@@ -210,6 +214,7 @@ export class RegistryOsDialogComponent implements OnInit {
       // A função carregarAnexosExistentes já foi chamada no ngOnInit
     }
 
+    this.loading.set(true);
     forkJoin(requests).subscribe({
       next: (results) => {
         this.engines = results.engines;
@@ -252,9 +257,12 @@ export class RegistryOsDialogComponent implements OnInit {
 
           this.form.setControl('pieces', piecesArray);
         }
+        this.loading.set(false);
       },
       error: (err) => {
         console.error('Erro ao carregar dados:', err);
+        this.loading.set(false);
+        this.toast.error('error.generic');
       },
     });
   }

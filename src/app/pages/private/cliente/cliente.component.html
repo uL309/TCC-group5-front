@@ -1,5 +1,5 @@
 <app-page-template [title]="('client.title' | translate)" [searchValue]="searchValue" searchPlaceholderKey="client.search.placeholder"
-  (searchChange)="searchValue=$event; applyFilter()"   (toggleFilter)="toggleFilter()" (export)="exportCsv()" (createNew)="openEditUserDialog()">
+  (searchChange)="searchValue=$event; applyFilter()"   (toggleFilter)="toggleFilter()" (export)="exportCsv()" (refresh)="refresh()" (createNew)="openEditUserDialog()">
 
   <div class="grid grid-cols-1 md:grid-cols-4 gap-4 my-6 summary-grid">
     @if (loading() && isFirstLoad()) {

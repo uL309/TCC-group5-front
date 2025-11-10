@@ -340,7 +340,43 @@ export class PecaComponent implements OnInit, AfterViewInit {
     return 2;
   }
 
-  refresh() { this.listar(); }
+  refresh(): void {
+    if (this.loading()) {
+      return;
+    }
+    this.pecaService.listar()
+      .pipe(
+        this.toast.observe({
+          loading: 'common.refreshing',
+          success: 'common.refreshSuccess',
+          error: 'common.refreshError'
+        })
+      )
+      .subscribe({
+        next: (users) => {
+          const sorted = users.sort((a, b) => {
+            const dateA = new Date(a.data_aquisicao).getTime();
+            const dateB = new Date(b.data_aquisicao).getTime();
+            return dateB - dateA;
+          });
+          this.allData = sorted;
+          this.applyAdvancedFilter();
+          this.totalCount = sorted.length;
+          this.activeCount = sorted.filter((s) => s.status === true).length;
+          this.inactiveCount = this.totalCount - this.activeCount;
+          this.totalValue = sorted.reduce((acc, cur) => acc + Number(cur.valor || 0), 0);
+          setTimeout(() => {
+            if (this.paginator) {
+              this.dataSource.paginator = this.paginator;
+            }
+            this.cdr.detectChanges();
+          }, 0);
+        },
+        error: (err) => {
+          console.error('Erro ao atualizar:', err);
+        }
+      });
+  }
 
   toggleFilter() {
     // Formata datas para yyyy-MM-dd
@@ -393,25 +429,31 @@ export class PecaComponent implements OnInit, AfterViewInit {
   applyFilter() {
     this.dataSource.filter = this.searchValue.trim().toLowerCase();
   }
-  atualizarStatus(peca: Peca) {
+  atualizarStatus(peca: Peca): void {
     const updatedPecas: Peca = {
       ...peca,
       status: !peca.status,
     };
 
-    this.pecaService.atualizar(updatedPecas).subscribe({
-      next: () => {
-        // update the in-memory row
-        peca.status = updatedPecas.status;
-        // also update the authoritative allData array if present
-        const idx = this.allData.findIndex(a => a.id === peca.id);
-        if (idx > -1) this.allData[idx].status = updatedPecas.status;
-        // re-apply filters so the table and summary cards refresh
-        this.applyAdvancedFilter();
-        this.toast.success('user.statusUpdated');
-      },
-      error: (err) => console.error('Erro ao atualizar status', err),
-    });
+    this.pecaService.atualizar(updatedPecas)
+      .pipe(
+        this.toast.observe({
+          loading: 'common.updating',
+          success: 'user.statusUpdated',
+          error: 'common.updateError'
+        })
+      )
+      .subscribe({
+        next: () => {
+          peca.status = updatedPecas.status;
+          const idx = this.allData.findIndex(a => a.id === peca.id);
+          if (idx > -1) this.allData[idx].status = updatedPecas.status;
+          this.applyAdvancedFilter();
+        },
+        error: (err) => {
+          console.error('Erro ao atualizar status', err);
+        }
+      });
   }
   openEditPecaDialog(user?: Peca): void {
     const dialogRef = this.dialog.open(RegistryPecaDialogComponent, {

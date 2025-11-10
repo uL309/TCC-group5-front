@@ -458,6 +458,12 @@
   "common": {
     "loading": "Cargando...",
     "view": "Ver",
+    "refreshing": "Actualizando datos...",
+    "refreshSuccess": "Datos actualizados exitosamente!",
+    "refreshError": "Error al actualizar datos",
+    "updating": "Actualizando...",
+    "updateError": "Error al actualizar",
+    "uploading": "Subiendo...",
     "summary": {
       "total": "Total",
       "active": "Activos",

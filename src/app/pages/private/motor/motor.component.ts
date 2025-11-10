@@ -180,21 +180,25 @@ export class MotorComponent implements OnInit, AfterViewInit {
       status: !motor.status,
     };
 
-    this.motorService.atualizar(updatedMotor).subscribe({
-      next: () => {
-  // update the in-memory row and authoritative allData so UI reflects change immediately
-  motor.status = updatedMotor.status;
-  const idx = this.allData.findIndex(a => (a as any).id === (motor as any).id);
-  if (idx > -1) this.allData[idx].status = updatedMotor.status;
-  // re-apply filters so the table and summary cards refresh
-  this.applyAdvancedFilter();
-  this.toast.success('motor.statusUpdated');
-      },
-      error: (err) => {
-        this.toast.error('motor.statusUpdateError');
-        console.error('Erro ao atualizar status', err);
-      },
-    });
+    this.motorService.atualizar(updatedMotor)
+      .pipe(
+        this.toast.observe({
+          loading: 'common.updating',
+          success: 'motor.statusUpdated',
+          error: 'motor.statusUpdateError'
+        })
+      )
+      .subscribe({
+        next: () => {
+          motor.status = updatedMotor.status;
+          const idx = this.allData.findIndex(a => (a as any).id === (motor as any).id);
+          if (idx > -1) this.allData[idx].status = updatedMotor.status;
+          this.applyAdvancedFilter();
+        },
+        error: (err) => {
+          console.error('Erro ao atualizar status', err);
+        }
+      });
   }
 
   listar() {
@@ -250,7 +254,38 @@ export class MotorComponent implements OnInit, AfterViewInit {
     }
   }
 
-  refresh() { this.listar(); }
+  refresh(): void {
+    if (this.loading()) {
+      return;
+    }
+    this.motorService.listar()
+      .pipe(
+        this.toast.observe({
+          loading: 'common.refreshing',
+          success: 'common.refreshSuccess',
+          error: 'common.refreshError'
+        })
+      )
+      .subscribe({
+        next: (motores) => {
+          this.allData = motores;
+          this.dataSource.data = motores.sort((a, b) => {
+            const dateA = new Date(a.data_cadastro).getTime();
+            const dateB = new Date(b.data_cadastro).getTime();
+            return dateB - dateA;
+          });
+          const data = this.dataSource.data || [];
+          this.totalCount = data.length;
+          this.activeCount = data.filter(d => !!d.status).length;
+          this.inactiveCount = this.totalCount - this.activeCount;
+          this.totalHours = data.reduce((s, e) => s + Number(e.horas_operacao || 0), 0);
+          setTimeout(() => this.applyStagger(), 80);
+        },
+        error: (err) => {
+          console.error('Erro ao atualizar:', err);
+        }
+      });
+  }
 
   exportCsv() {
     const data = (this.dataSource.data && this.dataSource.data.length) ? this.dataSource.data : this.allData || [];

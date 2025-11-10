@@ -213,7 +213,54 @@ export class UserComponent implements OnInit, AfterViewInit {
 
   applyFilter() { this.dataSource.filter = this.searchValue.trim().toLowerCase(); }
 
-  atualizarStatus(usuario: Usuario) { const updated = { ...usuario, status: !usuario.status } as Usuario; this.userService.atualizar(updated).subscribe({ next: () => { usuario.status = updated.status; const idx = this.allData.findIndex(a => (a as any).id === (usuario as any).id); if (idx > -1) this.allData[idx].status = updated.status; this.applyAdvancedFilter(); this.toast.success('user.statusUpdated'); }, error: (err) => console.error('Erro ao atualizar status', err) }); }
+  atualizarStatus(usuario: Usuario): void {
+    const updated = { ...usuario, status: !usuario.status } as Usuario;
+    this.userService.atualizar(updated)
+      .pipe(
+        this.toast.observe({
+          loading: 'common.updating',
+          success: 'user.statusUpdated',
+          error: 'common.updateError'
+        })
+      )
+      .subscribe({
+        next: () => {
+          usuario.status = updated.status;
+          const idx = this.allData.findIndex(a => (a as any).id === (usuario as any).id);
+          if (idx > -1) this.allData[idx].status = updated.status;
+          this.applyAdvancedFilter();
+        },
+        error: (err) => {
+          console.error('Erro ao atualizar status', err);
+        }
+      });
+  }
+
+  refresh(): void {
+    if (this.loading()) {
+      return;
+    }
+    this.userService.listar(this.roleType)
+      .pipe(
+        this.toast.observe({
+          loading: 'common.refreshing',
+          success: 'common.refreshSuccess',
+          error: 'common.refreshError'
+        })
+      )
+      .subscribe({
+        next: (users) => {
+          this.allData = users;
+          this.dataSource.data = users;
+          this.totalCount = users.length;
+          this.activeCount = users.filter(u => !!u.status).length;
+          this.inactiveCount = this.totalCount - this.activeCount;
+        },
+        error: (err) => {
+          console.error('Erro ao atualizar:', err);
+        }
+      });
+  }
 
   getRowActionCount(_row: Usuario) { return 2; }
 

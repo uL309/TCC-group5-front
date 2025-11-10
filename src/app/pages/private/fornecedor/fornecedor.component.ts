@@ -252,21 +252,56 @@ export class FornecedorComponent implements OnInit, AfterViewInit {
 
   applyFilter() { this.dataSource.filter = this.searchValue.trim().toLowerCase(); }
 
-  atualizarStatus(usuario: Fornecedor) {
+  atualizarStatus(usuario: Fornecedor): void {
     const updated = { ...usuario, status: !usuario.status } as Fornecedor;
-    this.userService.atualizar(updated).subscribe({
-      next: () => {
-        usuario.status = updated.status;
-        const idx = this.allData.findIndex(a => (a as any).id === (usuario as any).id);
-        if (idx > -1) this.allData[idx].status = updated.status;
-        this.applyAdvancedFilter();
-        this.toast.success('user.statusUpdated');
-      },
-      error: (err) => { console.error('Erro ao atualizar status', err); }
-    });
+    this.userService.atualizar(updated)
+      .pipe(
+        this.toast.observe({
+          loading: 'common.updating',
+          success: 'user.statusUpdated',
+          error: 'common.updateError'
+        })
+      )
+      .subscribe({
+        next: () => {
+          usuario.status = updated.status;
+          const idx = this.allData.findIndex(a => (a as any).id === (usuario as any).id);
+          if (idx > -1) this.allData[idx].status = updated.status;
+          this.applyAdvancedFilter();
+        },
+        error: (err) => {
+          console.error('Erro ao atualizar status', err);
+        }
+      });
   }
 
   getRowActionCount(_row: Fornecedor) { return 2; }
+
+  refresh(): void {
+    if (this.loading()) {
+      return;
+    }
+    this.userService.listar()
+      .pipe(
+        this.toast.observe({
+          loading: 'common.refreshing',
+          success: 'common.refreshSuccess',
+          error: 'common.refreshError'
+        })
+      )
+      .subscribe({
+        next: (items) => {
+          this.allData = items;
+          this.dataSource.data = items;
+          this.totalCount = items.length;
+          this.activeCount = items.filter(i => !!i.status).length;
+          this.inactiveCount = this.totalCount - this.activeCount;
+        },
+        error: (err) => {
+          console.error('Erro ao atualizar:', err);
+        }
+      });
+  }
 
   openEditUserDialog(user?: Fornecedor): void {
     const dialogRef = this.dialog.open(RegistryFornecedorDialogComponent, {
