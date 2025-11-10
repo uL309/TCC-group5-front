@@ -28,7 +28,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { Router } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '../../../core/services/toast.service';
 import { DefaultLoginLayoutComponent } from '../../../components/default-login-layout/default-login-layout.component';
 import { AuthService } from '../../../core/services/auth.service';
 import { LoginService } from '../../../core/services/login.service';
@@ -71,7 +71,7 @@ import { LoginService } from '../../../core/services/login.service';
 })
 export class NewPasswordComponent {
   private auth = inject(AuthService);
-  private toast = inject(ToastrService);
+  private toast = inject(ToastService);
   private translate = inject(TranslateService);
   private loginService = inject(LoginService);
   private router = inject(Router);
@@ -143,7 +143,7 @@ export class NewPasswordComponent {
       this.loginService.firstAccess(cpf, password!.trim()).subscribe({
         next: () => {
 
-          this.toast.success(this.translate.instant('success.generic'));
+          this.toast.success('success.generic');
           this.auth.clear();
           this.router.navigate(['/login']);
         },

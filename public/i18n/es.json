@@ -262,7 +262,11 @@
       "button": "Buscar"
     },
     "changeTo": "Cambiar a {{status}}",
-    "noMotorFound": "No se encontraron motores"
+    "noMotorFound": "No se encontraron motores",
+    "errorLoading": "Error al cargar motor",
+    "statusUpdated": "Estado actualizado exitosamente!",
+    "statusUpdateError": "Error al actualizar estado",
+    "errorLoadingTypes": "Error al cargar tipos de motor"
   },
   "supplier": {
     "title": "Proveedores",
@@ -454,11 +458,25 @@
   "common": {
     "loading": "Cargando...",
     "view": "Ver",
+    "refreshing": "Actualizando datos...",
+    "refreshSuccess": "Datos actualizados exitosamente!",
+    "refreshError": "Error al actualizar datos",
+    "updating": "Actualizando...",
+    "updateError": "Error al actualizar",
+    "uploading": "Subiendo...",
     "summary": {
       "total": "Total",
       "active": "Activos",
       "inactive": "Inactivos",
       "totalValue": "Valor Total"
+    },
+    "pagination": {
+      "itemsPerPage": "Elementos por página",
+      "nextPage": "Página siguiente",
+      "previousPage": "Página anterior",
+      "firstPage": "Primera página",
+      "lastPage": "Última página",
+      "of": "de"
     }
   },
   "common_action": {
@@ -607,6 +625,9 @@
       "warning": "TBO Cercano",
       "critical": "Crítico"
     },
+    "errorLoading": "Error al cargar OS",
+    "pdfDownloadStarted": "Descarga del PDF iniciada",
+    "tboAttachmentRequired": "Es necesario adjuntar comprobante de TBO para motores con TBO expirado",
     "empty": {
       "title": "No se encontraron OS",
       "message": "No hay órdenes de servicio que coincidan con los filtros aplicados."
@@ -665,14 +686,23 @@
     "momUploadSuccess": "MOM subido exitosamente!",
     "mcqUploadSuccess": "MCQ subido exitosamente!",
     "uploadError": "Error al subir documento",
-    "errorLoadingMOM": "Error al cargar MOM",
-    "errorLoadingMCQ": "Error al cargar MCQ",
-    "errorLoadingHistory": "Error al cargar historial"
+    "uploading": "Subiendo documento...",
+    "downloading": "Descargando documento...",
+    "downloadSuccess": "Descarga completada exitosamente!",
+    "downloadError": "Error al descargar documento",
+    "errorLoadingMOM": "Error al cargar documentos",
+    "errorLoadingMCQ": "Error al cargar documentos",
+    "errorLoadingHistory": "Error al cargar historial",
+    "historyRefreshed": "Historial actualizado exitosamente!"
   },
   "logs": {
     "noResultFound": "No se encontraron resultados para los filtros aplicados",
     "noLogsAvailable": "No hay registros de logs disponibles",
-    "selectPage": "Seleccionar página de logs"
+    "selectPage": "Seleccionar página de logs",
+    "logTypeRequired": "El tipo de log es obligatorio",
+    "errorLoading": "Error al cargar logs",
+    "exportSuccess": "Logs exportados exitosamente",
+    "exportError": "Error al exportar logs"
   },
   "roleSwitch": {
     "label": "Ver como",

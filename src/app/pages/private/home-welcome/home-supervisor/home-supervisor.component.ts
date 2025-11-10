@@ -14,6 +14,8 @@ import { TaskListSkeletonComponent } from 'src/app/shared/components/task-list-s
 import { ActionButtonComponent } from 'src/app/shared/components/action-button/action-button.component';
 import { SkeletonComponent } from 'src/app/shared/components/skeleton/skeleton.component';
 import { formatCurrentMonth } from 'src/app/shared/utils/period-formatter.util';
+import { ToastService } from 'src/app/core/services/toast.service';
+import { forkJoin } from 'rxjs';
 
 interface SupervisorStats {
   total_motores: number;
@@ -48,6 +50,7 @@ export class HomeSupervisorComponent implements OnInit, AfterViewInit {
   private router = inject(Router);
   private elementRef = inject(ElementRef);
   private dateFormatter = inject(DateFormatterService);
+  private toast = inject(ToastService);
 
   // Períodos formatados
   currentMonth = formatCurrentMonth(this.dateFormatter);
@@ -244,13 +247,38 @@ export class HomeSupervisorComponent implements OnInit, AfterViewInit {
     });
   }
 
-  refreshData() {
+  refreshData(): void {
     if (this.refreshing()) {
       return;
     }
 
     this.refreshing.set(true);
-    this.loadData(false); // showLoading = false para não mostrar skeleton
+    
+    // Combinar todas as requisições
+    forkJoin({
+      stats: this.ordemService.getEstatisticasSupervisor(),
+      motores: this.ordemService.listarMotoresAlerta(5),
+      os: this.ordemService.listarOsPendentes(5)
+    })
+      .pipe(
+        this.toast.observe({
+          loading: 'common.refreshing',
+          success: 'common.refreshSuccess',
+          error: 'common.refreshError'
+        })
+      )
+      .subscribe({
+        next: (results) => {
+          this.stats.set(results.stats);
+          this.motoresAlerta.set(results.motores);
+          this.osPendentes.set(results.os);
+          this.refreshing.set(false);
+        },
+        error: (err: unknown) => {
+          console.error('Erro ao atualizar dados:', err);
+          this.refreshing.set(false);
+        }
+      });
   }
 
   getStatusAlertaClass(status: string): string {

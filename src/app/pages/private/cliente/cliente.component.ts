@@ -12,7 +12,7 @@ import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { NgxMaskPipe } from 'ngx-mask';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '../../../core/services/toast.service';
 import { RoleConfig } from '../../../core/models/user-role.config';
 import { UserRole } from '../../../core/models/user-role.enum';
 import { ClienteService } from '../../../core/services/cliente.service';
@@ -23,18 +23,31 @@ import { SummaryCardComponent } from 'src/app/shared/summary-card/summary-card.c
 import { FilterModel } from 'src/app/shared/filter-panel/filter-panel.component';
 import { FilterDialogComponent, FilterDialogData } from 'src/app/shared/filter-dialog/filter-dialog.component';
 import { PageTemplateComponent } from 'src/app/shared/page-template/page-template.component';
-import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
+import { MatPaginator, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
 import { TableSkeletonComponent } from 'src/app/shared/components/table-skeleton/table-skeleton.component';
 import { SummaryCardSkeletonComponent } from 'src/app/shared/components/summary-card-skeleton/summary-card-skeleton.component';
+import { MatPaginatorIntl } from '@angular/material/paginator';
+import { CustomMatPaginatorIntl } from '../../../core/providers/custom-paginator-intl.provider';
 
 @Component({
   selector: 'app-cliente',
   templateUrl: './cliente.component.html',
   styleUrls: ['./cliente.component.scss'],
   standalone: true,
+  providers: [
+    {
+      provide: MatPaginatorIntl,
+      useFactory: (translateService: TranslateService) => {
+        const intl = new CustomMatPaginatorIntl();
+        intl.setTranslateService(translateService);
+        return intl;
+      },
+      deps: [TranslateService]
+    }
+  ],
   imports: [
     CommonModule,
     FormsModule,
@@ -73,7 +86,7 @@ export class ClienteComponent implements OnInit, AfterViewInit {
   private userService = inject(ClienteService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
-  private toast = inject(ToastrService);
+  private toast = inject(ToastService);
 
   roleType!: UserRole;
   config!: RoleConfig | undefined;
@@ -92,6 +105,8 @@ export class ClienteComponent implements OnInit, AfterViewInit {
   activeCount = 0;
   inactiveCount = 0;
   pageSizeOptions = [5, 10, 20, 50];
+  pageSize = 5;
+  pageIndex = 0;
 
   // Loading states
   readonly isFirstLoad = signal<boolean>(true);
@@ -130,8 +145,17 @@ export class ClienteComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    if (this.paginator) this.dataSource.paginator = this.paginator;
+    if (this.paginator) {
+      this.dataSource.paginator = this.paginator;
+      // Configurar pageSize inicial
+      this.paginator.pageSize = this.pageSize;
+    }
     setTimeout(() => this.applyStagger(), 120);
+  }
+
+  onPageChange(event: PageEvent): void {
+    this.pageSize = event.pageSize;
+    this.pageIndex = event.pageIndex;
   }
 
   listar() {
@@ -151,6 +175,16 @@ export class ClienteComponent implements OnInit, AfterViewInit {
           this.isFirstLoad.set(false);
           this.loading.set(false);
         }
+        // Garantir que o paginator está vinculado após carregar dados
+        setTimeout(() => {
+          if (this.paginator) {
+            this.dataSource.paginator = this.paginator;
+            // Garantir pageSize inicial
+            if (!this.paginator.pageSize) {
+              this.paginator.pageSize = this.pageSize;
+            }
+          }
+        }, 0);
       },
       error: (err) => {
         console.error(err);
@@ -222,9 +256,56 @@ export class ClienteComponent implements OnInit, AfterViewInit {
 
   applyFilter() { this.dataSource.filter = this.searchValue.trim().toLowerCase(); }
 
-  atualizarStatus(usuario: Cliente) { const updated = { ...usuario, status: !usuario.status } as Cliente; this.userService.atualizar(updated).subscribe({ next: () => { usuario.status = updated.status; const idx = this.allData.findIndex(a => (a as any).id === (usuario as any).id); if (idx > -1) this.allData[idx].status = updated.status; this.applyAdvancedFilter(); this.toast.success(this.translate.instant('user.statusUpdated')); }, error: (err) => console.error('Erro ao atualizar status', err) }); }
+  atualizarStatus(usuario: Cliente): void {
+    const updated = { ...usuario, status: !usuario.status } as Cliente;
+    this.userService.atualizar(updated)
+      .pipe(
+        this.toast.observe({
+          loading: 'common.updating',
+          success: 'user.statusUpdated',
+          error: 'common.updateError'
+        })
+      )
+      .subscribe({
+        next: () => {
+          usuario.status = updated.status;
+          const idx = this.allData.findIndex(a => (a as any).id === (usuario as any).id);
+          if (idx > -1) this.allData[idx].status = updated.status;
+          this.applyAdvancedFilter();
+        },
+        error: (err) => {
+          console.error('Erro ao atualizar status', err);
+        }
+      });
+  }
 
   getRowActionCount(_row: Cliente) { return 2; }
+
+  refresh(): void {
+    if (this.loading()) {
+      return;
+    }
+    this.userService.listar()
+      .pipe(
+        this.toast.observe({
+          loading: 'common.refreshing',
+          success: 'common.refreshSuccess',
+          error: 'common.refreshError'
+        })
+      )
+      .subscribe({
+        next: (items) => {
+          this.allData = items;
+          this.dataSource.data = items;
+          this.totalCount = items.length;
+          this.activeCount = items.filter(i => !!i.status).length;
+          this.inactiveCount = this.totalCount - this.activeCount;
+        },
+        error: (err) => {
+          console.error('Erro ao atualizar:', err);
+        }
+      });
+  }
 
   openEditUserDialog(user?: Cliente): void { 
     const dialogRef = this.dialog.open(RegistryClienteDialogComponent, { 

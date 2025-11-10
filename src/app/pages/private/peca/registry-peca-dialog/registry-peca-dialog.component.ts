@@ -36,7 +36,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '../../../../core/services/toast.service';
 import { DefaultManagerLayoutComponent } from '../../../../components/default-manager-layout/default-manager-layout.component';
 import { AuthService } from '../../../../core/services/auth.service';
 import { FornecedorService } from '../../../../core/services/fornecedor.service';
@@ -103,7 +103,7 @@ export class RegistryPecaDialogComponent implements OnInit {
     return date;
   })();
   translate = inject(TranslateService);
-  private toast = inject(ToastrService);
+  private toast = inject(ToastService);
   pecaForm!: FormGroup;
   hide = signal(true);
   readonly dialogRef = inject(MatDialogRef<RegistryPecaDialogComponent>);
@@ -166,7 +166,7 @@ export class RegistryPecaDialogComponent implements OnInit {
       },
       error: (err) => {
         this.fornecedores = [];
-        this.toast.error(this.translate.instant('error.loadingSuppliers'));
+        this.toast.error('error.loadingSuppliers');
       },
     });
   }
@@ -183,12 +183,12 @@ export class RegistryPecaDialogComponent implements OnInit {
 
     serviceMethod.call(this.pecaService, this.pecaForm.value).subscribe({
       next: (res) => {
-        this.toast.success(this.translate.instant('success.generic'));
+        this.toast.success('success.generic');
         this.dialogRef.close(true);
       },
       error: (err) => {
-        const message = err?.error || this.translate.instant('error.unexpected');
-        this.toast.error(message);
+        console.error('Erro ao salvar peça:', err);
+        this.toast.error('error.generic');
       },
     });
   }

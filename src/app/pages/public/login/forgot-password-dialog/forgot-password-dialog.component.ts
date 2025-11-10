@@ -14,7 +14,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MatIconModule } from '@angular/material/icon';
 import { ThemeService } from '../../../../core/services/theme.service';
 import { LoginService } from '../../../../core/services/login.service';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '../../../../core/services/toast.service';
 
 export interface DialogData {
   user: string;
@@ -39,7 +39,7 @@ export interface DialogData {
 export class ForgotPasswordDialogComponent {
   themeService = inject(ThemeService);
   private loginService = inject(LoginService);
-  private toast = inject(ToastrService);
+  private toast = inject(ToastService);
   private translate = inject(TranslateService);
   readonly dialogRef = inject(MatDialogRef<ForgotPasswordDialogComponent>);
   readonly data = inject<DialogData>(MAT_DIALOG_DATA);
@@ -52,7 +52,7 @@ export class ForgotPasswordDialogComponent {
   submit(): void {
     this.loginService.forgotPassword(this.user()).subscribe({
       next: () =>
-        this.toast.success(this.translate.instant('success.generic')),
+        this.toast.success('success.generic'),
     });
   }
 }

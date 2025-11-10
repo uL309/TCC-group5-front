@@ -1,5 +1,5 @@
 <app-page-template [title]="('client.title' | translate)" [searchValue]="searchValue" searchPlaceholderKey="client.search.placeholder"
-  (searchChange)="searchValue=$event; applyFilter()"   (toggleFilter)="toggleFilter()" (export)="exportCsv()" (createNew)="openEditUserDialog()">
+  (searchChange)="searchValue=$event; applyFilter()"   (toggleFilter)="toggleFilter()" (export)="exportCsv()" (refresh)="refresh()" (createNew)="openEditUserDialog()">
 
   <div class="grid grid-cols-1 md:grid-cols-4 gap-4 my-6 summary-grid">
     @if (loading() && isFirstLoad()) {
@@ -90,7 +90,13 @@
         <td class="mat-cell" colspan="7">{{ 'client.noClientFound' | translate }}</td>
       </tr>
     </table>
-    <mat-paginator [pageSizeOptions]="pageSizeOptions" showFirstLastButtons></mat-paginator>
+    <mat-paginator 
+      [pageSizeOptions]="pageSizeOptions" 
+      [pageSize]="pageSize"
+      [pageIndex]="pageIndex"
+      [length]="dataSource.data.length"
+      (page)="onPageChange($event)"
+      showFirstLastButtons></mat-paginator>
     }
   </app-data-section>
 

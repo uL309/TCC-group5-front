@@ -28,7 +28,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '../../../../core/services/toast.service';
 import { DefaultManagerLayoutComponent } from '../../../../components/default-manager-layout/default-manager-layout.component';
 import { RoleConfig, RoleConfigs } from '../../../../core/models/user-role.config';
 import { UserRole } from '../../../../core/models/user-role.enum';
@@ -83,7 +83,7 @@ export class ChangePasswordComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private userService: UserService,
-    private toastService: ToastrService,
+    private toastService: ToastService,
     private formbuilder: FormBuilder
   ) {}
   ngOnInit(): void {
@@ -113,9 +113,7 @@ export class ChangePasswordComponent implements OnInit {
 
     this.userService.atualizar(this.registryForm.value).subscribe({
       next: () => {
-        this.toastService.success(
-          this.translate.instant('success.generic')
-        );
+        this.toastService.success('success.generic');
         this.router.navigate([`/private/${this.routePath}`]);
       },
     });

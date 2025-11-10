@@ -263,7 +263,11 @@
       "button": "Buscar"
     },
     "changeTo": "Alterar para {{status}}",
-    "noMotorFound": "Nenhum motor encontrado"
+    "noMotorFound": "Nenhum motor encontrado",
+    "errorLoading": "Erro ao carregar motor",
+    "statusUpdated": "Status atualizado com sucesso!",
+    "statusUpdateError": "Erro ao atualizar status",
+    "errorLoadingTypes": "Erro ao carregar tipos de motor"
   },
   "supplier": {
     "title": "Fornecedor",
@@ -323,7 +327,8 @@
     "unexpected": "Erro inesperado! Tente novamente mais tarde",
     "download": "Erro ao baixar arquivo",
     "loadingSuppliers": "Erro ao buscar fornecedores",
-    "loadingClients": "Erro ao buscar clientes"
+    "loadingClients": "Erro ao buscar clientes",
+    "generic": "Ocorreu um erro. Tente novamente."
   },
   "forgotPassword": {
     "title": "Esqueceu sua senha?",
@@ -456,11 +461,25 @@
   "common": {
     "loading": "Carregando...",
     "view": "Ver",
+    "refreshing": "Atualizando dados...",
+    "refreshSuccess": "Dados atualizados com sucesso!",
+    "refreshError": "Erro ao atualizar dados",
+    "updating": "Atualizando...",
+    "updateError": "Erro ao atualizar",
+    "uploading": "Enviando...",
     "summary": {
       "total": "Total",
       "active": "Ativos",
       "inactive": "Inativos",
       "totalValue": "Valor Total"
+    },
+    "pagination": {
+      "itemsPerPage": "Itens por página",
+      "nextPage": "Próxima página",
+      "previousPage": "Página anterior",
+      "firstPage": "Primeira página",
+      "lastPage": "Última página",
+      "of": "de"
     }
   },
   "common_action": {
@@ -609,6 +628,9 @@
       "warning": "TBO Próximo",
       "critical": "Crítico"
     },
+    "errorLoading": "Erro ao carregar OS",
+    "pdfDownloadStarted": "Download do PDF iniciado",
+    "tboAttachmentRequired": "É necessário anexar comprovante de TBO para motores com TBO expirado",
     "empty": {
       "title": "Nenhuma OS encontrada",
       "message": "Não há ordens de serviço que correspondam aos filtros aplicados."
@@ -668,14 +690,23 @@
     "momUploadSuccess": "MOM enviado com sucesso!",
     "mcqUploadSuccess": "MCQ enviado com sucesso!",
     "uploadError": "Erro ao enviar documento",
-    "errorLoadingMOM": "Erro ao carregar MOM",
-    "errorLoadingMCQ": "Erro ao carregar MCQ",
-    "errorLoadingHistory": "Erro ao carregar histórico"
+    "uploading": "Enviando documento...",
+    "downloading": "Baixando documento...",
+    "downloadSuccess": "Download concluído com sucesso!",
+    "downloadError": "Erro ao baixar documento",
+    "errorLoadingMOM": "Erro ao carregar documentos",
+    "errorLoadingMCQ": "Erro ao carregar documentos",
+    "errorLoadingHistory": "Erro ao carregar histórico",
+    "historyRefreshed": "Histórico atualizado com sucesso!"
   },
   "logs": {
     "noResultFound": "Nenhum resultado encontrado para os filtros aplicados",
     "noLogsAvailable": "Não há registros de logs disponíveis",
-    "selectPage": "Selecione a página de logs"
+    "selectPage": "Selecione a página de logs",
+    "logTypeRequired": "Tipo de log é obrigatório",
+    "errorLoading": "Erro ao carregar logs",
+    "exportSuccess": "Logs exportados com sucesso",
+    "exportError": "Erro ao exportar logs"
   },
   "roleSwitch": {
     "label": "Visualizar como",

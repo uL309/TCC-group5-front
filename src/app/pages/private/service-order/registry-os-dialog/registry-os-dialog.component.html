@@ -10,6 +10,11 @@
   <p class="mb-6 text-sm" style="opacity:.85">
     {{ 'orderList.pageDescription' | translate }}
   </p>
+  @if (loading()) {
+    <div class="flex justify-center items-center py-12">
+      <mat-progress-spinner mode="indeterminate" diameter="50"></mat-progress-spinner>
+    </div>
+  } @else {
   <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-0">
   <mat-tab-group [(selectedIndex)]="activeTabIndex">
       <!-- Aba 1: Geral -->
@@ -250,5 +255,6 @@
       </button>
     </div>
   </form>
+  }
 </div>
 <!-- fim do template -->

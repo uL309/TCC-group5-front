@@ -88,19 +88,25 @@ import { SkeletonComponent } from '../skeleton/skeleton.component';
       }
     }
 
-    // Dark mode
+    // Dark mode - garantir cores escuras
     :host-context(body.dark) .table-skeleton-container {
-      background: map.get($neutral, 12);
-      border-color: map.get($neutral, 20);
+      background: map.get($neutral, 12) !important;
+      border-color: map.get($neutral, 20) !important;
     }
 
     :host-context(body.dark) .table-header-skeleton {
-      background: map.get($neutral, 15);
-      border-bottom-color: map.get($neutral, 20);
+      background: map.get($neutral, 17) !important;
+      border-bottom-color: map.get($neutral, 20) !important;
     }
 
     :host-context(body.dark) .table-row-skeleton {
-      border-bottom-color: map.get($neutral, 20);
+      background: map.get($neutral, 12) !important;
+      border-bottom-color: map.get($neutral, 20) !important;
+    }
+    
+    :host-context(body.dark) .header-cell-skeleton,
+    :host-context(body.dark) .table-cell-skeleton {
+      background: transparent !important;
     }
   `]
 })

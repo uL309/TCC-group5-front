@@ -17,7 +17,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
+import { MatPaginator, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { ViewChild, AfterViewInit } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
@@ -26,7 +26,7 @@ import { SummaryCardComponent } from 'src/app/shared/summary-card/summary-card.c
 import { FilterModel } from 'src/app/shared/filter-panel/filter-panel.component';
 import { FilterDialogComponent, FilterDialogData } from 'src/app/shared/filter-dialog/filter-dialog.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '../../../core/services/toast.service';
 import { UserRole } from '../../../core/models/user-role.enum';
 import { PecaService } from '../../../core/services/peca.service';
 import { Peca } from '../../../interfaces/peca';
@@ -37,6 +37,8 @@ import { DateFormatterService } from '../../../core/services/date-formatter.serv
 import { CurrencyFormatterService } from '../../../core/services/currency-formatter.service';
 import { TableSkeletonComponent } from 'src/app/shared/components/table-skeleton/table-skeleton.component';
 import { SummaryCardSkeletonComponent } from 'src/app/shared/components/summary-card-skeleton/summary-card-skeleton.component';
+import { MatPaginatorIntl } from '@angular/material/paginator';
+import { CustomMatPaginatorIntl } from '../../../core/providers/custom-paginator-intl.provider';
 // import { PecaService } from 'src/app/core/services/peca.service';
 // import { RegistryPecaDialogComponent } from 'src/app/pages/private/peca/registry-peca-dialog/registry-peca-dialog.component';
 
@@ -45,6 +47,17 @@ import { SummaryCardSkeletonComponent } from 'src/app/shared/components/summary-
   templateUrl: './peca.component.html',
   styleUrls: ['./peca.component.scss'],
   standalone: true,
+  providers: [
+    {
+      provide: MatPaginatorIntl,
+      useFactory: (translateService: TranslateService) => {
+        const intl = new CustomMatPaginatorIntl();
+        intl.setTranslateService(translateService);
+        return intl;
+      },
+      deps: [TranslateService]
+    }
+  ],
   imports: [
     CommonModule,
     MatFormFieldModule,
@@ -76,7 +89,7 @@ export class PecaComponent implements OnInit, AfterViewInit {
   private pecaService = inject(PecaService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
-  private toast = inject(ToastrService);
+  private toast = inject(ToastService);
   private dateFormatter = inject(DateFormatterService);
   private currencyFormatter = inject(CurrencyFormatterService);
   private cdr = inject(ChangeDetectorRef);
@@ -104,6 +117,8 @@ export class PecaComponent implements OnInit, AfterViewInit {
   inactiveCount = 0;
   totalValue = 0;
   pageSizeOptions = [5, 10, 20, 50];
+  pageSize = 5;
+  pageIndex = 0;
   // advanced filter state
   allData: Peca[] = [];
   displayedColumnsMaster = [...this.displayedColumns];
@@ -172,8 +187,17 @@ export class PecaComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    if (this.paginator) this.dataSource.paginator = this.paginator;
+    if (this.paginator) {
+      this.dataSource.paginator = this.paginator;
+      // Configurar pageSize inicial
+      this.paginator.pageSize = this.pageSize;
+    }
     setTimeout(() => this.applyStagger(), 120);
+  }
+
+  onPageChange(event: PageEvent): void {
+    this.pageSize = event.pageSize;
+    this.pageIndex = event.pageIndex;
   }
 
   listar() {
@@ -340,7 +364,47 @@ export class PecaComponent implements OnInit, AfterViewInit {
     return 2;
   }
 
-  refresh() { this.listar(); }
+  refresh(): void {
+    if (this.loading()) {
+      return;
+    }
+    this.pecaService.listar()
+      .pipe(
+        this.toast.observe({
+          loading: 'common.refreshing',
+          success: 'common.refreshSuccess',
+          error: 'common.refreshError'
+        })
+      )
+      .subscribe({
+        next: (users) => {
+          const sorted = users.sort((a, b) => {
+            const dateA = new Date(a.data_aquisicao).getTime();
+            const dateB = new Date(b.data_aquisicao).getTime();
+            return dateB - dateA;
+          });
+          this.allData = sorted;
+          this.applyAdvancedFilter();
+          this.totalCount = sorted.length;
+          this.activeCount = sorted.filter((s) => s.status === true).length;
+          this.inactiveCount = this.totalCount - this.activeCount;
+          this.totalValue = sorted.reduce((acc, cur) => acc + Number(cur.valor || 0), 0);
+          setTimeout(() => {
+            if (this.paginator) {
+              this.dataSource.paginator = this.paginator;
+              // Garantir pageSize inicial
+              if (!this.paginator.pageSize) {
+                this.paginator.pageSize = this.pageSize;
+              }
+            }
+            this.cdr.detectChanges();
+          }, 0);
+        },
+        error: (err) => {
+          console.error('Erro ao atualizar:', err);
+        }
+      });
+  }
 
   toggleFilter() {
     // Formata datas para yyyy-MM-dd
@@ -393,25 +457,31 @@ export class PecaComponent implements OnInit, AfterViewInit {
   applyFilter() {
     this.dataSource.filter = this.searchValue.trim().toLowerCase();
   }
-  atualizarStatus(peca: Peca) {
+  atualizarStatus(peca: Peca): void {
     const updatedPecas: Peca = {
       ...peca,
       status: !peca.status,
     };
 
-    this.pecaService.atualizar(updatedPecas).subscribe({
-      next: () => {
-        // update the in-memory row
-        peca.status = updatedPecas.status;
-        // also update the authoritative allData array if present
-        const idx = this.allData.findIndex(a => a.id === peca.id);
-        if (idx > -1) this.allData[idx].status = updatedPecas.status;
-        // re-apply filters so the table and summary cards refresh
-        this.applyAdvancedFilter();
-        this.toast.success(this.translate.instant('user.statusUpdated'));
-      },
-      error: (err) => console.error('Erro ao atualizar status', err),
-    });
+    this.pecaService.atualizar(updatedPecas)
+      .pipe(
+        this.toast.observe({
+          loading: 'common.updating',
+          success: 'user.statusUpdated',
+          error: 'common.updateError'
+        })
+      )
+      .subscribe({
+        next: () => {
+          peca.status = updatedPecas.status;
+          const idx = this.allData.findIndex(a => a.id === peca.id);
+          if (idx > -1) this.allData[idx].status = updatedPecas.status;
+          this.applyAdvancedFilter();
+        },
+        error: (err) => {
+          console.error('Erro ao atualizar status', err);
+        }
+      });
   }
   openEditPecaDialog(user?: Peca): void {
     const dialogRef = this.dialog.open(RegistryPecaDialogComponent, {

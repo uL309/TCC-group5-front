@@ -16,6 +16,8 @@ import { ActionButtonComponent } from 'src/app/shared/components/action-button/a
 import { SkeletonComponent } from 'src/app/shared/components/skeleton/skeleton.component';
 import { AuthService } from 'src/app/core/services/auth.service';
 import { UserRole } from 'src/app/core/models/user-role.enum';
+import { ToastService } from 'src/app/core/services/toast.service';
+import { forkJoin } from 'rxjs';
 
 @Component({
   selector: 'app-home-admin',
@@ -41,6 +43,7 @@ export class HomeAdminComponent implements OnInit, AfterViewInit {
   private elementRef = inject(ElementRef);
   private dateFormatter = inject(DateFormatterService);
   private auth = inject(AuthService);
+  private toast = inject(ToastService);
 
   // Signals para dados
   stats = signal<AdminStats | null>(null);
@@ -214,14 +217,38 @@ export class HomeAdminComponent implements OnInit, AfterViewInit {
     });
   }
 
-  refreshData() {
+  refreshData(): void {
     if (this.refreshing()) {
       return;
     }
 
-    // Refresh: manter dados visíveis, apenas recarregar em background
     this.refreshing.set(true);
-    this.loadData(false); // showLoading = false para não mostrar skeleton
+    
+    // Combinar todas as requisições
+    forkJoin({
+      stats: this.ordemService.getEstatisticasAdmin(),
+      userStats: this.userService.getUserStats(),
+      logs: this.logsService.getLogsRecentes(5)
+    })
+      .pipe(
+        this.toast.observe({
+          loading: 'common.refreshing',
+          success: 'common.refreshSuccess',
+          error: 'common.refreshError'
+        })
+      )
+      .subscribe({
+        next: (results) => {
+          this.stats.set(results.stats);
+          this.userStats.set(results.userStats);
+          this.logsRecentes.set(results.logs);
+          this.refreshing.set(false);
+        },
+        error: (err: unknown) => {
+          console.error('Erro ao atualizar dados:', err);
+          this.refreshing.set(false);
+        }
+      });
   }
 
   scrollToPowerBI() {

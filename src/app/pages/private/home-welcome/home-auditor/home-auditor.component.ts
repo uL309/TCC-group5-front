@@ -15,6 +15,8 @@ import { TaskListSkeletonComponent } from 'src/app/shared/components/task-list-s
 import { ActionButtonComponent } from 'src/app/shared/components/action-button/action-button.component';
 import { SkeletonComponent } from 'src/app/shared/components/skeleton/skeleton.component';
 import { formatCurrentMonth, formatCurrentWeek, formatLast30Days } from 'src/app/shared/utils/period-formatter.util';
+import { ToastService } from 'src/app/core/services/toast.service';
+import { forkJoin } from 'rxjs';
 
 interface AuditorStats {
   total_os: number;
@@ -52,6 +54,7 @@ export class HomeAuditorComponent implements OnInit, AfterViewInit {
   private router = inject(Router);
   private elementRef = inject(ElementRef);
   private dateFormatter = inject(DateFormatterService);
+  private toast = inject(ToastService);
 
   // Signals para dados
   osConcluidasRecentes = signal<CabecalhoOrdem[]>([]);
@@ -304,13 +307,40 @@ export class HomeAuditorComponent implements OnInit, AfterViewInit {
     return this.dateFormatter.formatDate(date);
   }
 
-  refreshData() {
+  refreshData(): void {
     if (this.refreshing()) {
       return;
     }
 
     this.refreshing.set(true);
-    this.loadData(false); // showLoading = false para não mostrar skeleton
+    
+    // Combinar todas as requisições
+    forkJoin({
+      stats: this.ordemService.getEstatisticasAuditor(),
+      os: this.ordemService.listarOsConcluidasRecentes(5),
+      alertas: this.ordemService.listarAlertasConformidade(10),
+      riscos: this.ordemService.getRiscos()
+    })
+      .pipe(
+        this.toast.observe({
+          loading: 'common.refreshing',
+          success: 'common.refreshSuccess',
+          error: 'common.refreshError'
+        })
+      )
+      .subscribe({
+        next: (results) => {
+          this.stats.set(results.stats);
+          this.osConcluidasRecentes.set(results.os);
+          this.alertasConformidade.set(results.alertas);
+          this.riscos.set(results.riscos);
+          this.refreshing.set(false);
+        },
+        error: (err: unknown) => {
+          console.error('Erro ao atualizar dados:', err);
+          this.refreshing.set(false);
+        }
+      });
   }
 }
 

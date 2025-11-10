@@ -9,10 +9,10 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
-import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
+import { MatPaginator, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '../../../core/services/toast.service';
 import { MotorService } from 'src/app/core/services/motor.service';
 import { Motor } from 'src/app/interfaces/motor';
 import { DataSectionComponent } from 'src/app/shared/data-section/data-section.component';
@@ -24,12 +24,25 @@ import { DateFormatterService } from '../../../core/services/date-formatter.serv
 import { FilterDialogComponent, FilterDialogData } from 'src/app/shared/filter-dialog/filter-dialog.component';
 import { TableSkeletonComponent } from 'src/app/shared/components/table-skeleton/table-skeleton.component';
 import { SummaryCardSkeletonComponent } from 'src/app/shared/components/summary-card-skeleton/summary-card-skeleton.component';
+import { MatPaginatorIntl } from '@angular/material/paginator';
+import { CustomMatPaginatorIntl } from '../../../core/providers/custom-paginator-intl.provider';
 
 @Component({
   selector: 'app-motor',
   templateUrl: './motor.component.html',
   styleUrls: ['./motor.component.scss'],
   standalone: true,
+  providers: [
+    {
+      provide: MatPaginatorIntl,
+      useFactory: (translateService: TranslateService) => {
+        const intl = new CustomMatPaginatorIntl();
+        intl.setTranslateService(translateService);
+        return intl;
+      },
+      deps: [TranslateService]
+    }
+  ],
   imports: [
     CommonModule,
     FormsModule,
@@ -77,6 +90,8 @@ export class MotorComponent implements OnInit, AfterViewInit {
   @ViewChild(MatPaginator) paginator: MatPaginator | null = null;
 
   pageSizeOptions = [5, 10, 20, 50];
+  pageSize = 5;
+  pageIndex = 0;
   displayedColumnsMaster = [...this.displayedColumns];
   selectedColumns = new Set(this.displayedColumns);
   dateFrom?: Date | null = null;
@@ -86,7 +101,7 @@ export class MotorComponent implements OnInit, AfterViewInit {
   private dialog = inject(MatDialog);
   private translate = inject(TranslateService);
   private motorService = inject(MotorService);
-  private toast = inject(ToastrService);
+  private toast = inject(ToastService);
   private dateFormatter = inject(DateFormatterService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
@@ -139,7 +154,7 @@ export class MotorComponent implements OnInit, AfterViewInit {
           },
           error: (err: unknown) => {
             console.error('Erro ao buscar motor:', err);
-            this.toast.error('Erro ao carregar motor');
+            this.toast.error('motor.errorLoading');
           }
         });
       }
@@ -152,8 +167,17 @@ export class MotorComponent implements OnInit, AfterViewInit {
   // for parity with peca: how many inline actions to show
   getRowActionCount(_row: Motor) { return 2; }
   ngAfterViewInit(): void {
-    if (this.paginator) this.dataSource.paginator = this.paginator;
+    if (this.paginator) {
+      this.dataSource.paginator = this.paginator;
+      // Configurar pageSize inicial
+      this.paginator.pageSize = this.pageSize;
+    }
     setTimeout(() => this.applyStagger(), 120);
+  }
+
+  onPageChange(event: PageEvent): void {
+    this.pageSize = event.pageSize;
+    this.pageIndex = event.pageIndex;
   }
 
   applyFilter() {
@@ -180,21 +204,25 @@ export class MotorComponent implements OnInit, AfterViewInit {
       status: !motor.status,
     };
 
-    this.motorService.atualizar(updatedMotor).subscribe({
-      next: () => {
-  // update the in-memory row and authoritative allData so UI reflects change immediately
-  motor.status = updatedMotor.status;
-  const idx = this.allData.findIndex(a => (a as any).id === (motor as any).id);
-  if (idx > -1) this.allData[idx].status = updatedMotor.status;
-  // re-apply filters so the table and summary cards refresh
-  this.applyAdvancedFilter();
-  this.toast.success(this.translate.instant('motor.statusUpdated'));
-      },
-      error: (err) => {
-        this.toast.error(this.translate.instant('motor.statusUpdateError'));
-        console.error('Erro ao atualizar status', err);
-      },
-    });
+    this.motorService.atualizar(updatedMotor)
+      .pipe(
+        this.toast.observe({
+          loading: 'common.updating',
+          success: 'motor.statusUpdated',
+          error: 'motor.statusUpdateError'
+        })
+      )
+      .subscribe({
+        next: () => {
+          motor.status = updatedMotor.status;
+          const idx = this.allData.findIndex(a => (a as any).id === (motor as any).id);
+          if (idx > -1) this.allData[idx].status = updatedMotor.status;
+          this.applyAdvancedFilter();
+        },
+        error: (err) => {
+          console.error('Erro ao atualizar status', err);
+        }
+      });
   }
 
   listar() {
@@ -221,8 +249,17 @@ export class MotorComponent implements OnInit, AfterViewInit {
           this.isFirstLoad.set(false);
           this.loading.set(false);
         }
-        // apply stagger after data loads
-        setTimeout(() => this.applyStagger(), 80);
+        // Garantir que o paginator está vinculado após carregar dados
+        setTimeout(() => {
+          if (this.paginator) {
+            this.dataSource.paginator = this.paginator;
+            // Garantir pageSize inicial
+            if (!this.paginator.pageSize) {
+              this.paginator.pageSize = this.pageSize;
+            }
+          }
+          this.applyStagger();
+        }, 80);
       },
       error: (err) => {
         console.error(err);
@@ -250,7 +287,38 @@ export class MotorComponent implements OnInit, AfterViewInit {
     }
   }
 
-  refresh() { this.listar(); }
+  refresh(): void {
+    if (this.loading()) {
+      return;
+    }
+    this.motorService.listar()
+      .pipe(
+        this.toast.observe({
+          loading: 'common.refreshing',
+          success: 'common.refreshSuccess',
+          error: 'common.refreshError'
+        })
+      )
+      .subscribe({
+        next: (motores) => {
+          this.allData = motores;
+          this.dataSource.data = motores.sort((a, b) => {
+            const dateA = new Date(a.data_cadastro).getTime();
+            const dateB = new Date(b.data_cadastro).getTime();
+            return dateB - dateA;
+          });
+          const data = this.dataSource.data || [];
+          this.totalCount = data.length;
+          this.activeCount = data.filter(d => !!d.status).length;
+          this.inactiveCount = this.totalCount - this.activeCount;
+          this.totalHours = data.reduce((s, e) => s + Number(e.horas_operacao || 0), 0);
+          setTimeout(() => this.applyStagger(), 80);
+        },
+        error: (err) => {
+          console.error('Erro ao atualizar:', err);
+        }
+      });
+  }
 
   exportCsv() {
     const data = (this.dataSource.data && this.dataSource.data.length) ? this.dataSource.data : this.allData || [];
